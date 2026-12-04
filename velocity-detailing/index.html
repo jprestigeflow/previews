@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Velocity Detailing | Car detailing in Vernon, BC</title>
+<meta name="description" content="Velocity Detailing, car detailing in Vernon, BC. Call or text (250) 460-6290.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Parkinsans:wght@500;700;800&family=Karla:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ direction: before-after-led, "first frost" light page. Dull headlight to clear headlight is the story. Dark navy hero band, pale ice sections.
+ palette: ink navy #0b1b2a (their "Dark by 5" post), ice #eef4f7 (frosted Challenger / winter posts), silver #8d9298 (Subaru paint),
+          cyan #29c3df (logo teal + $99 chip in their post), deep cyan #0b7e95 (cyan darkened for text on ice)
+ fonts: Parkinsans (display) + Karla (body)
+ signature: before/after headlight toggle on two real Subaru jobs
+ order: hero, $99 winter band, before/after, services ledger, foam-wash photos, reviews, fill-in quote, footer
+ motion: one hero load-in, count-up numbers, gentle reveals, reduced-motion respected
+*/
+:root{--ink:#0b1b2a;--ink2:#14293d;--ice:#eef4f7;--ice2:#dfeaef;--silver:#8d9298;--cy:#29c3df;--cyd:#0b7e95;--w:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Karla,system-ui,sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:var(--ice);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+h1,h2,h3,.disp{font-family:Parkinsans,Karla,sans-serif;font-weight:800;letter-spacing:-.025em;word-spacing:.12em;line-height:.98}
+.wrap{width:min(1180px,100% - 40px);margin:0 auto}
+.lab{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cyd)}
+
+/* nav pill */
+.nav{position:fixed;z-index:50;top:12px;left:12px;right:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 20px;border-radius:999px;background:rgba(11,27,42,.5);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 20px 50px -22px rgba(11,27,42,.5);color:#fff;max-width:1100px;margin:0 auto}
+.nav b{font-family:Parkinsans;font-weight:800;font-size:16px;letter-spacing:-.01em}
+.nav ul{display:none;list-style:none;gap:26px;font-weight:600;font-size:15px}
+.nav ul a{text-decoration:none;opacity:.85}.nav ul a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;background:var(--cy);color:var(--ink);font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer;transition:transform .18s,background .18s;font-family:Karla}
+.btn:hover{background:#5ad6ec}.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45)}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;background:var(--ink);color:#fff;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%;transform:scale(1.08);animation:settle 1.6s cubic-bezier(.2,.7,.2,1) forwards}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,27,42,.55) 0%,rgba(11,27,42,0) 24%,rgba(11,27,42,.35) 38%,rgba(11,27,42,.94) 100%)}
+.hero .wrap{position:relative;z-index:2;padding:0 0 118px}
+.hero h1{font-size:clamp(56px,15.6vw,76px);margin:12px 0 18px;max-width:9ch}
+.hero h1 span{color:var(--cy)}
+.hero .sub{font-size:18px;max-width:30ch;opacity:.92;margin-bottom:24px}
+.hero .ctas{display:flex;gap:10px;flex-wrap:wrap}
+.hero .lab{color:#fff;text-shadow:0 1px 12px rgba(11,27,42,.8)}
+.gcard{display:none}
+.rise{opacity:0;transform:translateY(14px);animation:rise .9s .35s cubic-bezier(.2,.7,.2,1) forwards}
+.rise.d2{animation-delay:.55s}.rise.d3{animation-delay:.75s}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes settle{to{transform:scale(1)}}
+
+/* winter band */
+.band{background:var(--ink);color:#fff;padding:72px 0}
+.band .wrap{display:grid;gap:28px}
+.band .big{font-family:Parkinsans;font-weight:800;font-size:clamp(88px,30vw,190px);line-height:.85;letter-spacing:-.05em;color:var(--cy)}
+.band .big sup{font-size:.34em;vertical-align:.95em;letter-spacing:0;margin-right:.04em}
+.band h2{font-size:clamp(32px,8vw,52px);margin-bottom:14px}
+.band p{max-width:46ch;opacity:.85}
+.band .sm{font-size:14px;opacity:.6;margin-top:14px}
+
+/* before after */
+.ba{padding:84px 0 40px}
+.ba h2{font-size:clamp(44px,11.5vw,92px);margin:10px 0 14px;max-width:11ch}
+.ba .intro{max-width:46ch;margin-bottom:34px}
+.pairs{display:grid;gap:34px}
+.stage{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/5;background:var(--ink);box-shadow:0 30px 70px -30px rgba(11,27,42,.5)}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s ease}
+.stage img.after{opacity:0}
+.stage.on img.after{opacity:1}
+.stage.on img.before{opacity:0}
+.seg{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(11,27,42,.45);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.seg button{min-height:44px;min-width:92px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:#fff;font:700 15px Karla;cursor:pointer;transition:background .2s,color .2s,transform .15s}
+.seg button:active{transform:scale(.96)}
+.seg button[aria-pressed=true]{background:var(--cy);color:var(--ink)}
+.cap{margin-top:12px;font-size:15px;color:#3a4a58}
+.cap b{font-family:Parkinsans;font-weight:700;color:var(--ink)}
+
+/* services ledger */
+.svc{padding:70px 0 40px}
+.svc h2{font-size:clamp(40px,10vw,76px);margin:10px 0 28px}
+.ledger{border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:1fr;gap:4px;padding:20px 0;border-bottom:1px solid rgba(11,27,42,.22)}
+.row h3{font-size:24px;letter-spacing:-.02em}
+.row p{color:#34465a;max-width:52ch}
+.row .pr{font-family:Parkinsans;font-weight:800;color:var(--cyd);font-size:20px}
+.areas{margin-top:26px;display:grid;gap:6px;font-size:16px}
+.areas b{font-family:Parkinsans}
+
+/* photos */
+.foam{padding:50px 0 70px}
+.foam .grid{display:grid;gap:18px}
+.foam figure{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/5}
+.foam figure img{width:100%;height:100%;object-fit:cover}
+.foam figcaption{position:absolute;left:12px;right:12px;bottom:12px;padding:14px 18px;border-radius:20px;background:rgba(11,27,42,.5);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);color:#fff;font-size:16px;line-height:1.4}
+.foam figcaption b{font-family:Parkinsans;display:block;font-size:19px;margin-bottom:2px}
+
+/* reviews */
+.rev{background:var(--ice2);padding:84px 0;position:relative;overflow:hidden}
+.rev:before{content:"";position:absolute;width:520px;height:520px;right:-180px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(41,195,223,.35),transparent 68%);animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-60px,80px)}}
+.rev .wrap{position:relative}
+.score{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:10px 0 26px}
+.score .n{font-family:Parkinsans;font-weight:800;font-size:clamp(76px,22vw,150px);line-height:.85;letter-spacing:-.05em}
+.score span{font-size:16px;max-width:20ch}
+.lead{font-family:Parkinsans;font-weight:700;font-size:clamp(25px,6.2vw,44px);line-height:1.12;letter-spacing:-.02em;max-width:26ch;margin-bottom:12px;word-spacing:.08em}
+.who{font-size:15px;color:#3a4a58;margin-bottom:38px}
+.cards{display:grid;gap:14px}
+.cards blockquote{padding:22px;border-radius:24px;background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 #fff,0 20px 50px -28px rgba(11,27,42,.35);font-size:17px}
+.cards cite{display:block;margin-top:10px;font-style:normal;font-size:14px;font-weight:700;color:var(--cyd)}
+
+/* quote */
+.quote{background:var(--ink);color:#fff;padding:84px 0 150px;position:relative;overflow:hidden}
+.quote:before{content:"";position:absolute;width:560px;height:560px;left:-200px;bottom:-180px;border-radius:50%;background:radial-gradient(circle,rgba(41,195,223,.28),transparent 68%);animation:drift 30s ease-in-out infinite alternate}
+.quote .wrap{position:relative;display:grid;gap:30px}
+.quote h2{font-size:clamp(44px,11vw,90px)}
+.panel{padding:26px 22px;border-radius:28px;background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 30px 70px -30px rgba(0,0,0,.6)}
+.panel p.s{font-size:19px;line-height:2.1}
+.panel input,.panel select{font:600 17px Karla;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:8px 12px;min-height:46px;max-width:100%;width:auto;margin:0 2px}
+.panel select option{color:#000}
+.panel input::placeholder{color:rgba(255,255,255,.55)}
+.panel input:focus,.panel select:focus{outline:none;border-color:var(--cy);box-shadow:0 0 0 3px rgba(41,195,223,.35)}
+.panel .btn{margin-top:18px;width:100%}
+.panel .note{font-size:14px;opacity:.7;margin-top:12px}
+.facts{display:grid;gap:6px;font-size:17px}
+.facts a{font-family:Parkinsans;font-weight:800;font-size:clamp(30px,8vw,46px);text-decoration:none;letter-spacing:-.02em}
+footer{background:#07111b;color:rgba(255,255,255,.7);padding:26px 0 120px;font-size:14px}
+
+/* dock */
+.dock{position:fixed;z-index:60;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(11,27,42,.55);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 20px 50px -20px rgba(0,0,0,.55)}
+.dock a{flex:1;min-height:50px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;text-decoration:none;color:#fff;transition:transform .18s}
+.dock a:active{transform:scale(.97)}
+.dock a.main{background:var(--cy);color:var(--ink)}
+
+.rv{opacity:0;transform:translateY(12px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+@media(min-width:820px){
+ body{font-size:18px}
+ .nav{left:50%;right:auto;transform:translateX(-50%);width:min(1100px,100% - 40px)}
+ .nav ul{display:flex}
+ .hero h1{font-size:clamp(96px,10.5vw,150px);max-width:none}
+ .hero h1 br{display:block}
+ .hero .wrap{padding-bottom:90px}
+ .hero>img{object-position:50% 40%}
+ .gcard{display:block;position:absolute;z-index:3;right:max(40px,calc(50% - 560px));bottom:90px;width:320px;padding:22px;border-radius:26px;background:rgba(11,27,42,.45);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 30px 70px -26px rgba(0,0,0,.6);color:#fff;opacity:0;animation:rise .9s .95s cubic-bezier(.2,.7,.2,1) forwards}
+ .gcard .n{font-family:Parkinsans;font-weight:800;font-size:44px;letter-spacing:-.03em;line-height:1}
+ .gcard p{font-size:16px;margin-top:8px;line-height:1.4}
+ .gcard small{display:block;margin-top:8px;opacity:.75;font-size:14px}
+ .band .wrap{grid-template-columns:auto 1fr;align-items:center;gap:80px}
+ .pairs{grid-template-columns:1fr 1fr;gap:28px}
+ .stage{aspect-ratio:4/5}
+ .row{grid-template-columns:260px 1fr 110px;align-items:baseline;gap:30px;padding:26px 0}
+ .row .pr{text-align:right}
+ .foam .grid{grid-template-columns:1fr 1fr;gap:28px}
+ .foam figure{aspect-ratio:1/1}
+ .cards{grid-template-columns:1fr 1fr 1fr}
+ .quote .wrap{grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+ .dock{display:none}
+ footer{padding-bottom:30px}
+ .quote{padding-bottom:90px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before{animation:none!important;transition:none!important}
+ .rise,.gcard{opacity:1;transform:none}.hero>img{transform:none}.rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+ <b>Velocity Detailing</b>
+ <ul><li><a href="#lights">Headlights</a></li><li><a href="#services">Services</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#quote">Quote</a></li></ul>
+ <a class="btn" href="tel:+12504606290">Call</a>
+</nav>
+
+<header class="hero">
+ <img src="img/c5.jpg" alt="Subaru headlight after restoration, clear and bright" fetchpriority="high">
+ <div class="wrap">
+  <p class="lab rise">Velocity Detailing &middot; Vernon, BC</p>
+  <h1 class="rise d2">Clear lights. <span>Deep gloss.</span></h1>
+  <p class="sub rise d3">Car detailing, paint correction, ceramic coatings, tint and PPF. Free pickup and drop-off in Vernon and Coldstream.</p>
+  <div class="ctas rise d3"><a class="btn" href="tel:+12504606290">Call (250) 460-6290</a><a class="btn ghost" href="#quote">Get a quote</a></div>
+ </div>
+ <aside class="gcard" aria-label="Google rating">
+  <div class="n">5.0 <span style="font-size:20px;font-weight:700">on Google</span></div>
+  <p>&ldquo;The vehicles being spotless inside and out, I highly recommend their services.&rdquo;</p>
+  <small>Debra S., 10 Google reviews</small>
+ </aside>
+</header>
+
+<section class="band" aria-label="Winter special">
+ <div class="wrap">
+  <div class="big rv"><sup>$</sup>99</div>
+  <div class="rv">
+   <p class="lab" style="color:var(--cy)">Winter special</p>
+   <h2>Headlight restoration</h2>
+   <p>Dark by 5? Cloudy, yellowed lenses cut the light on the drive home. This is the job in the photos right below.</p>
+   <p class="sm">Price as posted on their Instagram, Nov 2026. Text 250-460-6290 to book.</p>
+  </div>
+ </div>
+</section>
+
+<section class="ba" id="lights">
+ <div class="wrap">
+  <p class="lab">Their work</p>
+  <h2 class="rv">Cloudy in. Clear out.</h2>
+  <p class="intro rv">Two Subaru headlights that came in yellow and hazy. Tap After to see them done.</p>
+  <div class="pairs">
+   <div class="rv">
+    <div class="stage" data-stage>
+     <img class="before" src="img/c4.jpg" alt="Subaru headlight before restoration, cloudy and yellow" loading="lazy">
+     <img class="after" src="img/c5.jpg" alt="Same Subaru headlight after restoration, clear" loading="lazy">
+     <div class="seg" role="group" aria-label="Before or after"><button type="button" aria-pressed="true" data-v="b">Before</button><button type="button" aria-pressed="false" data-v="a">After</button></div>
+    </div>
+    <p class="cap"><b>Headlight 1</b> &middot; Cloudy and yellow to clear</p>
+   </div>
+   <div class="rv">
+    <div class="stage" data-stage>
+     <img class="before" src="img/c6.jpg" alt="Second Subaru headlight before restoration" loading="lazy">
+     <img class="after" src="img/c7.jpg" alt="Second Subaru headlight after restoration" loading="lazy">
+     <div class="seg" role="group" aria-label="Before or after"><button type="button" aria-pressed="true" data-v="b">Before</button><button type="button" aria-pressed="false" data-v="a">After</button></div>
+    </div>
+    <p class="cap"><b>Headlight 2</b> &middot; The other lens, same car</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="svc" id="services">
+ <div class="wrap">
+  <p class="lab">What they do</p>
+  <h2 class="rv">Inside, outside, and the paint between.</h2>
+  <div class="ledger">
+   <div class="row rv"><h3>Detailing</h3><p>Full interior detail, seat shampoo and an exterior hand wash. Free pickup and drop-off in Vernon and Coldstream.</p><span class="pr"></span></div>
+   <div class="row rv"><h3>Paint correction</h3><p>From swirl marks to mirror gloss. Stage 1 polish to reduce light swirls.</p><span class="pr"></span></div>
+   <div class="row rv"><h3>Ceramic coatings</h3><p>Graphene coating, 18 months, on the Signature Winter Detail.</p><span class="pr"></span></div>
+   <div class="row rv"><h3>Signature Winter Detail</h3><p>Stage 1 polish, 18-month graphene coating and a full interior detail, in one appointment. Holiday pricing, was $999.</p><span class="pr">$799</span></div>
+   <div class="row rv"><h3>Headlight restoration</h3><p>Winter special, cloudy lenses back to clear.</p><span class="pr">$99</span></div>
+   <div class="row rv"><h3>Window tint and PPF</h3><p>Listed on their Instagram alongside detailing and coatings.</p><span class="pr"></span></div>
+   <div class="row rv"><h3>Commercial fleet washing</h3><p>Trucks and work vehicles. Message for fleet pricing.</p><span class="pr"></span></div>
+  </div>
+  <div class="areas rv"><p><b>Where:</b> 1909 43 Street, Vernon, BC, and the Okanagan.</p><p><b>Hours:</b> Not posted. Call or text to book.</p></div>
+ </div>
+</section>
+
+<section class="foam" aria-label="More jobs">
+ <div class="wrap"><div class="grid">
+  <figure class="rv"><img src="img/c9.jpg" alt="Snow-white foam covering a Dodge Challenger during a hand wash" loading="lazy"><figcaption><b>Full interior detail, seat shampoo, exterior hand wash</b>The Shaker pulled up. Free pickup and drop-off included.</figcaption></figure>
+  <figure class="rv"><img src="img/c1.jpg" alt="Work truck covered in foam during a commercial fleet wash" loading="lazy"><figcaption><b>Commercial fleet washing</b>Trucks and work vehicles, Vernon and the Okanagan.</figcaption></figure>
+ </div></div>
+</section>
+
+<section class="rev" id="reviews">
+ <div class="wrap">
+  <p class="lab">Google reviews</p>
+  <div class="score rv"><div class="n" data-count="5.0">5.0</div><span>average from <b data-count="10">10</b> Google reviews</span></div>
+  <p class="lead rv">&ldquo;From the very personalized service and rides to and from, to a small repair that they arranged servicing, to the vehicles being spotless inside and out, I highly recommend their services.&rdquo;</p>
+  <p class="who rv">Debra S., Google</p>
+  <div class="cards">
+   <blockquote class="rv">&ldquo;They were great at detailing, my car was in a very bad condition got it detailed from these guys they made my car look like brand new inside out.. great job !&rdquo;<cite>Vihaan S., Google</cite></blockquote>
+   <blockquote class="rv">&ldquo;Exceptional service and attention to detail! My car looks brand new after their thorough detailing. Highly recommend for a showroom shine and unparalleled customer satisfaction&rdquo;<cite>Sukhraj S., Google</cite></blockquote>
+   <blockquote class="rv">&ldquo;Finest choice ever made, They are providing a really good work at a very reasonable price. Worth spending money on velocity!!&rdquo;<cite>Balraj K., Google</cite></blockquote>
+  </div>
+ </div>
+</section>
+
+<section class="quote" id="quote">
+ <div class="wrap">
+  <div>
+   <p class="lab" style="color:var(--cy)">Get a quote</p>
+   <h2 class="rv">Tell them what it needs.</h2>
+   <div class="facts rv" style="margin-top:22px">
+    <a href="tel:+12504606290">(250) 460-6290</a>
+    <span>Call or text. 1909 43 Street, Vernon, BC.</span>
+   </div>
+  </div>
+  <form class="panel rv" id="qf">
+   <p class="s">Hi Velocity, it's <input id="qn" placeholder="your name" aria-label="Your name" required> and I drive a <input id="qc" placeholder="car or truck" aria-label="Your vehicle" required>. I'm looking for
+    <select id="qs" aria-label="Service"><option>a detail</option><option>paint correction</option><option>a ceramic coating</option><option>headlight restoration</option><option>window tint</option><option>PPF</option><option>fleet washing</option></select>.</p>
+   <button class="btn" type="submit">Text this to Velocity</button>
+   <p class="note">Opens your messages app with this ready to send.</p>
+  </form>
+ </div>
+</section>
+
+<footer><div class="wrap">Preview built by JPF. Not live yet.</div></footer>
+
+<div class="dock"><a href="sms:+12504606290">Text</a><a class="main" href="tel:+12504606290">Call now</a></div>
+
+<script>
+document.querySelectorAll('[data-stage]').forEach(function(s){
+ s.querySelectorAll('button').forEach(function(b){
+  b.addEventListener('click',function(){
+   var a=b.dataset.v==='a';s.classList.toggle('on',a);
+   s.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+  });
+ });
+});
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+document.getElementById('qf').addEventListener('submit',function(e){
+ e.preventDefault();
+ var t="Hi Velocity, it's "+qn.value+" and I drive a "+qc.value+". I'm looking for "+qs.value+".";
+ location.href="sms:+12504606290?&body="+encodeURIComponent(t);
+});
+</script>
+</body>
+</html>

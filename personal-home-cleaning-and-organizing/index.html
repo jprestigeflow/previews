@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Personal Home Cleaning &amp; Organizing | House cleaning in Orlando, FL</title>
+<meta name="description" content="Personal Home Cleaning &amp; Organizing, house cleaning and organizing in Orlando, FL. 5.0 on Google from 34 reviews. Call 407-692-4887.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,500;0,700;1,500;1,700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ direction: room-tour-tabs-led. Warm paper page, one peach accent, a room-by-room photo tour as the signature.
+ palette: paper #faf4ec (warm walls in the dining room photo) / ink #1f2d2b (dark vanity cabinets) / peach #e8704b (the "Peachy Clean" rug) / steel #b9c3c6 (sink photo) / tile sage #d6e4df (bathroom walls).
+ fonts: Gelasio (display) + Gowun Dodum (body).
+ signature: room tabs that swap the photo stage (bathrooms, kitchen, dining, little details).
+ order: hero, numbers, room tour, services list, stove video band, reviews, fill-in quote, footer.
+ motion: one hero entrance, count-up numbers, gentle reveals on photos only. */
+:root{--paper:#faf4ec;--ink:#1f2d2b;--peach:#e8704b;--peach-d:#c9552f;--steel:#b9c3c6;--sage:#d6e4df;--line:rgba(31,45,43,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Gowun Dodum',system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--ink);background:var(--paper);overflow-x:hidden;padding-bottom:96px}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,.disp{font-family:'Gelasio',Georgia,serif;font-weight:700;letter-spacing:-.01em;word-spacing:.08em}
+:focus-visible{outline:3px solid var(--peach);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.eyebrow{font-size:14px;color:var(--peach-d);margin-bottom:14px}
+
+/* glass */
+.glass{background:rgba(250,244,236,.62);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 20px 60px -20px rgba(31,45,43,.35)}
+
+/* nav */
+nav{position:fixed;z-index:50;top:12px;left:12px;right:12px;max-width:1100px;margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 20px;border-radius:999px}
+nav .brand{font-family:'Gelasio',serif;font-weight:700;font-size:16px;line-height:1.15;text-decoration:none}
+nav .brand small{display:block;font-family:'Gowun Dodum';font-weight:400;font-size:13px;opacity:.75}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--peach);color:#fff;font:inherit;font-size:17px;text-decoration:none;cursor:pointer;transition:transform .18s,background .18s,box-shadow .18s;box-shadow:0 10px 24px -10px rgba(201,85,47,.7)}
+.btn:hover{background:var(--peach-d)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink);box-shadow:none}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+nav .btn{min-height:44px;padding:0 20px}
+nav .hide-s{display:none}
+
+/* hero */
+.hero{padding-top:0}
+.hero-photo{position:relative;height:58svh;min-height:420px;border-radius:0 0 34px 34px;overflow:hidden;background:var(--sage)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;transform:scale(1.12);animation:settle 1.6s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes settle{to{transform:scale(1)}}
+.hero-card{position:absolute;left:14px;right:14px;bottom:14px;border-radius:24px;padding:14px 18px;display:flex;align-items:center;gap:14px;animation:floatin 1s .7s both cubic-bezier(.2,.7,.2,1)}
+@keyframes floatin{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.hero-card .big{font-family:'Gelasio',serif;font-weight:700;font-size:44px;line-height:1;color:var(--peach-d)}
+.hero-card p{font-size:15px;line-height:1.35}
+.hero-card b{font-weight:400;color:var(--ink);display:block}
+.stars{letter-spacing:2px;color:var(--peach);font-size:15px}
+.hero-copy{padding:30px 0 40px}
+h1{font-size:clamp(50px,14.5vw,66px);line-height:.98;margin-bottom:18px}
+h1 em{font-style:italic;color:var(--peach-d)}
+.hero-copy .lede{font-size:18px;max-width:30em;margin-bottom:26px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+
+/* numbers */
+.nums{border-block:1px solid var(--line);padding:30px 0}
+.nums .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:left}
+.num{font-family:'Gelasio',serif;font-weight:700;font-size:clamp(34px,9vw,60px);line-height:1;white-space:nowrap}
+.num.sm{font-size:clamp(24px,6.6vw,52px)}
+.nums span.l{display:block;font-size:14px;margin-top:8px;line-height:1.3;opacity:.85}
+
+section{padding:76px 0}
+#reviews{overflow:hidden}
+html{overflow-x:clip}
+h2{font-size:clamp(38px,10.5vw,64px);line-height:1.02;margin-bottom:16px}
+h2 em{font-style:italic;color:var(--peach-d)}
+.sub{max-width:34em;margin-bottom:30px}
+
+/* room tour */
+.tour{background:var(--sage)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 14px;margin:0 -20px 4px;padding-inline:20px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;min-height:46px;padding:0 20px;border-radius:999px;border:1.5px solid rgba(31,45,43,.3);background:rgba(250,244,236,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font:inherit;font-size:16px;color:var(--ink);cursor:pointer;transition:all .18s}
+.tab:active{transform:scale(.97)}
+.tab[aria-selected=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.stage{position:relative;border-radius:28px;overflow:hidden;background:var(--ink);aspect-ratio:4/5;box-shadow:0 30px 60px -30px rgba(31,45,43,.5)}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.stage img.on{opacity:1}
+.cap{position:absolute;left:14px;bottom:14px;padding:10px 18px;border-radius:999px;font-size:15px;max-width:calc(100% - 28px)}
+.thumbs{display:flex;gap:10px;margin-top:14px}
+.thumbs button{flex:1;max-width:120px;aspect-ratio:1;border-radius:16px;border:2px solid transparent;padding:0;overflow:hidden;cursor:pointer;background:none;opacity:.65;transition:all .18s}
+.thumbs button.on{border-color:var(--peach);opacity:1}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.tour-grid{display:block}
+
+/* services */
+.svc{list-style:none;border-top:1px solid var(--ink)}
+.svc li{display:grid;grid-template-columns:44px 1fr;gap:6px 10px;padding:22px 0;border-bottom:1px solid var(--line)}
+.svc .n{font-family:'Gelasio',serif;font-size:18px;color:var(--peach-d);padding-top:6px}
+.svc h3{font-size:clamp(26px,7vw,36px);line-height:1.1}
+.svc p{grid-column:2;max-width:32em;opacity:.9}
+
+/* video band */
+.band{padding:0 0 76px}
+.bandbox{position:relative;border-radius:28px;overflow:hidden;background:var(--ink);aspect-ratio:4/3;box-shadow:0 30px 60px -30px rgba(31,45,43,.5)}
+.bandbox video{width:100%;height:100%;object-fit:cover}
+.bandbox .cap{left:50%;transform:translateX(-50%);bottom:16px;white-space:nowrap}
+
+/* reviews */
+.lead-q{font-family:'Gelasio',serif;font-style:italic;font-weight:500;font-size:clamp(25px,6.6vw,44px);line-height:1.22;margin:8px 0 18px;max-width:22em}
+.who{font-size:15px;margin-bottom:44px}
+.rv-grid{display:grid;gap:14px}
+.rcard{padding:22px;border-radius:24px}
+.rcard p{font-size:16px;margin-bottom:10px}
+.rcard .who{margin:0;font-size:14px}
+.orbs{position:relative;isolation:isolate}
+.orbs::before,.orbs::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(60px);opacity:.5;animation:drift 26s ease-in-out infinite alternate}
+.orbs::before{width:280px;height:280px;background:var(--peach);top:-60px;right:-60px}
+.orbs::after{width:300px;height:300px;background:var(--sage);bottom:-60px;left:-80px;animation-delay:-9s}
+@keyframes drift{to{transform:translate(-40px,30px)}}
+
+/* quote */
+.quote{background:var(--ink);color:var(--paper)}
+.quote .eyebrow{color:#f4a98f}
+.qpanel{padding:26px 22px;border-radius:28px;background:rgba(250,244,236,.1);-webkit-backdrop-filter:blur(24px) saturate(150%);backdrop-filter:blur(24px) saturate(150%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 24px 60px -24px rgba(0,0,0,.6)}
+.sentence{font-family:'Gelasio',serif;font-size:clamp(22px,6vw,32px);line-height:1.75}
+.sentence input,.sentence select{font:inherit;font-family:'Gowun Dodum';font-size:17px;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:9px 14px;min-height:46px;max-width:100%;margin:2px 0;vertical-align:middle}
+.sentence input{width:min(15em,100%)}
+.sentence input::placeholder{color:rgba(255,255,255,.55)}
+.sentence select option{color:#111}
+.sentence input:focus,.sentence select:focus{outline:none;border-color:var(--peach);box-shadow:0 0 0 3px rgba(232,112,75,.45)}
+.qpanel .btn{margin-top:22px;width:100%}
+.note{font-size:14px;opacity:.8;margin-top:14px}
+
+/* footer */
+footer{background:var(--ink);color:var(--paper);border-top:1px solid rgba(255,255,255,.15);padding:44px 0 30px}
+.fgrid{display:grid;gap:28px}
+footer h3{font-size:22px;margin-bottom:8px}
+footer ul{list-style:none;font-size:16px}
+footer li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(255,255,255,.1);padding:5px 0;max-width:340px}
+footer a{text-decoration:none}
+.pv{font-size:14px;opacity:.7;margin-top:32px}
+
+/* dock */
+.dock{position:fixed;z-index:60;left:12px;right:12px;bottom:12px;max-width:480px;margin-inline:auto;display:flex;gap:8px;padding:8px;border-radius:999px}
+.dock a{flex:1;min-height:52px;display:flex;align-items:center;justify-content:center;border-radius:999px;text-decoration:none;font-size:17px;transition:transform .18s}
+.dock a:active{transform:scale(.97)}
+.dock .call{background:var(--peach);color:#fff}
+.dock .txt{background:rgba(255,255,255,.55);color:var(--ink)}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+
+@media(min-width:820px){
+  body{padding-bottom:0;font-size:18px}
+  .dock{display:none}
+  nav .hide-s{display:inline}
+  nav{top:16px;padding-left:26px}
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;min-height:100vh;align-items:stretch}
+  .hero-copy{order:1;display:flex;flex-direction:column;justify-content:center;padding:130px 4vw 60px max(20px,calc((100vw - 1180px)/2));}
+  .hero-photo{order:2;height:auto;min-height:0;border-radius:0 0 0 56px}
+  h1{font-size:clamp(84px,9vw,128px)}
+  .hero-card{left:28px;right:auto;bottom:28px;padding:18px 26px;width:min(380px,calc(100% - 56px))}
+  .nums .wrap{gap:40px}
+  section{padding:130px 0}
+  .tour-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .stage{order:-1}
+  .tabs{flex-wrap:wrap;overflow:visible;margin:0;padding:0 0 18px}
+  .stage{aspect-ratio:1/1.05}
+  .svc li{grid-template-columns:80px 1fr 1.1fr;align-items:baseline;padding:34px 0}
+  .svc p{grid-column:3}
+  .svc .n{font-size:22px}
+  .bandbox{aspect-ratio:16/8}
+  .band{padding-bottom:130px}
+  .rv-grid{grid-template-columns:repeat(2,1fr)}
+  .rcard.wide{grid-column:span 2}
+  .qpanel{padding:54px}
+  .qpanel .btn{width:auto;min-width:300px}
+  .fgrid{grid-template-columns:1.2fr 1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}.hero-photo img{transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="glass" aria-label="Main">
+  <a class="brand" href="#top">Personal Home<small>Cleaning &amp; Organizing</small></a>
+  <a class="btn" href="tel:+14076924887"><span class="hide-s">Call </span>407-692-4887</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-photo">
+    <img src="img/p3.jpg" alt="A freshly cleaned bathroom with a peach rug that reads Peachy Clean" width="1050" height="1400">
+    <div class="hero-card glass">
+      <div class="big">5.0</div>
+      <p><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><b>34 Google reviews</b>House cleaning, Orlando FL</p>
+    </div>
+  </div>
+  <div class="hero-copy wrap">
+    <p class="eyebrow">Personal Home Cleaning &amp; Organizing, Orlando</p>
+    <h1>Room by room, <em>spotless.</em></h1>
+    <p class="lede">House cleaning, deep cleans, move-in and move-out cleaning, and organizing for homes in Orlando. Tell us what needs doing and we text you back.</p>
+    <div class="hero-actions">
+      <a class="btn" href="tel:+14076924887">Call 407-692-4887</a>
+      <a class="btn ghost" href="#quote">Ask for a quote</a>
+    </div>
+  </div>
+</header>
+
+<div class="nums">
+  <div class="wrap">
+    <div><div class="num"><span data-count="5" data-dec="1">5.0</span></div><span class="l">rating on Google</span></div>
+    <div><div class="num"><span data-count="34">34</span></div><span class="l">Google reviews</span></div>
+    <div><div class="num sm">Mon&ndash;Sat</div><span class="l">open 9 a.m. to 7 p.m.</span></div>
+  </div>
+</div>
+
+<section class="tour" id="work">
+  <div class="wrap">
+    <p class="eyebrow">Their work</p>
+    <h2>Walk the <em>house</em> with us.</h2>
+    <p class="sub">Photos from Personal Home&rsquo;s own jobs, grouped by room. Tap a room.</p>
+    <div class="tour-grid">
+      <div>
+        <div class="tabs" role="tablist" id="tabs"></div>
+        <div class="thumbs" id="thumbs"></div>
+      </div>
+      <div class="stage" id="stage">
+        <div class="cap glass" id="cap"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <p class="eyebrow">What they do</p>
+    <h2>Cleaning, and <em>putting things in order.</em></h2>
+    <ol class="svc" style="margin-top:36px">
+      <li class="rv"><span class="n">01</span><h3>Recurring house cleaning</h3><p>Regular visits that build on the one before, so the home stays in better shape and upkeep gets easier.</p></li>
+      <li class="rv"><span class="n">02</span><h3>Deep cleaning</h3><p>For the home that hasn&rsquo;t had a proper clean in a while, or guests are coming.</p></li>
+      <li class="rv"><span class="n">03</span><h3>Move-in &amp; move-out cleaning</h3><p>Spotless from top to bottom for new owners, tenants, or a fresh start.</p></li>
+      <li class="rv"><span class="n">04</span><h3>Organizing &amp; decluttering</h3><p>Pantries, drawers and rooms set up so everything has a place.</p></li>
+      <li class="rv"><span class="n">05</span><h3>Bathrooms, kitchens &amp; stoves</h3><p>Showers, sinks, tile and stove tops cleaned with attention to detail.</p></li>
+    </ol>
+  </div>
+</section>
+
+<div class="band"><div class="wrap"><div class="bandbox">
+  <video src="video/band.mp4" poster="video/band-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Cleaning a glass stove top from soapy to spotless"></video>
+  <div class="cap glass">Stove top, soapy to spotless</div>
+</div></div></div>
+
+<section id="reviews">
+  <div class="wrap orbs">
+    <p class="eyebrow">What customers say on Google</p>
+    <blockquote class="lead-q">&ldquo;I was very satisfied with this cleaning service. I loved their attention to detail. My place hasn&rsquo;t been this fresh in a little while.&rdquo;</blockquote>
+    <p class="who">Nadine D., Google, 5 stars</p>
+    <div class="rv-grid">
+      <div class="rcard glass rv"><p>&ldquo;I highly recommend this cleaning company! They helped make my move much less stressful by leaving the home exceptionally clean and ready for move-in.&rdquo;</p><p class="who">LaShawna R., Google, 5 stars</p></div>
+      <div class="rcard glass rv"><p>&ldquo;Clarice and her team were amazing! I was referred to them by a friend, and even though I contacted them at the last minute because I have family coming this week, they were able to fit me in.&rdquo;</p><p class="who">Nancy T., Google, 5 stars</p></div>
+      <div class="rcard glass rv"><p>&ldquo;The team arrived on time, brought all their own supplies, and worked efficiently. Every surface&mdash;from the tiles to the toilet&mdash;was spotless and smelled fresh.&rdquo;</p><p class="who">Eman B., Google, 5 stars</p></div>
+      <div class="rcard glass rv"><p>&ldquo;Personal Home was so professional and thorough. I have hired them before to do a &lsquo;move-out&rsquo; cleaning &ndash; a deep clean prior to the inspection of our town house upon the end of our contract. They did an amazing job.&rdquo;</p><p class="who">Mariya W., Google, 5 stars</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="quote" id="quote">
+  <div class="wrap">
+    <p class="eyebrow">Get a quote</p>
+    <h2>Fill in the blanks. <em>It texts them.</em></h2>
+    <p class="sub" style="opacity:.85">Your request opens as a text message to Personal Home. You press send.</p>
+    <form class="qpanel" id="qf">
+      <div class="sentence">
+        Hi, I&rsquo;m <input id="qn" placeholder="your name" aria-label="Your name" autocomplete="name">
+        and I&rsquo;d like
+        <select id="qt" aria-label="What you need">
+          <option>a house cleaning</option>
+          <option>a deep clean</option>
+          <option>a move-in or move-out clean</option>
+          <option>help organizing</option>
+          <option>recurring cleaning</option>
+        </select>
+        in <input id="qa" placeholder="your area" aria-label="Your area or zip code" autocomplete="postal-code">.
+      </div>
+      <button class="btn" type="submit">Text my request</button>
+      <p class="note">Or call 407-692-4887. Open Monday to Saturday, 9 a.m. to 7 p.m.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <h3>Personal Home Cleaning &amp; Organizing</h3>
+        <p>House cleaning service<br>Orlando, FL<br><a href="tel:+14076924887"><u>407-692-4887</u></a></p>
+      </div>
+      <div>
+        <h3>Hours</h3>
+        <ul>
+          <li><span>Monday&ndash;Saturday</span><span>9 a.m.&ndash;7 p.m.</span></li>
+          <li><span>Sunday</span><span>Closed</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Find them</h3>
+        <p><a href="https://www.instagram.com/personalhomeorg/"><u>@personalhomeorg on Instagram</u></a></p>
+      </div>
+    </div>
+    <p class="pv">Preview built by JPF. Not live yet.</p>
+  </div>
+</footer>
+
+<div class="dock glass" aria-label="Call or text">
+  <a class="call" href="tel:+14076924887">Call</a>
+  <a class="txt" href="sms:+14076924887">Text</a>
+</div>
+
+<script>
+(function(){
+  var rooms=[
+    {n:'Bathrooms',p:[['img/p1.jpg','Glass shower, tile and grout'],['img/p2.jpg','Vanity and sink'],['img/p8.jpg','Bathroom with tub and mirror']]},
+    {n:'Kitchen',p:[['img/p5.jpg','Double steel sink, no streaks'],['img/p10.jpg','Cabinet drawers, wiped out']]},
+    {n:'Dining room',p:[['img/p4.jpg','Dining room, ready for guests']]},
+    {n:'Little details',p:[['img/p6.jpg','Bathroom counter, set in order'],['img/p7.jpg','Fresh paper, folded'],['img/p9.jpg','The finishing touch']]}
+  ];
+  var tabs=document.getElementById('tabs'),thumbs=document.getElementById('thumbs'),stage=document.getElementById('stage'),cap=document.getElementById('cap');
+  var imgs={},cur=0,curp=0;
+  rooms.forEach(function(r){r.p.forEach(function(x){if(imgs[x[0]])return;var i=new Image();i.src=x[0];i.alt=x[1];i.loading='lazy';stage.insertBefore(i,cap);imgs[x[0]]=i;});});
+  function show(ri,pi){
+    cur=ri;curp=pi;var r=rooms[ri],x=r.p[pi];
+    Object.keys(imgs).forEach(function(k){imgs[k].classList.toggle('on',k===x[0]);});
+    cap.textContent=x[1];
+    [].forEach.call(tabs.children,function(b,i){b.setAttribute('aria-selected',i===ri);});
+    thumbs.innerHTML='';
+    if(r.p.length>1)r.p.forEach(function(y,j){var b=document.createElement('button');b.className=j===pi?'on':'';b.setAttribute('aria-label',y[1]);b.innerHTML='<img src="'+y[0]+'" alt="">';b.onclick=function(){show(ri,j)};thumbs.appendChild(b);});
+  }
+  rooms.forEach(function(r,i){var b=document.createElement('button');b.className='tab';b.setAttribute('role','tab');b.textContent=r.n;b.onclick=function(){show(i,0)};tabs.appendChild(b);});
+  show(0,0);
+
+  // count up
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;io.unobserve(e.target);var el=e.target,to=+el.dataset.count,dec=+el.dataset.dec||0,t0=null;
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    (function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1100);k=1-Math.pow(1-k,3);el.textContent=(to*k).toFixed(dec);if(k<1)requestAnimationFrame(f)})(performance.now());
+  })},{threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(function(el){io.observe(el)});
+
+  // reveals
+  var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}})},{threshold:.15});
+  document.querySelectorAll('.rv').forEach(function(el){ro.observe(el)});
+
+  // quote form -> sms
+  document.getElementById('qf').addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('qn').value.trim()||'a new customer',t=document.getElementById('qt').value,a=document.getElementById('qa').value.trim();
+    var body='Hi, I\'m '+n+' and I\'d like '+t+(a?' in '+a:'')+'. Can I get a quote?';
+    location.href='sms:+14076924887?&body='+encodeURIComponent(body);
+  });
+})();
+</script>
+</body>
+</html>

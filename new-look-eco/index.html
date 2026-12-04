@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en" data-snap>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Eco Shine Cleaning | House cleaning in Chandler, AZ</title>
+<meta name="description" content="House cleaning in Chandler, AZ and surrounding areas. 4.9 on Google from 72 reviews. Call or text (602) 775-3175.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="film.css">
+<style>
+/* Film standard, second reference (Dec 3 2026). Opening type: REEL.
+   Idea: their own bathroom reel fills the phone, then steps back into a window while the page turns to clean white tile.
+   After that the visitor walks the house sideways, room by room.
+   Palette from their reel and photos: tile white #f3f5f2, bathroom wall green #1f5a44, deep green-black #13261f, oak #b98a5c (hairlines).
+   Type: Fraunces for display (soft serif, fits a home), Figtree for reading. */
+:root{--paper:#f3f5f2;--paper2:#fff;--ink:#13261f;--mid:#5d6b64;--line:rgba(19,38,31,.15);--accent:#b98a5c;--green:#1f5a44;
+  --c0:inset(0 0 0 0 round 0px)}
+body{font-family:Figtree,system-ui,sans-serif}
+.d{font-family:Fraunces,Georgia,serif;font-weight:500;letter-spacing:-.02em;line-height:1.02;font-optical-sizing:auto}
+.top .nm{font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600;letter-spacing:-.01em}
+
+/* opening */
+#open .stage{background:var(--paper)}
+.reel{position:absolute;inset:0;will-change:transform}
+.reel video{width:100%;height:100%;object-fit:cover;animation:pull 1.6s cubic-bezier(.2,.7,.1,1) both}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,14,11,.28),rgba(6,14,11,0) 30%,rgba(6,14,11,0) 50%,rgba(6,14,11,.62));opacity:var(--sh,1)}
+@keyframes pull{from{transform:scale(1.18)}to{transform:none}}
+.say{position:absolute;z-index:3;left:20px;right:20px;bottom:calc(var(--dock) + 30px);will-change:transform}
+.say>div{position:absolute;left:0;right:0;bottom:0;will-change:transform,opacity}
+.say .where{font-size:15px;font-weight:600;margin-bottom:12px}
+h1{font-size:clamp(46px,13.2vw,64px)}
+.h1in{animation:rise 1.1s .3s cubic-bezier(.2,.7,.1,1) both}
+@keyframes rise{from{transform:translateY(34px);opacity:0}to{transform:none;opacity:1}}
+.q2{opacity:0}
+.q2 .big2{font-size:clamp(34px,9.4vw,50px)}
+.q2 small{display:block;margin-top:14px;font-size:15px;color:var(--mid)}
+.q2 .score{display:flex;gap:26px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.q2 .score b{display:block;font-size:34px;line-height:1}
+.q2 .score span{font-size:13px;color:var(--mid)}
+@media (min-aspect-ratio:3/4){
+  .say{left:6vw;right:auto;width:44vw;bottom:14svh}
+  h1{font-size:clamp(56px,6.2vw,104px)}.q2 .big2{font-size:clamp(44px,4.6vw,76px)}.q2 small{font-size:18px}.q2 .score span{font-size:15px}.say .where{font-size:17px}
+  .reel::after{display:none}
+}
+
+/* rooms */
+.railhead h2{font-size:clamp(40px,11vw,84px)}
+.railhead p{font-size:14px;color:var(--mid);max-width:16ch;text-align:right}
+.card .lbl b{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:28px}
+
+/* services */
+#does .stage{background:var(--paper2)}
+#does{--slides:clamp(220px,31svh,300px)}
+#does .lead{font-size:15px;color:var(--mid);margin-bottom:22px}
+#does h3{font-size:clamp(48px,13.6vw,104px);line-height:.96}
+#does li p{margin-top:16px;max-width:30ch;font-size:19px;line-height:1.45;color:var(--ink)}
+@media (min-aspect-ratio:3/4){#does li p{font-size:22px}}
+
+/* reviews */
+#rev{padding:110px 20px 90px}
+.sc{font-size:15px;color:var(--mid);font-weight:500}.sc b{color:var(--ink)}
+.bigq{font-size:clamp(34px,9vw,72px);margin:18px 0 14px;max-width:17ch}
+.by{font-size:15px;color:var(--mid)}
+.stack{margin-top:64px;margin-left:auto}
+@media (min-width:900px){.rg{display:grid;grid-template-columns:1.15fr .85fr;gap:70px;align-items:start}.rq{position:sticky;top:110px}.stack{margin-top:0}}
+
+/* composer */
+#quote{background:var(--green);color:#fff;padding:100px 20px 90px}
+#quote h2{font-size:clamp(42px,11vw,96px);max-width:11ch}
+.q{display:grid;gap:40px;margin-top:44px}
+@media (min-width:900px){.q{grid-template-columns:1.1fr .9fr;gap:80px;align-items:start}}
+.lab{font-size:14px;color:#c4d6cd;margin:22px 0 10px}
+.q input{width:100%;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.4);color:#fff;font:inherit;font-size:19px;padding:10px 0;border-radius:0}
+.q input::placeholder{color:#a9c2b7}
+#quote{--chipontext:#13261f;--phone:#102a20}
+.note{font-size:13px;color:#b9cdc3;text-align:center;margin-top:12px}
+
+footer{padding:90px 20px calc(120px + env(safe-area-inset-bottom))}
+.num{display:block;text-decoration:none;font-size:clamp(40px,12vw,150px);white-space:nowrap}
+.cols{display:grid;gap:26px;margin-top:44px;font-size:16px}
+@media (min-width:800px){.cols{grid-template-columns:repeat(3,1fr)}}
+.cols h4{font-size:14px;color:var(--mid);font-weight:500;margin-bottom:6px}
+.pv{margin-top:60px;font-size:13px;color:var(--mid)}
+@media (prefers-reduced-motion:reduce){.reel video,.h1in{animation:none}}
+@media (max-aspect-ratio:3/4){.say{color:#fff}}
+.say{transition:color .25s}.say.dk{color:var(--ink)!important}
+.reel::after{will-change:opacity}
+@media (min-aspect-ratio:3/4){.top .nm{color:var(--ink);text-shadow:none}}
+</style>
+</head>
+<body>
+<header class="top" data-ink="0.25"><a class="nm" href="#open">Eco Shine</a><a href="tel:+16027753175">(602) 775-3175</a></header>
+
+<main>
+<section class="pin" id="open" data-stops="0,.42,.86" style="--len:330" aria-label="Eco Shine Cleaning, house cleaning in Chandler">
+  <div class="stage">
+    <div class="reel"><video src="video/reel.mp4" poster="video/reel.jpg" muted loop playsinline autoplay preload="auto"></video></div>
+    <div class="say">
+      <div class="q1"><div class="h1in"><p class="where">House cleaning in Chandler, AZ</p><h1 class="d">Hard water doesn&rsquo;t stand a chance.</h1></div></div>
+      <div class="q2">
+        <p class="big2 d">&ldquo;At least a head above everyone else!&rdquo;</p>
+        <small>Vivian K., on Google</small>
+        <div class="score"><div><b class="d">4.9</b><span>on Google</span></div><div><b class="d">72</b><span>Google reviews</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pin" data-rail id="rooms" style="--len:520" aria-label="Homes Eco Shine has cleaned">
+  <div class="stage">
+    <div class="railhead"><h2 class="d">Room by room.</h2><p>From Eco Shine&rsquo;s own photos</p></div>
+    <div class="track">
+      <figure class="card"><img src="img/p1.jpg" alt="White kitchen with island and stools after cleaning" loading="lazy"><figcaption class="lbl"><b>Kitchen</b><span>Counters, island and floors</span></figcaption></figure>
+      <figure class="card"><img src="img/p3.jpg" alt="Glass shower with dark tile, spotless" loading="lazy"><figcaption class="lbl"><b>Shower</b><span>Glass, tile and fixtures</span></figcaption></figure>
+      <figure class="card"><img src="img/p4.jpg" alt="Bathroom with walk-in shower and vanity" loading="lazy"><figcaption class="lbl"><b>Bathroom</b><span>Vanity through to the closet</span></figcaption></figure>
+      <figure class="card"><img src="img/p9.jpg" alt="Bedroom with made bed and clean tile floor" loading="lazy"><figcaption class="lbl"><b>Bedroom</b><span>Made, dusted, floors done</span></figcaption></figure>
+      <figure class="card"><img src="img/p10.jpg" alt="Open living room and dining area" loading="lazy"><figcaption class="lbl"><b>Living room</b><span>The whole open plan</span></figcaption></figure>
+      <figure class="card"><img src="img/p12.jpg" alt="Empty fridge wiped clean inside" loading="lazy"><figcaption class="lbl"><b>Inside the fridge</b><span>Shelves out, wiped down</span></figcaption></figure>
+      <figure class="card"><img src="img/p6.jpg" alt="Kitchen with wood cabinets and gas range" loading="lazy"><figcaption class="lbl"><b>Move-out kitchen</b><span>Empty and ready for keys</span></figcaption></figure>
+    </div>
+    <div class="railbar"></div>
+  </div>
+</section>
+
+<section class="pin" data-steps id="does" style="--len:360" aria-label="Services">
+  <div class="stage"><div class="steps">
+    <p class="lead">What Eco Shine does, in their own words</p>
+    <ol class="slides">
+      <li><h3 class="d">House cleaning</h3><p>Detailed, reliable cleaning that gives you more time for what matters most.</p></li>
+      <li><h3 class="d">Deep cleaning</h3><p>The details that make a home feel truly clean, kitchens to bathrooms.</p></li>
+      <li><h3 class="d">Recurring cleaning</h3><p>Weekly or regular visits. Message to set one up.</p></li>
+      <li><h3 class="d">Moving cleaning</h3><p>New home, new beginnings. They clean, you settle in.</p></li>
+      <li><h3 class="d">Hard water bathrooms</h3><p>Built-up Arizona hard water stains off, shine back.</p></li>
+    </ol>
+    <div class="meter"><span class="of">1 of 5</span><span class="bar"><i></i></span></div>
+  </div></div>
+</section>
+
+<section id="rev" aria-label="Google reviews">
+  <div class="wrap rg">
+    <div class="rq">
+      <p class="sc"><b>4.9</b> from <b>72</b> Google reviews</p>
+      <blockquote class="bigq d" data-words>Each and every week my expectations are exceeded and all requests are always met.</blockquote>
+      <p class="by">Matthew B., on Google</p>
+    </div>
+    <div class="stack" data-stack>
+      <article class="rc" style="--i:0"><p>&ldquo;I recently hired Eco Shine Cleaning for my vacation home and they did an amazing job for a great price. Very professional I was very impressed in how clean my home was by far exceeded my expectations.&rdquo;</p><small>Omar V., Google</small></article>
+      <article class="rc" style="--i:1"><p>&ldquo;Carlos and the Eco Shine Cleaning crew have been terrific and always super friendly. We communicate weekly to discuss any special needs or requests.&rdquo;</p><small>Matthew B., Google</small></article>
+      <article class="rc" style="--i:2"><p>&ldquo;The team was professional, punctual, and paid great attention to detail.&rdquo;</p><small>Rigo R., Google</small></article>
+      <article class="rc" style="--i:3"><p>&ldquo;I had a great experience with Eco Shine! I&rsquo;m very happy with their service and would gladly recommend them. Thank you for a job well done!&rdquo;</p><small>Stephanie H., Google</small></article>
+    </div>
+  </div>
+</section>
+
+<section id="quote" data-composer data-phone="+16027753175" data-name="Eco Shine" aria-label="Get a quote">
+  <div class="wrap">
+    <h2 class="d">Tell them about your place.</h2>
+    <div class="q">
+      <div>
+        <p class="lab" id="l1">What kind of place?</p>
+        <div class="chips" data-k="a" role="group" aria-labelledby="l1"><button type="button" aria-pressed="true">a house</button><button type="button" aria-pressed="false">an apartment</button><button type="button" aria-pressed="false">a vacation home</button></div>
+        <p class="lab" id="l2">What does it need?</p>
+        <div class="chips" data-k="b" role="group" aria-labelledby="l2"><button type="button" aria-pressed="true">a regular cleaning</button><button type="button" aria-pressed="false">a deep cleaning</button><button type="button" aria-pressed="false">a move-out cleaning</button><button type="button" aria-pressed="false">hard water gone from the bathrooms</button></div>
+        <p class="lab"><label for="area">Where is it?</label></p>
+        <input id="area" data-area type="text" placeholder="Chandler, Gilbert..." autocomplete="address-level2">
+      </div>
+      <div class="phone">
+        <p class="to">To<b>Eco Shine Cleaning</b></p>
+        <p class="bub" aria-live="polite"></p>
+        <a class="send" href="sms:+16027753175">Text this to Eco Shine</a>
+        <p class="note">Opens your messages with this written for you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="num d" href="tel:+16027753175">(602) 775-3175</a>
+    <div class="cols">
+      <div><h4>Where</h4>Chandler, AZ and surrounding areas.</div>
+      <div><h4>Hours on Google</h4>6:30 to 10 p.m., every day.</div>
+      <div><h4>See more</h4><a href="https://www.instagram.com/eco_shine_service/" rel="noopener">@eco_shine_service on Instagram</a></div>
+    </div>
+    <p class="pv">Preview built by JPF. Not live yet.</p>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Contact"><a href="tel:+16027753175">Call</a><a href="sms:+16027753175">Text</a></nav>
+
+<script src="film.js"></script>
+<script>
+// Opening (REEL): the reel steps back into a window, the headline changes colour with the page, then a review takes its place.
+(()=>{const {$,seg,ez,mix,scene}=Film,reel=$('.reel'),q1=$('.q1'),q2=$('.q2'),say=$('.say');
+scene($('#open'),(p,wide)=>{const a=ez(seg(p,.04,.34));
+  const from=wide?[0,0,0,44,0]:[0,0,0,0,0],to=wide?[12,6,12,58,26]:[9,7,50,7,26],v=from.map((f,i)=>mix(f,to[i],a));
+  Film.crop(reel,v,26,to); const sh=Math.round((1-a)*20)/20; if(reel._sh!==sh){reel._sh=sh;reel.style.setProperty('--sh',sh)}
+  say.classList.toggle('dk',!wide&&a>.62); if(!wide)say.style.transform=`translate3d(0,${-a*5}svh,0)`;
+  const o=ez(seg(p,.5,.6)),i=ez(seg(p,.6,.72));
+  q1.style.opacity=1-o; q1.style.transform=`translate3d(0,${-o*5}svh,0)`;
+  q2.style.opacity=i; q2.style.transform=`translate3d(0,${mix(5,0,i)}svh,0)`;
+})})();
+</script>
+</body>
+</html>

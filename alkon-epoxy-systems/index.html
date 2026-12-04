@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Alkon Epoxy Systems inc. | Epoxy floors, Sherwood Park and Edmonton</title>
+<meta name="description" content="Alkon Epoxy Systems inc. Four-layer epoxy flooring in Sherwood Park, AB and Edmonton and area. Call (780) 604-6704.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;500;700&family=Encode+Sans+Compressed:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ Direction: cutaway-four-layer. Page is a core sample: black spark hero, then slab-grey sections that cut the floor open layer by layer.
+ Palette: tool black #131313 (their logo/banner black), slab #e5e3de (bare concrete in their prep shots), orange #f0701c (ALKON orange in the logo + flake glow), slate #5c646b (flake close-up), paper #f6f5f2.
+ Fonts: Encode Sans Compressed (tall, like the ALKON wordmark) + Bitter (plain slab body, spec-sheet feel).
+ Signature: 4-layer core sample: tap grind / barrier / flake / topcoat, the layer lifts out of the stack and their photo swaps in.
+ Order: hero (sparks) > numbers > core sample > finish wall > prep line > reviews > area/hours > quote sentence > footer.
+ Motion: one hero load-in, counters on scroll, layer lift on tap. Reduced motion respected. */
+:root{
+  --ink:#131313; --ink2:#1d1e20; --slab:#e5e3de; --paper:#f6f5f2; --orange:#f0701c; --orange-d:#c2540c; --slate:#5c646b; --line:rgba(19,19,19,.14);
+  --f-d:'Encode Sans Compressed','Arial Narrow',Impact,sans-serif; --f-b:'Bitter',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-b);font-size:17px;line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.wrap{width:min(1240px,100% - 32px);margin-inline:auto}
+.d{font-family:var(--f-d);font-weight:800;text-transform:uppercase;line-height:.88;letter-spacing:.005em;word-spacing:.12em}
+
+/* NAV pill */
+.nav{position:fixed;z-index:50;top:12px;left:12px;right:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:8px 8px 8px 20px;border-radius:999px;background:rgba(19,19,19,.5);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
+  border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 20px 50px -20px rgba(0,0,0,.5);color:#fff;max-width:1240px;margin-inline:auto}
+.nav b{font-family:var(--f-d);font-weight:800;font-size:22px;letter-spacing:.06em;text-transform:uppercase}
+.nav b i{font-style:normal;color:var(--orange)}
+.nav nav{display:none;gap:26px;font-family:var(--f-d);font-weight:500;font-size:17px;letter-spacing:.08em;text-transform:uppercase}
+.nav nav a{text-decoration:none;opacity:.85}.nav nav a:hover{opacity:1}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:0;text-decoration:none;
+  font-family:var(--f-d);font-weight:800;font-size:19px;letter-spacing:.06em;text-transform:uppercase;transition:transform .18s,background .18s,box-shadow .18s}
+.pill:active{transform:scale(.97)}
+.pill.o{background:var(--orange);color:#111}.pill.o:hover{background:#ff8333}
+.pill.g{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.pill.k{background:var(--ink);color:#fff}.pill.k:hover{background:#2b2c2e}
+@media(min-width:900px){.nav nav{display:flex}.nav{top:18px}}
+
+/* HERO */
+.hero{position:relative;background:var(--ink);color:#fff;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero-ph{position:absolute;inset:28% 0 0 0;z-index:-2;-webkit-mask-image:linear-gradient(180deg,transparent,#000 38%);mask-image:linear-gradient(180deg,transparent,#000 38%)}
+.hero-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;animation:push 2.2s cubic-bezier(.2,.7,.2,1) both}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(19,19,19,.55) 0%,rgba(19,19,19,.1) 30%,rgba(19,19,19,.82) 66%,#131313 100%)}
+.hero .wrap{padding:120px 0 96px;display:grid;gap:22px}
+.side{display:grid;gap:16px}
+.hero h1{font-size:clamp(70px,22vw,260px);animation:rise 1s .15s cubic-bezier(.2,.7,.2,1) both}
+.hero h1 span{display:block}
+.hero h1 .a{color:var(--orange)}
+.eyebrow{font-family:var(--f-b);font-size:14px;letter-spacing:.02em;color:rgba(255,255,255,.78);animation:rise 1s both}
+.hero p.lead{max-width:34ch;font-size:18px;color:rgba(255,255,255,.88);animation:rise 1s .3s both}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;animation:rise 1s .42s both}
+.gcard{position:relative;margin-top:4px;display:flex;gap:14px;align-items:center;width:max-content;max-width:100%;padding:14px 18px;border-radius:24px;background:rgba(246,245,242,.14);
+  -webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);border:1px solid rgba(255,255,255,.28);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 24px 60px -24px rgba(0,0,0,.6);animation:rise 1s .55s both}
+.gcard .big{font-family:var(--f-d);font-weight:900;font-size:54px;line-height:.9}
+.gcard small{display:block;font-size:14px;line-height:1.35;color:rgba(255,255,255,.9)}
+.gcard .st{color:var(--orange);letter-spacing:3px;font-size:15px}
+@media(min-width:900px){
+  .hero .wrap{padding-bottom:120px;grid-template-columns:1.25fr .75fr;align-items:end;column-gap:40px}
+  .hero-ph{inset:0;-webkit-mask-image:none;mask-image:none}
+  .side{padding:26px;border-radius:28px;background:rgba(19,19,19,.5);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 30px 70px -30px rgba(0,0,0,.7)}
+  .hero h1{font-size:clamp(150px,14.5vw,230px);grid-row:1/2}
+  .hero-ph img{object-position:50% 60%}
+  .hero::after{background:linear-gradient(90deg,#131313 0%,rgba(19,19,19,.78) 38%,rgba(19,19,19,.05) 78%),linear-gradient(0deg,#131313 0%,rgba(19,19,19,0) 30%)}
+  .gcard{background:rgba(255,255,255,.08)}
+}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes push{from{transform:scale(1.14)}to{transform:scale(1)}}
+
+/* NUMBERS */
+.nums{background:var(--ink);color:#fff;padding:8px 0 56px}
+.nums .wrap{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 18px;border-top:1px solid rgba(255,255,255,.16);padding-top:34px}
+.nums b{display:block;font-family:var(--f-d);font-weight:900;font-size:clamp(64px,11vw,128px);line-height:.85}
+.nums span{display:block;margin-top:8px;font-size:14px;color:rgba(255,255,255,.7);max-width:20ch}
+.nums b span{display:inline;margin:0;font-size:inherit;color:inherit;max-width:none}
+.nums .o{color:var(--orange)}
+@media(min-width:900px){.nums .wrap{grid-template-columns:repeat(4,1fr)}}
+
+/* CORE SAMPLE */
+.core{background:var(--slab);padding:84px 0 96px;position:relative}
+.core h2,.wall h2,.rev h2,.area h2,.quote h2,.prep h2{font-size:clamp(54px,13vw,132px)}
+.core .head{display:grid;gap:14px;margin-bottom:34px}
+.core .head p{max-width:48ch;color:#3a3b3d}
+.core-grid{display:grid;gap:26px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.step{min-height:64px;border-radius:18px;border:1px solid var(--line);background:rgba(246,245,242,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:8px 4px;text-align:center;transition:transform .18s,background .18s,color .18s}
+.step:active{transform:scale(.97)}
+.step em{font-style:normal;font-family:var(--f-d);font-weight:900;font-size:30px;line-height:1}
+.step span{font-family:var(--f-d);font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;line-height:1.1}
+.step[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.step[aria-selected=true] em{color:var(--orange)}
+.sample{position:relative;height:340px;border-radius:22px;background:var(--paper);border:1px solid var(--line);padding:18px;display:flex;flex-direction:column-reverse;gap:4px;overflow:hidden}
+.layer{position:relative;border-radius:8px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;color:#fff;font-family:var(--f-d);font-weight:800;text-transform:uppercase;font-size:20px;letter-spacing:.05em;
+  transition:flex .45s cubic-bezier(.2,.7,.2,1),opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1);flex:var(--grow,1) 1 0;min-height:30px;opacity:.5}
+.layer small{font-family:var(--f-b);font-weight:400;text-transform:none;letter-spacing:0;font-size:13px;opacity:.85}
+.layer.on{flex:3.4 1 0;opacity:1;transform:translateX(10px) scale(1.01);box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}
+.l1{--grow:2.2;background:repeating-linear-gradient(115deg,#a7a49d 0 3px,#b6b3ab 3px 9px),#a7a49d;color:#151515}
+.l2{--grow:.8;background:#3b4248}
+.l3{--grow:1.6;background:
+  radial-gradient(circle at 12% 30%,#e9e9e6 0 3px,transparent 4px),radial-gradient(circle at 30% 70%,#14161a 0 4px,transparent 5px),radial-gradient(circle at 52% 28%,#8a9198 0 4px,transparent 5px),
+  radial-gradient(circle at 70% 68%,#e9e9e6 0 3px,transparent 4px),radial-gradient(circle at 88% 34%,#14161a 0 4px,transparent 5px),radial-gradient(circle at 44% 56%,#c8ccd0 0 3px,transparent 4px),#4d545b;background-size:90px 60px}
+.l4{--grow:.7;background:linear-gradient(100deg,#2a2b2d,#3b3d40 40%,#26272a);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -3px 0 var(--orange)}
+.l4::after{content:"";position:absolute;left:8%;top:6px;width:34%;height:3px;border-radius:3px;background:rgba(255,255,255,.35)}
+.panel{display:grid;gap:18px}
+.panel figure{position:relative;border-radius:22px;overflow:hidden;background:#cfcdc7;aspect-ratio:4/3}
+.panel figure img{width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.panel .txt{display:grid;gap:8px}
+.panel h3{font-size:clamp(40px,8vw,64px)}
+.panel p{max-width:50ch;color:#2e2f31}
+.panel .src{font-size:13px;color:#5b5c5e}
+@media(min-width:900px){
+  .core-grid{grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+  .sample{height:480px}
+  .steps{grid-column:1}
+  .col-l{display:grid;gap:18px}
+  .step{min-height:84px}
+  .step span{font-size:16px}
+  .panel{grid-template-columns:1fr;gap:20px}
+  .panel figure{aspect-ratio:16/10}
+}
+
+/* FINISH WALL */
+.wall{background:var(--paper);padding:92px 0}
+.wall .head{display:flex;flex-direction:column;gap:10px;margin-bottom:34px}
+.wall .head p{max-width:46ch;color:#444}
+.mos{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tile{position:relative;border-radius:22px;overflow:hidden;background:#ccc;min-height:240px}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.tile:hover img{transform:scale(1.05)}
+.tile .chip{position:absolute;left:10px;bottom:10px;padding:7px 14px;border-radius:999px;font-family:var(--f-d);font-weight:700;font-size:16px;letter-spacing:.05em;text-transform:uppercase;color:#fff;
+  background:rgba(19,19,19,.5);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.t1{grid-column:1/-1;min-height:420px}
+@media(min-width:900px){
+  .mos{grid-template-columns:repeat(12,1fr);grid-auto-rows:210px;gap:14px}
+  .t1{grid-column:1/6;grid-row:1/3;min-height:0}
+  .t2{grid-column:6/10;grid-row:1/3;min-height:0}
+  .t3{grid-column:10/13;grid-row:1/2;min-height:0}
+  .t4{grid-column:10/13;grid-row:2/3;min-height:0}
+}
+
+/* PREP LINE */
+.prep{background:var(--ink);color:#fff;padding:92px 0;position:relative;overflow:hidden}
+.prep .wrap{display:grid;gap:26px}
+.prep .crack{height:64px;width:100%}
+.prep p.big{font-family:var(--f-b);font-size:clamp(22px,3.2vw,36px);line-height:1.3;max-width:30ch;font-weight:500}
+.prep .by{font-size:14px;color:rgba(255,255,255,.65)}
+.prep .twin{display:grid;gap:14px;max-width:560px}
+.prep .twin .q{padding:18px 22px;border-radius:24px;background:rgba(246,245,242,.09);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.prep .twin .q:nth-child(2){margin-left:28px;background:rgba(240,112,28,.16)}
+.prep .twin small{display:block;font-size:13px;color:rgba(255,255,255,.65);margin-bottom:2px}
+@media(min-width:900px){.prep .wrap{grid-template-columns:1.1fr .9fr;align-items:center;gap:60px}}
+
+/* REVIEWS */
+.rev{background:var(--slab);padding:92px 0;position:relative;overflow:hidden;isolation:isolate}
+.rev::before,.rev::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.55}
+.rev::before{width:420px;height:420px;background:radial-gradient(circle,var(--orange),transparent 70%);top:-120px;right:-120px;animation:drift 26s ease-in-out infinite alternate}
+.rev::after{width:520px;height:520px;background:radial-gradient(circle,#9aa3ab,transparent 70%);bottom:-200px;left:-160px;animation:drift 30s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(60px,40px)}}
+.rev .lead{margin:28px 0 34px;max-width:22ch;font-family:var(--f-b);font-weight:700;font-size:clamp(30px,5.2vw,64px);line-height:1.08;letter-spacing:-.01em}
+.rev .lead cite{display:block;margin-top:14px;font-style:normal;font-family:var(--f-d);font-weight:700;font-size:20px;letter-spacing:.08em;text-transform:uppercase;color:var(--orange-d)}
+.rcards{display:grid;gap:12px}
+.rc{padding:22px;border-radius:24px;background:rgba(246,245,242,.62);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);border:1px solid rgba(255,255,255,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 24px 60px -30px rgba(19,19,19,.4)}
+.rc p{font-size:16px}
+.rc cite{display:block;margin-top:12px;font-style:normal;font-family:var(--f-d);font-weight:700;font-size:16px;letter-spacing:.08em;text-transform:uppercase}
+.rc cite span{font-family:var(--f-b);font-weight:400;text-transform:none;letter-spacing:0;color:#555}
+@media(min-width:900px){.rcards{grid-template-columns:repeat(3,1fr)}}
+
+/* AREA */
+.area{background:var(--paper);padding:92px 0}
+.area .wrap{display:grid;gap:30px}
+.area dl{display:grid;gap:0;border-top:1px solid var(--line)}
+.area dl div{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:16px 0;border-bottom:1px solid var(--line)}
+.area dt{font-family:var(--f-d);font-weight:700;font-size:18px;letter-spacing:.08em;text-transform:uppercase;color:var(--orange-d)}
+.area dd a{font-family:var(--f-d);font-weight:800;font-size:34px;letter-spacing:.02em;text-decoration:none}
+@media(min-width:900px){.area .wrap{grid-template-columns:1fr 1fr;gap:70px;align-items:end}}
+
+/* QUOTE */
+.quote{background:var(--ink);color:#fff;padding:92px 0 150px;position:relative;overflow:hidden;isolation:isolate}
+.quote::before{content:"";position:absolute;z-index:-1;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(240,112,28,.55),transparent 68%);filter:blur(60px);right:-200px;top:-80px;animation:drift 28s ease-in-out infinite alternate}
+.quote .wrap{display:grid;gap:30px}
+.qpanel{padding:26px 22px 28px;border-radius:28px;background:rgba(246,245,242,.1);-webkit-backdrop-filter:blur(26px) saturate(160%);backdrop-filter:blur(26px) saturate(160%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 30px 80px -30px rgba(0,0,0,.7)}
+.sent{font-family:var(--f-b);font-weight:500;font-size:clamp(20px,2.6vw,28px);line-height:2.05}
+.sent input,.sent select{font:inherit;font-weight:700;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:2px 12px;min-height:44px;margin:0 2px;max-width:100%;width:min(100%,14em);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.sent select option{color:#111}
+.sent input::placeholder{color:rgba(255,255,255,.5);font-weight:400}
+.sent input:focus,.sent select:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(240,112,28,.4)}
+.qpanel .go{margin-top:20px;width:100%;min-height:56px;font-size:22px}
+.qpanel small{display:block;margin-top:12px;font-size:13px;color:rgba(255,255,255,.65)}
+@media(min-width:900px){.quote .wrap{grid-template-columns:.8fr 1.2fr;gap:70px;align-items:center}.qpanel{padding:40px}.qpanel .go{width:auto;padding:0 40px}}
+
+footer{background:#0a0a0a;color:rgba(255,255,255,.6);padding:26px 0 120px;font-size:14px}
+footer .wrap{display:flex;flex-direction:column;gap:6px}
+
+/* DOCK */
+.dock{position:fixed;z-index:60;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:flex;gap:8px;padding:8px;border-radius:999px;background:rgba(19,19,19,.55);
+  -webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 20px 50px -18px rgba(0,0,0,.6)}
+.dock .pill{flex:1;min-height:48px;white-space:nowrap;font-size:17px;padding:0 14px}.dock .pill.g{flex:0 0 96px}
+@media(min-width:900px){.dock{display:none}footer{padding-bottom:40px}.quote{padding-bottom:92px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <b>Alkon<i>.</i></b>
+  <nav><a href="#system">The system</a><a href="#work">Our floors</a><a href="#reviews">Reviews</a><a href="#area">Area</a></nav>
+  <a class="pill o" href="tel:+17806046704">Call now</a>
+</header>
+
+<section class="hero">
+  <div class="hero-ph"><img src="img/p4.jpg" alt="Flake spray landing on a freshly coated Alkon Epoxy Systems garage floor"></div>
+  <div class="wrap">
+    <h1 class="d"><span>Four</span><span>layers.</span><span class="a">One floor.</span></h1>
+    <div class="side">
+    <div class="eyebrow">Alkon Epoxy Systems inc. · Epoxy flooring · Sherwood Park, AB and Edmonton area</div>
+    <p class="lead">Diamond grinding, a moisture vapor barrier, an epoxy flake hybrid system and a polyaspartic topcoat. Garage floors done in the right order.</p>
+    <div class="cta"><a class="pill o" href="tel:+17806046704">Call (780) 604-6704</a><a class="pill g" href="#quote">Get a quote</a></div>
+    <div class="gcard"><div class="big">5.0</div><div><span class="st" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><small>11 Google reviews.<br>&ldquo;The garage floor looks amazing.&rdquo;</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="nums">
+  <div class="wrap">
+    <div><b class="o"><span data-n="5" data-d="1">5.0</span></b><span>Google rating</span></div>
+    <div><b><span data-n="11">11</span></b><span>Google reviews</span></div>
+    <div><b><span data-n="4">4</span></b><span>steps in the install process</span></div>
+    <div><b>24<small style="font-size:.4em">h</small></b><span>listed as open, every day, on Google</span></div>
+  </div>
+</section>
+
+<section class="core" id="system">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="d">Cut the floor open.</h2>
+      <p>This is the install process Alkon posts on Instagram. Tap a step and that layer lifts out of the stack.</p>
+    </div>
+    <div class="core-grid">
+      <div class="col-l">
+        <div class="sample" id="sample" aria-hidden="true">
+          <div class="layer l1" data-i="0">1 Grind <small>concrete</small></div>
+          <div class="layer l2" data-i="1">2 Barrier <small>MVB</small></div>
+          <div class="layer l3" data-i="2">3 Flake <small>hybrid epoxy</small></div>
+          <div class="layer l4" data-i="3">4 Topcoat <small>polyaspartic</small></div>
+        </div>
+        <div class="steps" role="tablist" aria-label="Install steps">
+          <button class="step" role="tab" aria-selected="true" data-i="0"><em>1</em><span>Grind</span></button>
+          <button class="step" role="tab" aria-selected="false" data-i="1"><em>2</em><span>Barrier</span></button>
+          <button class="step" role="tab" aria-selected="false" data-i="2"><em>3</em><span>Flake</span></button>
+          <button class="step" role="tab" aria-selected="false" data-i="3"><em>4</em><span>Topcoat</span></button>
+        </div>
+      </div>
+      <div class="panel" aria-live="polite">
+        <figure><img id="pimg" src="img/p8.jpg" alt="Alkon diamond grinder on a concrete floor"></figure>
+        <div class="txt">
+          <h3 class="d" id="ptitle">Diamond grinding</h3>
+          <p id="ptext">Surface preparation comes first. Alkon grinds the concrete with diamond tooling, and repairs cracks before any coating goes on.</p>
+          <p class="src" id="psrc">From Alkon's Instagram posts, Sep 4 and Jun 30.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wall" id="work">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="d">Floors they've poured.</h2>
+      <p>Photos from Alkon's Google listing and Instagram. Flake garage floors and metallic epoxy.</p>
+    </div>
+    <div class="mos">
+      <figure class="tile t1"><img src="img/p9.jpg" alt="Metallic epoxy floor in blue and red swirls" loading="lazy"><figcaption class="chip">Metallic epoxy</figcaption></figure>
+      <figure class="tile t2"><img src="img/p12.jpg" alt="Amber and brown metallic epoxy with a glass-clear finish" loading="lazy"><figcaption class="chip">Amber metallic</figcaption></figure>
+      <figure class="tile t3"><img src="img/p11c.jpg" alt="Finished grey flake epoxy garage floor" loading="lazy"><figcaption class="chip">Flake garage</figcaption></figure>
+      <figure class="tile t4"><img src="img/p7c.jpg" alt="Close-up of grey and black epoxy flake" loading="lazy"><figcaption class="chip">Flake close-up</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="prep">
+  <div class="wrap">
+    <div>
+      <h2 class="d">Prep is the<br>floor.</h2>
+      <svg class="crack" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 L90 30 L120 46 L190 24 L240 38 L330 18 L372 34 L470 26 L520 40 L600 30" fill="none" stroke="#f0701c" stroke-width="3" stroke-linejoin="round"/></svg>
+      <p class="big">A quality epoxy floor always starts with proper concrete preparation. We repair cracks first, then install a durable, long-lasting coating.</p>
+      <p class="by">Alkon Epoxy Systems, Instagram, Jun 30</p>
+    </div>
+    <div class="twin">
+      <div class="q"><small>Client</small>&ldquo;My garage is in great condition.&rdquo;</div>
+      <div class="q"><small>Alex, Alkon</small>Cracks first. Then the coating.</div>
+    </div>
+  </div>
+</section>
+
+<section class="rev" id="reviews">
+  <div class="wrap">
+    <h2 class="d">5.0 on Google.</h2>
+    <blockquote class="lead">&ldquo;The garage floor looks amazing &mdash; clean, modern and very durable.&rdquo;<cite>Tania P., Google</cite></blockquote>
+    <div class="rcards">
+      <div class="rc"><p>&ldquo;Excellent service from Alex and Alkon Epoxy Systems! Alex is hardworking, professional and truly cares about delivering the best results.&rdquo;</p><cite>Adil H. <span>Google</span></cite></div>
+      <div class="rc"><p>&ldquo;Highly recommend Alex and Alkon Epoxy Systems! Professional, reliable, and great attention to detail&rdquo;</p><cite>Yuliana M. <span>Google</span></cite></div>
+      <div class="rc"><p>&ldquo;Had a great experience! The team was professional, responsive, and the quality of the work exceeded my expectations.&rdquo;</p><cite>Chris <span>Google</span></cite></div>
+    </div>
+  </div>
+</section>
+
+<section class="area" id="area">
+  <div class="wrap">
+    <h2 class="d">Edmonton<br>and area.</h2>
+    <dl>
+      <div><dt>Based</dt><dd>441 Cranberry Way, Sherwood Park, AB T8H 2L7</dd></div>
+      <div><dt>Serves</dt><dd>Edmonton and surrounding areas</dd></div>
+      <div><dt>Hours</dt><dd>Listed as open 24 hours, every day, on Google</dd></div>
+      <div><dt>Call</dt><dd><a href="tel:+17806046704">(780) 604-6704</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="quote" id="quote">
+  <div class="wrap">
+    <h2 class="d">Free estimate.<br>Start with a text.</h2>
+    <form class="qpanel" id="qf" autocomplete="off">
+      <p class="sent">Hi Alex, it's <input id="qn" type="text" placeholder="your name" aria-label="Your name" required> in <input id="qc" type="text" placeholder="your area" aria-label="Your area" required>. I need a <select id="qt" aria-label="Floor type"><option>garage floor</option><option>metallic floor</option><option>commercial or industrial floor</option><option>floor, not sure yet</option></select> and I'd like an estimate.</p>
+      <button class="pill o go" type="submit">Text this to Alkon</button>
+      <small>Opens a text to (780) 604-6704 on your phone.</small>
+    </form>
+  </div>
+</section>
+
+<footer><div class="wrap"><div>Alkon Epoxy Systems inc. · 441 Cranberry Way, Sherwood Park, AB · (780) 604-6704</div><div>Preview built by JPF. Not live yet.</div></div></footer>
+
+<div class="dock"><a class="pill g" href="sms:+17806046704">Text</a><a class="pill o" href="tel:+17806046704">Call (780) 604-6704</a></div>
+
+<script>
+(function(){
+  var data=[
+    {t:"Diamond grinding",p:"Surface preparation comes first. Alkon grinds the concrete with diamond tooling, and repairs cracks before any coating goes on.",s:"From Alkon's Instagram posts, Sep 4 and Jun 30.",i:"img/p8.jpg",a:"Alkon diamond grinder on a concrete floor"},
+    {t:"Moisture vapor barrier",p:"The MVB goes down on the prepared slab, under the flake system. It is the second step in Alkon's four-step process.",s:"From Alkon's Instagram post, Sep 4. Graphic shows their MVB buckets.",i:"img/p1.jpg",a:"Alkon 4-layer flooring system graphic: MVB, hybrid flake, polyaspartic, matte finish"},
+    {t:"Epoxy flake hybrid",p:"A premium flake epoxy system gives the floor its colour and texture, and that is the finish you see in their garage jobs.",s:"From Alkon's Instagram posts, Sep 4 and Jul 4.",i:"img/p7c.jpg",a:"Close-up of grey and black epoxy flake"},
+    {t:"Polyaspartic topcoat",p:"100% polyaspartic topcoat with a matte finish, UV-resistant, for a modern look on top of the flake.",s:"From Alkon's Instagram posts, Sep 4 and Jul 4.",i:"img/p11c.jpg",a:"Finished grey flake epoxy garage floor"}
+  ];
+  var steps=document.querySelectorAll('.step'),layers=document.querySelectorAll('.layer');
+  var im=document.getElementById('pimg');
+  function pick(n){
+    steps.forEach(function(b,i){b.setAttribute('aria-selected',i===n)});
+    layers.forEach(function(l,i){l.classList.toggle('on',i===n)});
+    var d=data[n];
+    document.getElementById('ptitle').textContent=d.t;
+    document.getElementById('ptext').textContent=d.p;
+    document.getElementById('psrc').textContent=d.s;
+    im.style.opacity=0;
+    setTimeout(function(){im.src=d.i;im.alt=d.a;im.style.opacity=1},160);
+  }
+  steps.forEach(function(b,i){b.addEventListener('click',function(){pick(i)})});
+  layers.forEach(function(l,i){l.addEventListener('click',function(){pick(i)})});
+  layers[0].classList.add('on');
+  // counters
+  var io='IntersectionObserver' in window&&new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;io.unobserve(e.target);
+    var el=e.target,to=+el.dataset.n,dec=+(el.dataset.d||0),t0=null;
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    (function f(t){t0=t0||t;var p=Math.min((t-t0)/1100,1),v=to*(1-Math.pow(1-p,3));el.textContent=v.toFixed(dec);if(p<1)requestAnimationFrame(f);else el.textContent=to.toFixed(dec)})(performance.now());
+  })},{threshold:.6});
+  if(io)document.querySelectorAll('[data-n]').forEach(function(el){io.observe(el)});
+  // quote -> sms
+  document.getElementById('qf').addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('qn').value.trim(),c=document.getElementById('qc').value.trim(),t=document.getElementById('qt').value;
+    var body="Hi Alex, it's "+n+" in "+c+". I need a "+t+" and I'd like an estimate.";
+    location.href="sms:+17806046704?&body="+encodeURIComponent(body);
+  });
+})();
+</script>
+</body>
+</html>

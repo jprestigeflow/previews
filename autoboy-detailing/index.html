@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AutoBoy Detailing | Car Detailing in Delta, BC</title>
+<meta name="description" content="AutoBoy Detailing, car detailing in Delta, BC and the Lower Mainland. 5.0 on Google from 64 reviews. Call or text (780) 934-6396.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Protest+Strike&family=Merriweather+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ direction: foam-bath ZR1 driveway, dark matte page with red leather accent, floor-mat paper ticket as their detail
+ palette: matte slate #1c2128 (ZR1 paint), red leather #d12a1e (ZR1 interior), foam #f1f4f5 (foam bath), paver #8a929c (driveway), sky #4f86c6 (BRZ + sky)
+ fonts: Protest Strike (display) + Merriweather Sans (body)
+ signature: ZR1 Outside/Inside viewer + paper floor-mat quote ticket
+ order: hero video, wash order, viewer, jobs + prices, video band, reviews, ticket, area
+ motion: load rise on hero, count-up, wipe line, reveals on photos only */
+:root{--slate:#1c2128;--deep:#12161b;--red:#d12a1e;--foam:#f1f4f5;--paver:#8a929c;--sky:#4f86c6;--paper:#f7f6f1;--ink:#14181d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--deep);color:var(--foam);font-family:'Merriweather Sans',system-ui,sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;padding-bottom:92px}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,.disp{font-family:'Protest Strike',Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.005em;word-spacing:.05em;line-height:.95}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;font-size:15px;border:0;cursor:pointer;transition:transform .18s,background .18s}
+.btn:hover{background:#e23428}.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.4)}
+.btn.ghost:hover{background:rgba(255,255,255,.1)}
+
+/* nav pill */
+nav{position:fixed;z-index:50;top:12px;left:12px;right:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 6px 6px 20px;border-radius:999px;background:rgba(18,22,27,.55);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 18px 50px -22px rgba(0,0,0,.7);max-width:1180px;margin-inline:auto}
+nav .logo{font-family:'Protest Strike';text-transform:uppercase;font-size:19px;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+nav .logo b{color:var(--red);font-weight:400}
+nav .links{display:none;gap:26px;font-size:14px}
+nav .links a{text-decoration:none;opacity:.85}nav .links a:hover{opacity:1}
+nav .btn{min-height:44px;padding:0 20px}
+
+/* hero */
+.hero{position:relative;padding:96px 0 56px;background:radial-gradient(900px 500px at 85% 20%,rgba(79,134,198,.22),transparent 60%),radial-gradient(700px 500px at 0% 90%,rgba(209,42,30,.16),transparent 60%),var(--slate);overflow:hidden}
+.hero .wrap{display:grid;gap:30px}
+.hero h1{font-size:clamp(54px,15.5vw,92px);margin-top:10px}
+.hero h1 span{color:var(--red);display:block}
+.hero .lede{max-width:34ch;color:#cfd6dc;font-size:16px;margin-top:18px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.hero .where{font-size:14px;color:#aab3bc;margin-top:14px}
+.vid{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:720/800;box-shadow:0 40px 80px -30px rgba(0,0,0,.8);background:#0b0e12}
+.vid video{width:100%;height:100%;object-fit:cover}
+.glass-card{position:absolute;left:14px;bottom:14px;right:14px;padding:14px 18px;border-radius:22px;background:rgba(18,22,27,.58);-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);display:flex;align-items:center;gap:16px}
+.glass-card .big{font-family:'Protest Strike';font-size:44px;line-height:1}
+.glass-card small{display:block;font-size:13px;color:#d6dce1;line-height:1.35}
+.glass-card .sep{width:1px;align-self:stretch;background:rgba(255,255,255,.25)}
+.rise{opacity:0;transform:translateY(22px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.rise.d1{animation-delay:.15s}.rise.d2{animation-delay:.3s}.rise.d3{animation-delay:.45s}.rise.d4{animation-delay:.6s}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* wash order */
+.order{background:var(--foam);color:var(--ink);padding:70px 0 80px;position:relative}
+.order h2{font-size:clamp(40px,10vw,76px);max-width:12ch}
+.order .sub{margin-top:14px;max-width:46ch;color:#444d56}
+.steps{list-style:none;margin-top:38px;display:grid;gap:0;border-top:2px solid var(--ink)}
+.steps li{display:grid;grid-template-columns:54px 1fr;gap:6px 14px;padding:18px 0;border-bottom:1px solid rgba(20,24,29,.2);align-items:baseline}
+.steps .n{font-family:'Protest Strike';font-size:30px;color:var(--red)}
+.steps h3{font-size:28px}
+.steps p{grid-column:2;color:#444d56;font-size:15px}
+.wipe{position:relative;height:6px;margin-top:40px;background:var(--ink);border-radius:3px;overflow:hidden}
+.wipe i{position:absolute;inset:0;background:var(--red);transform-origin:left;transform:scaleX(0);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.wipe.in i{transform:scaleX(1)}
+
+/* viewer */
+.viewer{background:var(--slate);padding:80px 0}
+.viewer h2{font-size:clamp(40px,10vw,76px)}
+.viewer .cap{max-width:56ch;color:#c5ccd3;margin-top:14px;min-height:7.5em}
+.tabs{display:inline-flex;gap:4px;padding:5px;border-radius:999px;margin-top:22px;background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.tabs button{min-height:44px;padding:0 22px;border-radius:999px;border:0;background:transparent;color:var(--foam);font:700 14px 'Merriweather Sans';cursor:pointer;transition:background .2s}
+.tabs button[aria-selected=true]{background:var(--red)}
+.shots{display:grid;grid-auto-flow:column;grid-auto-columns:78%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:30px;padding-bottom:10px;scrollbar-width:none}
+.shots::-webkit-scrollbar{display:none}
+.shots figure{scroll-snap-align:center;aspect-ratio:3/4;border-radius:20px;overflow:hidden;background:#0b0e12}
+.shots img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.shots figure:hover img{transform:scale(1.04)}
+
+/* jobs + prices */
+.jobs{background:var(--foam);color:var(--ink);padding:80px 0}
+.jobs h2{font-size:clamp(40px,10vw,76px)}
+.jobgrid{display:grid;gap:34px;margin-top:36px}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:46%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px}
+.rail::-webkit-scrollbar{display:none}
+.rail figure{scroll-snap-align:start}
+.rail .ph{aspect-ratio:3/4;border-radius:16px;overflow:hidden}
+.rail img{width:100%;height:100%;object-fit:cover}
+.rail figcaption{font-size:14px;margin-top:8px;font-weight:700}
+.menu{list-style:none}
+.menu li{display:flex;justify-content:space-between;gap:14px;padding:15px 0;border-bottom:1px solid rgba(20,24,29,.2);align-items:baseline}
+.menu li:first-child{border-top:2px solid var(--ink)}
+.menu b{font-family:'Protest Strike';font-weight:400;font-size:25px;text-transform:uppercase;letter-spacing:.01em}
+.menu span{font-size:14px;color:#444d56;text-align:right}
+.menu .price{color:var(--red);font-family:'Protest Strike';font-size:24px;white-space:nowrap}
+.fine{font-size:13px;color:#5b646d;margin-top:12px}
+
+/* video band */
+.band{position:relative;background:#000;aspect-ratio:16/10;max-height:640px;overflow:hidden}
+.band video{width:100%;height:100%;object-fit:cover;opacity:.85}
+.band .tag{position:absolute;left:20px;bottom:22px;right:20px;font-family:'Protest Strike';text-transform:uppercase;font-size:clamp(30px,7vw,64px);line-height:1;text-shadow:0 2px 24px rgba(0,0,0,.6)}
+.band .tag span{color:var(--red)}
+
+/* reviews */
+.reviews{background:var(--slate);padding:84px 0;position:relative;overflow:hidden}
+.reviews::before{content:"";position:absolute;width:560px;height:560px;right:-200px;top:-120px;background:radial-gradient(circle,rgba(209,42,30,.2),transparent 65%);animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-60px,80px)}}
+.reviews .lead{font-family:'Protest Strike';text-transform:uppercase;font-size:clamp(30px,7.4vw,68px);line-height:1.02;max-width:20ch;position:relative}
+.reviews .lead .q{color:var(--red)}
+.who{margin-top:16px;font-size:14px;color:#aab3bc;position:relative}
+.rgrid{display:grid;gap:14px;margin-top:44px;position:relative}
+.rc{padding:22px;border-radius:22px;background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.rc p{font-size:15px}
+.rc .who{margin-top:12px}
+
+/* ticket */
+.ticketsec{position:relative;padding:84px 0;background:var(--deep) url(img/p5.jpg) center/cover;isolation:isolate}
+.ticketsec::before{content:"";position:absolute;inset:0;background:rgba(14,17,21,.74);z-index:-1}
+.ticketsec h2{font-size:clamp(40px,10vw,76px);max-width:11ch}
+.ticket{margin-top:30px;padding:26px 22px;border-radius:26px;background:rgba(247,246,241,.9);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 30px 70px -26px rgba(0,0,0,.7);color:var(--ink);max-width:640px;position:relative}
+.ticket::before{content:"";position:absolute;top:0;left:22px;right:22px;height:5px;background:repeating-linear-gradient(90deg,var(--ink) 0 14px,transparent 14px 20px);opacity:.25}
+.ticket .t1{font-family:'Protest Strike';text-transform:uppercase;font-size:26px;letter-spacing:.02em;margin-top:6px}
+.ticket label{display:block;margin-top:18px;font-size:14px;font-weight:700}
+.ticket input,.ticket textarea{width:100%;margin-top:6px;min-height:48px;padding:10px 14px;border-radius:14px;border:1.5px solid rgba(20,24,29,.25);background:rgba(255,255,255,.7);font:16px 'Merriweather Sans';color:var(--ink)}
+.ticket textarea{min-height:92px;resize:vertical}
+.ticket input:focus,.ticket textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(209,42,30,.2)}
+.ticket .btn{width:100%;margin-top:20px;min-height:52px}
+.ticket .note{font-size:13px;color:#4a525b;margin-top:12px}
+
+/* area */
+.area{background:var(--foam);color:var(--ink);padding:70px 0 60px}
+.area .cols{display:grid;gap:30px}
+.area h2{font-size:clamp(38px,9vw,64px)}
+.hrs{list-style:none;margin-top:16px}
+.hrs li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(20,24,29,.18);font-size:15px}
+.big-call{display:block;font-family:'Protest Strike';font-size:clamp(38px,10vw,64px);text-decoration:none;color:var(--red);margin-top:10px;word-spacing:0}
+footer{background:var(--deep);padding:26px 0 30px;font-size:13px;color:#8f98a2}
+
+/* dock */
+.dock{position:fixed;z-index:60;left:12px;right:12px;bottom:12px;display:flex;gap:8px;padding:8px;border-radius:999px;background:rgba(18,22,27,.6);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 20px 50px -18px rgba(0,0,0,.8);max-width:520px;margin-inline:auto}
+.dock a{flex:1;min-height:50px;display:flex;align-items:center;justify-content:center;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .18s}
+.dock a:active{transform:scale(.98)}
+.dock .call{background:var(--red);color:#fff}
+.dock .text{background:rgba(255,255,255,.1)}
+
+.rev{}
+.rev.in{opacity:1;transform:none}
+
+@media(min-width:860px){
+ body{padding-bottom:0}
+ .dock{display:none}
+ nav .links{display:flex}
+ nav{padding-left:26px}
+ .hero{padding:130px 0 90px}
+ .hero .wrap{grid-template-columns:1.15fr .85fr;align-items:center;gap:60px}
+ .hero h1{font-size:clamp(90px,10.6vw,150px)}
+ .vid{aspect-ratio:720/800;max-height:720px;transform:rotate(1.2deg)}
+ .steps{grid-template-columns:repeat(5,1fr);border-top:0;gap:22px}
+ .steps li{grid-template-columns:1fr;border-top:2px solid var(--ink);border-bottom:0;padding:18px 0 0}
+ .steps p{grid-column:1}
+ .shots{grid-auto-columns:calc((100% - 24px)/3)}
+ .jobgrid{grid-template-columns:1.25fr .75fr;gap:56px;align-items:start}
+ .rail{grid-auto-columns:36%}
+ .rgrid{grid-template-columns:repeat(2,1fr)}
+ .area .cols{grid-template-columns:1fr 1fr;gap:80px}
+ .viewer .head{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end}
+ .band{aspect-ratio:21/9}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise,.rev{opacity:1;transform:none}.wipe i{transform:scaleX(1)}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+ <a class="logo" href="#top">Auto<b>Boy</b> Detailing</a>
+ <div class="links"><a href="#order">The wash</a><a href="#zr1">The work</a><a href="#prices">Prices</a><a href="#reviews">Reviews</a><a href="#quote">Quote</a></div>
+ <a class="btn" href="tel:+17809346396">Call</a>
+</nav>
+
+<header class="hero" id="top">
+ <div class="wrap">
+  <div>
+   <p class="rise" style="font-size:14px;color:#aab3bc">Car detailing in Delta, BC and the Lower Mainland</p>
+   <h1 class="rise d1">Dusty to <span>dazzling.</span></h1>
+   <p class="lede rise d2">Foam bath, hand wash, wheels and a full interior reset, done at your place. 5.0 on Google from 64 reviews.</p>
+   <div class="ctas rise d3"><a class="btn" href="tel:+17809346396">Call (780) 934-6396</a><a class="btn ghost" href="#quote">Get a quote</a></div>
+   <p class="where rise d4">Open 7 a.m. to 7 p.m., every day.</p>
+  </div>
+  <div class="vid rise d2">
+   <video autoplay muted loop playsinline preload="metadata" poster="video/hero-clean-poster.jpg"><source src="video/hero-clean.mp4" type="video/mp4"></video>
+   <div class="glass-card">
+    <div class="big"><span data-count="5" data-dec="1">5.0</span></div>
+    <div class="sep"></div>
+    <div><small><b><span data-count="64">64</span> Google reviews</b></small><small>Corvette ZR1, mid foam bath</small></div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section class="order" id="order">
+ <div class="wrap">
+  <h2>How a car leaves here</h2>
+  <p class="sub">The steps are straight from their own posts: foam bath, hand wash, wheels, interior, gloss.</p>
+  <ol class="steps">
+   <li><span class="n">1</span><h3>Foam bath</h3><p>The first thing every car gets, covered in foam.</p></li>
+   <li><span class="n">2</span><h3>Hand wash</h3><p>Washed by hand.</p></li>
+   <li><span class="n">3</span><h3>Wheels</h3><p>Wheels and tires cleaned and finished.</p></li>
+   <li><span class="n">4</span><h3>Interior reset</h3><p>Every vent, seam and stitch wiped down and vacuumed.</p></li>
+   <li><span class="n">5</span><h3>Gloss restored</h3><p>The shine back on the paint.</p></li>
+  </ol>
+  <div class="wipe" id="wipe"><i></i></div>
+ </div>
+</section>
+
+<section class="viewer" id="zr1">
+ <div class="wrap">
+  <div class="head">
+   <div>
+    <h2>One Corvette ZR1, outside and in</h2>
+    <div class="tabs" role="tablist" aria-label="ZR1 view">
+     <button role="tab" aria-selected="true" data-set="out">Outside</button>
+     <button role="tab" aria-selected="false" data-set="in">Inside</button>
+    </div>
+   </div>
+   <p class="cap" id="cap"></p>
+  </div>
+  <div class="shots" id="shots"></div>
+ </div>
+</section>
+
+<section class="jobs" id="prices">
+ <div class="wrap">
+  <h2>Cars they have done</h2>
+  <div class="jobgrid">
+   <div class="rail rev">
+    <figure><div class="ph"><img src="img/p1c.jpg" alt="Acura MDX A-Spec covered in foam" loading="lazy"></div><figcaption>Acura MDX A-Spec</figcaption></figure>
+    <figure><div class="ph"><img src="img/p2.jpg" alt="Blue Subaru BRZ after a full detail" loading="lazy"></div><figcaption>Subaru BRZ</figcaption></figure>
+    <figure><div class="ph"><img src="img/p11.jpg" alt="White Jeep in foam" loading="lazy"></div><figcaption>Jeep, foam bath</figcaption></figure>
+    <figure><div class="ph"><img src="img/p12.jpg" alt="Nissan interior with steering wheel cover" loading="lazy"></div><figcaption>Nissan interior</figcaption></figure>
+    <figure><div class="ph"><img src="img/p10.jpg" alt="Black wheel after cleaning" loading="lazy"></div><figcaption>Wheel finish</figcaption></figure>
+   </div>
+   <div>
+    <ul class="menu">
+     <li><div><b>Basic wash</b><br><span style="text-align:left;display:block">Foam bath, hand wash, wheels</span></div><span class="price">from $50</span></li>
+     <li><div><b>Interior detail</b><br><span style="text-align:left;display:block">Deep clean, every vent and seam</span></div><span class="price">from $80</span></li>
+     <li><div><b>Full detail</b><br><span style="text-align:left;display:block">Inside and out, gloss restored</span></div><span>ask for a quote</span></li>
+    </ul>
+    <p class="fine">Prices as posted on their Instagram, @autoboy_detailing.</p>
+    <a class="btn" style="margin-top:22px" href="#quote">Ask about your car</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" aria-label="Hand wash close-up">
+ <video autoplay muted loop playsinline preload="metadata" poster="video/band-poster.jpg"><source src="video/band.mp4" type="video/mp4"></video>
+ <div class="tag">Washed <span>by hand.</span></div>
+</section>
+
+<section class="reviews" id="reviews">
+ <div class="wrap">
+  <p class="lead rev"><span class="q">&ldquo;</span>Quite literally one of the most remarkable, impressive mobile detailing jobs I've ever seen done on a car, ever.<span class="q">&rdquo;</span></p>
+  <p class="who">Tyler, Google review &middot; 5 stars</p>
+  <div class="rgrid">
+   <div class="rc"><p>&ldquo;Absolutely outstanding service! We had two of our vehicles detailed, and the results were incredible. Both looked practically brand new!&rdquo;</p><p class="who">Lindsay R., Google</p></div>
+   <div class="rc"><p>&ldquo;My 20 year-old car looks brand new and he spent almost 6 hours doing it and no there was no extra fee.&rdquo;</p><p class="who">Erin C., Google</p></div>
+   <div class="rc"><p>&ldquo;Rashpal and his team did a phenomenal job on my vehicle and I would highly recommend his services to anyone who&rsquo;s looking for exceptional service and detail oriented work.&rdquo;</p><p class="who">Parveen, Google</p></div>
+   <div class="rc"><p>&ldquo;What an excellent job and my 20 year old Lexus looks almost like new! This guy takes pride in his work.&rdquo;</p><p class="who">G. B., Google</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="ticketsec" id="quote">
+ <div class="wrap">
+  <h2>Tell him what the car needs</h2>
+  <form class="ticket" id="qf">
+   <div class="t1">Quote ticket</div>
+   <label for="n">Your name<input id="n" autocomplete="name" required></label>
+   <label for="c">Car (make and model)<input id="c" required></label>
+   <label for="w">What does it need?<textarea id="w" placeholder="Wash, interior, full detail, anything else"></textarea></label>
+   <button class="btn" type="submit">Text this to AutoBoy</button>
+   <p class="note">This opens a text to (780) 934-6396 with your answers filled in.</p>
+  </form>
+ </div>
+</section>
+
+<section class="area" id="area">
+ <div class="wrap cols">
+  <div>
+   <h2>Delta, BC and the Lower Mainland</h2>
+   <a class="big-call" href="tel:+17809346396">(780) 934-6396</a>
+   <p style="margin-top:6px;color:#444d56">Call or text. DM to book also works on Instagram, @autoboy_detailing.</p>
+  </div>
+  <div>
+   <h2 style="font-size:clamp(30px,7vw,44px)">Hours</h2>
+   <ul class="hrs"><li><span>Monday to Sunday</span><b>7 a.m. to 7 p.m.</b></li></ul>
+  </div>
+ </div>
+</section>
+
+<footer><div class="wrap">Preview built by JPF. Not live yet.</div></footer>
+
+<div class="dock"><a class="call" href="tel:+17809346396">Call</a><a class="text" href="sms:+17809346396">Text</a></div>
+
+<script>
+const sets={
+ out:{cap:"Matte black Corvette ZR1, from dusty to dazzling: full interior and exterior detail. From their post.",imgs:[["img/p7.jpg","Corvette ZR1 front quarter, wheel in focus"],["img/p8.jpg","Corvette ZR1 in a driveway"],["img/p9.jpg","Corvette ZR1 rear and wing"]]},
+ in:{cap:"Interior detail on the ZR1: red leather, black trim, every vent, seam and stitch wiped down, vacuumed and finished. Wheel wrapped, floors protected, ready for delivery.",imgs:[["img/p4.jpg","ZR1 interior, driver seat and red dash"],["img/p5.jpg","ZR1 red and black cabin"],["img/p6.jpg","ZR1 steering wheel and seat"]]}
+};
+const shots=document.getElementById('shots'),cap=document.getElementById('cap');
+function show(k){cap.textContent=sets[k].cap;shots.innerHTML=sets[k].imgs.map(i=>'<figure><img src="'+i[0]+'" alt="'+i[1]+'" loading="lazy"></figure>').join('');shots.scrollLeft=0;
+ document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.set===k))}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.set)));
+show('out');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rev,.wipe').forEach(el=>io.observe(el));
+document.querySelectorAll('[data-count]').forEach(el=>{const t=+el.dataset.count,d=+(el.dataset.dec||0);if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const s=performance.now();(function f(n){const p=Math.min(1,(n-s)/1400);el.textContent=(t*(1-Math.pow(1-p,3))).toFixed(d);if(p<1)requestAnimationFrame(f)})(s)});
+document.getElementById('qf').addEventListener('submit',e=>{e.preventDefault();
+ const m='Hi AutoBoy, my name is '+n.value+'. My car is a '+c.value+'. '+(w.value||'I would like a quote')+'.';
+ location.href='sms:+17809346396?&body='+encodeURIComponent(m)});
+</script>
+</body>
+</html>

@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Detail Verse | Car detailing in Kitchener</title>
+<meta name="description" content="Detail Verse, 1290 King St E, Kitchener. Interior and exterior detailing and paint correction. Open every day. Call (226) 988-0901.">
+<meta name="theme-color" content="#0a0c10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ 1 Direction: black paint under a studio light. Blue-black page, chrome-graded type, one amber running-light line as the motif.
+ 2 Palette: #0a0c10 base (blue-black of their black Jeep/G-Wagon paint) · #141820 panel (shade side of the paint) · #8d97a5 steel (wheel and trim chrome) · #eef1f5 white (specular highlight) · #ff9d2e amber (running lights on the Grand Cherokee p5c and Durango p7c).
+ 3 Fonts: Syncopate 700 (wide, automotive badge feel) for display; Sora for body.
+ 4 Signature: "Inside / Out" switch, from their bio "Transforming Rides Inside Out". A light-wipe swaps the photo and what is included.
+ 5 Order: hero video + INSIDE/OUT → lead review → Inside/Out switch → recent rides reel → G-Wagon band → numbers + extras → more reviews → book (quote by text, huge phone, hours) → footer.
+ 6 Motion: one load sequence (amber line switches on, video panel opens, type sweeps in with a sheen). On scroll: photos unmask, numbers count once. Reduced motion = everything static.
+*/
+:root{
+  --k:#0a0c10;--p:#141820;--s:#8d97a5;--w:#eef1f5;--a:#ff9d2e;--l:#232833;
+  --d:"Syncopate",system-ui,sans-serif;--b:"Sora",system-ui,sans-serif;
+  --gut:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--k);color:var(--w);font:400 17px/1.55 var(--b);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+.d{font-family:var(--d);font-weight:400;text-transform:uppercase;letter-spacing:-.02em;line-height:.98}
+.lab{font:600 13px/1.3 var(--b);letter-spacing:.16em;text-transform:uppercase;color:var(--s)}
+.lab b{color:var(--a);font-weight:600}
+.wrap{width:min(1240px,100% - var(--gut)*2);margin-inline:auto}
+.chrome{background:linear-gradient(180deg,#ffffff 0%,#dfe4ea 45%,#8d97a5 62%,#e9edf2 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* nav */
+.nav{position:fixed;top:calc(12px + env(safe-area-inset-top));left:12px;right:12px;max-width:1240px;margin-inline:auto;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:6px 6px 6px 20px;border-radius:999px}
+.brand{font:400 15px/1 var(--d);letter-spacing:.04em;text-transform:uppercase}
+.brand i{font-style:normal;color:var(--a)}
+.nav .call{display:inline-flex;align-items:center;min-height:44px;font:600 15px var(--b);padding:0 20px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(255,255,255,.07)}
+.nav .links{display:none}
+
+/* hero */
+.hero{position:relative;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--gut) 112px}
+.hero .vid{position:absolute;inset:0;overflow:hidden}
+.hero video{width:100%;height:100%;object-fit:cover;object-position:40% 60%;filter:brightness(.62) contrast(1.18) saturate(.7)}
+.hero .vid::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(120% 60% at 50% 0%,#0a0c10ee 0%,#0a0c1000 55%),
+  linear-gradient(180deg,#0a0c1000 35%,#0a0c10d9 72%,#0a0c10 100%)}
+.hero .txt{position:relative;z-index:2}
+.bar{display:block;height:3px;width:120px;background:var(--a);box-shadow:0 0 18px 2px #ff9d2e99,0 0 2px #ffd9a8;border-radius:3px;margin-bottom:22px}
+.hero h1{font-size:clamp(46px,17vw,168px);letter-spacing:-.035em;margin-left:-3px}
+.hero h1 span{display:block}
+.hero h1 .o{color:var(--a)}
+.hero p.sub{font-size:18px;line-height:1.5;max-width:30ch;color:#c9d0d9;margin:20px 0 24px}
+.hero p.sub b{color:var(--w);font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:12px;font:600 16px var(--b);padding:16px 22px;border-radius:40px;background:var(--a);color:#140b00}
+.btn.ghost{background:none;color:var(--w);border:1px solid #ffffff40}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.rate{display:flex;align-items:baseline;gap:12px;margin-top:26px;color:var(--s);font-size:15px}
+.rate b{font:400 30px/1 var(--d);color:var(--w)}
+
+/* lead review */
+.lead{padding:110px 0 100px}
+.lead blockquote{font:500 clamp(26px,6.6vw,54px)/1.18 var(--b);letter-spacing:-.02em;max-width:22ch}
+.lead blockquote em{font-style:normal;color:var(--a)}
+.lead .who{margin-top:28px;display:flex;align-items:center;gap:14px;font-size:15px;color:var(--s)}
+.lead .who::before{content:"";width:40px;height:2px;background:var(--a);box-shadow:0 0 10px #ff9d2e88}
+
+/* inside / out */
+.io{padding:40px 0 120px}
+.io .head{display:flex;flex-direction:column;gap:18px;margin-bottom:28px}
+.io h2{font-size:clamp(34px,9.4vw,84px)}
+.sw{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;background:var(--p);border:1px solid var(--l);border-radius:60px;padding:5px;width:max-content}
+.sw button{position:relative;z-index:2;font:400 14px var(--d);letter-spacing:.06em;text-transform:uppercase;color:var(--s);background:none;border:0;padding:14px 26px;cursor:pointer;transition:color .4s}
+.sw button[aria-pressed=true]{color:#140b00}
+.sw .knob{position:absolute;z-index:1;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:60px;background:var(--a);box-shadow:0 0 24px #ff9d2e66;transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.io[data-v=in] .sw .knob{transform:translateX(100%)}
+.io .grid{display:grid;gap:30px}
+.io .frame{position:relative;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:var(--p)}
+.io .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.9) contrast(1.1) saturate(.85)}
+.io .frame .out{object-position:30% 40%}
+.io .frame .in{object-position:50% 55%;clip-path:inset(0 0 0 100%);transition:clip-path .9s cubic-bezier(.7,0,.2,1)}
+.io[data-v=in] .frame .in{clip-path:inset(0 0 0 0)}
+.io .frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,#ffffff00 40%,#ffffff1c 50%,#ffffff00 60%);background-size:300% 100%;background-position:120% 0;transition:background-position 1.1s ease}
+.io[data-v=in] .frame::after{background-position:-20% 0}
+.io .tag{position:absolute;left:16px;bottom:14px;z-index:2;font-size:14px;color:#dfe4ea;text-shadow:0 1px 8px #000}
+.io .word{font-size:clamp(52px,15vw,150px);line-height:.9;margin-bottom:22px}
+.io .list{list-style:none;border-top:1px solid var(--l)}
+.io .list li{display:flex;gap:16px;align-items:baseline;padding:15px 0;border-bottom:1px solid var(--l);font-size:18px}
+.io .list li span{font:400 12px var(--d);color:var(--a);min-width:26px}
+.io .pane[hidden]{display:none}
+.io .note{margin-top:18px;font-size:15px;color:var(--s);max-width:44ch}
+
+/* rides reel */
+.rides{padding:20px 0 120px}
+.rides .top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:28px}
+.rides h2{font-size:clamp(30px,8.6vw,72px)}
+.reel{display:grid;grid-auto-flow:column;grid-auto-columns:74%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gut) 6px;scrollbar-width:none}
+.reel::-webkit-scrollbar{display:none}
+.reel figure{scroll-snap-align:start}
+.reel .ph{aspect-ratio:3/4.3;border-radius:6px;overflow:hidden;background:var(--p)}
+.reel img{width:100%;height:100%;object-fit:cover;filter:brightness(.88) contrast(1.1) saturate(.82)}
+.reel figcaption{padding:14px 2px 0}
+.reel figcaption b{display:block;font:400 14px/1.3 var(--d);text-transform:uppercase;letter-spacing:.02em}
+.reel figcaption span{display:block;font-size:15px;color:var(--s);margin-top:6px}
+.reel .ph img{transform:scale(1.12);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.reel .ph.on img{transform:scale(1)}
+
+/* band */
+.band{position:relative;height:min(92vh,760px);overflow:hidden}
+.band img{width:100%;height:100%;object-fit:cover;object-position:16% 50%;filter:brightness(.78) contrast(1.1) saturate(.85)}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0a0c10 0%,#0a0c10d0 28%,#0a0c1000 62%),linear-gradient(180deg,#0a0c10 0%,#0a0c1000 22%)}
+.band .cap{position:absolute;z-index:2;left:0;right:0;bottom:44px}
+.band h2{font-size:clamp(34px,9.6vw,96px);max-width:12ch}
+.band p{margin-top:14px;font-size:15px;color:#c9d0d9}
+
+/* numbers */
+.nums{padding:120px 0 110px}
+.nums .row{display:grid;grid-template-columns:1fr 1fr;gap:44px 20px;border-top:1px solid var(--l);padding-top:40px}
+.nums .n{font:400 clamp(54px,15vw,120px)/1 var(--d);letter-spacing:-.04em}
+.nums .n.a{color:var(--a)}
+.nums .k{font-size:15px;color:var(--s);margin-top:10px;max-width:22ch}
+.extra{margin-top:90px}
+.extra h3{font-size:clamp(24px,6vw,44px);margin-bottom:24px}
+.extra ul{list-style:none}
+.extra li{display:grid;grid-template-columns:1fr;gap:4px;padding:18px 0;border-top:1px solid var(--l)}
+.extra li b{font:400 clamp(18px,4.6vw,26px)/1.2 var(--d);text-transform:uppercase;letter-spacing:-.01em}
+.extra li span{color:var(--s);font-size:16px}
+.src{font-size:14px;color:var(--s);margin-top:18px}
+.src a{color:var(--w);border-bottom:1px solid var(--a)}
+
+/* more reviews */
+.more{padding:40px 0 120px}
+.more .lab{margin-bottom:30px}
+.more .qs{display:grid;gap:44px}
+.more q{display:block;quotes:none;font-size:19px;line-height:1.55;color:#dfe4ea}
+.more cite{display:block;margin-top:14px;font-style:normal;font-size:15px;color:var(--s)}
+.more cite::before{content:"";display:inline-block;width:18px;height:2px;background:var(--a);vertical-align:middle;margin-right:10px}
+
+/* book */
+.book{position:relative;padding:120px 0 140px;background:radial-gradient(90% 60% at 80% 0%,#1a1f29 0%,#0a0c10 70%);border-top:1px solid var(--l)}
+.book h2{font-size:clamp(38px,11vw,120px);margin-bottom:20px}
+.book h2 span{color:var(--a)}
+.book .lede{color:#c9d0d9;max-width:36ch;margin-bottom:40px;font-size:18px}
+.qf{display:grid;gap:0;max-width:640px}
+.qf label{display:block;border-bottom:1px solid #ffffff2e;padding:18px 0 12px;transition:border-color .3s}
+.qf label:focus-within{border-color:var(--a)}
+.qf label span{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--s);margin-bottom:6px}
+.qf input{width:100%;background:none;border:0;outline:0;color:var(--w);font:500 22px/1.3 var(--b);padding:4px 0}
+.qf input::placeholder{color:#5d6675}
+.chips{position:relative;display:flex;flex-wrap:wrap;gap:8px;padding:6px 0 4px}
+.chips input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.chips label{border:1px solid #ffffff2e;border-radius:40px;padding:10px 16px;font-size:15px;cursor:pointer;display:inline-block}
+.chips input:checked+label{background:var(--a);color:#140b00;border-color:var(--a)}
+.chips input:focus-visible+label{outline:2px solid var(--a);outline-offset:2px}
+.qf .go{margin-top:30px;justify-self:start;border:0;cursor:pointer}
+.qf .hint{font-size:14px;color:var(--s);margin-top:14px}
+.phone{display:block;margin:90px 0 30px;font:400 clamp(26px,7.4vw,120px)/1 var(--d);letter-spacing:-.04em;white-space:nowrap}
+.phone:hover{color:var(--a)}
+.info{display:grid;gap:34px;border-top:1px solid var(--l);padding-top:34px}
+.info p{font-size:17px}
+.hrs{list-style:none}
+.hrs li{display:flex;justify-content:space-between;gap:20px;padding:9px 0;border-bottom:1px solid var(--l);font-size:16px}
+.hrs li span:last-child{color:var(--s)}
+.info a.map{border-bottom:1px solid var(--a)}
+
+footer{padding:34px 0 120px;color:var(--s);font-size:14px;border-top:1px solid var(--l)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+/* dock */
+.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;display:grid;grid-template-columns:1.4fr 1fr;gap:8px;padding:6px;border-radius:50px;background:#0d1015;border:1px solid #2a303b;box-shadow:0 10px 30px #000a}
+.dock a{display:flex;justify-content:center;align-items:center;padding:15px 10px;border-radius:40px;font:600 16px var(--b)}
+.dock .c{background:var(--a);color:#140b00}
+.dock .t{color:var(--w)}
+
+/* load sequence */
+.js .hero .bar{transform:scaleX(0);animation:lighton .7s .15s cubic-bezier(.7,0,.2,1) forwards}
+.js .hero .vid{animation:open 1.3s .1s cubic-bezier(.2,.7,.2,1) both}
+.js .hero h1 span{opacity:0;transform:translateX(-24px);animation:sweep .9s cubic-bezier(.2,.7,.2,1) forwards}
+.js .hero h1 span:nth-child(1){animation-delay:.45s}
+.js .hero h1 span:nth-child(2){animation-delay:.6s}
+.js .hero .rest{opacity:0;animation:fade .7s .95s ease forwards}
+@keyframes lighton{to{transform:scaleX(1)}}
+@keyframes open{from{clip-path:inset(18% 10% 18% 10%);transform:scale(1.08)}to{clip-path:inset(0 0 0 0);transform:scale(1)}}
+@keyframes sweep{to{opacity:1;transform:none}}
+@keyframes fade{to{opacity:1}}
+.js .unmask{clip-path:inset(12% 0 0 0);transition:clip-path 1.2s cubic-bezier(.2,.7,.2,1)}
+.js .unmask.on{clip-path:inset(0 0 0 0)}
+
+/* GLASS PASS (Nov 24): frosted panels only on nav, dock, hero rating card, photo tag, quote form, review cards. Rest stays plain. */
+.glass{background:rgba(20,24,32,.5);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 20px 60px -20px rgba(0,0,0,.7)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:rgba(20,24,32,.92)}}
+section[id],header[id]{scroll-margin-top:84px}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+.btn,.dock a,.nav .call,.sw button,.chips label{transition:transform .18s ease,background-color .2s ease,color .2s ease,border-color .2s ease;-webkit-tap-highlight-color:transparent}
+.btn{min-height:52px}
+.btn:hover{background:#ffab4a}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+.btn:active,.dock a:active,.nav .call:active,.chips label:active,.sw button:active{transform:scale(.98)}
+.nav .call:hover{background:rgba(255,255,255,.14)}
+.nav .brand{padding:12px 0}
+
+/* hero rating card */
+.hcard{position:relative;z-index:3;margin-top:24px;border-radius:24px;padding:16px 18px;max-width:360px;background:rgba(20,24,32,.46)}
+.hc-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hc-top b{font:400 26px/1 var(--d);letter-spacing:-.02em}
+.stars{display:inline-flex;gap:3px}
+.stars i{width:13px;height:13px;background:var(--a);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.hc-n{font-size:14px;color:#c9d0d9}
+.hc-q{margin-top:10px;font-size:16px;line-height:1.4;color:var(--w)}
+.hc-w{margin-top:4px;font-size:14px;color:#aab3bf}
+.js .hcard{opacity:0;transform:translateY(18px) scale(.98);animation:floatin .9s 1.15s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes floatin{to{opacity:1;transform:none}}
+
+/* inside/out photo tag as a small glass chip */
+.io .tag{left:14px;bottom:14px;padding:9px 14px;border-radius:14px;font-size:14px;color:var(--w);text-shadow:none;background:rgba(20,24,32,.55)}
+
+/* soft orb fields (accent + steel), tint only */
+.orbs{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.orbs span{position:absolute;border-radius:50%;will-change:transform}
+.orbs .o1{width:520px;height:520px;right:-160px;top:-60px;background:radial-gradient(circle,rgba(255,157,46,.20) 0%,rgba(255,157,46,0) 68%);animation:drift1 26s ease-in-out infinite alternate}
+.orbs .o2{width:600px;height:600px;left:-240px;top:38%;background:radial-gradient(circle,rgba(141,151,165,.18) 0%,rgba(141,151,165,0) 68%);animation:drift2 30s ease-in-out infinite alternate}
+.orbs .o3{width:420px;height:420px;right:5%;bottom:-120px;background:radial-gradient(circle,rgba(255,157,46,.12) 0%,rgba(255,157,46,0) 68%);animation:drift1 22s ease-in-out infinite alternate-reverse}
+@keyframes drift1{to{transform:translate(-60px,50px)}}
+@keyframes drift2{to{transform:translate(70px,-40px)}}
+.book>.wrap,.more>.wrap{position:relative;z-index:1}
+.more{position:relative;overflow:hidden}
+.book{overflow:hidden}
+
+/* reviews as glass cards */
+.more .qs>div{border-radius:24px;padding:26px 24px 24px}
+.more .qs{gap:16px;align-items:start}
+.nums .row>div:nth-child(3){grid-column:1/-1}
+.nums .row>div:nth-child(3) .k{max-width:none}
+
+/* quote form as glass panel */
+.qf.glass{border-radius:26px;padding:26px 20px 24px;gap:16px;background:rgba(20,24,32,.55)}
+.qf label{border:0;padding:0}
+.qf label span{margin-bottom:8px}
+.qf input:not([type=radio]){background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:13px 16px;font-size:19px;min-height:52px;transition:border-color .2s,box-shadow .2s,background-color .2s}
+.qf input:not([type=radio]):focus{border-color:var(--a);box-shadow:0 0 0 3px rgba(255,157,46,.28);background:rgba(255,255,255,.07)}
+.qf input::placeholder{color:#7d8796}
+.qf .need{padding-top:2px}
+.qf .need>.lab{display:block;margin-bottom:10px;letter-spacing:.14em}
+.chips label{border-radius:14px;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.16)}
+.chips label:hover{border-color:rgba(255,255,255,.32)}
+.qf .go{margin-top:8px}
+.qf .hint{margin-top:0}
+
+/* dock: frosted pill */
+.dock.glass{background:rgba(13,16,21,.58);border-radius:999px;border-color:rgba(255,255,255,.18)}
+.dock a{border-radius:999px;min-height:48px}
+.dock .t{background:rgba(255,255,255,.06)}
+footer{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+
+@media (min-width:900px){
+  :root{--gut:48px}
+  body{font-size:18px}
+  .nav{top:16px;left:30px;right:30px;padding:6px 6px 6px 18px}
+  .nav .links{display:flex;gap:30px;font-size:15px;color:#c9d0d9}
+  .nav .links a:hover{color:var(--w)}
+  .hero{min-height:max(100vh,760px);padding:0 var(--gut) 70px;justify-content:center}
+  .hero .vid{left:auto;right:var(--gut);top:96px;bottom:40px;width:44%;border-radius:8px}
+  .hero .vid::after{background:linear-gradient(90deg,#0a0c10 0%,#0a0c1000 30%),linear-gradient(180deg,#0a0c1000 60%,#0a0c10bb 100%)}
+  .band img{object-position:30% 50%}
+  .hero video{object-position:50% 60%;filter:brightness(.7) contrast(1.15) saturate(.75)}
+  .hero .bar{position:absolute;right:var(--gut);top:96px;width:44%;margin:0;transform-origin:right}
+  .hero .txt{padding-top:60px}
+  .hero h1{font-size:clamp(110px,11.4vw,170px)}
+  .hero .rest{display:grid;grid-template-columns:minmax(0,340px) auto;align-items:start;justify-content:start;gap:60px;margin-top:40px}
+  .hero p.sub{margin:0}
+  .hero .btns{margin-top:0}
+  .lead{padding:170px 0 150px}
+  .lead .wrap{padding-left:16%}
+  .io{padding:40px 0 170px}
+  .io .head{flex-direction:row;justify-content:space-between;align-items:flex-end;margin-bottom:50px}
+  .io .grid{grid-template-columns:1.1fr 1fr;gap:70px;align-items:center}
+  .io .frame{aspect-ratio:auto;height:min(78vh,720px)}
+  .rides{padding:20px 0 170px}
+  .reel{grid-auto-columns:calc((min(1240px,100vw - 96px) - 36px)/4);padding:0 max(var(--gut),(100vw - 1240px)/2)}
+  .nums{padding:170px 0 150px}
+  .nums .row{grid-template-columns:repeat(3,1fr)}
+  .extra{display:grid;grid-template-columns:1fr 1.4fr;gap:70px;margin-top:130px}
+  .extra li{grid-template-columns:1fr 1fr;align-items:baseline}
+  .more{padding:40px 0 170px}
+  .more .qs{grid-template-columns:repeat(3,1fr);gap:50px}
+  .more .qs > div:nth-child(2){margin-top:70px}
+  .more .qs > div:nth-child(3){margin-top:140px}
+  .book{padding:170px 0 150px}
+  .book .top{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+  .info{grid-template-columns:1fr 1fr 1fr;gap:60px}
+  .hcard{position:absolute;right:calc(var(--gut) + 28px);bottom:72px;width:340px;margin:0}
+  .qf.glass{padding:34px 34px 30px}
+  .more .qs{gap:24px}
+  .nums .row>div:nth-child(3){grid-column:auto}
+  .more .qs>div{padding:30px 28px 28px}
+  .dock{display:none}
+  footer{padding-bottom:40px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .hero h1 span,.js .hero .rest{opacity:1;transform:none}
+  .js .hero .bar{transform:none}
+  .js .hcard{opacity:1;transform:none}
+  .orbs span{animation:none!important}
+  .js .unmask{clip-path:none}
+  .reel .ph img{transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<nav class="nav glass">
+  <a class="brand" href="#top">Detail <i>Verse</i></a>
+  <div class="links"><a href="#io">Services</a><a href="#rides">Recent rides</a><a href="#reviews">Reviews</a><a href="#book">Book</a></div>
+  <a class="call" href="tel:+12269880901">Call</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="vid"><video autoplay muted loop playsinline preload="auto" poster="video/hero-poster.jpg"><source src="video/hero.mp4" type="video/mp4"></video></div>
+  <span class="bar" aria-hidden="true"></span>
+  <div class="txt">
+    <h1 class="d" aria-label="Inside. Out."><span class="chrome">Inside.</span><span class="o">Out.</span></h1>
+    <div class="rest">
+      <p class="sub">Car detailing in <b>Kitchener</b>, interior and exterior, plus paint correction. 1290 King St E.</p>
+      <div>
+        <div class="btns"><a class="btn" href="#book">Get a quote by text</a><a class="btn ghost" href="tel:+12269880901">Call now</a></div>
+      </div>
+    </div>
+  </div>
+  <aside class="hcard glass" aria-label="Google rating">
+    <div class="hc-top"><b>5.0</b><span class="stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="hc-n">25 Google reviews</span></div>
+    <p class="hc-q">&ldquo;My car has never looked this clean.&rdquo;</p>
+    <p class="hc-w">Patrick H., Google</p>
+  </aside>
+</header>
+
+<section class="lead">
+  <div class="wrap">
+    <p class="lab" style="margin-bottom:30px"><b>&#9679;</b>&nbsp; Google review</p>
+    <blockquote>&ldquo;I had a great experience here. They did a full interior and exterior detail of my car, plus a paint correction for <em>$350</em>. While others were quoting me double to triple that cost. They did an amazing job, my CRV looks brand new.&rdquo;</blockquote>
+    <p class="who">Ismail U., Google</p>
+  </div>
+</section>
+
+<section class="io" id="io" data-v="out">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="d chrome">Pick a side.</h2>
+      <div class="sw" role="group" aria-label="Show interior or exterior">
+        <span class="knob" aria-hidden="true"></span>
+        <button type="button" data-v="out" aria-pressed="true">Out</button>
+        <button type="button" data-v="in" aria-pressed="false">Inside</button>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="frame unmask">
+        <img class="out" src="img/p5c.jpg" alt="Black Jeep Grand Cherokee with amber running lights, after a detail">
+        <img class="in" src="img/p9.jpg" alt="Mazda interior after a detail, steering wheel covered">
+        <p class="tag glass" id="io-tag">Grand Cherokee, from their Instagram</p>
+      </div>
+      <div>
+        <div class="pane" data-p="out">
+          <p class="word d">Out</p>
+          <ul class="list">
+            <li><span>01</span>Hand wash</li>
+            <li><span>02</span>Paint decontamination</li>
+            <li><span>03</span>Wax or sealant</li>
+            <li><span>04</span>Tire and rim cleaning</li>
+            <li><span>05</span>Exterior trim dressing</li>
+          </ul>
+          <p class="note">Paint correction too. They posted a Dodge Charger Stage 1 paint correction on Aug 17.</p>
+        </div>
+        <div class="pane" data-p="in" hidden>
+          <p class="word d" style="color:var(--a)">Inside</p>
+          <ul class="list">
+            <li><span>01</span>Vacuum and deep cleaning</li>
+            <li><span>02</span>Dashboard and console</li>
+            <li><span>03</span>Leather and fabric</li>
+            <li><span>04</span>Door panels</li>
+            <li><span>05</span>Windows</li>
+          </ul>
+          <p class="note">One customer had long-lasting salt stains taken out. Their bio says it best: transforming rides inside out.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rides" id="rides">
+  <div class="wrap top">
+    <h2 class="d">Recent rides</h2>
+    <p class="lab">Swipe &rarr;</p>
+  </div>
+  <div class="reel" tabindex="0" aria-label="Recent vehicles from their Instagram">
+    <figure><div class="ph"><img loading="lazy" src="img/p4c.jpg" alt="Black Dodge Charger after paint correction"></div><figcaption><b>Dodge Charger</b><span>Stage 1 paint correction, Aug 17</span></figcaption></figure>
+    <figure><div class="ph"><img loading="lazy" src="img/p7c.jpg" alt="Grey Dodge Durango with amber headlights"></div><figcaption><b>Dodge Durango</b><span>&ldquo;Built for power. Detailed for perfection.&rdquo;</span></figcaption></figure>
+    <figure><div class="ph"><img loading="lazy" src="img/p10.jpg" alt="Black Jeep Wrangler at night"></div><figcaption><b>Jeep Wrangler</b><span>&ldquo;Turning every Wrangler into a head-turner&rdquo;</span></figcaption></figure>
+    <figure><div class="ph"><img loading="lazy" src="img/p11.jpg" alt="Toyota 4Runner covered in foam during a wash"></div><figcaption><b>Toyota 4Runner</b><span>Foam wash, Aug 1</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="band" aria-label="Black G-Wagon outside the shop">
+  <img class="unmask" loading="lazy" src="img/p12s.jpg" alt="Matte black Mercedes G-Wagon parked outside the shop">
+  <div class="cap"><div class="wrap">
+    <h2 class="d">Luxury that speaks for <span style="color:var(--a)">itself.</span></h2>
+    <p>Their words, on Instagram. Outside the shop on King St E.</p>
+  </div></div>
+</section>
+
+<section class="nums">
+  <div class="wrap">
+    <p class="lab" style="margin-bottom:26px">By the numbers, from Google</p>
+    <div class="row">
+      <div><div class="n a" data-c="5.0" data-dec="1">5.0</div><p class="k">Google rating</p></div>
+      <div><div class="n" data-c="25">25</div><p class="k">Google reviews</p></div>
+      <div><div class="n" data-c="7">7</div><p class="k">days a week, from 11 a.m.</p></div>
+    </div>
+    <div class="extra">
+      <h3 class="d">Also on the flyer</h3>
+      <div>
+        <ul>
+          <li><b>Rust proofing</b><span>With a 1 year warranty.</span></li>
+          <li><b>Oil change</b><span>Full synthetic.</span></li>
+          <li><b>Pickup and drop</b><span>Available, ask when you book.</span></li>
+        </ul>
+        <p class="src">From their own Instagram flyers. <a href="https://www.instagram.com/detail.verse/">@detail.verse</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="more" id="reviews">
+  <div class="orbs" aria-hidden="true"><span class="o1"></span><span class="o2"></span></div>
+  <div class="wrap">
+    <p class="lab"><b>&#9679;</b>&nbsp; More from Google</p>
+    <div class="qs">
+      <div class="glass"><q>I had my car detailed here today, I was stunned with the results. My car is brand new again. They’re very professional and did fantastic job. My car was detailed inside out including engine. Results are amazing.</q><cite>Tejas P., Google</cite></div>
+      <div class="glass"><q>I had been looking for Car detailing for a while and was referred to Detail Verse. Kush and Dipanshu had done great job in removing the long lasting salt stains and felt very professional. It is is spotless interior after the service. I would highly recommend Detail Verse car detailing.</q><cite>Harsha G., Google</cite></div>
+      <div class="glass"><q>Great service and amazing results! My car has never looked this clean. The staff was friendly, and the work exceeded my expectations. I'll definitely be coming back. Highly recommended!</q><cite>Patrick H., Google</cite></div>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="orbs" aria-hidden="true"><span class="o1"></span><span class="o2"></span><span class="o3"></span></div>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h2 class="d">Book your <span>shine.</span></h2>
+        <p class="lede">Two quick answers and your phone opens a text to Detail Verse with everything filled in.</p>
+      </div>
+      <form class="qf glass" id="q">
+        <label><span>Your name</span><input name="n" required autocomplete="name" placeholder="First name"></label>
+        <label><span>Your vehicle</span><input name="v" placeholder="Year, make, model"></label>
+        <div class="need">
+          <span class="lab" style="display:block;margin-bottom:10px;letter-spacing:.14em">What you need</span>
+          <div class="chips">
+            <input type="radio" name="s" id="s1" value="Interior detail"><label for="s1">Interior</label>
+            <input type="radio" name="s" id="s2" value="Exterior detail"><label for="s2">Exterior</label>
+            <input type="radio" name="s" id="s3" value="Interior and exterior" checked><label for="s3">Inside and out</label>
+            <input type="radio" name="s" id="s4" value="Paint correction"><label for="s4">Paint correction</label>
+            <input type="radio" name="s" id="s5" value="Not sure yet"><label for="s5">Not sure</label>
+          </div>
+        </div>
+        <button class="btn go" type="submit">Text my request &rarr;</button>
+        <p class="hint">Sends to (226) 988-0901. Nothing is stored here.</p>
+      </form>
+    </div>
+    <a class="phone" href="tel:+12269880901">(226) 988-0901</a>
+    <div class="info">
+      <div><p class="lab" style="margin-bottom:12px">Shop</p><p>1290 King St E<br>Kitchener, ON N2G 2N7</p><p style="margin-top:12px"><a class="map" href="https://www.google.com/maps/search/Detail+verse+1290+King+St+E+Kitchener">Open in Google Maps</a></p></div>
+      <div><p class="lab" style="margin-bottom:12px">Hours</p>
+        <ul class="hrs"><li><span>Mon to Fri</span><span>11 a.m. to 8:30 p.m.</span></li><li><span>Saturday</span><span>11 a.m. to 9 p.m.</span></li><li><span>Sunday</span><span>11 a.m. to 8:30 p.m.</span></li></ul></div>
+      <div><p class="lab" style="margin-bottom:12px">Elsewhere</p><p><a class="map" href="https://www.instagram.com/detail.verse/">Instagram @detail.verse</a></p><p style="margin-top:12px"><a class="map" href="sms:+12269880901">Text (226) 988-0901</a></p></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>Detail Verse, Kitchener.</span><span>Preview built by JPF. Not live yet.</span></div></footer>
+
+<div class="dock glass"><a class="c" href="tel:+12269880901">Call (226) 988-0901</a><a class="t" href="sms:+12269880901">Text</a></div>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // inside / out switch
+  var io=document.getElementById('io'),tag=document.getElementById('io-tag');
+  io.querySelectorAll('.sw button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var v=b.dataset.v;io.dataset.v=v;
+      io.querySelectorAll('.sw button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+      io.querySelectorAll('.pane').forEach(function(p){p.hidden=p.dataset.p!==v});
+      tag.textContent=v==='in'?'Mazda interior, from their Instagram':'Grand Cherokee, from their Instagram';
+    });
+  });
+  // reveals + counters
+  function count(el){
+    var to=parseFloat(el.dataset.c),dec=+el.dataset.dec||0;
+    if(reduce){el.textContent=to.toFixed(dec);return}
+    var t0=null;function f(t){if(!t0)t0=t;var k=Math.min((t-t0)/1300,1),e=1-Math.pow(1-k,3);el.textContent=(to*e).toFixed(dec);if(k<1)requestAnimationFrame(f)}
+    el.textContent=(0).toFixed(dec);requestAnimationFrame(f);
+  }
+  var els=document.querySelectorAll('.unmask,.reel .ph,[data-c]');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return}
+  var ob=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;var t=e.target;t.classList.add('on');if(t.dataset.c)count(t);ob.unobserve(t);
+  })},{threshold:.25});
+  els.forEach(function(e){ob.observe(e)});
+  // quote by text
+  document.getElementById('q').addEventListener('submit',function(e){
+    e.preventDefault();var d=new FormData(e.target);
+    var body='Hi Detail Verse, it is '+d.get('n')+'. Vehicle: '+(d.get('v')||'not given')+'. I need: '+d.get('s')+'. When can you fit me in?';
+    location.href='sms:+12269880901?&body='+encodeURIComponent(body);
+  });
+})();
+</script>
+</body>
+</html>

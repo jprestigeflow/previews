@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The Wash Guys | Mobile Auto Detailing, Las Vegas</title>
+<meta name="description" content="The Wash Guys mobile auto detailing. We come to you across the Las Vegas valley. Text or call 725-999-9741.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ direction: dispatch-ticket-led. Dark asphalt page, the van-wrap lime as the one accent, a perforated job ticket as the signature (pick services, it writes the text to their phone).
+ palette: asphalt #0b0f0c (their street/driveway shots) / panel #141b16 / foam #eef3ea (suds in the hero video) / lime #8df11f (van wrap + gloves) / mute #9ba79b
+ fonts: Saira Stencil One (display) + Public Sans (body)
+ signature: job ticket with perforated edge, live summary, sms: submit
+ order: hero video, job ticker, work grid, wire-wheel band, ticket, reviews, area + hours, call
+ motion: one load rise on the hero, gentle reveals on the work grid, count-up on review count, ticker drift
+*/
+:root{
+  --bg:#0b0f0c;--panel:#141b16;--panel2:#1b241d;--foam:#eef3ea;--lime:#8df11f;--mute:#9ba79b;--line:rgba(238,243,234,.14);
+  --r-pill:999px;--r-lg:26px;--r-md:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--foam);font-family:'Public Sans',system-ui,sans-serif;font-size:16px;line-height:1.55;overflow-x:hidden;padding-bottom:92px}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.d{font-family:'Saira Stencil One',Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.005em;word-spacing:.14em;line-height:.94}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.glass{background:rgba(20,27,22,.55);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(238,243,234,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 20px 60px -20px rgba(0,0,0,.6)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:var(--r-pill);font-weight:700;font-size:16px;border:0;cursor:pointer;transition:transform .16s,background .16s,box-shadow .16s;font-family:inherit}
+.btn:active{transform:scale(.97)}
+.btn-lime{background:var(--lime);color:#0b0f0c;box-shadow:0 10px 30px -10px rgba(141,241,31,.55)}
+.btn-lime:hover{background:#a3ff3a}
+.btn-ghost{color:var(--foam);background:transparent;border:1px solid var(--line)}
+.btn-ghost:hover{background:rgba(255,255,255,.07)}
+
+/* nav */
+nav{position:fixed;z-index:50;top:12px;left:12px;right:12px;display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 20px;border-radius:var(--r-pill);max-width:1180px;margin-inline:auto}
+nav .logo{font-family:'Saira Stencil One',sans-serif;font-size:19px;letter-spacing:.02em;text-transform:uppercase;word-spacing:.12em}
+nav .logo b{color:var(--lime);font-weight:400}
+nav .links{display:none;gap:28px;font-size:15px;font-weight:500;color:var(--mute)}
+nav .links a:hover{color:var(--foam)}
+nav .btn{min-height:44px;padding:0 20px;font-size:15px;white-space:nowrap}
+nav .lg{display:none}
+nav{gap:8px}
+nav .logo{font-size:17px;white-space:nowrap}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,15,12,.45) 0%,rgba(11,15,12,0) 28%,rgba(11,15,12,.55) 58%,rgba(11,15,12,.96) 100%)}
+.hero .in{width:100%;padding:0 0 100px}
+.hero h1{font-size:clamp(50px,15vw,76px);margin-bottom:18px;white-space:nowrap}
+.hero h1 em{font-style:normal;color:var(--lime);display:block}
+.hero p.sub{font-size:17px;color:#dfe7da;max-width:34ch;margin-bottom:22px}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+.rate{margin-top:22px;display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:22px;max-width:360px}
+.rate .n{font-family:'Saira Stencil One',sans-serif;font-size:38px;color:var(--lime);line-height:1}
+.rate small{display:block;font-size:13px;color:#cfd8cb;line-height:1.35}
+.rate .stars{color:var(--lime);letter-spacing:2px;font-size:14px}
+.rise{opacity:0;transform:translateY(22px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.r1{animation-delay:.15s}.r2{animation-delay:.3s}.r3{animation-delay:.45s}.r4{animation-delay:.6s}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* ticker */
+.ticker{border-block:1px solid var(--line);overflow:hidden;background:var(--panel);padding:16px 0}
+.ticker .track{display:flex;gap:44px;width:max-content;animation:drift 38s linear infinite;font-family:'Saira Stencil One',sans-serif;text-transform:uppercase;font-size:22px;word-spacing:.12em;white-space:nowrap}
+.ticker span:nth-child(even){color:var(--lime)}
+@keyframes drift{to{transform:translateX(-50%)}}
+
+/* work */
+section{padding:84px 0}
+.eyebrow{color:var(--lime);font-weight:600;font-size:14px;margin-bottom:14px;display:block}
+h2.d{font-size:clamp(40px,11.5vw,84px);margin-bottom:34px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid figure{position:relative;border-radius:18px;overflow:hidden;background:var(--panel);aspect-ratio:3/4}
+.grid figure.tall{grid-row:span 2;aspect-ratio:auto}
+.grid figure.wide{grid-column:span 2;aspect-ratio:16/10}
+.grid img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.grid figure:hover img{transform:scale(1.04)}
+.grid figcaption{position:absolute;left:10px;bottom:10px;right:10px;font-size:13px;font-weight:600;padding:7px 12px;border-radius:var(--r-pill);width:max-content;max-width:calc(100% - 20px);background:rgba(11,15,12,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(238,243,234,.16)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+
+/* band video */
+.band{position:relative;height:72svh;min-height:430px;overflow:hidden;display:flex;align-items:flex-end;padding:0}
+.band video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.band:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,15,12,.9),rgba(11,15,12,.15) 60%)}
+.band .in{position:relative;z-index:2;padding-bottom:36px}
+.band h2{font-size:clamp(40px,10.5vw,92px);margin:0}
+.band h2 em{font-style:normal;color:var(--lime)}
+
+/* ticket */
+.ticket-sec{background:radial-gradient(60% 50% at 85% 10%,rgba(141,241,31,.1),transparent 70%),var(--bg)}
+.tk{display:grid;gap:22px}
+.tk .pick{padding:22px;border-radius:var(--r-lg)}
+.tk h3{font-family:'Saira Stencil One',sans-serif;font-weight:400;font-size:24px;text-transform:uppercase;word-spacing:.12em;margin-bottom:6px}
+.tk .hint{font-size:15px;color:var(--mute);margin-bottom:16px}
+.chips{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.chip{display:flex;align-items:center;gap:14px;min-height:56px;padding:10px 18px;border-radius:var(--r-md);border:1px solid var(--line);background:rgba(255,255,255,.03);cursor:pointer;text-align:left;color:var(--foam);font:inherit;font-weight:600;transition:border-color .15s,background .15s,transform .15s}
+.chip:active{transform:scale(.985)}
+.chip i{width:22px;height:22px;border-radius:50%;border:2px solid var(--mute);flex:none;position:relative;transition:.15s}
+.chip small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.chip[aria-pressed=true]{border-color:var(--lime);background:rgba(141,241,31,.09)}
+.chip[aria-pressed=true] i{border-color:var(--lime);background:var(--lime)}
+.chip[aria-pressed=true] i:after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #0b0f0c;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.field{display:block;margin-bottom:14px}
+.field span{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+.field input{width:100%;min-height:50px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--foam);font:inherit;padding:0 16px;font-size:16px}
+.field input:focus{outline:none;border-color:var(--lime);box-shadow:0 0 0 3px rgba(141,241,31,.2)}
+.stub{position:relative;background:var(--foam);color:#0b0f0c;border-radius:var(--r-lg);padding:26px 24px 24px;-webkit-mask:radial-gradient(circle 11px at 0 64%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 64%,transparent 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 11px at 0 64%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 64%,transparent 98%,#000) right/51% 100% no-repeat}
+.stub .top{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#4a574b;margin-bottom:10px}
+.stub h4{font-family:'Saira Stencil One',sans-serif;font-weight:400;font-size:30px;text-transform:uppercase;line-height:1;word-spacing:.12em}
+.stub .perf{border-top:2px dashed #aab6a6;margin:22px -24px 18px}
+.stub ul{list-style:none;min-height:96px;font-weight:600}
+.stub li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #dde5d8}
+.stub li:last-child{border:0}
+.stub li b{color:#3e8a00;font-weight:700}
+.stub .empty{color:#76827a;font-weight:400;border:0}
+.stub .meta{font-size:14px;color:#4a574b;margin:14px 0 18px}
+.stub .go{width:100%;background:#0b0f0c;color:var(--lime)}
+.stub .go:hover{background:#1b241d}
+.stub .fine{font-size:12.5px;color:#66726a;margin-top:10px;text-align:center}
+
+/* reviews */
+.lead-q{font-family:'Saira Stencil One',sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(26px,7.4vw,52px);line-height:1.04;word-spacing:.12em;margin-bottom:18px}
+.lead-q mark{background:none;color:var(--lime)}
+.who{color:var(--mute);font-size:15px;margin-bottom:44px}
+.who b{color:var(--foam)}
+.rgrid{display:grid;gap:12px}
+.rc{padding:22px;border-radius:22px;font-size:16px}
+.rc .s{color:var(--lime);letter-spacing:2px;font-size:13px;margin-bottom:8px}
+.rc p{margin-bottom:12px}
+.rc cite{font-style:normal;font-size:14px;color:var(--mute)}
+.rc cite b{color:var(--foam)}
+.orbs{position:relative;overflow:hidden}
+.orbs:before,.orbs:after{content:"";position:absolute;border-radius:50%;filter:blur(70px);z-index:0;pointer-events:none;animation:orb 26s ease-in-out infinite alternate}
+.orbs:before{width:360px;height:360px;background:rgba(141,241,31,.16);top:-60px;right:-120px}
+.orbs:after{width:300px;height:300px;background:rgba(238,243,234,.07);bottom:-80px;left:-100px;animation-delay:-9s}
+.orbs>*{position:relative;z-index:1}
+@keyframes orb{to{transform:translate(-40px,30px)}}
+
+/* area */
+.area{display:grid;gap:34px}
+.hours{list-style:none;border-top:1px solid var(--line)}
+.hours li{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);font-weight:500}
+.hours li span:last-child{color:var(--mute)}
+.hours li.sun span:last-child{color:#c9776a}
+.area p.big{font-size:19px;max-width:44ch;color:#d4ddcf}
+.area p.big strong{color:var(--foam)}
+.van{border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/3;position:relative}
+.van img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+
+/* call */
+.callbig{text-align:left;padding:84px 0 60px;border-top:1px solid var(--line)}
+.callbig a.num{display:block;font-family:'Saira Stencil One',sans-serif;font-size:clamp(40px,12.6vw,128px);line-height:1;word-spacing:.1em;margin:6px 0 26px;color:var(--lime)}
+footer{padding:26px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-direction:column;gap:6px}
+
+/* dock */
+.dock{position:fixed;z-index:60;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:flex;gap:8px;padding:8px;border-radius:var(--r-pill);max-width:520px;margin-inline:auto}
+.dock .btn{flex:1;min-height:48px;padding:0 10px}
+.dock .btn-text{flex:1;background:rgba(255,255,255,.1);color:var(--foam)}
+
+@media(min-width:820px){
+  body{padding-bottom:0}
+  nav{top:16px;left:24px;right:24px}
+  nav .links{display:flex}
+  nav .lg{display:inline}nav .sm{display:none}
+  .dock{display:none}
+  .wrap{width:min(1180px,100% - 80px)}
+  section{padding:132px 0}
+  .hero{align-items:center}
+  .hero:after{background:linear-gradient(90deg,rgba(11,15,12,.96) 0%,rgba(11,15,12,.75) 46%,rgba(11,15,12,.1) 100%)}
+  .hero video{left:auto;right:0;width:46%}
+  .hero .in{padding:120px 0 40px;position:relative}
+  .hero .in .wrap{display:block}
+  .hero .in .wrap>*{max-width:52%}
+  .hero .in .wrap>h1{max-width:none;white-space:nowrap}
+  .hero .in .wrap>.rate{max-width:360px}
+  .hero h1{font-size:clamp(84px,8.4vw,124px);margin-bottom:26px}
+  .hero p.sub{font-size:20px;max-width:30ch}
+  
+  .grid{grid-template-columns:repeat(3,1fr);gap:14px}
+  .grid figure.tall{grid-row:span 2}
+  .grid figure:nth-child(5){grid-row:auto;aspect-ratio:3/4}
+  .grid figure.wide{aspect-ratio:16/10}
+  .grid figure.wide{grid-column:span 2}
+  .tk{grid-template-columns:1.15fr .85fr;align-items:start;gap:34px}
+  .tk .pick{padding:36px}
+  .chips{display:grid;grid-template-columns:1fr 1fr}
+  .stub{position:sticky;top:96px}
+  .rgrid{grid-template-columns:repeat(2,1fr)}
+  .area{grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+  .band .in{padding-bottom:64px}
+  .callbig a.num{font-size:clamp(80px,11vw,150px)}
+  footer .wrap{flex-direction:row;justify-content:space-between}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rise,.rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<nav class="glass">
+  <a class="logo" href="#top">The Wash <b>Guys</b></a>
+  <div class="links"><a href="#work">Work</a><a href="#book">Book</a><a href="#reviews">Reviews</a><a href="#area">Area</a></div>
+  <a class="btn btn-lime" href="tel:+17259999741"><span class="lg">Call 725-999-9741</span><span class="sm">Call now</span></a>
+</nav>
+
+<header class="hero" id="top">
+  <video autoplay muted loop playsinline preload="auto" poster="video/hero-poster.jpg" aria-label="Foam going onto an orange Silverado"><source src="video/hero.mp4" type="video/mp4"></video>
+  <div class="in">
+    <div class="wrap">
+      <h1 class="d rise r1">We make it<em>look easy.</em></h1>
+      <p class="sub rise r2">Mobile auto detailing in Las Vegas. Hand wash, interior, paint correction and ceramic coatings. We come to you.</p>
+      <div class="cta rise r3">
+        <a class="btn btn-lime" href="sms:+17259999741">Text to book</a>
+        <a class="btn btn-ghost" href="#book">Build your job ticket</a>
+      </div>
+      <div class="rate glass float rise r4">
+        <div class="n">5.0</div>
+        <div><div class="stars" aria-hidden="true">★★★★★</div><small><span data-count="17">17</span> Google reviews<br>Las Vegas, NV</small></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-label="Recent jobs">
+  <div class="track">
+    <span>1955 Studebaker</span><span>2026 Silverado</span><span>Porsche GT3</span><span>Two classic Camaros</span><span>Executive Detail</span><span>Porsche Cayenne GTS</span><span>Mercedes</span>
+    <span>1955 Studebaker</span><span>2026 Silverado</span><span>Porsche GT3</span><span>Two classic Camaros</span><span>Executive Detail</span><span>Porsche Cayenne GTS</span><span>Mercedes</span>
+  </div>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <span class="eyebrow">Their own work, from their own feed</span>
+    <h2 class="d">Hands on every panel.</h2>
+    <div class="grid">
+      <figure class="tall rv"><img loading="lazy" src="img/p1.jpg" alt="Foam on a 1955 Studebaker with a yellow hood"><figcaption>1955 Studebaker</figcaption></figure>
+      <figure class="rv"><img loading="lazy" src="img/p7.jpg" alt="Hand wash on a Mercedes grille with a foam mitt" style="object-position:50% 40%"><figcaption>Mercedes</figcaption></figure>
+      <figure class="rv"><img loading="lazy" src="img/p5.jpg" alt="Wash on a red car covered in foam"><figcaption>Executive Detail</figcaption></figure>
+      <figure class="wide rv"><img loading="lazy" src="img/p12.jpg" alt="Porsche wheel with red calipers, cleaned and dressed" style="object-position:50% 60%"><figcaption>Porsche wheels</figcaption></figure>
+      <figure class="tall rv"><img loading="lazy" src="img/p2.jpg" alt="Washing an orange 2026 Silverado"><figcaption>2026 Silverado</figcaption></figure>
+      <figure class="rv"><img loading="lazy" src="img/p8.jpg" alt="Vacuuming the floor mat of a Porsche Cayenne GTS"><figcaption>Interior on a Cayenne GTS</figcaption></figure>
+      <figure class="rv"><img loading="lazy" src="img/p6.jpg" alt="Washing the rear of a white car"><figcaption>Porsche GT3, SEMA week</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <video autoplay muted loop playsinline preload="metadata" poster="video/band-poster.jpg" aria-label="Chrome wire wheel on a classic car"><source src="video/band.mp4" type="video/mp4"></video>
+  <div class="in wrap"><h2 class="d">Classics. Supercars. <em>Work trucks.</em></h2></div>
+</section>
+
+<section class="ticket-sec" id="book">
+  <div class="wrap">
+    <span class="eyebrow">Book it in two minutes</span>
+    <h2 class="d">Build your job ticket.</h2>
+    <div class="tk">
+      <div class="pick glass">
+        <h3>1. What does it need</h3>
+        <p class="hint">Tap what you want. Pick more than one.</p>
+        <div class="chips" id="chips">
+          <button type="button" class="chip" aria-pressed="false" data-v="Exterior detail"><i></i><span>Exterior detail</span></button>
+          <button type="button" class="chip" aria-pressed="false" data-v="Interior detail"><i></i><span>Interior detail</span></button>
+          <button type="button" class="chip" aria-pressed="false" data-v="Paint correction"><i></i><span>Paint correction</span></button>
+          <button type="button" class="chip" aria-pressed="false" data-v="Ceramic coating"><i></i><span>Ceramic coating</span></button>
+          <button type="button" class="chip" aria-pressed="false" data-v="Executive Detail"><i></i><span>Executive Detail</span></button>
+        </div>
+        <h3>2. The vehicle</h3>
+        <label class="field"><span>Year, make, model</span><input id="car" autocomplete="off" placeholder="2026 Silverado"></label>
+        <label class="field"><span>Your name</span><input id="nm" autocomplete="given-name" placeholder="First name"></label>
+        <label class="field"><span>Where should we come</span><input id="where" autocomplete="off" placeholder="Neighborhood or city"></label>
+      </div>
+      <div class="stub" aria-live="polite">
+        <div class="top"><span>JOB TICKET</span><span>THE WASH GUYS</span></div>
+        <h4>We come<br>to you</h4>
+        <div class="perf"></div>
+        <ul id="lines"><li class="empty">Nothing picked yet</li></ul>
+        <div class="meta" id="meta">Vehicle and place show up here.</div>
+        <button class="btn go" id="send" type="button">Text this ticket</button>
+        <p class="fine">Opens a text to 725-999-9741. You hit send.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" class="orbs">
+  <div class="wrap">
+    <span class="eyebrow">Google reviews, word for word</span>
+    <p class="lead-q">“Left my car looking <mark>better than when I first bought it.</mark>”</p>
+    <p class="who"><b>K C.</b>, Google. Full review: “Outstanding service! The team showed up on time, were super professional, and left my car looking better than when I first bought it. Attention to detail was impressive, and the convenience of having it done at my home made it even better. Highly recommend!”</p>
+    <div class="rgrid">
+      <div class="rc glass rv"><div class="s" aria-hidden="true">★★★★★</div><p>I had an amazing experience with WashGuys. They went above and beyond with the detail — my car honestly looks better than it did when I first got it. You can tell they really take pride in their work, paying attention to every little detail …</p><cite><b>Nijel M.</b>, Google</cite></div>
+      <div class="rc glass rv"><div class="s" aria-hidden="true">★★★★★</div><p>This is my first time using this company and I have to tell you that I’m absolutely astonished how beautiful the car came out. She Sookie I probably spelt her name wrong but she did a amazing job. The car looks better than brand new. I …</p><cite><b>Kenneth R.</b>, Google</cite></div>
+      <div class="rc glass rv"><div class="s" aria-hidden="true">★★★★★</div><p>Really professional and respectful team. Did an excellent job on my cars. 1st time using their service, won’t be the last. Thanks!</p><cite><b>J.T. G.</b>, Google</cite></div>
+      <div class="rc glass rv"><div class="s" aria-hidden="true">★★★★★</div><p>On time.. professional.. friendly.. great prices.. would use again!! Thank you</p><cite><b>Lets P.</b>, Google</cite></div>
+    </div>
+  </div>
+</section>
+
+<section id="area">
+  <div class="wrap area">
+    <div>
+      <span class="eyebrow">Where and when</span>
+      <h2 class="d">The whole Vegas valley.</h2>
+      <p class="big"><strong>Servicing the entire Vegas Valley and surrounding areas.</strong> The van pulls up at your home or work. Satisfaction guaranteed.</p>
+      <ul class="hours" style="margin-top:28px">
+        <li><span>Monday to Saturday</span><span>7 a.m. to 7 p.m.</span></li>
+        <li class="sun"><span>Sunday</span><span>Closed</span></li>
+      </ul>
+    </div>
+    <div class="van rv"><img loading="lazy" src="img/p9.jpg" alt="The green Wash Guys detailing van parked on a Las Vegas street"></div>
+  </div>
+</section>
+
+<div class="callbig">
+  <div class="wrap">
+    <span class="eyebrow">Text or call</span>
+    <a class="num d" href="tel:+17259999741">725-999-9741</a>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-lime" href="tel:+17259999741">Call now</a><a class="btn btn-ghost" href="sms:+17259999741">Send a text</a></div>
+  </div>
+</div>
+
+<footer><div class="wrap"><span>The Wash Guys Detail · Las Vegas, NV · 725-999-9741</span><span>Preview built by JPF. Not live yet.</span></div></footer>
+
+<div class="dock glass" role="group" aria-label="Call or text">
+  <a class="btn btn-lime" href="tel:+17259999741">Call</a>
+  <a class="btn btn-text" href="sms:+17259999741">Text</a>
+</div>
+
+<script>
+(function(){
+  var chips=[].slice.call(document.querySelectorAll('.chip'));
+  var lines=document.getElementById('lines'),meta=document.getElementById('meta');
+  var car=document.getElementById('car'),nm=document.getElementById('nm'),wh=document.getElementById('where');
+  function render(){
+    var on=chips.filter(function(c){return c.getAttribute('aria-pressed')==='true'}).map(function(c){return c.dataset.v});
+    lines.innerHTML=on.length?on.map(function(v,i){return '<li><span>'+v+'</span><b>'+String(i+1).padStart(2,'0')+'</b></li>'}).join(''):'<li class="empty">Nothing picked yet</li>';
+    var m=[];if(car.value.trim())m.push(car.value.trim());if(wh.value.trim())m.push('at '+wh.value.trim());
+    meta.textContent=m.length?m.join(' ') :'Vehicle and place show up here.';
+    return on;
+  }
+  chips.forEach(function(c){c.addEventListener('click',function(){c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')==='true'?'false':'true');render()})});
+  [car,nm,wh].forEach(function(i){i.addEventListener('input',render)});
+  document.getElementById('send').addEventListener('click',function(){
+    var on=render();
+    var b='Hi, '+(nm.value.trim()?'this is '+nm.value.trim()+'. ':'')+'I’d like a quote for '+(on.length?on.join(', '):'a detail')+(car.value.trim()?' on my '+car.value.trim():'')+(wh.value.trim()?'. I’m in '+wh.value.trim():'')+'.';
+    location.href='sms:+17259999741?&body='+encodeURIComponent(b);
+  });
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+  var cn=document.querySelector('[data-count]');
+  if(cn&&!matchMedia('(prefers-reduced-motion:reduce)').matches){var t=+cn.dataset.count,s=null;(function step(ts){s=s||ts;var p=Math.min((ts-s)/1400,1);cn.textContent=Math.round(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)})(performance.now?performance.now():0);}
+})();
+</script>
+</body>
+</html>

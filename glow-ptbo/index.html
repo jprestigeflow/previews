@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Glow PTBO | Mobile car detailing in Peterborough, ON</title>
+<meta name="description" content="Glow PTBO is a mobile car detailing service in Peterborough, Ontario. Interior deep clean, exterior revive, paint decontamination, stain removal. Call (249) 504-4569.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inria+Sans:ital,wght@0,300;0,400;0,700;1,400;1,700&family=Knewave&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ direction : before-after-led, dark premium. Driveway-lit hero photo, one signature before/after slider with their own three jobs.
+ palette   : night indigo #140c33 (their poster background, img/p5.jpg) / purple #2a1a63 (poster panels) / sticker yellow #f8e11c (poster buttons + "AFTER" tag) / lilac #bba9f5 (poster bubbles) / paper #f5f2e9 (driveway sun on gravel, img/p10.jpg)
+ fonts     : Knewave (display, echoes the italic hand-set wordmark on their poster) + Inria Sans (body)
+ signature : drag-to-reveal before/after with a chip row for 3 jobs (truck exterior, rear seat, front seat)
+ order     : hero > proof strip > before/after > services ledger > mobile/crew > reviews wall > fill-in quote > footer
+ motion    : hero settle on load (<1.5s), counter, gentle photo reveal; all off under prefers-reduced-motion
+*/
+:root{
+  --ink:#140c33; --purple:#2a1a63; --yellow:#f8e11c; --lilac:#bba9f5; --paper:#f5f2e9; --paper2:#e9e4d6;
+  --disp:"Knewave","Inria Sans",system-ui,sans-serif; --body:"Inria Sans",system-ui,sans-serif;
+  --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);font-size:17px;line-height:1.55;color:var(--paper);background:var(--ink);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:6px}
+.wrap{padding-inline:var(--pad);max-width:1400px;margin-inline:auto}
+.eyebrow{font-size:14px;letter-spacing:.04em;color:var(--lilac);font-weight:700}
+h2{font-family:var(--disp);font-weight:400;line-height:1.02;font-size:clamp(44px,8vw,104px);word-spacing:.08em;letter-spacing:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;background:var(--yellow);color:var(--ink);font-weight:700;font-size:17px;text-decoration:none;border:0;cursor:pointer;font-family:var(--body);transition:transform .18s,box-shadow .18s;box-shadow:0 14px 34px -14px rgba(248,225,28,.55)}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:rgba(255,255,255,.1);color:var(--paper);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%)}
+
+/* NAV pill */
+.nav{position:fixed;z-index:50;top:12px;left:12px;right:12px;max-width:1180px;margin-inline:auto;height:58px;padding:0 8px 0 22px;display:flex;align-items:center;justify-content:space-between;border-radius:999px;background:rgba(20,12,51,.5);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 20px 60px -20px rgba(20,12,51,.6);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%)}
+.nav b{font-family:var(--disp);font-weight:400;font-size:24px;color:var(--yellow);letter-spacing:.01em}
+.nav nav{display:flex;gap:26px;font-size:15px;font-weight:700}
+.nav nav a{text-decoration:none;opacity:.85}
+.nav nav a:hover{opacity:1}
+.nav .btn{min-height:44px;padding:0 20px;font-size:16px}
+@media(max-width:760px){.nav nav{display:none}}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:32% 50%;z-index:-2;transform:scale(1.08);animation:settle 1.6s cubic-bezier(.2,.7,.2,1) forwards}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,12,51,.5) 0%,rgba(20,12,51,.15) 22%,rgba(20,12,51,.72) 52%,rgba(20,12,51,.97) 100%)}
+@keyframes settle{to{transform:scale(1)}}
+.hero .wrap{width:100%;padding-bottom:clamp(100px,14vh,150px);padding-top:110px;display:grid;gap:26px;grid-template-columns:1fr;align-items:end}
+.hero .kick{font-weight:700;font-size:15px;color:var(--yellow);letter-spacing:.03em;margin-bottom:14px}
+.hero h1{font-family:var(--disp);font-weight:400;font-size:clamp(62px,15vw,150px);line-height:.95;word-spacing:.1em;text-shadow:0 8px 40px rgba(20,12,51,.55)}
+.hero h1 em{font-style:normal;color:var(--yellow)}
+.hero .lede{max-width:34ch;font-size:19px;margin-top:38px;color:#fff;text-shadow:0 2px 18px rgba(20,12,51,.8)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.gcard{border-radius:26px;padding:22px 24px;background:rgba(20,12,51,.55);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 24px 60px -24px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);max-width:380px}
+.gcard .score{display:flex;align-items:baseline;gap:10px}
+.gcard .score strong{font-family:var(--disp);font-weight:400;font-size:56px;line-height:1;color:var(--yellow)}
+.gcard .score span{font-size:15px;font-weight:700}
+.gcard p{font-size:16px;margin-top:10px;color:#fff}
+.gcard small{display:block;margin-top:8px;font-size:14px;color:var(--lilac)}
+.rise{opacity:0;transform:translateY(22px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.d1{animation-delay:.25s}.d2{animation-delay:.45s}.d3{animation-delay:.65s}
+@keyframes rise{to{opacity:1;transform:none}}
+@media(min-width:900px){.hero .wrap{grid-template-columns:1fr 380px;gap:60px}}
+
+/* PROOF STRIP */
+.strip{background:var(--yellow);color:var(--ink);overflow:hidden}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:6px 38px;padding-block:18px;font-weight:700;font-size:16px;justify-content:space-between}
+.strip span{white-space:nowrap}
+
+/* BEFORE / AFTER */
+.ba{position:relative;padding-block:clamp(72px,10vw,150px);background:radial-gradient(900px 600px at 85% 10%,rgba(187,169,245,.16),transparent 60%),var(--ink)}
+.ba .grid{display:grid;gap:36px;grid-template-columns:1fr}
+.ba h2 .y{color:var(--yellow)}
+.ba .copy p{max-width:40ch;margin-top:20px;font-size:18px;color:#e6e0fa}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chip{min-height:46px;padding:0 20px;border-radius:999px;font:700 15px var(--body);color:var(--paper);cursor:pointer;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);transition:transform .18s,background .18s}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed=true]{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+.slider{position:relative;width:100%;aspect-ratio:3/4;border-radius:28px;overflow:hidden;background:var(--purple);box-shadow:0 40px 90px -30px rgba(0,0,0,.7);touch-action:pan-y;--x:50%}
+.slider img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slider .before{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.slider .line{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:var(--yellow);pointer-events:none}
+.slider .knob{position:absolute;top:50%;left:var(--x);width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:var(--yellow);box-shadow:0 10px 30px -6px rgba(0,0,0,.6);pointer-events:none;font-weight:700;font-size:20px}
+.slider input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.slider:focus-within{outline:3px solid var(--yellow);outline-offset:4px}
+.tag{position:absolute;top:16px;padding:8px 16px;border-radius:999px;font-weight:700;font-size:14px;letter-spacing:.04em;background:rgba(20,12,51,.55);border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);pointer-events:none}
+.tag.l{left:16px}.tag.r{right:16px;background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+.ba .cap{margin-top:14px;font-size:14px;color:var(--lilac)}
+@media(min-width:900px){.ba .grid{grid-template-columns:1fr minmax(0,560px);gap:90px;align-items:center}}
+
+/* SERVICES */
+.svc{background:var(--paper);color:var(--ink);padding-block:clamp(72px,10vw,150px)}
+.svc h2{color:var(--ink);max-width:11ch}
+.svc .top{display:grid;gap:22px;align-items:end}
+.svc .price{font-weight:700;font-size:18px;border-left:5px solid var(--yellow);padding-left:16px;max-width:30ch}
+.svc .price small{display:block;font-weight:400;font-size:14px;color:#4b4568;margin-top:4px}
+.ledger{list-style:none;margin-top:clamp(36px,6vw,70px);border-top:2px solid var(--ink);counter-reset:n}
+.ledger li{counter-increment:n;display:grid;grid-template-columns:54px 1fr;gap:6px 16px;padding:22px 0;border-bottom:1px solid rgba(20,12,51,.2);align-items:baseline}
+.ledger li::before{content:counter(n,decimal-leading-zero);font-family:var(--disp);font-size:26px;color:var(--purple)}
+.ledger h3{font-family:var(--body);font-weight:700;font-size:clamp(22px,3.2vw,36px);line-height:1.15}
+.ledger p{grid-column:2;font-size:16px;color:#4b4568;max-width:52ch}
+.svc .more{margin-top:22px;font-weight:700}
+@media(min-width:900px){.svc .top{grid-template-columns:1fr auto}.ledger li{grid-template-columns:80px 1fr 1.1fr;padding:30px 0}.ledger p{grid-column:3}}
+
+/* MOBILE / CREW */
+.mob{background:var(--purple);padding-block:clamp(72px,10vw,150px);position:relative;overflow:hidden}
+.mob::before{content:"";position:absolute;width:640px;height:640px;right:-200px;top:-160px;background:radial-gradient(circle,rgba(248,225,28,.14),transparent 65%);animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-90px,120px)}}
+.mob .grid{position:relative;display:grid;gap:40px}
+.mob .photos{position:relative}
+.mob .photos .a{border-radius:26px;width:100%;aspect-ratio:7/6;object-fit:cover;object-position:50% 40%}
+.mob .photos .b{position:absolute;width:38%;aspect-ratio:3/4;object-fit:cover;right:-6px;bottom:-34px;border-radius:20px;border:5px solid var(--purple);box-shadow:0 26px 50px -20px rgba(0,0,0,.6)}
+.mob h2{color:var(--paper)}
+.mob h2 em{font-style:normal;color:var(--yellow)}
+.mob .copy p{margin-top:20px;max-width:44ch;font-size:18px;color:#e6e0fa}
+.facts{display:grid;gap:0;margin-top:30px;border-top:1px solid rgba(255,255,255,.25)}
+.facts div{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.25);font-size:16px}
+.facts dt{color:var(--lilac);font-weight:700}
+.facts a{font-weight:700}
+@media(min-width:900px){.mob .grid{grid-template-columns:1.05fr 1fr;gap:100px;align-items:center}}
+
+/* REVIEWS */
+.rev{position:relative;overflow:hidden;padding-block:clamp(72px,10vw,150px);background:var(--ink)}
+.orb{position:absolute;border-radius:50%;filter:blur(30px);pointer-events:none;animation:drift 28s ease-in-out infinite alternate}
+.orb.o1{width:560px;height:560px;left:-180px;top:20%;background:radial-gradient(circle,rgba(187,169,245,.28),transparent 66%)}
+.orb.o2{width:520px;height:520px;right:-160px;bottom:-60px;background:radial-gradient(circle,rgba(248,225,28,.14),transparent 66%);animation-direction:alternate-reverse}
+.rev .wrap{position:relative}
+.rev .head{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:end;justify-content:space-between}
+.bigscore{display:flex;align-items:baseline;gap:14px}
+.bigscore strong{font-family:var(--disp);font-weight:400;font-size:clamp(70px,10vw,130px);line-height:1;color:var(--yellow)}
+.bigscore span{font-size:17px;font-weight:700}
+.lead{margin-top:clamp(36px,6vw,70px);font-family:var(--disp);font-size:clamp(24px,3.6vw,48px);line-height:1.2;max-width:28ch;word-spacing:.06em}
+.lead cite{display:block;margin-top:18px;font:700 16px var(--body);color:var(--lilac)}
+.wall{display:grid;gap:16px;margin-top:clamp(36px,6vw,80px)}
+.rc{border-radius:24px;padding:26px;background:rgba(42,26,99,.5);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 26px 60px -26px rgba(0,0,0,.55);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%)}
+.rc p{font-size:17px;color:#fff}
+.rc cite{display:block;margin-top:16px;font:700 15px var(--body);color:var(--lilac)}
+@media(min-width:760px){.wall{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1100px){.wall{grid-template-columns:repeat(4,1fr)}}
+
+/* QUOTE */
+.quote{background:var(--paper);color:var(--ink);padding-block:clamp(72px,10vw,150px);position:relative;overflow:hidden}
+.quote .grid{display:grid;gap:40px}
+.quote h2{color:var(--ink)}
+.quote .side p{margin-top:18px;max-width:34ch;font-size:18px;color:#3b3560}
+.panel{border-radius:30px;padding:clamp(24px,4vw,48px);background:linear-gradient(160deg,rgba(42,26,99,.94),rgba(20,12,51,.94));color:var(--paper);box-shadow:0 40px 90px -34px rgba(20,12,51,.75),inset 0 1px 0 rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.14)}
+.sentence{font-size:clamp(20px,2.6vw,28px);line-height:2.15}
+.sentence label{display:inline}
+.f{display:inline-block;vertical-align:baseline;min-height:46px;padding:4px 16px;margin:2px 2px;border-radius:14px;font:700 18px var(--body);color:var(--yellow);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);width:min(100%,15ch)}
+.f.w{width:min(100%,22ch)}
+.f::placeholder{color:rgba(255,255,255,.5);font-weight:400}
+.f:focus{outline:3px solid var(--yellow);outline-offset:2px}
+select.f{width:min(100%,24ch);-webkit-appearance:none;appearance:none}
+select.f option{color:#140c33}
+.panel .btn{margin-top:24px;width:100%}
+.panel .note{margin-top:14px;font-size:14px;color:var(--lilac)}
+@media(min-width:900px){.quote .grid{grid-template-columns:.8fr 1.2fr;gap:90px;align-items:center}.panel .btn{width:auto}}
+
+/* FOOTER */
+footer{background:var(--ink);padding:60px var(--pad) 130px;font-size:15px;color:#cfc7ee}
+footer .wrap{padding:0;display:grid;gap:30px}
+footer .big{font-family:var(--disp);font-size:clamp(36px,9vw,110px);line-height:1;white-space:nowrap;color:var(--paper);text-decoration:none;word-spacing:.08em}
+footer .big:hover{color:var(--yellow)}
+footer .row{display:flex;flex-wrap:wrap;gap:12px 40px}
+footer .pv{padding-top:22px;border-top:1px solid rgba(255,255,255,.18);font-weight:700}
+
+/* DOCK */
+.dock{display:none}
+@media(max-width:760px){
+  .dock{display:flex;position:fixed;z-index:60;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));gap:8px;padding:8px;border-radius:999px;background:rgba(20,12,51,.58);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 20px 50px -16px rgba(0,0,0,.7);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%)}
+  .dock a{flex:1;min-height:50px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;text-decoration:none;transition:transform .18s}
+  .dock a:active{transform:scale(.97)}
+  .dock .call{background:var(--yellow);color:var(--ink)}
+  .dock .text{color:var(--paper);background:rgba(255,255,255,.1)}
+  .nav .btn{display:none}
+  .nav{padding:0 22px}
+}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rise,.rv{opacity:1;transform:none}
+  .hero>img{transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <b>Glow PTBO</b>
+  <nav><a href="#work">The work</a><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#quote">Get a quote</a></nav>
+  <a class="btn" href="tel:+12495044569">Call (249) 504-4569</a>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <img src="img/explorer-crop.jpg" alt="A grey Ford Explorer after a detail by Glow PTBO, paint shining in the sun" fetchpriority="high">
+  <div class="wrap">
+    <div>
+      <p class="kick rise d1">Mobile car detailing &middot; Peterborough, ON</p>
+      <h1 class="rise d1">We come<br><em>to you.</em></h1>
+      <p class="lede rise d2">Interior and exterior detailing at your home or office. We bring our own power and water.</p>
+      <div class="cta rise d3">
+        <a class="btn" href="tel:+12495044569">Call (249) 504-4569</a>
+        <a class="btn ghost" href="#quote">Get a quote</a>
+      </div>
+    </div>
+    <aside class="gcard rise d3" aria-label="Google rating">
+      <div class="score"><strong>5.0</strong><span>Google rating &middot; 37 reviews</span></div>
+      <p>&ldquo;Zach and Trent were both super welcoming and did an amazing job with my car, it looked brand new when they were done!&rdquo;</p>
+      <small>Mansi, Google review</small>
+    </aside>
+  </div>
+</section>
+
+<div class="strip"><div class="wrap">
+  <span>Mobile, we come to you</span><span>Serving Peterborough &amp; surrounding area</span><span>Basic services from $95</span><span>Book by call, text or DM</span>
+</div></div>
+
+<section class="ba" id="work">
+  <div class="wrap grid">
+    <div class="copy rv">
+      <p class="eyebrow">Real results, their own jobs</p>
+      <h2>Drag it.<br><span class="y">That is the job.</span></h2>
+      <p>Three real before and afters from Glow PTBO's own posts. Pick a job, then slide.</p>
+      <div class="chips" role="group" aria-label="Choose a job">
+        <button class="chip" type="button" data-job="0" aria-pressed="true">Truck exterior</button>
+        <button class="chip" type="button" data-job="1" aria-pressed="false">Rear seat</button>
+        <button class="chip" type="button" data-job="2" aria-pressed="false">Front seat</button>
+      </div>
+    </div>
+    <div class="rv">
+      <div class="slider" id="slider">
+        <img class="after" src="img/ba5-after.jpg" alt="Black pickup truck after detailing, clean paint and tires">
+        <img class="before" src="img/ba5-before.jpg" alt="Same black pickup truck before detailing, dirty paint and tires">
+        <span class="line"></span><span class="knob" aria-hidden="true">&harr;</span>
+        <span class="tag l">BEFORE</span><span class="tag r">AFTER</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
+      </div>
+      <p class="cap" id="cap">Black pickup, exterior. Photos from Glow PTBO's Instagram.</p>
+    </div>
+  </div>
+</section>
+
+<section class="svc" id="services">
+  <div class="wrap">
+    <div class="top rv">
+      <h2>What we do to your car.</h2>
+      <p class="price">Basic services from $95<small>Source: Glow PTBO's own Instagram post. Ask for a free quote.</small></p>
+    </div>
+    <ul class="ledger">
+      <li class="rv"><h3>Interior deep clean</h3><p>A reviewer's car had dirt, pet hair and grime built up for years. She says the inside looked brand new.</p></li>
+      <li class="rv"><h3>Exterior revive</h3><p>Fresh paint, clean wheels and tires on the truck you can slide above.</p></li>
+      <li class="rv"><h3>Protective wax and paint decontamination</h3><p>Paint cleaned back, then protected. Their goal: a mirror-like finish.</p></li>
+      <li class="rv"><h3>Carpet and seat stain removal</h3><p>Stained seats and carpets, like the rear seat job above.</p></li>
+      <li class="rv"><h3>Salt stain removal</h3><p>Salt-stained carpets, one of the jobs they post about.</p></li>
+    </ul>
+    <p class="more rv">&hellip;and more. Ask when you call.</p>
+  </div>
+</section>
+
+<section class="mob">
+  <div class="wrap grid">
+    <div class="photos rv">
+      <img class="a" src="img/crew-crop.jpg" alt="The two Glow PTBO detailers standing next to a black BMW X3 in a customer's driveway" loading="lazy">
+      <img class="b" src="img/p12.jpg" alt="Inside of a Ford F-150 after detailing, clean mats and seats" loading="lazy">
+    </div>
+    <div class="copy rv">
+      <p class="eyebrow">Mobile detailing</p>
+      <h2>Your time is valuable. <em>We handle the grime.</em></h2>
+      <p>Glow PTBO is fully mobile. They bring the studio to your driveway, at home or at the office, with their own power and water.</p>
+      <dl class="facts">
+        <div><dt>Area</dt><dd>Peterborough and surrounding area</dd></div>
+        <div><dt>Book</dt><dd>Call or text <a href="tel:+12495044569">(249) 504-4569</a>, or DM <a href="https://www.instagram.com/glowptbo/" rel="noopener">@glowptbo</a></dd></div>
+        <div><dt>Hours</dt><dd>None posted. Call or text to book a time.</dd></div>
+        <div><dt>Base</dt><dd>509 Carriage Lane, Peterborough, ON K9L 2A4</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="rev" id="reviews">
+  <span class="orb o1"></span><span class="orb o2"></span>
+  <div class="wrap">
+    <div class="head rv">
+      <h2>What people say.</h2>
+      <div class="bigscore"><strong data-count="37">37</strong><span>Google reviews<br>rated 5.0</span></div>
+    </div>
+    <blockquote class="lead rv">&ldquo;The gentlemen arrived at desgnated time and went right to work. Very pleasant to talk to and did an amazing job on my car. Highly recommend!&rdquo;<cite>Holly H., Google</cite></blockquote>
+    <div class="wall">
+      <figure class="rc rv"><p>&ldquo;Zach and Trent were both super welcoming and did an amazing job with my car, it looked brand new when they were done! Couldn&rsquo;t be happier with the result. Highly recommend!&rdquo;</p><cite>Mansi, Google</cite></figure>
+      <figure class="rc rv"><p>&ldquo;Zach and Trent were very friendly, professional, and did an amazing job detailing my car. It looks brand new, and I absolutely love it! &hellip;&rdquo;</p><cite>Cameron, Google</cite></figure>
+      <figure class="rc rv"><p>&ldquo;Amazing amazing work! My car hadn't been cleaned since I got it so it accumulated lots of dirt, pet hair and grime over the years and Trent &amp; Zach managed to clean the inside of my car so well that my car looked brand new. &hellip;&rdquo;</p><cite>Journee F., Google</cite></figure>
+      <figure class="rc rv"><p>&ldquo;Excellent service and an even more wonderful team behind it! The staff are professional, friendly, and genuinely take pride in what they do. Their attention to detail and commitment to customer satisfaction are evident in every aspect of &hellip;&rdquo;</p><cite>Kazeem A., Google</cite></figure>
+    </div>
+  </div>
+</section>
+
+<section class="quote" id="quote">
+  <div class="wrap grid">
+    <div class="side rv">
+      <p class="eyebrow" style="color:#4b4568">Free quote</p>
+      <h2>Tell us the car.</h2>
+      <p>Fill in the sentence. It opens a text to Glow PTBO with your message ready to send.</p>
+    </div>
+    <form class="panel rv" id="qf" autocomplete="off">
+      <div class="sentence">
+        Hi Glow PTBO, my name is
+        <input class="f" name="n" aria-label="Your name" placeholder="your name" required>.
+        I have a
+        <input class="f w" name="v" aria-label="Your vehicle" placeholder="year, make, model" required>
+        in
+        <input class="f" name="a" aria-label="Where the vehicle is" placeholder="your area" required>
+        and I need
+        <select class="f" name="s" aria-label="Service needed">
+          <option>an interior deep clean</option>
+          <option>an exterior revive</option>
+          <option>wax and paint decontamination</option>
+          <option>carpet or seat stain removal</option>
+          <option>salt stain removal</option>
+          <option>help picking a package</option>
+        </select>.
+        Can I get a quote?
+      </div>
+      <button class="btn" type="submit">Text this to Glow PTBO</button>
+      <p class="note">Opens your messages app. Nothing is sent until you press send.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="big" href="tel:+12495044569">(249) 504-4569</a>
+    <div class="row">
+      <span>Glow PTBO, mobile car detailing</span>
+      <span>509 Carriage Lane, Peterborough, ON K9L 2A4</span>
+      <a href="https://www.instagram.com/glowptbo/" rel="noopener">Instagram @glowptbo</a>
+    </div>
+    <p class="pv">Preview built by JPF. Not live yet.</p>
+  </div>
+</footer>
+
+<div class="dock" role="group" aria-label="Contact Glow PTBO">
+  <a class="call" href="tel:+12495044569">Call</a>
+  <a class="text" href="sms:+12495044569">Text</a>
+</div>
+
+<script>
+(function(){
+  var jobs=[
+    {a:"img/ba5-after.jpg",b:"img/ba5-before.jpg",aa:"Black pickup truck after detailing, clean paint and tires",ba:"Same black pickup truck before detailing, dirty paint and tires",c:"Black pickup, exterior. Photos from Glow PTBO's Instagram."},
+    {a:"img/ba6-after.jpg",b:"img/ba6-before.jpg",aa:"Rear seat of a pickup after detailing, clean mat and seat",ba:"Rear seat of a pickup before detailing, dirty mat and seat",c:"Pickup, rear seat. Photos from Glow PTBO's Instagram."},
+    {a:"img/ba7-after.jpg",b:"img/ba7-before.jpg",aa:"Front of a Ford F-150 cab after detailing, clean mat and seat",ba:"Front of a Ford F-150 cab before detailing, muddy floor mat",c:"Ford F-150, front seat and floor. Photos from Glow PTBO's Instagram."}
+  ];
+  var s=document.getElementById('slider'),r=s.querySelector('input'),ia=s.querySelector('.after'),ib=s.querySelector('.before'),cap=document.getElementById('cap');
+  function set(v){s.style.setProperty('--x',v+'%')}
+  r.addEventListener('input',function(){set(r.value)});
+  document.querySelectorAll('.chip').forEach(function(c){
+    c.addEventListener('click',function(){
+      var j=jobs[+c.dataset.job];
+      document.querySelectorAll('.chip').forEach(function(o){o.setAttribute('aria-pressed',o===c)});
+      ia.src=j.a;ib.src=j.b;ia.alt=j.aa;ib.alt=j.ba;cap.textContent=j.c;r.value=50;set(50);
+    });
+  });
+  // hint: nudge the slider once when it first scrolls into view
+  var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // reveals
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window&&!rm){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    els.forEach(function(e){io.observe(e)});
+  }else{els.forEach(function(e){e.classList.add('in')})}
+  if(!rm&&'IntersectionObserver' in window){
+    var nudged=false,so=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting&&!nudged){nudged=true;var t0=null;
+        (function f(t){t0=t0||t;var p=Math.min((t-t0)/1400,1),v=50+Math.sin(p*Math.PI*2)*18*(1-p);r.value=v;set(v);if(p<1)requestAnimationFrame(f);else{r.value=50;set(50)}})(performance.now());
+      }})},{threshold:.6});
+    so.observe(s);
+  }
+  // counter
+  var cn=document.querySelector('[data-count]');
+  if(cn&&!rm&&'IntersectionObserver' in window){
+    var end=+cn.dataset.count,co=new IntersectionObserver(function(es){if(es[0].isIntersecting){co.disconnect();var t0=null;
+      (function f(t){t0=t0||t;var p=Math.min((t-t0)/1100,1);cn.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(performance.now());}},{threshold:.6});
+    co.observe(cn);
+  }
+  // quote -> sms
+  document.getElementById('qf').addEventListener('submit',function(e){
+    e.preventDefault();var f=e.target;
+    var m="Hi Glow PTBO, my name is "+f.n.value.trim()+". I have a "+f.v.value.trim()+" in "+f.a.value.trim()+" and I need "+f.s.value+". Can I get a quote?";
+    location.href="sms:+12495044569?&body="+encodeURIComponent(m);
+  });
+})();
+</script>
+</body>
+</html>

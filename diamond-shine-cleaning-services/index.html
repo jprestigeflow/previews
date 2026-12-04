@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Diamond Shine Cleaning Services | Residential cleaning in Bolton</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* TIER 2 · ANY NICHE (cleaning, epoxy) · "Studio" (Nov 29 2026, round 3)
+   direction: Zeko's-style premium shop. Dark full-bleed photo hero, serif display with an italic second line,
+   stats under the hero, scrolling service ribbon, services as a menu list (no invented prices: "Ask for a price"),
+   alternating light "paper" sections, pill Book + round Call dock.
+   palette: night #0f0e0d / paper #f6f2ea / ink #1b1916 / muted #8d877d / accent #b8645a
+   fonts: Cormorant Garamond (display) + Manrope (body) */
+:root{--night:#0f0e0d;--night2:#1a1816;--paper:#f6f2ea;--paper2:#ece6da;--ink:#1b1916;--mut:#8d877d;--mut2:#5f5a52;--acc:#b8645a;--acc-ink:#141414;--acc-rgb:184,100,90;--g:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:Manrope,system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:84px}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,100% - 2*var(--g));margin-inline:auto}
+.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacing:-.01em;line-height:1.02}
+.serif em{font-style:italic;color:var(--acc);filter:brightness(1.15)}
+.lab{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:600}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;background:var(--acc);color:var(--acc-ink);font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;border:0;cursor:pointer;font-family:inherit;white-space:nowrap}
+.pill.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+.pill.ink{background:var(--ink);color:#fff}
+.ico{width:18px;height:18px;flex:0 0 18px}
+
+header{position:fixed;top:0;left:0;right:0;z-index:40;transition:background .3s}
+header.solid{background:rgba(15,14,13,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;color:#fff}
+.mark{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70vw}
+.mark small{display:block;font-family:Manrope,sans-serif;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:#bdb6aa;font-weight:500;margin-top:4px}
+header a.call{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+header nav{display:none}
+
+.hero{position:relative;min-height:100svh;background:var(--night);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62;transform:scale(1.08);animation:settle 2.4s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes settle{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,14,13,.55) 0%,rgba(15,14,13,0) 28%,rgba(15,14,13,.35) 55%,rgba(15,14,13,.96) 100%)}
+.hero .in{position:relative;z-index:2;padding:120px 0 30px}
+.hero h1{font-size:clamp(52px,15vw,120px);margin-top:14px}
+.hero h1 span{display:block}
+.hero .lab{color:#e9e3d8}
+.hero p.s{color:#d6d0c5;margin-top:16px;max-width:36ch;font-size:17px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hstats{display:flex;gap:0;margin-top:34px;border-top:1px solid rgba(255,255,255,.16);padding-top:18px}
+.hstats div{flex:1;padding-right:12px}
+.hstats div+div{padding-left:14px;border-left:1px solid rgba(255,255,255,.16)}
+.hstats b{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(24px,7.4vw,34px);white-space:nowrap;line-height:1;display:block}
+.hstats span{font-size:14px;color:#a9a296;display:block;margin-top:6px;line-height:1.3}
+
+.ribbon{background:var(--night2);color:#e9e3d8;overflow:hidden;border-top:1px solid rgba(255,255,255,.08);padding:18px 0}
+.ribbon .t{display:flex;gap:34px;width:max-content;animation:run 32s linear infinite;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:26px;white-space:nowrap}
+.ribbon .t i{color:var(--acc);font-style:normal;font-size:16px;align-self:center}
+@keyframes run{to{transform:translateX(-50%)}}
+
+section{padding:80px 0}
+.dark{background:var(--night);color:#fff}
+h2.serif{font-size:clamp(42px,11vw,76px)}
+.intro p{color:var(--mut2);margin-top:16px;max-width:44ch}
+.split{display:grid;gap:28px}
+.frame{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:4/5}
+.frame img{width:100%;height:100%;object-fit:cover}
+.frame .tag{position:absolute;left:16px;right:16px;bottom:16px;background:rgba(15,14,13,.88);color:#fff;padding:16px 18px;border-radius:2px}
+.frame .tag b{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:600;display:block;line-height:1.1}
+.frame .tag span{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:#bdb6aa}
+.quote-big{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(28px,7.4vw,44px);line-height:1.15;margin-top:18px}
+.quote-big+p{margin-top:14px;color:var(--mut2);font-size:15px}
+
+.menu{margin-top:34px}
+.menu .row{display:flex;align-items:baseline;gap:12px;padding:20px 0;border-bottom:1px solid #d9d1c2}
+.menu .row:first-child{border-top:1px solid #d9d1c2}
+.menu .nm{font-family:"Cormorant Garamond",serif;font-size:27px;font-weight:600;line-height:1.1}
+.menu .ds{display:block;font-family:Manrope,sans-serif;font-size:15px;color:var(--mut2);font-weight:400;margin-top:4px;line-height:1.45}
+.menu .dots{flex:1;border-bottom:1.5px dotted #c2b8a6;transform:translateY(-6px);min-width:16px}
+.menu a{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);border-bottom:2px solid var(--acc);white-space:nowrap}
+.menu .l{flex:0 1 auto;max-width:68%}
+.foot{margin-top:24px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;color:var(--mut2);font-size:15px}
+
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:34px}
+.gal button{border:0;padding:0;background:#222;overflow:hidden;aspect-ratio:3/4;cursor:zoom-in}
+.gal button:nth-child(3n+1){grid-column:span 2;aspect-ratio:16/10}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.gal button:hover img{transform:scale(1.05)}
+.lb{position:fixed;inset:0;z-index:90;background:rgba(10,10,10,.94);display:none;align-items:center;justify-content:center;padding:20px}
+.lb.on{display:flex}.lb img{max-height:86vh}
+.lb button{position:absolute;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;font-size:24px;cursor:pointer}
+
+.revs{background:var(--paper2)}
+.rgrid{display:grid;gap:30px;margin-top:34px}
+.r{border-top:1px solid #cfc6b5;padding-top:20px}
+.r .st{color:var(--acc);letter-spacing:3px;font-size:15px;filter:brightness(.9)}
+.r q{display:block;quotes:none;font-family:"Cormorant Garamond",serif;font-size:24px;line-height:1.3;margin-top:10px}
+.r cite{display:block;font-style:normal;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut2);margin-top:14px}
+
+.book{background:var(--night);color:#fff}
+.book .grid{display:grid;gap:34px}
+.book p.s{color:#b9b2a6;margin-top:14px;max-width:40ch}
+form{display:grid;gap:12px}
+form input,form select{font:inherit;font-size:17px;width:100%;min-height:56px;padding:14px 0;border:0;border-bottom:1.5px solid rgba(255,255,255,.28);background:transparent;color:#fff;border-radius:0;-webkit-appearance:none;appearance:none}
+form select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 8l5 5 5-5' fill='none' stroke='%23ffffff' stroke-width='1.6'/%3E%3C/svg%3E") right 2px center/16px no-repeat}
+form select option{color:#111}
+form input::placeholder{color:#9c958a}
+form input:focus,form select:focus{outline:none;border-bottom-color:var(--acc)}
+form .pill{margin-top:14px;width:100%}
+.hrs{margin-top:8px}
+.hrs div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:16px}
+.hrs span{color:#b9b2a6;font-variant-numeric:tabular-nums}
+.addr{margin-top:22px;color:#d6d0c5}
+.addr a{display:inline-block;margin-top:8px;color:#fff;border-bottom:2px solid var(--acc);font-weight:600}
+footer{background:var(--night);color:#8d877d;font-size:14px;padding:20px 0 30px;border-top:1px solid rgba(255,255,255,.08)}
+footer .wrap{display:flex;flex-direction:column;gap:4px}
+
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:10px;padding:10px 12px max(12px,env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(15,14,13,0),rgba(15,14,13,.85) 40%)}
+.dock .pill{flex:1}
+.dock a.c{width:54px;height:54px;border-radius:50%;background:#1f1d1a;color:#fff;display:grid;place-items:center;flex:0 0 54px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s,transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (min-width:900px){
+  :root{--g:48px}
+  body{padding-bottom:0}
+  header nav{display:flex;gap:28px;font-size:14px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+  header .wrap{gap:28px}
+  .hero .in{padding-bottom:56px}
+  .hstats{max-width:620px}
+  section{padding:120px 0}
+  .split{grid-template-columns:.9fr 1.1fr;gap:72px;align-items:center}
+  .menu{columns:2;column-gap:56px}
+  .menu .row{break-inside:avoid}
+  .gal{grid-template-columns:repeat(3,1fr)}
+  .gal button:nth-child(3n+1){grid-column:span 1;aspect-ratio:3/4}
+  .rgrid{grid-template-columns:repeat(3,1fr)}
+  .book .grid{grid-template-columns:1fr 1fr;gap:80px}
+  .dock{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ph" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></symbol></svg>
+
+<header id="hd"><div class="wrap">
+  <a class="mark" href="#top">Diamond Shine Cleaning Services<small>Cleaning service</small></a>
+  <nav><a href="#menu">Services</a><a href="#work">Work</a><a href="#book">Book</a></nav>
+  <a class="call" href="tel:+14372237216" aria-label="Call (437) 223-7216"><svg class="ico"><use href="#ph"/></svg></a>
+</div></header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+  <img src="img/p2.jpg" alt="Diamond Shine Cleaning Services, Bolton" style="object-position:48% 49%" fetchpriority="high">
+  <div class="wrap in">
+    <p class="lab">Bolton, ON</p>
+    <h1 class="serif"><span>Cleaning,</span><span><em>done properly.</em></span></h1>
+    <p class="s">Residential cleaning in Bolton.</p>
+    <div class="ctas"><a class="pill" href="#book">Book a cleaning</a><a class="pill ghost" href="#menu">See services</a></div>
+    <div class="hstats">
+      <div><b>5.0 ★</b><span>23 Google reviews</span></div>
+      
+      <div><b>Bolton</b><span>ON</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="ribbon" aria-hidden="true"><div class="t"><span>Residential cleaning</span><i>◆</i><span>Residential cleaning</span><i>◆</i></div></div>
+
+
+<section>
+  <div class="wrap split">
+    <div class="frame rv"><img src="img/p3.jpg" alt="Diamond Shine Cleaning Services work photo 2" style="object-position:49% 42%" loading="lazy"><div class="tag"><b>Diamond Shine Cleaning Services</b><span>Bolton, ON</span></div></div>
+    <div class="intro rv">
+      <p class="lab">In their words</p>
+      <p class="quote-big">“Fantastic work with great attention to detail. The professionalism is unmatched with other companies dealt with. The little touches added make the cleaning above the rest!!”</p>
+      <p>Vixilyn M., Google review · 5.0 stars from 23 reviews</p>
+    </div>
+  </div>
+</section>
+
+
+
+<section id="menu" style="background:var(--paper2)">
+  <div class="wrap">
+    <div class="intro rv"><p class="lab">The menu</p><h2 class="serif">Services &amp; <em>quotes</em></h2><p>Every place is different, so every price is quoted. Pick a service and Diamond Shine Cleaning Services texts you back a number.</p></div>
+    <div class="menu"><div class="row rv"><span class="l"><span class="nm">Residential cleaning</span><span class="ds">Homes cleaned top to bottom.</span></span><span class="dots"></span><a href="#book" data-svc="Residential cleaning">Ask price</a></div></div>
+    <div class="foot"><a class="pill ink" href="#book">Book a cleaning</a><span>Quotes come back by text.</span></div>
+  </div>
+</section>
+
+
+
+<section class="dark" id="work">
+  <div class="wrap">
+    <div class="intro rv"><p class="lab">The work</p><h2 class="serif">Rooms they <em>cleaned.</em></h2><p style="color:#b5aea2">Real photos from Diamond Shine Cleaning Services. Tap any one to see it bigger.</p></div>
+    <div class="gal"><button type="button" class="rv" data-src="img/p3.jpg" aria-label="Open photo 1"><img src="img/p3.jpg" alt="Diamond Shine Cleaning Services work photo 2" style="object-position:49% 42%" loading="lazy"></button><button type="button" class="rv" data-src="img/p6.jpg" aria-label="Open photo 2"><img src="img/p6.jpg" alt="Diamond Shine Cleaning Services work photo 3" style="object-position:49% 43%" loading="lazy"></button><button type="button" class="rv" data-src="img/p1.jpg" aria-label="Open photo 3"><img src="img/p1.jpg" alt="Diamond Shine Cleaning Services work photo 4" style="object-position:50% 53%" loading="lazy"></button><button type="button" class="rv" data-src="img/p4.jpg" aria-label="Open photo 4"><img src="img/p4.jpg" alt="Diamond Shine Cleaning Services work photo 5" style="object-position:49% 48%" loading="lazy"></button></div>
+  </div>
+</section>
+
+
+
+<section class="revs" id="reviews">
+  <div class="wrap">
+    <div class="intro rv"><p class="lab">Reviews</p><h2 class="serif">5.0 stars, <em>23 reviews.</em></h2></div>
+    <div class="rgrid"><figure class="r rv"><span class="st">★★★★★</span><q>I had a great experience with Diamond Shine Cleaning Services! They were professional, punctual, and paid close attention to every detail. My home was left spotless, fresh, and beautifully cleaned.</q><cite>Yanet R. · Google</cite></figure><figure class="r rv"><span class="st">★★★★★</span><q>Sara thank you so much for your outstanding services! The house looks spotless, and I endorse this company wholeheartedly . Excelent job and very frendly</q><cite>Gifty A. · Google</cite></figure><figure class="r rv"><span class="st">★★★★★</span><q>I was floored by the professionalism and the result. Apart from that, the friendliness and efficiency of the team. Definitely,we'll always call them again and again...not only for our business... Next time at home! Thanks so much for the amazing job you did!…</q><cite>Birgit S. · Google</cite></figure></div>
+  </div>
+</section>
+
+
+<section class="book" id="book">
+  <div class="wrap grid">
+    <div class="rv">
+      <p class="lab">Book</p>
+      <h2 class="serif">Reserve your <em>spot.</em></h2>
+      <p class="s">Tell Diamond Shine Cleaning Services about your place and what it needs. Your text is written for you, just hit send.</p>
+      <form id="qf" data-name="Diamond Shine Cleaning Services" style="margin-top:20px">
+        <input name="n" placeholder="Your name" aria-label="Your name" autocomplete="given-name">
+        <input name="s" placeholder="2 bed condo, deep clean" aria-label="The place">
+        <select name="w" aria-label="Service"><option value="">Which service?</option><option>Residential cleaning</option><option>Something else</option></select>
+        <button class="pill" type="submit">Text my request</button>
+      </form>
+    </div>
+    <div class="rv">
+      <p class="lab">Hours</p><div class="hrs"><div><b>Mon–Fri</b><span>8:30 a.m.–7:30 p.m.</span></div><div><b>Sat–Sun</b><span>Closed</span></div></div>
+      <div class="addr"><b style="color:#fff">40 Highmore Ave, Bolton</b><br><a href="https://www.google.com/maps/place/Diamond+Shine+Cleaning+Services/data=!4m7!3m6!1s0xac084efa1c5e7189:0xd2397b8a44285240!8m2!3d43.8780328!4d-79.7191618!16s%2Fg%2F11vz2h13p3!19sChIJiXFeHPpOCKwRQFIoRIp7OdI?authuser=0&amp;hl=en&amp;g_ep=EgoyMDI2MTEyMy4wIJJjKgBIAVAD&amp;rclk=1" target="_blank" rel="noopener">Directions</a><br><a href="tel:+14372237216">(437) 223-7216</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Diamond Shine Cleaning Services, Bolton, ON.</span><span>Preview built by JPF. Not live yet.</span></div></footer>
+<div class="dock"><a class="pill" href="sms:+14372237216">Text to book</a><a class="c" href="tel:+14372237216" aria-label="Call"><svg class="ico"><use href="#ph"/></svg></a></div>
+<div class="lb" id="lb" role="dialog" aria-label="Photo"><button type="button" aria-label="Close">×</button></div>
+
+<script>
+(()=>{
+const hd=document.getElementById('hd');const sc=()=>hd.classList.toggle('solid',scrollY>innerHeight*.6);addEventListener('scroll',sc,{passive:true});sc();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const f=document.getElementById('qf'),sel=f.querySelector('select');
+document.querySelectorAll('[data-svc]').forEach(a=>a.addEventListener('click',()=>{if(sel)sel.value=a.dataset.svc}));
+f.addEventListener('submit',e=>{e.preventDefault();const n=f.n.value.trim(),s=f.s.value.trim(),w=(f.w.value||'').trim();
+ const b='Hi '+f.dataset.name+', '+(n?"I'm "+n+". ":'')+'I\'d like to book '+(w&&w!=='Something else'?w.toLowerCase():'a cleaning')+(s?' for my '+s:'')+'. What would it cost?';location.href='sms:+14372237216?&body='+encodeURIComponent(b)});
+const lb=document.getElementById('lb');let li=null;
+document.querySelectorAll('.gal button').forEach(b=>b.addEventListener('click',()=>{if(!li){li=document.createElement('img');li.alt='';lb.prepend(li)}li.src=b.dataset.src;lb.classList.add('on')}));
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+})();
+</script>
+</body>
+</html>

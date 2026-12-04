@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bullseye Auto Spa | Hand Car Wash &amp; Detailing, Orlando FL</title>
+<meta name="description" content="Bullseye Auto Spa, hand car wash and detailing at 10024 Lee Vista Blvd, Orlando. 5.0 on Google from 530 reviews.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Rowdies:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ direction: target-ring hero. Their own sign + staff shirts. The photo of the truck in the bay sits inside a bullseye (circle + rings). Hours as a live ledger with a "now" marker, reviews as a switcher paired with their lot photos.
+ palette: bay navy #0b2640 (sign board, darkened) / sign blue #2a536e (sampled from sign) / stripe blue #1f4fa3 (building stripe) / shirt cyan #3cc3dc (staff polos, the accent) / exit red #d8343b (EXIT lettering, bullseye dot only) / wall white #f4f7fa
+ fonts: Rowdies (display, round and chunky like a wash-bay sign) + Outfit (body)
+ signature: live hours ledger (open now / closes) + review switcher with photos
+ order: hero ring, hours ledger, inside-the-bay photo pair, reviews switcher, lot gallery, quote sentence form, footer
+ motion: one load sequence (rings expand, photo scales in, glass card floats in). Count-up once. reduced-motion respected. */
+:root{
+  --navy:#0b2640; --navy2:#123556; --sign:#2a536e; --stripe:#1f4fa3; --cyan:#3cc3dc; --red:#d8343b; --white:#f4f7fa; --ink:#0b2640;
+  --r-pill:999px; --r-big:28px; --r-sm:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Outfit',system-ui,sans-serif;background:var(--white);color:var(--ink);font-size:17px;line-height:1.55;overflow-x:hidden;padding-bottom:96px}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:8px}
+.disp{font-family:'Rowdies',sans-serif;font-weight:700;line-height:.98;letter-spacing:0;word-spacing:.08em}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.glass{background:rgba(11,38,64,.55);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 20px 60px -20px rgba(11,38,64,.5);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:var(--r-pill);font-weight:600;font-size:17px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .18s,background .18s}
+.btn:active{transform:scale(.98)}
+.btn.cy{background:var(--cyan);color:var(--navy)}
+.btn.cy:hover{background:#6ad6ea}
+.btn.ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.btn.ghost:hover{background:rgba(255,255,255,.2)}
+
+/* nav pill */
+.nav{position:fixed;z-index:50;top:12px;left:12px;right:12px;display:flex;align-items:center;justify-content:space-between;padding:6px 6px 6px 20px;border-radius:var(--r-pill);max-width:1200px;margin-inline:auto}
+.nav b{font-family:'Rowdies';font-weight:700;font-size:19px;letter-spacing:.01em}
+.nav .btn{min-height:44px;padding:0 20px;font-size:16px}
+.nav .links{display:none}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden;padding:96px 0 64px}
+.hero:before{content:"";position:absolute;inset:auto -20% -30% auto;width:90vw;height:90vw;max-width:900px;max-height:900px;background:radial-gradient(closest-side,rgba(60,195,220,.22),transparent);border-radius:50%;animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-8%,-6%)}}
+.hero-grid{position:relative;display:grid;gap:34px}
+.kicker{font-size:15px;color:#b8ddea;font-weight:500;margin-bottom:14px}
+h1{font-size:clamp(50px,14vw,132px)}
+h1 span{display:block;white-space:nowrap}
+.hero p.lead{margin-top:16px;font-size:18px;max-width:30em;color:#d3e3ee}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.target{position:relative;width:min(88vw,540px);aspect-ratio:1;margin-inline:auto}
+.target .ring{position:absolute;border-radius:50%;border:2px solid rgba(60,195,220,.55)}
+.target .r1{inset:-9%;opacity:.35;animation:ringin 1.2s .1s both cubic-bezier(.2,.8,.2,1)}
+.target .r2{inset:-4.5%;opacity:.6;border-width:6px;border-color:rgba(255,255,255,.85);animation:ringin 1.1s .2s both cubic-bezier(.2,.8,.2,1)}
+.target .photo{position:absolute;inset:0;border-radius:50%;overflow:hidden;border:10px solid var(--cyan);animation:photoin 1.1s .3s both cubic-bezier(.2,.8,.2,1)}
+.target .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.target .dot{position:absolute;right:4%;top:6%;width:30px;height:30px;border-radius:50%;background:var(--red);box-shadow:0 0 0 7px var(--white);animation:ringin .8s .8s both}
+@keyframes ringin{from{transform:scale(.6);opacity:0}}
+@keyframes photoin{from{transform:scale(1.25);opacity:0}}
+.hcard{position:absolute;left:-2%;bottom:-6%;width:min(78%,330px);border-radius:var(--r-big);padding:18px 20px;animation:cardin .9s 1s both cubic-bezier(.2,.8,.2,1)}
+@keyframes cardin{from{transform:translateY(24px);opacity:0}}
+.hcard .big{font-family:'Rowdies';font-size:34px;line-height:1}
+.hcard .big small{font-family:'Outfit';font-size:15px;font-weight:500;margin-left:6px}
+.hcard q{display:block;margin-top:8px;font-size:15px;line-height:1.4;quotes:none}
+.hcard cite{display:block;margin-top:4px;font-size:14px;font-style:normal;color:#b8ddea}
+.hcard .stars{color:#ffd24a;letter-spacing:2px;font-size:16px}
+
+/* hours */
+section{padding:72px 0}
+.hours{background:var(--white)}
+.hours h2,.rev h2,.bay h2,.lot h2,.quote h2{font-size:clamp(38px,9vw,76px)}
+.hgrid{display:grid;gap:34px;margin-top:28px}
+.status{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:var(--r-pill);background:var(--navy);color:#fff;font-weight:600;font-size:16px;margin-top:18px}
+.status i{width:12px;height:12px;border-radius:50%;background:#7a8a99}
+.status.open i{background:#35d07f;box-shadow:0 0 0 5px rgba(53,208,127,.25)}
+.ledger{list-style:none;border-top:2px solid var(--navy)}
+.ledger li{display:grid;grid-template-columns:92px 1fr 108px;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid rgba(11,38,64,.18);font-size:16px}
+.ledger li b{font-weight:600}
+.ledger .tr{position:relative;height:12px;border-radius:var(--r-pill);background:rgba(11,38,64,.1)}
+.ledger .fill{position:absolute;top:0;bottom:0;border-radius:var(--r-pill);background:var(--stripe)}
+.ledger li.today{background:linear-gradient(90deg,rgba(60,195,220,.2),transparent);margin-inline:-10px;padding-inline:10px;border-radius:10px}
+.ledger li.today .fill{background:var(--cyan)}
+.ledger .now{position:absolute;top:-6px;width:4px;height:24px;border-radius:2px;background:var(--red);display:none}
+.ledger li.today .now{display:block}
+.ledger .hrs{text-align:right;font-variant-numeric:tabular-nums;font-size:15px}
+.addr{margin-top:24px;font-size:18px}
+.addr a{font-weight:600}
+
+/* bay photo pair */
+.bay{background:var(--navy);color:#fff}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
+.pair figure{border-radius:var(--r-big);overflow:hidden;aspect-ratio:3/4.4;position:relative}
+.pair figure:nth-child(2){margin-top:34px}
+.pair img{width:100%;height:100%;object-fit:cover}
+.bay .copy{max-width:34em;margin-top:18px;color:#cfe0ec}
+.svc{list-style:none;margin-top:26px;display:grid;gap:0;border-top:1px solid rgba(255,255,255,.25)}
+.svc li{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.25);display:flex;flex-direction:column;gap:2px}
+.svc li b{font-family:'Rowdies';font-size:22px;font-weight:700}
+.svc li span{font-size:16px;color:#b8ddea}
+
+/* reviews */
+.rev{background:var(--white)}
+.rv{display:grid;gap:26px;margin-top:30px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;min-height:44px;padding:0 20px;border-radius:var(--r-sm);border:1.5px solid var(--navy);background:transparent;font:600 16px 'Outfit';color:var(--navy);cursor:pointer;transition:background .18s,color .18s,transform .18s}
+.chip:active{transform:scale(.97)}
+.chip[aria-selected=true]{background:var(--navy);color:#fff}
+.qbox{position:relative;border-radius:var(--r-big);overflow:hidden;min-height:420px;background:var(--navy);color:#fff;display:flex;align-items:flex-end}
+.qbox img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.qbox:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,38,64,.05) 20%,rgba(11,38,64,.92) 82%)}
+.qtext{position:relative;z-index:2;padding:26px 24px}
+.qtext blockquote{font-family:'Rowdies';font-size:clamp(22px,5.4vw,34px);line-height:1.2;font-weight:400;word-spacing:.05em}
+.qtext blockquote.long{font-family:'Outfit';font-weight:500;font-size:clamp(18px,4.5vw,24px);line-height:1.4}
+.qtext cite{display:block;margin-top:12px;font-style:normal;font-size:15px;color:#b8ddea}
+
+/* lot */
+.lot{background:#e6edf3}
+.strip{display:flex;gap:12px;overflow-x:auto;margin-top:28px;padding-bottom:10px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.strip figure{flex:0 0 78%;scroll-snap-align:start;border-radius:var(--r-big);overflow:hidden;aspect-ratio:4/3}
+.strip img{width:100%;height:100%;object-fit:cover}
+
+/* quote */
+.quote{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.quote:before{content:"";position:absolute;left:-25%;top:-10%;width:80vw;height:80vw;max-width:700px;max-height:700px;border-radius:50%;background:radial-gradient(closest-side,rgba(31,79,163,.6),transparent);animation:drift 28s ease-in-out infinite alternate}
+.qp{position:relative;border-radius:var(--r-big);padding:28px 22px;margin-top:28px;font-size:20px;line-height:2.1}
+.qp input,.qp select{font:600 20px 'Outfit';color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:var(--r-sm);padding:6px 12px;min-height:44px;max-width:100%;width:auto;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.qp input::placeholder{color:#9fbfd2}
+.qp input:focus,.qp select:focus{outline:3px solid var(--cyan);outline-offset:1px}
+.qp select option{color:#0b2640}
+.qp .btn{margin-top:18px;width:100%}
+.hint{font-size:15px;color:#b8ddea;margin-top:14px}
+
+footer{background:#06182a;color:#b8ccd9;padding:44px 0 36px;font-size:15px}
+footer b{color:#fff;font-family:'Rowdies';font-size:22px;font-weight:700}
+footer p+p{margin-top:8px}
+footer .pv{margin-top:22px;color:#fff;font-weight:600}
+
+/* dock */
+.dock{position:fixed;z-index:60;left:12px;right:12px;bottom:12px;display:flex;gap:8px;padding:8px;border-radius:var(--r-pill);max-width:520px;margin-inline:auto}
+.dock .btn{flex:1;min-height:48px;padding:0 12px}
+
+@media(min-width:900px){
+  body{padding-bottom:0;font-size:18px}
+  .dock{display:none}
+  .nav{left:50%;right:auto;transform:translateX(-50%);width:min(1200px,100% - 32px)}
+  .nav .links{display:flex;gap:26px;font-size:16px;font-weight:500}
+  .nav .links a{text-decoration:none;opacity:.9}
+  .hero{padding:140px 0 90px}
+  .hero-grid{grid-template-columns:1.1fr .9fr;align-items:center;gap:40px}
+  h1{font-size:clamp(80px,8.4vw,118px)}
+  section{padding:120px 0}
+  .hgrid{grid-template-columns:.8fr 1.2fr;gap:70px}
+  .pair{gap:22px}
+  .bay .cols{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+  .pair{margin-top:0}
+  .rv{grid-template-columns:.9fr 1.1fr;gap:50px;align-items:start}
+  .chips{flex-direction:column;overflow:visible}
+  .chip{text-align:left;min-height:56px}
+  .qbox{min-height:560px}
+  .strip figure{flex-basis:32%}
+  .qp{padding:46px;font-size:26px;max-width:980px}
+  .qp input,.qp select{font-size:26px}
+  .qp .btn{width:auto}
+}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav class="nav glass" aria-label="Main">
+  <b>Bullseye Auto Spa</b>
+  <span class="links"><a href="#hours">Hours</a><a href="#reviews">Reviews</a><a href="#quote">Get a quote</a></span>
+  <a class="btn cy" href="tel:+14078684367">Call</a>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker">Hand car wash and detailing, Orlando FL</p>
+      <h1 class="disp"><span>Hand</span> <span>washed.</span> <span>On target.</span></h1>
+      <p class="lead">Bullseye Auto Spa on Lee Vista Blvd. Rated 5.0 on Google by 530 people.</p>
+      <div class="cta">
+        <a class="btn cy" href="tel:+14078684367">Call (407) 868-4367</a>
+        <a class="btn ghost" href="#quote">Text for a quote</a>
+      </div>
+    </div>
+    <div class="target">
+      <div class="ring r1"></div><div class="ring r2"></div>
+      <div class="photo"><img src="img/p2.jpg" alt="A white GMC truck pulling out of the Bullseye Auto Spa wash bay" width="787" height="1400"></div>
+      <div class="dot"></div>
+      <div class="hcard glass">
+        <div class="stars" aria-hidden="true">★★★★★</div>
+        <div class="big"><span id="cnt" data-n="530">530</span><small>Google reviews</small></div>
+        <q>Best detail I’ve ever had on my vehicle.</q>
+        <cite>Abigayle C., Google</cite>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="hours" id="hours">
+  <div class="wrap">
+    <h2 class="disp">Open 7 days.</h2>
+    <div class="status" id="status" aria-live="polite"><i></i><span>Checking hours</span></div>
+    <div class="hgrid">
+      <div>
+        <p class="addr">10024 Lee Vista Blvd<br>Orlando, FL 32829</p>
+        <p class="addr"><a href="https://www.google.com/maps/place/Bullseye+Auto+Spa+%E2%80%93+Hand+Car+Wash+%26+Detailing/data=!4m7!3m6!1s0x88e7612ca05e1e3b:0xabcc85e6e4dbd612!8m2!3d28.4776585!4d-81.2465388!16s%2Fg%2F11wvrv6fm9!19sChIJOx5eoCxh54gREtbb5OaFzKs" target="_blank" rel="noopener">Open in Google Maps</a></p>
+        <p class="addr"><a href="tel:+14078684367">(407) 868-4367</a></p>
+      </div>
+      <ol class="ledger" id="ledger" aria-label="Opening hours"></ol>
+    </div>
+  </div>
+</section>
+
+<section class="bay">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2 class="disp">Hand wash. Detail. Done in the bay.</h2>
+        <p class="copy">Cars come in, get washed by hand, and roll out under the Bullseye sign. Owners say the same things in their reviews: friendly team, real attention to detail.</p>
+        <ul class="svc">
+          <li><b>Hand car wash</b><span>Owner review: first professional hand wash on a Tesla</span></li>
+          <li><b>Detailing</b><span>Inside and out, from a 2023 Honda Ridgeline owner’s review</span></li>
+          <li><b>Matte paint</b><span>A customer with matte paint found them on Google</span></li>
+          <li><b>Bug removal</b><span>Love bugs off the front grill, per a review</span></li>
+        </ul>
+      </div>
+      <div class="pair">
+        <figure><img src="img/p4.jpg" alt="Hexagon LED lights over a truck inside the wash bay" loading="lazy"></figure>
+        <figure><img src="img/p1.jpg" alt="Foam rinsing off a white SUV wheel and fender" loading="lazy"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rev" id="reviews">
+  <div class="wrap">
+    <h2 class="disp">What owners say.</h2>
+    <div class="rv">
+      <div class="chips" role="tablist" aria-label="Reviews" id="chips"></div>
+      <div class="qbox" aria-live="polite">
+        <img id="qimg" src="img/p7.jpg" alt="">
+        <div class="qtext"><blockquote id="qq"></blockquote><cite id="qc"></cite></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lot">
+  <div class="wrap">
+    <h2 class="disp">Fresh off the lot.</h2>
+    <div class="strip">
+      <figure><img src="img/p9.jpg" alt="Blue BMW parked in front of the Bullseye Auto Spa building" loading="lazy"></figure>
+      <figure><img src="img/p11.jpg" alt="Red Ford pickup parked by the wash bay" loading="lazy"></figure>
+      <figure><img src="img/p8.jpg" alt="Team member drying a silver sedan" loading="lazy"></figure>
+      <figure><img src="img/p12.jpg" alt="Black SUV near the Bullseye Auto Spa building" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="quote" id="quote">
+  <div class="wrap">
+    <h2 class="disp">Get a quote by text.</h2>
+    <form class="qp glass" id="qf" autocomplete="off">
+      Hi, I’m <input id="qn" name="n" placeholder="your name" size="11" required aria-label="Your name">
+      with a <input id="qv" name="v" placeholder="car or truck" size="12" required aria-label="Your vehicle">
+      and I need a
+      <select id="qs" aria-label="Service"><option>hand car wash</option><option>detail</option><option>not sure yet</option></select>.
+      <br><button class="btn cy" type="submit">Send text to (407) 868-4367</button>
+    </form>
+    <p class="hint">This opens your messages app with the text ready. You hit send.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Bullseye Auto Spa – Hand Car Wash &amp; Detailing</b></p>
+    <p>10024 Lee Vista Blvd, Orlando, FL 32829 &nbsp;|&nbsp; <a href="tel:+14078684367">(407) 868-4367</a></p>
+    <p><a href="https://www.instagram.com/bullseyeautospa/" target="_blank" rel="noopener">Instagram @bullseyeautospa</a></p>
+    <p class="pv">Preview built by JPF. Not live yet.</p>
+  </div>
+</footer>
+
+<div class="dock glass" role="group" aria-label="Call or text">
+  <a class="btn cy" href="tel:+14078684367">Call</a>
+  <a class="btn ghost" href="#quote">Text quote</a>
+</div>
+
+<script>
+(function(){
+  var HRS=[[10,16],[9,18],[9,18],[9,18],[9,16],[9,18],[9,18]];
+  var DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var order=[1,2,3,4,5,6,0];
+  function fmt(h){var s=h>=12?'PM':'AM';var x=h%12||12;return x+' '+s}
+  function nowET(){
+    var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());
+    var o={};p.forEach(function(x){o[x.type]=x.value});
+    var d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday);
+    return {d:d,h:(parseInt(o.hour,10)%24)+parseInt(o.minute,10)/60};
+  }
+  var n=nowET(),L=document.getElementById('ledger'),S0=8,S1=19;
+  order.forEach(function(d){
+    var h=HRS[d],li=document.createElement('li');
+    if(d===n.d)li.className='today';
+    var a=(h[0]-S0)/(S1-S0)*100,w=(h[1]-h[0])/(S1-S0)*100;
+    li.innerHTML='<b>'+DAYS[d]+'</b><span class="tr"><span class="fill" style="left:'+a+'%;width:'+w+'%"></span>'+(d===n.d?'<span class="now" style="left:calc('+Math.min(100,Math.max(0,(n.h-S0)/(S1-S0)*100))+'% - 2px)"></span>':'')+'</span><span class="hrs">'+fmt(h[0])+' to '+fmt(h[1])+'</span>';
+    L.appendChild(li);
+  });
+  var t=HRS[n.d],st=document.getElementById('status'),tx=st.querySelector('span');
+  if(n.h>=t[0]&&n.h<t[1]){st.className='status open';tx.textContent='Open now, until '+fmt(t[1])}
+  else if(n.h<t[0]){st.className='status';tx.textContent='Closed now, opens today at '+fmt(t[0])}
+  else{var nd=(n.d+1)%7;st.className='status';tx.textContent='Closed now, opens '+DAYS[nd]+' at '+fmt(HRS[nd][0])}
+
+  var R=[
+    {n:'Samantha C.',img:'img/p7.jpg',t:'⭐⭐⭐⭐⭐ Exceptional Service and Immaculate Results! My Tesla recently received her first professional hand car wash at Bullseye Auto …',long:1},
+    {n:'Abigayle C.',img:'img/p9.jpg',t:'Best detail I’ve ever had on my vehicle. I’m someone who likes my car clean all the time and I can honestly say no one has made my car look nicer. I love that it’s small owned and it means a lot to support other small businesses. Great communication and amazing service I will be referring my friends and family',long:1},
+    {n:'Enrique P.',img:'img/p11.jpg',t:'Highly recommend Bullseye Auto Spa – Hand Car Wash & Detailing! They did an awesome job detailing my 2023 Honda Ridgeline Black Edition. The truck came out looking incredibly clean inside and out, with great attention to detail. …',long:1},
+    {n:'Joe T.',img:'img/p6.jpg',t:'The guys at Bullseye Auto Spa are very friendly and professional. I brought my car in with lots of smashed love bugs on the front grill and they left it in beautiful showroom condition . I was looking for a good hand car wash at a …',long:1},
+    {n:'Jenn M.',img:'img/p12.jpg',t:'I was looking for a place to wash my car as it has matte paint. Stumbled across Bullseye, and super glad I did! Diego was very friendly and took time detailing my car. Will definitely come back to this location again!',long:1}
+  ];
+  var C=document.getElementById('chips'),qq=document.getElementById('qq'),qc=document.getElementById('qc'),qi=document.getElementById('qimg');
+  function show(i){
+    var r=R[i];qq.textContent='“'+r.t+'”';qq.className=r.t.length>120?'long':'';qc.textContent=r.n+', Google';qi.style.opacity=0;
+    setTimeout(function(){qi.src=r.img;qi.style.opacity=1},160);
+    [].forEach.call(C.children,function(b,j){b.setAttribute('aria-selected',j===i)});
+  }
+  R.forEach(function(r,i){var b=document.createElement('button');b.className='chip';b.setAttribute('role','tab');b.textContent=r.n;b.onclick=function(){show(i)};C.appendChild(b)});
+  show(0);
+
+  var cn=document.getElementById('cnt'),N=530,done=false;
+  function count(){if(done)return;done=true;var s=null;function f(ts){if(!s)s=ts;var p=Math.min(1,(ts-s)/1400);cn.textContent=Math.round(N*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){cn.textContent='0';setTimeout(count,900)}
+
+  document.getElementById('qf').addEventListener('submit',function(e){
+    e.preventDefault();
+    var b='Hi, I’m '+document.getElementById('qn').value.trim()+' with a '+document.getElementById('qv').value.trim()+' and I need a '+document.getElementById('qs').value+'. Can I get a quote?';
+    location.href='sms:+14078684367?&body='+encodeURIComponent(b);
+  });
+})();
+</script>
+</body>
+</html>

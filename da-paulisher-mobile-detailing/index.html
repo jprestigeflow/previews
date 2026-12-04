@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Da’ Paulisher Mobile Detailing | Mobile car detailing in Vernon, BC</title>
+<meta name="description" content="Mobile car, boat and classic detailing in Vernon, BC. Call 250-351-5815.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rammetto+One&family=Hind+Vadodara:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ direction: video-led + owner-story. Their own boat video owns the top, JP and Danica at the van are the proof.
+ palette: van white #f3f0e9 (their van), ink #121418 (van door shelves), van red #d6283a (lettering on the van, ONLY accent),
+          shirt blue #9cb6de (their shirts), flame amber #f4a62a (boat flames, tiny use in orbs)
+ fonts: Rammetto One (display) + Hind Vadodara (body)
+ signature: "What are we detailing?" chooser (cars, classics, boats, ceramic) that fills the quote sentence
+ order: hero video, owner story, chooser, boat band, reviews, area+hours, quote
+ motion: one hero load-in, gentle scroll reveals on 3 blocks, count-up numbers, reduced-motion respected */
+:root{--bg:#f3f0e9;--ink:#121418;--red:#d6283a;--blue:#9cb6de;--amber:#f4a62a;--mut:#555a63}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 'Hind Vadodara',system-ui,sans-serif;overflow-x:hidden;padding-bottom:96px}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:'Rammetto One',serif;font-weight:400;line-height:1.02;letter-spacing:0;word-spacing:.12em}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.glass{background:rgba(243,240,233,.58);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 20px 60px -20px rgba(18,20,24,.35)}
+.glass.dk{background:rgba(18,20,24,.5);border-color:rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 20px 60px -20px rgba(0,0,0,.5);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;border:0;font-size:17px;font-family:inherit;cursor:pointer;transition:transform .18s,filter .18s}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;border:1.5px solid currentColor;color:inherit}
+/* nav */
+nav{position:fixed;top:12px;left:12px;right:12px;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 6px 6px 18px;border-radius:999px;max-width:1100px;margin:auto}
+nav b{font-family:'Rammetto One';font-weight:400;font-size:15px;line-height:1.1}
+nav .btn{min-height:44px;padding:0 20px;font-size:16px}
+/* hero */
+.hero{position:relative;height:100svh;min-height:640px;background:#000;color:#fff;overflow:hidden;display:flex;align-items:flex-end}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 38%,rgba(10,10,12,.88) 100%)}
+.hero .in{position:relative;z-index:2;width:100%;max-width:1100px;margin:auto;padding:0 20px 36px}
+.hero h1{font-size:clamp(52px,14.5vw,150px);text-shadow:0 2px 30px rgba(0,0,0,.4)}
+.hero h1 span{color:var(--red);filter:brightness(1.35)}
+.hero .sub{margin:16px 0 22px;font-size:18px;max-width:34ch;color:#f1efe9}
+.hero .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.hcard{position:absolute;z-index:3;right:16px;top:84px;padding:12px 16px;border-radius:22px;max-width:210px;font-size:14px;line-height:1.35;animation:float 1s .5s both cubic-bezier(.2,.8,.2,1)}
+.hcard b{display:block;font-family:'Rammetto One';font-weight:400;font-size:22px;line-height:1.1}
+@keyframes float{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero h1,.hero .sub,.hero .row{animation:rise .9s both cubic-bezier(.2,.8,.2,1)}.hero .sub{animation-delay:.15s}.hero .row{animation-delay:.3s}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+/* sections */
+section{padding:72px 20px;position:relative}
+.wrap{max-width:1100px;margin:auto}
+.eyebrow{font-size:14px;font-weight:600;color:var(--red);margin-bottom:12px}
+h2{font-size:clamp(36px,9vw,76px);margin-bottom:22px}
+/* owner */
+.owner{display:grid;gap:28px}
+.owner figure{border-radius:26px;overflow:hidden;position:relative}
+.owner figure img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 60%}
+.owner blockquote{font-size:20px;line-height:1.5;border-left:4px solid var(--red);padding-left:18px;margin-bottom:18px}
+.owner cite{display:block;font-style:normal;font-size:14px;color:var(--mut);margin-top:8px}
+.stats{display:flex;gap:22px;margin-top:26px}
+.stats div{font-size:14px;color:var(--mut);line-height:1.3}
+.stats strong{display:block;font-family:'Rammetto One';font-weight:400;font-size:38px;color:var(--ink);line-height:1.05}
+/* chooser */
+.chooser{background:var(--ink);color:#f3f0e9;overflow:hidden}
+.chooser .orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.35;pointer-events:none;animation:drift 26s ease-in-out infinite alternate}
+.o1{width:380px;height:380px;background:var(--red);right:-140px;top:-60px}.o2{width:340px;height:340px;background:var(--blue);left:-150px;bottom:-60px;animation-delay:-9s!important;opacity:.22!important}
+@keyframes drift{to{transform:translate(-50px,40px)}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px;position:relative}
+.tab{min-height:46px;padding:0 20px;border-radius:999px;font:600 16px 'Hind Vadodara';color:#fff;cursor:pointer;transition:transform .18s,background .18s}
+.tab:active{transform:scale(.97)}
+.tab[aria-selected=true]{background:var(--red);border-color:var(--red)}
+.panel{display:grid;gap:22px;position:relative}
+.panel .ph{border-radius:24px;overflow:hidden;background:#000;aspect-ratio:4/3}
+.panel .ph img{width:100%;height:100%;object-fit:cover}
+.panel .ph.contain img{object-fit:contain}
+.panel h3{font-size:clamp(28px,6vw,44px);margin-bottom:12px}
+.panel ul{list-style:none;margin:0 0 22px}
+.panel li{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+.panel li small{display:block;color:#b9bcc4;font-size:14px}
+/* band */
+.band{padding:0;height:62vh;min-height:380px;overflow:hidden;background:#000;color:#fff}
+.band video{width:100%;height:100%;object-fit:cover}
+.band .cap{position:absolute;left:14px;right:14px;bottom:14px;padding:14px 18px;border-radius:22px;font-size:15px;max-width:440px}
+.band .cap b{font-family:'Rammetto One';font-weight:400;font-size:20px;display:block;line-height:1.1;margin-bottom:4px}
+/* reviews */
+.reviews{overflow:hidden}
+.reviews .orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;animation:drift 28s ease-in-out infinite alternate}
+.r1{width:340px;height:340px;background:var(--blue);opacity:.5;right:-120px;top:240px}.r2{width:300px;height:300px;background:var(--red);opacity:.16;left:-120px;bottom:40px;animation-delay:-12s!important}
+.lead-q{font-family:'Rammetto One';font-size:clamp(24px,5.6vw,48px);line-height:1.18;margin-bottom:14px;word-spacing:.08em;position:relative}
+.who{font-size:15px;color:var(--mut);margin-bottom:34px;position:relative}
+.rgrid{display:grid;gap:16px;position:relative}
+.rc{border-radius:24px;padding:22px}
+.rc p{font-size:17px;margin-bottom:10px}
+.rc span{font-size:14px;color:var(--mut)}
+.stars{color:var(--red);letter-spacing:2px;font-size:15px}
+/* area */
+.area{background:#e9e5db}
+.towns{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 24px}
+.towns span{padding:9px 16px;border-radius:14px;background:var(--bg);font-weight:500;font-size:16px;border:1px solid rgba(18,20,24,.1)}
+.towns span.main{background:var(--ink);color:#fff}
+.hours{font-size:18px;max-width:36ch}
+.van{margin-top:30px;border-radius:26px;overflow:hidden}
+.van img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:60% 50%}
+/* quote */
+.quote{background:var(--blue);overflow:hidden}
+.quote .orb{position:absolute;width:360px;height:360px;border-radius:50%;background:var(--bg);filter:blur(70px);opacity:.6;right:-100px;top:-80px;pointer-events:none}
+.qp{border-radius:28px;padding:26px 22px;position:relative;font-size:clamp(20px,4.6vw,30px);line-height:2}
+.qp label{display:inline}
+.qp input,.qp select{font:600 inherit;font-size:inherit;font-family:inherit;color:var(--ink);background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.7);border-radius:14px;padding:3px 12px;min-height:46px;max-width:100%;box-shadow:inset 0 1px 0 rgba(255,255,255,.8);margin:2px 0}
+.qp input{width:min(100%,210px)}
+.qp input:focus,.qp select:focus{outline:3px solid var(--red);outline-offset:1px}
+.qp .btn{margin-top:18px;width:100%;font-size:19px;min-height:54px}
+.qp small{display:block;font-size:14px;line-height:1.4;color:#2b2f36;margin-top:10px}
+footer{padding:32px 20px 24px;text-align:center;font-size:14px;color:var(--mut)}
+footer b{color:var(--ink)}
+/* dock */
+.dock{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:60;display:flex;gap:8px;padding:8px;border-radius:999px;max-width:440px;margin:auto}
+.dock a{flex:1;min-height:48px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:700;text-decoration:none;transition:transform .18s}
+.dock a:active{transform:scale(.97)}
+.dock .c{background:var(--red);color:#fff}.dock .t{background:rgba(255,255,255,.7);color:var(--ink)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}.rv.on{opacity:1;transform:none}
+@media(min-width:820px){
+ body{font-size:18px;padding-bottom:0}
+ section{padding:130px 40px}
+ .hero .in{max-width:none;padding:0 40px 64px 44%}.hero h1{font-size:clamp(60px,6.4vw,96px)}.hero:after{background:linear-gradient(90deg,rgba(0,0,0,0) 25%,rgba(10,10,12,.82) 100%),linear-gradient(180deg,rgba(0,0,0,.35) 0,rgba(0,0,0,0) 25%)}.hcard{right:auto;left:40px;top:96px;max-width:250px}.hero video,.hero .poster{object-position:30% 30%}
+ .owner{grid-template-columns:1.15fr 1fr;align-items:center;gap:60px}
+ .panel{grid-template-columns:1.1fr 1fr;align-items:center;gap:50px}
+ .rgrid{grid-template-columns:1fr 1fr}
+ .dock{left:auto;right:24px;bottom:24px;width:360px;margin:0}
+ .band{height:80vh}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav class="glass"><b>Da’ Paulisher<br>Mobile Detailing</b><a class="btn" href="tel:+12503515815">Call 250-351-5815</a></nav>
+
+<header class="hero">
+ <img class="poster" src="video/hero-poster.jpg" alt="">
+ <video autoplay muted loop playsinline preload="auto" poster="video/hero-poster.jpg"><source src="video/hero.mp4" type="video/mp4"></video>
+ <div class="hcard glass dk"><b>5.0 on Google</b>14 reviews. Gyeon Certified Mobile Detailer.</div>
+ <div class="in">
+  <h1>We bring the <span>shine</span> to&nbsp;you.</h1>
+  <p class="sub">Mobile car, boat and classic detailing in Vernon, BC.</p>
+  <div class="row"><a class="btn" href="tel:+12503515815">Call 250-351-5815</a><a class="btn ghost" href="#quote">Get a quote</a></div>
+ </div>
+</header>
+
+<section id="owners">
+ <div class="wrap owner">
+  <figure class="rv"><img src="img/p7.jpg" alt="JP and Danica sitting in the back of their detailing van" loading="lazy"></figure>
+  <div class="rv">
+   <div class="eyebrow">Meet the owners</div>
+   <h2>JP and Danica.</h2>
+   <blockquote>“We are the owners and operators of Da’ Paulisher Mobile Detailing in Vernon, BC. We’ve been in car detailing for over 3 years now. We are licensed and certified auto detailers.”<cite>From their Instagram, @dapaulisher_mobile_detailing</cite></blockquote>
+   <a class="btn" href="tel:+12503515815">Call JP</a>
+   <div class="stats">
+    <div><strong data-n="5" data-d="1">5.0</strong>Google rating</div>
+    <div><strong data-n="14">14</strong>Google reviews</div>
+    <div><strong data-n="3" data-s="+">3+</strong>years detailing</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="chooser" id="services">
+ <div class="orb o1"></div><div class="orb o2"></div>
+ <div class="wrap">
+  <div class="eyebrow">What are we detailing?</div>
+  <h2>Pick yours.</h2>
+  <div class="tabs" role="tablist">
+   <button class="tab glass dk" role="tab" aria-selected="true" data-k="car">Cars and SUVs</button>
+   <button class="tab glass dk" role="tab" aria-selected="false" data-k="classic">Classics</button>
+   <button class="tab glass dk" role="tab" aria-selected="false" data-k="boat">Boats</button>
+   <button class="tab glass dk" role="tab" aria-selected="false" data-k="ceramic">Ceramic coating</button>
+  </div>
+  <div class="panel" id="panel">
+   <div class="ph" id="ph"><img id="phimg" src="img/p10.jpg" alt=""></div>
+   <div>
+    <h3 id="ptitle"></h3>
+    <ul id="plist"></ul>
+    <a class="btn" id="pbtn" href="#quote">Ask about this</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <video autoplay muted loop playsinline preload="metadata" poster="video/band-poster.jpg"><source src="video/band.mp4" type="video/mp4"></video>
+ <div class="cap glass dk"><b>Boat season, handled.</b>End-of-season interior detail, deep clean and exterior polish before storage.</div>
+</section>
+
+<section class="reviews" id="reviews">
+ <div class="orb r1"></div><div class="orb r2"></div>
+ <div class="wrap">
+  <div class="eyebrow">5.0 from 14 Google reviews</div>
+  <p class="lead-q">“Every inch of my car was meticulously cleaned, both inside and out, leaving it looking like new.”</p>
+  <p class="who"><span class="stars">★★★★★</span> Kester C., Google</p>
+  <div class="rgrid">
+   <div class="rc glass rv"><div class="stars">★★★★★</div><p>“Decided last minute to get paint correction done on our Rav 4, had swirls and few scratches. Afterwards it looked like a new car, love that they are mobile as well. Highly recommend”</p><span>Kim P., Google</span></div>
+   <div class="rc glass rv"><div class="stars">★★★★★</div><p>“Service was excellent- amazing work- I was extremely pleased with my experience. I will definitely use their services again and suggest them to anyone searching for an impeccable auto detailing which is paint enhancement.”</p><span>Russell G., Google</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="area" id="area">
+ <div class="wrap">
+  <div class="eyebrow">Where and when</div>
+  <h2>Vernon and around.</h2>
+  <div class="towns"><span class="main">Vernon</span><span>Kelowna</span><span>Lumby</span><span>Armstrong</span><span>Enderby</span><span>Lake Country</span><span>Okanagan</span></div>
+  <p class="hours">Google lists them open 24 hours, seven days a week. Call or text to book.</p>
+  <div class="van rv"><img src="img/p6.jpg" alt="The Da’ Paulisher detailing van with JP and Danica" loading="lazy"></div>
+ </div>
+</section>
+
+<section class="quote" id="quote">
+ <div class="orb"></div>
+ <div class="wrap">
+  <div class="eyebrow" style="color:var(--ink)">Free quote by text</div>
+  <h2>Tell JP what you drive.</h2>
+  <form class="qp glass" id="qf">
+   Hi, I’m <label><input id="qn" aria-label="Your name" placeholder="your name" autocomplete="given-name"></label>. I need
+   <label><select id="qs" aria-label="Service"><option>a full detail</option><option>a paint correction</option><option>a ceramic coating</option><option>a boat detail</option><option>an interior detail</option></select></label>
+   for my <label><input id="qv" aria-label="Your vehicle" placeholder="vehicle"></label>.
+   <button class="btn" type="submit">Text this to JP</button>
+   <small>Opens your messages app with this note, to 250-351-5815. Nothing is sent until you hit send.</small>
+  </form>
+ </div>
+</section>
+
+<footer><b>Da’ Paulisher Mobile Detailing</b> · Vernon, BC · <a href="tel:+12503515815">250-351-5815</a><br>Preview built by JPF. Not live yet.</footer>
+
+<div class="dock glass"><a class="c" href="tel:+12503515815">Call</a><a class="t" href="sms:+12503515815">Text</a></div>
+
+<script>
+const D={
+ car:{t:'Cars and SUVs',img:'img/p10.jpg',s:'a full detail',l:[['Interior and exterior detail','Inside and out'],['Paint correction','Swirls and light scratches, per a Google review'],['Mobile','They come to you']]},
+ classic:{t:'Classics',img:'img/p5.jpg',s:'a full detail',l:[['Full Detail','On Corvette C2 and C7.R, a 1969 Mercedes-Benz 280S, a BMW Z3'],['Gyeon’s Certified Mobile Detailer','Per their Instagram']]},
+ boat:{t:'Boats',img:'img/p2.jpg',s:'a boat detail',l:[['Interior detail and deep clean','End-of-season, before storage'],['Exterior polish','Done at your boat'],['Marine ceramic coating','Protection for your boat']]},
+ ceramic:{t:'Ceramic coating',img:'img/p1.jpg',s:'a ceramic coating',contain:1,l:[['System X certified installer','Announced Nov 24 on their Instagram'],['Marine ceramic coating','For boats'],['Long-term protection','Gloss and surface defense, per System X']]}
+};
+let cur='car';
+function show(k){cur=k;const d=D[k];
+ document.getElementById('ptitle').textContent=d.t;
+ const im=document.getElementById('phimg');im.src=d.img;im.alt=d.t;
+ document.getElementById('ph').classList.toggle('contain',!!d.contain);
+ document.getElementById('plist').innerHTML=d.l.map(x=>'<li>'+x[0]+'<small>'+x[1]+'</small></li>').join('');
+ document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));
+ const sel=document.getElementById('qs');[...sel.options].forEach(o=>{if(o.text===d.s)sel.value=o.text});
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(b.dataset.k));
+show('car');
+document.getElementById('qf').onsubmit=e=>{e.preventDefault();
+ const n=document.getElementById('qn').value.trim(),v=document.getElementById('qv').value.trim(),s=document.getElementById('qs').value;
+ const body='Hi, I'+(n?' am '+n+'. ':'’m looking for a quote. ')+'I need '+s+(v?' for my '+v:'')+'.';
+ location.href='sms:+12503515815?&body='+encodeURIComponent(body);
+};
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target);
+ x.target.querySelectorAll('[data-n]').forEach(c=>{const to=+c.dataset.n,dec=+(c.dataset.d||0),suf=c.dataset.s||'';let t0;const f=ts=>{t0=t0||ts;const p=Math.min((ts-t0)/1100,1);c.textContent=(to*p).toFixed(dec)+(p===1?suf:'');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+</script>
+</body>
+</html>

@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SCORPION Mobile Window Tinting and Car Detailing | Denver, CO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Changa+One:ital@0;1&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ direction: "we bring the shop to you" dispatch flyer. Black bay + brushed gold, truck-and-route feel, photo owns the top.
+ palette: ink #060407 (flyer bg) / gold #d4a231 (flyer gold bar + scorpion logo) / bay white #eef0f2 (hex lights in their bay photos) / steel #14131a (bay wall) / 'vette orange #e8591b used once as a hairline from p9
+ fonts: Changa One (display, italic brush feel like their flyer) + Red Hat Text (body)
+ signature: service dispatcher - pick a job, ticket + their photo swap
+ order: hero, dispatch numbers, dispatcher, video band, work set, reviews, quote sentence, footer
+ motion: hero scale-in + type settle, count-up, gentle reveal on photos only */
+:root{--ink:#060407;--steel:#14131a;--steel2:#1d1c25;--gold:#d4a231;--gold2:#f0c75a;--white:#eef0f2;--mute:#a9a8b2;--org:#e8591b;
+--d:'Changa One',Impact,sans-serif;--b:'Red Hat Text',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--white);font:400 16px/1.6 var(--b);overflow-x:hidden;padding-bottom:96px}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.wrap{width:min(1180px,100% - 40px);margin:0 auto}
+.glass{background:rgba(20,19,26,.55);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 20px 60px -20px rgba(0,0,0,.6)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;font:700 16px var(--b);text-decoration:none;border:0;cursor:pointer;transition:transform .18s,background .18s,box-shadow .18s}
+.btn:active{transform:scale(.98)}
+.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#150f02;box-shadow:0 10px 30px -10px rgba(212,162,49,.6)}
+.gold:hover{box-shadow:0 14px 36px -8px rgba(212,162,49,.8)}
+.ghost{color:var(--white);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28)}
+.ghost:hover{background:rgba(255,255,255,.16)}
+/* nav */
+nav{position:fixed;z-index:50;top:12px;left:12px;right:12px;max-width:1180px;margin:0 auto;border-radius:999px;display:flex;align-items:center;justify-content:space-between;padding:6px 6px 6px 8px;gap:10px}
+nav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 19px/1 var(--d);letter-spacing:.02em;min-height:44px}
+nav .brand img{width:34px;height:34px;object-fit:cover;border-radius:50%;mix-blend-mode:screen}
+nav .brand span small{display:block;font:500 10px/1.2 var(--b);color:var(--gold);letter-spacing:.14em}
+nav .links{display:none;gap:26px;font-size:14px;font-weight:500}
+nav .links a{text-decoration:none;color:var(--mute);min-height:44px;display:flex;align-items:center}
+nav .links a:hover{color:var(--white)}
+nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+@media(min-width:900px){nav .links{display:flex}nav{left:20px;right:20px;top:16px}}
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;z-index:-2;animation:zoom 1.8s cubic-bezier(.2,.7,.2,1) both}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,4,7,.55) 0,rgba(6,4,7,0) 22%,rgba(6,4,7,.0) 38%,rgba(6,4,7,.82) 72%,var(--ink) 100%)}
+@keyframes zoom{from{transform:scale(1.14)}to{transform:scale(1)}}
+.hero .in{padding:0 0 28px;margin-bottom:0}
+h1{font:400 clamp(58px,17vw,170px)/.9 var(--d);font-style:italic;text-transform:uppercase;letter-spacing:-.005em;word-spacing:.12em;margin-bottom:20px;text-shadow:0 4px 40px rgba(0,0,0,.5)}
+h1 em{font-style:italic;color:var(--gold);display:block}
+.hero .sub{font-size:17px;max-width:30ch;color:#dcdbe2;margin-bottom:22px}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+.hcard{border-radius:24px;padding:16px 18px;max-width:340px;margin-top:22px}
+.hcard b{font:400 34px/1 var(--d);color:var(--gold2);margin-right:8px}
+.hcard .st{display:flex;align-items:baseline;gap:4px;font-size:14px;color:#dcdbe2}
+.hcard p{font-size:14px;margin-top:8px;color:var(--white);line-height:1.5}
+.hcard cite{display:block;margin-top:6px;font-size:12px;color:var(--mute);font-style:normal}
+.rise{animation:rise .9s .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+h1,.hero .sub,.hero .cta{animation:rise .9s .25s cubic-bezier(.2,.7,.2,1) both}
+@media(min-width:900px){.hero .in{padding-bottom:56px;display:grid;grid-template-columns:1fr 340px;align-items:end;gap:40px}.hero::after{background:linear-gradient(90deg,rgba(6,4,7,.88) 0,rgba(6,4,7,.35) 55%,rgba(6,4,7,0) 100%),linear-gradient(180deg,rgba(6,4,7,.4),rgba(6,4,7,0) 25%,rgba(6,4,7,.7) 100%)}.hero>img{object-position:50% 70%}.hcard{margin:0}}
+/* numbers */
+.nums{border-top:1px solid rgba(212,162,49,.4);border-bottom:1px solid rgba(255,255,255,.08);background:var(--ink)}
+.nums .wrap{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.nums div{padding:26px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.nums div:nth-child(odd){padding-right:14px;border-right:1px solid rgba(255,255,255,.07)}
+.nums div:nth-child(even){padding-left:18px}
+.nums b{display:block;font:400 clamp(44px,9vw,84px)/1 var(--d);color:var(--gold)}
+.nums span{font-size:14px;color:var(--mute)}
+@media(min-width:900px){.nums .wrap{grid-template-columns:repeat(4,1fr)}.nums div{border-bottom:0;padding:44px 24px;border-right:1px solid rgba(255,255,255,.07)!important}.nums div:first-child{padding-left:0}.nums div:last-child{border-right:0!important}}
+/* sections */
+section{padding:84px 0}
+@media(min-width:900px){section{padding:140px 0}}
+h2{font:400 clamp(44px,11vw,104px)/.92 var(--d);font-style:italic;text-transform:uppercase;word-spacing:.1em;margin-bottom:18px}
+h2 em{font-style:italic;color:var(--gold)}
+.lede{color:var(--mute);max-width:46ch;margin-bottom:36px}
+/* dispatcher */
+.disp{display:grid;gap:22px}
+.tabs{display:flex;flex-direction:column;gap:8px}
+.tab{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:0 20px;border-radius:999px;font:700 16px var(--b);color:var(--white);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);cursor:pointer;text-align:left;transition:background .2s,transform .15s}
+.tab i{font:400 14px var(--d);color:var(--mute);font-style:normal}
+.tab:hover{background:rgba(255,255,255,.1)}
+.tab:active{transform:scale(.98)}
+.tab[aria-selected=true]{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#150f02;border-color:transparent}
+.tab[aria-selected=true] i{color:#150f02}
+.ticket{position:relative;border-radius:28px;overflow:hidden;min-height:440px;background:var(--steel);border:1px solid rgba(255,255,255,.1)}
+.ticket .ph{position:absolute;inset:0}
+.ticket .ph img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.ticket .ph img.on{opacity:1}
+.ticket .ph .logo{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#2a2210,var(--ink) 70%)}
+.ticket .ph .logo.on{display:flex}
+.ticket .ph .logo img{width:min(46%,220px);height:auto;opacity:1;mix-blend-mode:screen;filter:drop-shadow(0 0 30px rgba(212,162,49,.35))}
+.ticket::after{content:"";position:absolute;inset:auto 0 0 0;height:70%;background:linear-gradient(180deg,transparent,rgba(6,4,7,.92))}
+.tk{position:absolute;z-index:2;left:14px;right:14px;bottom:14px;border-radius:22px;padding:20px 22px}
+.tk small{font:500 12px var(--b);color:var(--gold);letter-spacing:.12em}
+.tk h3{font:400 38px/1 var(--d);font-style:italic;text-transform:uppercase;margin:4px 0 8px}
+.tk ul{list-style:none;display:flex;flex-direction:column;gap:2px;font-size:15px;color:#e4e3ea}
+.tk li::before{content:"";display:inline-block;width:14px;height:2px;background:var(--gold);vertical-align:middle;margin-right:10px}
+.tk .src{font-size:12px;color:var(--mute);margin-top:10px}
+@media(min-width:900px){.disp{grid-template-columns:340px 1fr;gap:34px;align-items:stretch}.ticket{min-height:620px}.tk{left:24px;right:auto;bottom:24px;width:min(460px,calc(100% - 48px))}}
+/* video band */
+.band{position:relative;height:72vh;min-height:420px;overflow:hidden;display:flex;align-items:center;isolation:isolate}
+.band video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.band::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,4,7,.85),rgba(6,4,7,.35));z-index:-1}
+.band h2{margin:0;font-size:clamp(40px,10.5vw,96px)}
+.band .tag{display:inline-block;margin-top:20px;font-size:14px;color:var(--gold2);letter-spacing:.14em}
+/* work */
+.work{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.work figure{overflow:hidden;border-radius:18px;position:relative;background:var(--steel)}
+.work img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.work figure:hover img{transform:scale(1.04)}
+.w1{grid-column:1/-1;aspect-ratio:4/3}
+.w2,.w3{aspect-ratio:3/4}.w4{grid-column:1/-1;aspect-ratio:4/3}.w4 img{object-position:50% 60%}
+.w5{grid-column:1/-1;aspect-ratio:4/3}
+.w5 img{object-position:50% 40%}
+.w2 img{object-position:50% 40%}
+@media(min-width:900px){.work{grid-template-columns:repeat(12,1fr);grid-auto-rows:240px;gap:16px}.w1{grid-column:1/8;grid-row:span 3;aspect-ratio:auto}.w2{grid-column:8/13;grid-row:span 2;aspect-ratio:auto}.w3{grid-column:8/10;grid-row:span 2;aspect-ratio:auto}.w4{grid-column:10/13;grid-row:span 2;aspect-ratio:auto}.w5{grid-column:1/13;grid-row:span 2;aspect-ratio:auto}.work figure{border-radius:22px}}
+/* reviews */
+.rev{position:relative;overflow:hidden;isolation:isolate}
+.rev::before,.rev::after{content:"";position:absolute;border-radius:50%;filter:blur(80px);z-index:-1;animation:drift 26s ease-in-out infinite alternate}
+.rev::before{width:520px;height:520px;background:radial-gradient(circle,rgba(212,162,49,.28),transparent 70%);top:-80px;right:-120px}
+.rev::after{width:460px;height:460px;background:radial-gradient(circle,rgba(70,60,110,.35),transparent 70%);bottom:-100px;left:-120px;animation-duration:32s}
+@keyframes drift{to{transform:translate(-40px,40px)}}
+.lead{font:400 clamp(28px,6.4vw,58px)/1.12 var(--d);font-style:italic;max-width:24ch;margin:10px 0 18px}
+.lead::before{content:"\201C";color:var(--gold)}.lead::after{content:"\201D";color:var(--gold)}
+.who{font-size:14px;color:var(--mute);margin-bottom:46px}.who b{color:var(--white)}
+.cards{display:grid;gap:14px}
+.card{border-radius:24px;padding:24px}
+.card p{font-size:16px;line-height:1.55}
+.card cite{display:block;margin-top:14px;font-size:13px;color:var(--mute);font-style:normal}
+.card .s{color:var(--gold);letter-spacing:.2em;font-size:13px;margin-bottom:8px}
+@media(min-width:900px){.cards{grid-template-columns:repeat(2,1fr);gap:18px}.cards .card:nth-child(1){grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;gap:40px}}
+/* area */
+.area{background:var(--steel);border-top:1px solid rgba(212,162,49,.3)}
+.area .grid{display:grid;gap:34px}
+.area dl{display:grid;gap:18px}
+.area dt{font-size:13px;color:var(--gold);letter-spacing:.12em;margin-bottom:2px}
+.area dd{font-size:18px}
+.area .big{font:400 clamp(36px,9vw,72px)/1 var(--d);font-style:italic;text-decoration:none;color:var(--white);display:inline-block;min-height:44px}
+.area .big:hover{color:var(--gold2)}
+.hrs{display:grid;grid-template-columns:auto 1fr;gap:4px 22px;font-size:16px}
+.hrs span:nth-child(odd){color:var(--mute)}
+@media(min-width:900px){.area .grid{grid-template-columns:1.1fr 1fr;gap:80px}}
+/* quote */
+.q{position:relative;overflow:hidden;isolation:isolate}
+.q::before{content:"";position:absolute;inset:0;background:url(img/p11.jpg) center/cover;opacity:.35;z-index:-2}
+.q::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--ink),rgba(6,4,7,.55) 30%,rgba(6,4,7,.8) 80%,var(--ink));z-index:-1}
+.panel{border-radius:28px;padding:28px 22px;max-width:760px}
+.sent{font:400 clamp(24px,5.4vw,40px)/1.5 var(--d);font-style:italic}
+.sent input,.sent select{font:inherit;font-style:normal;color:var(--gold2);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:2px 12px;min-height:44px;margin:2px 2px;width:min(100%,260px);outline:0;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+.sent select{font-family:var(--b);font-size:.62em;font-weight:700;padding:0 14px;color-scheme:dark}
+.sent input::placeholder{color:rgba(240,199,90,.75)}
+.sent input:focus,.sent select:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(212,162,49,.3)}
+.sent option{background:#14131a;color:#fff}
+.q .btn{margin-top:22px}
+.q small{display:block;margin-top:14px;color:var(--mute);font-size:13px}
+/* footer + dock */
+footer{padding:46px 0 34px;border-top:1px solid rgba(255,255,255,.08);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-direction:column;gap:8px}
+.dock{position:fixed;z-index:60;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));border-radius:999px;display:flex;gap:6px;padding:6px}
+.dock .btn{flex:1;min-height:52px;padding:0 10px}
+@media(min-width:900px){.dock{display:none}body{padding-bottom:0}}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav class="glass" aria-label="Main">
+  <a class="brand" href="#top"><img src="img/logo.jpg" alt=""><span>SCORPION<small>TINTING &amp; DETAILING</small></span></a>
+  <div class="links"><a href="#services">Services</a><a href="#work">Work</a><a href="#reviews">Reviews</a><a href="#quote">Quote</a></div>
+  <a class="btn gold" href="tel:+17206940365">Call</a>
+</nav>
+
+<header class="hero" id="top">
+  <img src="img/p9.jpg" alt="Orange Corvette in a hex-lit detailing bay, windows freshly tinted">
+  <div class="wrap in">
+    <div>
+      <h1>We bring<br>the shop<em>to you.</em></h1>
+      <p class="sub">Mobile window tinting and car detailing. Home, work, anywhere in Denver.</p>
+      <div class="cta"><a class="btn gold" href="tel:+17206940365">Call 720-694-0365</a><a class="btn ghost" href="#quote">Text a quote</a></div>
+    </div>
+    <div class="hcard glass rise">
+      <div class="st"><b>5.0</b> Google, 71 reviews</div>
+      <p>&ldquo;Chris did an amazing job tinting my windshield.&rdquo;</p>
+      <cite>Hector M.</cite>
+    </div>
+  </div>
+</header>
+
+<div class="nums">
+  <div class="wrap">
+    <div><b data-n="5.0" data-d="1">5.0</b><span>Google rating</span></div>
+    <div><b data-n="71">71</b><span>Google reviews</span></div>
+    <div><b>9&ndash;8</b><span>Open every day</span></div>
+    <div><b>100%</b><span>Mobile service</span></div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <h2 class="rv">Pick the <em>job.</em></h2>
+    <p class="lede rv">Four services from their own flyer, plus the headlight work they post on Instagram. Tap one.</p>
+    <div class="disp rv">
+      <div class="tabs" role="tablist" aria-label="Services">
+        <button class="tab" role="tab" aria-selected="true" data-i="0">Window tinting <i>01</i></button>
+        <button class="tab" role="tab" aria-selected="false" data-i="1">Car detailing <i>02</i></button>
+        <button class="tab" role="tab" aria-selected="false" data-i="2">Vinyl wraps <i>03</i></button>
+        <button class="tab" role="tab" aria-selected="false" data-i="3">Ceramic coating <i>04</i></button>
+        <button class="tab" role="tab" aria-selected="false" data-i="4">Headlight restoration <i>05</i></button>
+      </div>
+      <div class="ticket">
+        <div class="ph">
+          <img class="on" src="img/p3.jpg" alt="Squeegee on a freshly tinted window" style="object-position:50% 35%">
+          <img src="img/p4.jpg" alt="Polishing a black SUV" style="object-position:50% 30%">
+          <img src="img/p8.jpg" alt="Gloved hands working film onto a panel">
+          <div class="logo"><img src="img/logo.jpg" alt="Scorpion logo"></div>
+          <img src="img/p5.jpg" alt="Headlight before restoration" style="object-position:50% 70%">
+        </div>
+        <div class="tk glass" aria-live="polite">
+          <small id="tkn">JOB 01 &bull; WE COME TO YOU</small>
+          <h3 id="tkt">Window tinting</h3>
+          <ul id="tkl"><li>High quality film</li><li>Max heat rejection &amp; privacy</li></ul>
+          <p class="src" id="tks">From their flyer</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="band">
+  <video src="video/band.mp4" poster="video/band-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+  <div class="wrap"><h2 class="rv">Mobile. Professional. <em>Reliable.</em></h2><span class="tag">FROM THEIR FLYER</span></div>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <h2 class="rv">The <em>work.</em></h2>
+    <p class="lede rv">Real jobs from their Google listing and Instagram.</p>
+    <div class="work">
+      <figure class="w1 rv"><img loading="lazy" src="img/p10.jpg" alt="Black Tesla in the hex-lit bay"></figure>
+      <figure class="w2 rv"><img loading="lazy" src="img/p11.jpg" alt="Lifted silver Ford truck on red and black floor tiles"></figure>
+      <figure class="w3 rv"><img loading="lazy" src="img/p2.jpg" alt="Ford Focus after 5% window tinting"></figure>
+      <figure class="w4 rv"><img loading="lazy" src="img/p7.jpg" alt="Land Rover Defender in the shop"></figure>
+      <figure class="w5 rv"><img loading="lazy" src="img/p6.jpg" alt="Plotter cutting vinyl"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="rev" id="reviews">
+  <div class="wrap">
+    <h2 class="rv">What <em>customers</em> say.</h2>
+    <blockquote class="lead rv">The tint looks super clear from the inside during the day and at night.</blockquote>
+    <p class="who rv"><b>Hector M.</b>, Google, 5 stars</p>
+    <div class="cards">
+      <div class="card glass rv"><div class="s">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>Chris is very professional in his work he did my window tint and fully detailed my car ! Did an amazing job!</p><cite>Daniel R., Google</cite></div>
+      <div class="card glass rv"><div class="s">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>Couldn't have been more happy with how my seats came out !!, absolutely got them stains out !! The full interior detail was 100% worth it !</p><cite>Lorenzo S., Google</cite></div>
+      <div class="card glass rv"><div class="s">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>Chris and his team do an amazing job very detailed. And got my car back looking brand new. I highly recommend!!!</p><cite>Jayzo C., Google</cite></div>
+    </div>
+  </div>
+</section>
+
+<section class="area" id="area">
+  <div class="wrap grid">
+    <div>
+      <h2 class="rv">Where &amp; <em>when.</em></h2>
+      <p class="lede">&ldquo;Serving Denver and the surrounding areas,&rdquo; from their Instagram. Flyer: 100% mobile, home, work, anywhere.</p>
+      <a class="big" href="tel:+17206940365">720-694-0365</a>
+    </div>
+    <dl>
+      <div><dt>HOURS</dt><dd><div class="hrs"><span>Mon &ndash; Sun</span><span>9 a.m. &ndash; 8 p.m.</span></div></dd></div>
+      <div><dt>BASED IN</dt><dd>4700 St Paul Ct, Denver, CO 80216</dd></div>
+      <div><dt>FOLLOW</dt><dd><a href="https://www.instagram.com/scorpion_windowtint/" rel="noopener">@scorpion_windowtint</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="q" id="quote">
+  <div class="wrap">
+    <h2 class="rv">Get a <em>quote.</em></h2>
+    <form class="panel glass rv" id="qf">
+      <div class="sent">
+        Hi, I'm <input id="qn" placeholder="your name" aria-label="Your name" autocomplete="name" required>
+        and I have a <input id="qv" placeholder="car or truck" aria-label="Your vehicle" required>
+        in <input id="qa" placeholder="your area" aria-label="Your area" autocomplete="address-level2">.
+        I need
+        <select id="qs" aria-label="Service needed"><option>window tinting</option><option>car detailing</option><option>vinyl wraps</option><option>ceramic coating</option><option>headlight restoration</option><option>not sure yet</option></select>.
+      </div>
+      <button class="btn gold" type="submit">Text this to Scorpion</button>
+      <small>Opens your messages app with this note, to 720-694-0365.</small>
+    </form>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>SCORPION Mobile Window Tinting and Car Detailing &bull; Denver, CO &bull; 720-694-0365</span><span>Preview built by JPF. Not live yet.</span></div></footer>
+
+<div class="dock glass" role="group" aria-label="Contact">
+  <a class="btn gold" href="tel:+17206940365">Call now</a>
+  <a class="btn ghost" href="sms:+17206940365">Text</a>
+</div>
+
+<script>
+(function(){
+var S=[
+ {t:"Window tinting",l:["High quality film","Max heat rejection & privacy"],s:"From their flyer"},
+ {t:"Car detailing",l:["Interior & exterior cleaning","Restore & protect"],s:"From their flyer"},
+ {t:"Vinyl wraps",l:["Custom colors","Gloss, matte, satin","Full & partial wraps"],s:"From their flyer"},
+ {t:"Ceramic coating",l:["Long lasting protection","Ultimate shine","Easy maintenance"],s:"From their flyer"},
+ {t:"Headlight restoration",l:["Posted on their Instagram, Subaru job"],s:"From their Instagram feed"}
+];
+var tabs=[].slice.call(document.querySelectorAll('.tab')),ph=document.querySelector('.ph'),kids=[].slice.call(ph.children);
+function pick(i){
+ tabs.forEach(function(b,k){b.setAttribute('aria-selected',k===i)});
+ kids.forEach(function(e,k){e.classList.toggle('on',k===i)});
+ document.getElementById('tkn').textContent='JOB 0'+(i+1)+' • WE COME TO YOU';
+ document.getElementById('tkt').textContent=S[i].t;
+ document.getElementById('tkl').innerHTML=S[i].l.map(function(x){return '<li>'+x.replace(/&/g,'&amp;')+'</li>'}).join('');
+ document.getElementById('tks').textContent=S[i].s;
+}
+tabs.forEach(function(b,i){b.addEventListener('click',function(){pick(i)})});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});
+var red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.querySelectorAll('[data-n]').forEach(function(el){
+ var n=parseFloat(el.dataset.n),d=el.dataset.d?1:0,done=false;
+ new IntersectionObserver(function(es,o){if(es[0].isIntersecting&&!done){done=true;o.disconnect();if(red)return;var t0=performance.now();(function f(t){var p=Math.min(1,(t-t0)/1200);el.textContent=(n*(1-Math.pow(1-p,3))).toFixed(d);if(p<1)requestAnimationFrame(f)})(t0)}}).observe(el);
+});
+document.getElementById('qf').addEventListener('submit',function(e){
+ e.preventDefault();
+ var b="Hi, I'm "+qn.value+" and I have a "+qv.value+(qa.value?" in "+qa.value:"")+". I need "+qs.value+". Can I get a quote?";
+ location.href="sms:+17206940365?&body="+encodeURIComponent(b);
+});
+})();
+</script>
+</body>
+</html>

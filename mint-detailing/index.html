@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mint Detailing | Car detailing in Greater Sudbury</title>
+<meta name="description" content="Mint Detailing, car detailing in Greater Sudbury, ON. Interior and exterior cleaning, polishing, buffing and waxing. Call (647) 778-2962.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Varela+Round&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ direction: candy-wrapper mint. Their plate is a mint candy, their line is KEEP. IT. MINT. Light page, navy ink, one orange accent.
+ palette: candy mint #7fd6c0 (their licence-plate logo), Maverick navy #1c3446 (dash of the Ford Maverick they cleaned), tray orange #ee6a2c (the orange tray in that same dash, CTA only), suds white #f5faf8, door grey #5d6b73.
+ fonts: Cherry Bomb One (display, round candy weight) + Varela Round (body).
+ signature: Dirty-to-Mint wipe on two real before/after jobs (Ford Maverick), drag or arrow keys.
+ order: hero, wipe, services ledger, lot gallery (navy), reviews, hours + quote, footer.
+ motion: hero load rise + photo settle, reveals on scroll, reduced-motion respected. */
+:root{
+  --mint:#7fd6c0; --mint-soft:#d9f2ea; --navy:#1c3446; --navy-2:#142634; --orange:#ee6a2c; --paper:#f5faf8; --grey:#5d6b73; --white:#fff;
+  --r-pill:999px; --r-big:28px; --r-sm:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Varela Round',system-ui,sans-serif;background:var(--paper);color:var(--navy);font-size:17px;line-height:1.55;overflow-x:clip;padding-bottom:96px}
+img{display:block;max-width:100%;height:auto}.stage img,.set img{height:100%}
+a{color:inherit}
+.disp{font-family:'Cherry Bomb One','Varela Round',sans-serif;font-weight:400;letter-spacing:.005em;word-spacing:.12em;line-height:.95}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+section{position:relative}
+
+/* glass */
+.glass{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.55);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 20px 50px -22px rgba(28,52,70,.38)}
+.glass-d{background:rgba(20,38,52,.5);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);border:1px solid rgba(255,255,255,.22);box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 20px 50px -22px rgba(0,0,0,.5);color:#fff}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:var(--r-pill);font:inherit;font-size:17px;text-decoration:none;border:0;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s}
+.btn:active{transform:scale(.98)}
+.btn-main{background:var(--orange);color:var(--navy);font-weight:700;box-shadow:0 14px 30px -14px rgba(238,106,44,.9)}
+.btn-main:hover{transform:translateY(-2px)}
+.btn-glass{color:var(--navy)}
+.btn-glass:hover{background:rgba(255,255,255,.85)}
+
+/* nav */
+.nav{position:fixed;z-index:50;top:12px;left:50%;transform:translateX(-50%);width:min(1100px,100% - 24px);display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 20px;border-radius:var(--r-pill)}
+.nav .brand{font-size:24px;text-decoration:none;color:var(--navy);display:flex;align-items:center;gap:10px}
+.nav .brand i{width:26px;height:16px;position:relative;display:inline-block;background:var(--mint);border-radius:8px}
+.nav .brand i::before,.nav .brand i::after{content:"";position:absolute;top:1px;width:9px;height:14px;background:var(--mint)}
+.nav .brand i::before{left:-8px;clip-path:polygon(100% 25%,0 0,0 100%,100% 75%)}
+.nav .brand i::after{right:-8px;clip-path:polygon(0 25%,100% 0,100% 100%,0 75%)}
+.nav .links{display:flex;align-items:center;gap:6px}
+.nav .links a.t{padding:10px 14px;text-decoration:none;font-size:15px;border-radius:var(--r-pill);display:none}
+.nav .links a.t:hover{background:rgba(127,214,192,.35)}
+.nav .btn{min-height:44px;padding:0 20px;font-size:16px}
+@media(min-width:900px){.nav .links a.t{display:inline-block}}
+
+/* hero */
+.hero{padding:104px 0 64px;background:
+  radial-gradient(60% 40% at 88% 8%,rgba(127,214,192,.55),transparent 70%),
+  radial-gradient(50% 36% at 0% 60%,rgba(127,214,192,.28),transparent 70%),var(--paper)}
+.hero .wrap{display:grid;gap:28px}
+.hero h1{font-size:clamp(70px,21vw,168px);color:var(--navy)}
+.hero h1{isolation:isolate;word-spacing:.02em}
+.hero h1 .m{color:var(--navy);position:relative;display:inline-block}
+.hero h1 .m::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.06em;height:.2em;background:var(--mint);z-index:-1;border-radius:99px}
+.hero h1 span{display:block}
+.hero .sub{font-size:19px;max-width:30ch;color:var(--grey)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero .shot{position:relative}
+.hero .shot img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:36px;box-shadow:0 40px 80px -40px rgba(28,52,70,.7)}
+.hero .tag{position:absolute;left:14px;right:14px;bottom:14px;border-radius:22px;padding:14px 18px;display:flex;gap:16px;align-items:center}
+.hero .tag b{font:400 44px/1 'Cherry Bomb One';color:var(--navy)}
+.hero .tag small{display:block;font-size:14px;color:var(--grey)}
+.hero .tag p{font-size:14px;line-height:1.3}.hero .tag{gap:12px;padding:12px 14px}.hero .tag b{font-size:38px}
+.hero .tag .sep{width:1px;align-self:stretch;background:rgba(28,52,70,.18)}
+@media(min-width:900px){
+  .hero{padding:132px 0 96px}
+  .hero .wrap{grid-template-columns:1.12fr .88fr;align-items:center;gap:56px}
+  .hero .shot img{aspect-ratio:4/5.2}
+  .hero .shot{transform:rotate(1.6deg)}
+  .hero .tag{max-width:380px;right:auto}
+}
+.l1,.l2,.l3,.fadeup{opacity:0;transform:translateY(26px);animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards}
+.l2{animation-delay:.1s}.l3{animation-delay:.2s}.fadeup{animation-delay:.38s}
+.shot{opacity:0;animation:settle 1.1s .15s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes settle{from{opacity:0;transform:scale(1.05)}to{opacity:1}}
+@media(min-width:900px){.shot{animation-name:settle2}@keyframes settle2{from{opacity:0;transform:rotate(1.6deg) scale(1.05)}to{opacity:1;transform:rotate(1.6deg)}}}
+
+/* wipe */
+.wipe{padding:84px 0 40px}
+.sechead{display:grid;gap:12px;margin-bottom:28px}
+.sechead h2{font-size:clamp(46px,9vw,92px)}
+.sechead p{color:var(--grey);max-width:46ch}
+.jobs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.jobs button{font:inherit;font-size:16px;min-height:46px;padding:0 20px;border-radius:var(--r-pill);border:1px solid rgba(28,52,70,.15);background:rgba(255,255,255,.7);color:var(--navy);cursor:pointer;transition:all .18s}
+.jobs button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.stage{position:relative;border-radius:var(--r-big);overflow:hidden;background:var(--navy);aspect-ratio:3/4;max-height:78vh;width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none;box-shadow:0 40px 80px -44px rgba(28,52,70,.7)}
+.stagewrap{position:relative;max-width:620px;margin-inline:auto}
+.stagewrap::before,.stagewrap::after{content:"";position:absolute;top:50%;width:46px;height:96px;margin-top:-48px;background:var(--mint)}
+.stagewrap::before{left:-30px;clip-path:polygon(100% 22%,0 0,0 100%,100% 78%)}
+.stagewrap::after{right:-30px;clip-path:polygon(0 22%,100% 0,100% 100%,0 78%)}
+@media(max-width:700px){.stagewrap::before,.stagewrap::after{width:22px;left:auto;right:auto}.stagewrap::before{left:-12px}.stagewrap::after{right:-12px}}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.stage .after{clip-path:inset(0 0 0 50%)}
+.stage .chip{position:absolute;top:14px;padding:8px 16px;border-radius:var(--r-pill);font-size:14px;z-index:3}
+.stage .chip.b{left:14px}.stage .chip.a{right:14px}
+.knob{position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--mint);z-index:4;transform:translateX(-50%);pointer-events:none}
+.knob i{position:absolute;top:50%;left:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:var(--mint);box-shadow:0 10px 26px rgba(0,0,0,.35);display:grid;place-items:center;border:3px solid #fff}
+.knob i::before{content:"";width:0;height:0;border:7px solid transparent;border-right:9px solid var(--navy);border-left:0;margin-right:6px}
+.knob i::after{content:"";width:0;height:0;border:7px solid transparent;border-left:9px solid var(--navy);border-right:0}
+.stage input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:5;margin:0}
+.stage input:focus-visible~.knob i{outline:3px solid var(--orange);outline-offset:3px}
+.wipe .cap{text-align:center;margin-top:16px;color:var(--grey);font-size:15px}
+
+/* services */
+.svc{padding:72px 0 88px}
+.ledger{border-top:2px solid var(--navy);margin-top:12px}
+.row{display:grid;grid-template-columns:44px 1fr;gap:6px 14px;padding:22px 0;border-bottom:1px solid rgba(28,52,70,.2);align-items:baseline;transition:background .2s,padding .2s}
+.row:hover{background:linear-gradient(90deg,var(--mint-soft),transparent);padding-left:10px}
+.row .n{font:400 22px 'Cherry Bomb One';color:var(--grey)}
+.row h3{font:400 clamp(28px,5vw,44px)/1.05 'Cherry Bomb One'}
+.row p{grid-column:2;color:var(--grey);font-size:16px;max-width:52ch}
+.row p q{color:var(--navy);quotes:"\201C" "\201D"}
+@media(min-width:900px){.row{grid-template-columns:70px 1fr 1fr}.row p{grid-column:3}}
+
+/* lot */
+.lot{background:var(--navy);color:#fff;padding:88px 0;overflow:hidden}
+.lot .sechead p{color:rgba(255,255,255,.7)}
+.lot .orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.35;pointer-events:none;animation:drift 26s ease-in-out infinite alternate}
+.lot .o1{width:420px;height:420px;background:var(--mint);top:-120px;right:-100px}
+.lot .o2{width:320px;height:320px;background:var(--orange);bottom:-120px;left:-80px;opacity:.18;animation-delay:-9s}
+@keyframes drift{to{transform:translate(-40px,30px)}}
+.set{display:grid;gap:14px;position:relative;z-index:2}
+.set figure{position:relative;border-radius:24px;overflow:hidden;background:var(--navy-2)}
+.set img{width:100%;height:100%;object-fit:cover}
+.set figcaption{position:absolute;left:12px;bottom:12px;padding:9px 16px;border-radius:var(--r-pill);font-size:14px}
+.set .big{aspect-ratio:4/3.3}
+.set .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.set .two figure{aspect-ratio:3/4.2}
+@media(min-width:900px){
+  .set{grid-template-columns:1.35fr 1fr;grid-template-rows:auto auto}
+  .set .big{aspect-ratio:auto;grid-row:1/3;min-height:640px}
+  .set .two{grid-template-columns:1fr 1fr;grid-column:2}
+  .set .two figure{aspect-ratio:3/4.1}
+}
+.lot .note{position:relative;z-index:2;margin-top:18px;color:rgba(255,255,255,.65);font-size:14px}
+
+/* reviews */
+.rev{padding:92px 0 72px;overflow:hidden}
+.rev .orb{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;animation:drift 28s ease-in-out infinite alternate}
+.rev .o1{width:360px;height:360px;background:var(--mint);opacity:.5;top:20%;right:-120px}
+.rev .o2{width:280px;height:280px;background:var(--orange);opacity:.13;bottom:6%;left:-90px}
+.stats{display:flex;gap:28px;align-items:baseline;flex-wrap:wrap;margin-bottom:18px;position:relative;z-index:2}
+.stats b{font:400 clamp(64px,12vw,120px)/.9 'Cherry Bomb One'}
+.stats span{color:var(--grey);font-size:17px}
+.lead{position:relative;z-index:2;font:400 clamp(30px,6vw,64px)/1.08 'Cherry Bomb One';word-spacing:.1em;max-width:20ch;margin:10px 0 14px}
+.lead+cite{display:block;position:relative;z-index:2;font-style:normal;color:var(--grey);margin-bottom:40px}
+.cards{display:grid;gap:14px;position:relative;z-index:2}
+.cards blockquote{border-radius:24px;padding:24px 24px 20px}
+.cards blockquote p{font-size:17px}
+.cards blockquote footer{margin-top:12px;color:var(--grey);font-size:14px}
+@media(min-width:900px){.cards{grid-template-columns:repeat(2,1fr)}.cards blockquote:last-child{grid-column:1/-1}}
+
+/* hours + quote */
+.book{padding:40px 0 96px}
+.book .wrap{display:grid;gap:22px}
+.panel{border-radius:var(--r-big);padding:28px 24px}
+.hours{background:var(--mint);}
+.hours h2{font-size:clamp(40px,7vw,64px);margin-bottom:6px}
+.hours address{font-style:normal;margin-bottom:16px}
+.hours address a{text-underline-offset:3px}
+.hrs{list-style:none;border-top:2px solid var(--navy)}
+.hrs li{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(28,52,70,.25);font-size:17px}
+.hrs li.today{font-weight:700;background:rgba(255,255,255,.4);margin:0 -10px;padding-inline:10px;border-radius:10px}
+.open{display:inline-block;margin:6px 0 14px;padding:6px 14px;border-radius:var(--r-pill);background:var(--navy);color:#fff;font-size:14px}
+.quote{background:var(--white);border:1px solid rgba(28,52,70,.1);box-shadow:0 30px 60px -40px rgba(28,52,70,.5)}
+.quote h2{font-size:clamp(40px,7vw,64px);margin-bottom:12px}
+.fill{font-size:19px;line-height:2.15}
+.fill input,.fill select{font:inherit;font-size:18px;color:var(--navy);border:0;border-bottom:2px solid var(--mint);background:rgba(127,214,192,.14);padding:4px 10px;border-radius:10px 10px 0 0;min-height:44px;max-width:100%;transition:border .18s,background .18s}
+.fill input:focus,.fill select:focus{outline:none;border-bottom-color:var(--orange);background:rgba(127,214,192,.3)}
+.fill input.w1{width:9.5em}.fill input.w2{width:11em}.fill input.w3{width:12em}
+.quote .btn{margin-top:18px}
+.quote small{display:block;margin-top:12px;color:var(--grey);font-size:14px}
+@media(min-width:900px){.book .wrap{grid-template-columns:.8fr 1.2fr;align-items:start}.panel{padding:40px}}
+
+footer.f{background:var(--navy-2);color:rgba(255,255,255,.75);padding:34px 0;font-size:15px}
+footer.f .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* dock */
+.dock{position:fixed;z-index:60;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(420px,100% - 24px);display:flex;gap:8px;padding:8px;border-radius:var(--r-pill)}
+.dock a{flex:1;min-height:52px;display:flex;align-items:center;justify-content:center;border-radius:var(--r-pill);text-decoration:none;font-size:17px;transition:transform .18s}
+.dock a:active{transform:scale(.97)}
+.dock .c{background:var(--orange);color:var(--navy);font-weight:700}
+.dock .t{color:var(--navy);background:rgba(255,255,255,.55)}
+@media(min-width:900px){.dock{display:none}body{padding-bottom:0}}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .l1,.l2,.l3,.fadeup,.shot,.rv{opacity:1!important;transform:none!important}
+  .hero .shot{transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav glass">
+  <a class="brand disp" href="#top" style="line-height:1"><i aria-hidden="true"></i>Mint Detailing</a>
+  <div class="links">
+    <a class="t" href="#wipe">Before and after</a>
+    <a class="t" href="#services">Services</a>
+    <a class="t" href="#reviews">Reviews</a>
+    <a class="t" href="#quote">Quote</a>
+    <a class="btn btn-main" href="tel:+16477782962">Call</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1 class="disp"><span class="l1">Keep it</span><span class="l2"><span class="m" style="display:inline-block">mint.</span></span></h1>
+      <p class="sub fadeup" style="margin:22px 0 26px">Car detailing in Greater Sudbury. Interior and exterior cleaning, polishing, buffing and waxing.</p>
+      <div class="cta fadeup">
+        <a class="btn btn-main" href="tel:+16477782962">Call (647) 778-2962</a>
+        <a class="btn btn-glass glass" href="#quote">Get a quote</a>
+      </div>
+    </div>
+    <div class="shot">
+      <img src="img/p4.jpg" alt="Interior of a Ford Maverick after Mint Detailing cleaned it: clear dash, clean floor mats and seats" width="1050" height="1400" fetchpriority="high">
+      <div class="tag glass">
+        <b>5.0</b>
+        <div><p>Google rating</p><small>15 reviews</small></div>
+        <span class="sep"></span>
+        <p>"Quick and amazing service."<small>Sharan K., Google</small></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wipe" id="wipe">
+  <div class="wrap">
+    <div class="sechead rv">
+      <h2 class="disp">Dirty to mint.</h2>
+      <p>Two of their own interior jobs on a Ford Maverick. Drag the mint handle across.</p>
+    </div>
+    <div class="jobs rv" role="group" aria-label="Choose a job">
+      <button type="button" aria-pressed="true" data-i="0">Driver door</button>
+      <button type="button" aria-pressed="false" data-i="1">Dash and floor</button>
+    </div>
+    <div class="stagewrap rv">
+      <div class="stage" id="stage">
+        <img id="imgB" src="img/p3.jpg" alt="Ford Maverick driver side interior before cleaning, with dirt on the floor mat, dash and door sill">
+        <img class="after" id="imgA" src="img/p4.jpg" alt="Same Ford Maverick interior after Mint Detailing, clean mat, dash and sill">
+        <span class="chip b glass-d">Before</span><span class="chip a glass-d">After</span>
+        <div class="knob" id="knob"><i></i></div>
+        <input type="range" id="rng" min="0" max="100" value="50" aria-label="Slide to compare before and after">
+      </div>
+    </div>
+    <p class="cap rv">Photos from Mint Detailing's Instagram, @officialmintdetailing.</p>
+  </div>
+</section>
+
+<section class="svc" id="services">
+  <div class="wrap">
+    <div class="sechead rv">
+      <h2 class="disp">What they do.</h2>
+      <p>From their own page: interior and exterior cleaning, exterior polishing, buffing, waxing and much more. Customers say it better.</p>
+    </div>
+    <div class="ledger">
+      <div class="row rv"><span class="n">01</span><h3>Interior cleaning</h3><p>Floors, mats, dash and seats, the work on this page.</p></div>
+      <div class="row rv"><span class="n">02</span><h3>Exterior cleaning</h3><p>Wash and finish at their shop on Falconbridge Rd.</p></div>
+      <div class="row rv"><span class="n">03</span><h3>Polish and seal</h3><p><q>Booked in for Polish and Seal to be done on my car and Cody didn’t disappoint!</q> William D.</p></div>
+      <div class="row rv"><span class="n">04</span><h3>Buffing and waxing</h3><p>Exterior polishing, buffing and waxing, as they list on Facebook.</p></div>
+      <div class="row rv"><span class="n">05</span><h3>Scratch fixes</h3><p><q>Were able to fix a scratch on my passenger door and made it look brand new!</q> John G.</p></div>
+      <div class="row rv"><span class="n">06</span><h3>Full detail before you sell</h3><p><q>I booked a complete detailing to get my car ready to sell.</q> Carla</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="lot">
+  <span class="orb o1"></span><span class="orb o2"></span>
+  <div class="wrap">
+    <div class="sechead rv">
+      <h2 class="disp">On the lot.</h2>
+      <p>The shop is at 582 Falconbridge Rd. A few more jobs from their feed.</p>
+    </div>
+    <div class="set rv">
+      <figure class="big"><img src="img/p12.jpg" alt="Grey Audi A5 with a Mint Detailing candy licence plate"><figcaption class="glass-d">The Mint candy plate</figcaption></figure>
+      <div class="two">
+        <figure><img src="img/p11.jpg" alt="Audi R8 in the Mint Detailing bay getting a wash"><figcaption class="glass-d">R8 wash</figcaption></figure>
+        <figure><img src="img/p1.jpg" alt="Clean Audi interior with a freshly vacuumed floor mat"><figcaption class="glass-d">Audi interior</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rev" id="reviews">
+  <span class="orb o1"></span><span class="orb o2"></span>
+  <div class="wrap">
+    <div class="stats rv"><b data-n="5.0">5.0</b><span>on Google from 15 reviews</span></div>
+    <p class="lead rv">“Mint is exactly how your vehicle looks when Cody and his team are finished with it.”</p>
+    <cite class="rv">Carla, Google</cite>
+    <div class="cards">
+      <blockquote class="glass rv"><p>“Cody at Mint Detailing was nothing short of amazing. He managed to clean my car and make it look better than when I originally purchased, he did such a good job that I had to get him to do the rest of my families cars and now we couldn't be happier :)”</p><footer>Noor A., Google</footer></blockquote>
+      <blockquote class="glass rv"><p>“Quick and amazing service. My 1999 Camry came back looking like a 2023 model”</p><footer>Sharan K., Google</footer></blockquote>
+      <blockquote class="glass rv"><p>“Booked in for Polish and Seal to be done on my car and Cody didn’t disappoint! Got me in last minute and kept an open and honest line of communication during the whole process. 100% would recommend Mint Detailing in the future. Straight up guy! Keep up the awesome work!”</p><footer>William D., Google</footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="quote">
+  <div class="wrap">
+    <div class="panel hours rv">
+      <h2 class="disp">Come by.</h2>
+      <address>582 Falconbridge Rd #1&amp;2<br>Greater Sudbury, ON P3A 0C5<br><a href="tel:+16477782962">(647) 778-2962</a></address>
+      <span class="open" id="open">Hours</span>
+      <ul class="hrs" id="hrs">
+        <li data-d="1"><span>Monday</span><span>9:30 am to 5 pm</span></li>
+        <li data-d="2"><span>Tuesday</span><span>9:30 am to 5 pm</span></li>
+        <li data-d="3"><span>Wednesday</span><span>9:30 am to 5 pm</span></li>
+        <li data-d="4"><span>Thursday</span><span>9:30 am to 5 pm</span></li>
+        <li data-d="5"><span>Friday</span><span>9:30 am to 5 pm</span></li>
+        <li data-d="6"><span>Saturday</span><span>Closed</span></li>
+        <li data-d="0"><span>Sunday</span><span>Closed</span></li>
+      </ul>
+    </div>
+    <form class="panel quote rv" id="qf">
+      <h2 class="disp">Ask for a quote.</h2>
+      <p class="fill">Hi Mint, it’s <input class="w1" id="qn" placeholder="your name" aria-label="Your name" autocomplete="given-name"> and I drive a <input class="w2" id="qc" placeholder="car or truck" aria-label="Your vehicle">. I need a
+        <select id="qs" aria-label="What you need"><option>full detail</option><option>interior clean</option><option>exterior clean</option><option>polish and wax</option><option>scratch fix</option><option>not sure yet</option></select>.
+        Best time is <input class="w3" id="qt" placeholder="day or time" aria-label="Best time">.</p>
+      <button class="btn btn-main" type="submit">Text this to Mint</button>
+      <small>Opens your messages with this text ready to send to (647) 778-2962.</small>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="f"><div class="wrap"><span>Preview built by JPF. Not live yet.</span><span>Mint Detailing, Greater Sudbury, ON</span></div></footer>
+
+<nav class="dock glass" aria-label="Contact">
+  <a class="c" href="tel:+16477782962">Call</a>
+  <a class="t" href="#quote">Text a quote</a>
+</nav>
+
+<script>
+(function(){
+  // scroll reveals
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    els.forEach(function(e){io.observe(e)});
+  } else els.forEach(function(e){e.classList.add('in')});
+
+  // wipe slider
+  var pairs=[['img/p3.jpg','img/p4.jpg','Ford Maverick driver side interior before cleaning, with dirt on the floor mat, dash and door sill','Same Ford Maverick interior after Mint Detailing, clean mat, dash and sill'],
+             ['img/p7.jpg','img/p8.jpg','Ford Maverick dash and floor before cleaning','Ford Maverick dash, console and floor after Mint Detailing']];
+  var rng=document.getElementById('rng'),A=document.getElementById('imgA'),B=document.getElementById('imgB'),K=document.getElementById('knob');
+  function set(v){A.style.clipPath='inset(0 0 0 '+v+'%)';K.style.left=v+'%'}
+  rng.addEventListener('input',function(){set(rng.value)});
+  document.querySelectorAll('.jobs button').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.jobs button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    var p=pairs[+b.dataset.i];B.src=p[0];A.src=p[1];B.alt=p[2];A.alt=p[3];rng.value=50;set(50);
+  })});
+  // nudge once when it scrolls into view
+  var nudged=false,st=document.getElementById('stage');
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    new IntersectionObserver(function(es,o){if(es[0].isIntersecting&&!nudged){nudged=true;var t0=performance.now();(function f(n){var t=(n-t0)/1400;if(t>=1){set(rng.value);return}var v=50+Math.sin(t*Math.PI*2)*26*(1-t);set(v);requestAnimationFrame(f)})(t0);o.disconnect()}},{threshold:.6}).observe(st);
+  }
+
+  // hours (Toronto time)
+  try{
+    var p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());
+    var wd={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[p.find(function(x){return x.type==='weekday'}).value];
+    var hh=+p.find(function(x){return x.type==='hour'}).value%24,mm=+p.find(function(x){return x.type==='minute'}).value,mins=hh*60+mm;
+    var li=document.querySelector('#hrs li[data-d="'+wd+'"]');if(li)li.classList.add('today');
+    var openNow=wd>=1&&wd<=5&&mins>=570&&mins<1020;
+    document.getElementById('open').textContent=openNow?'Open now, until 5 pm':'Closed right now';
+  }catch(e){document.getElementById('open').textContent='Mon to Fri, 9:30 am to 5 pm'}
+
+  // quote -> sms
+  document.getElementById('qf').addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=qn.value.trim()||'a customer',c=qc.value.trim()||'a vehicle',t=qt.value.trim()||'any day';
+    var body='Hi Mint, it’s '+n+' and I drive a '+c+'. I need a '+qs.value+'. Best time is '+t+'.';
+    location.href='sms:+16477782962?&body='+encodeURIComponent(body);
+  });
+})();
+</script>
+</body>
+</html>

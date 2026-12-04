@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MightNeed A Detail | Car detailing in Phoenix, AZ</title>
+<meta name="description" content="MightNeed A Detail, car detailing in Phoenix, AZ. 5.0 on Google from 76 reviews. Call or text 602-576-7927.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@300;400;900&family=Chivo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ direction: sun-bleached Phoenix lot. Dull-to-deep transformation (their grey truck turning black) leads; a text-thread quote builder ("Hey your car is ready") is the signature.
+ palette: stucco sand #ece8df (wall in hero clip), asphalt #15171a (parking-lot photos), silver #aeb5bb (Prius paint), desert sky #2c6db6 (sky in Prius photos), caliper red #c8202b (Porsche brake caliper, accent only)
+ fonts: Londrina Solid (display) + Chivo (body)
+ signature: job picker -> text thread that writes the sms
+ order: hero, proof strip, job picker, video band, reviews, hours+area, text thread quote, footer
+ motion: one load entrance, count-up numbers, gentle reveal on sections, reduced-motion respected */
+:root{--sand:#ece8df;--sand2:#e2ddd1;--ink:#15171a;--silver:#aeb5bb;--sky:#2c6db6;--red:#c8202b;--glass:rgba(236,232,223,.62)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--sand);color:var(--ink);font-family:'Chivo',system-ui,sans-serif;font-size:17px;line-height:1.55;overflow-x:hidden;padding-bottom:96px}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.d{font-family:'Londrina Solid',Impact,sans-serif;font-weight:900;line-height:.86;letter-spacing:.005em;word-spacing:.12em;text-transform:uppercase}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 20px 60px -20px rgba(21,23,26,.4)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:48px;padding:0 26px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;border:0;font:700 16px/1 'Chivo',sans-serif;cursor:pointer;transition:transform .18s,filter .18s}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+
+/* nav */
+nav{position:fixed;z-index:50;top:12px;left:12px;right:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 20px;border-radius:999px;max-width:1180px;margin:0 auto}
+nav b{font-family:'Londrina Solid';font-weight:900;font-size:24px;letter-spacing:.02em;text-transform:uppercase;line-height:1;white-space:nowrap}
+nav .links{display:none;gap:26px;font-size:14px;font-weight:500}
+nav .links a{text-decoration:none}
+nav .btn{min-height:44px;padding:0 20px;font-size:15px;white-space:nowrap}
+nav .nm{display:none}
+
+/* hero */
+.hero{position:relative;min-height:100svh;background:var(--ink);color:#fff;overflow:hidden}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,23,26,.5) 0%,rgba(21,23,26,0) 24%,rgba(21,23,26,.1) 45%,rgba(21,23,26,.88) 100%)}
+.hero .in{position:absolute;z-index:2;left:20px;right:20px;bottom:104px}
+.hero .tag{font-size:14px;font-weight:700;letter-spacing:.06em;margin-bottom:12px;color:#fff}
+.hero h1{font-size:clamp(76px,22vw,104px)}
+.hero h1 span{display:block}
+.hero h1 .r{color:#ff4a54}
+.hero .sub{margin:16px 0 22px;font-size:17px;max-width:30ch;color:#f2efe8}
+.hero .acts{display:flex;gap:10px;flex-wrap:wrap}
+.hero .acts .btn.ghost{color:#fff;border-color:rgba(255,255,255,.8)}
+.rate{position:absolute;z-index:3;top:84px;right:14px;width:178px;border-radius:22px;padding:14px 16px;background:rgba(21,23,26,.42);border-color:rgba(255,255,255,.22);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 20px 60px -20px rgba(0,0,0,.5)}
+.rate .n{font-family:'Londrina Solid';font-weight:900;font-size:44px;line-height:.9}
+.rate small{display:block;font-size:13px;line-height:1.3;color:#f2efe8;margin-top:4px}
+.rate q{display:none;quotes:none}
+
+/* entrance */
+.in>*,.rate{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
+.in>*:nth-child(2){animation-delay:.12s}.in>*:nth-child(3){animation-delay:.22s}.in>*:nth-child(4){animation-delay:.3s}.rate{animation-delay:.5s}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+
+section{padding:76px 20px}
+.wrap{max-width:1180px;margin:0 auto}
+.k{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--sky);margin-bottom:12px}
+h2.d{font-size:clamp(54px,14vw,96px);margin-bottom:22px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}.rv.on{opacity:1;transform:none}
+
+/* proof strip */
+.proof{padding:0 20px;margin-top:-1px;background:var(--ink);color:#fff}
+.proof .wrap{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.proof div.s{padding:34px 0;border-top:1px solid rgba(255,255,255,.14)}
+.proof div.s:nth-child(-n+2){border-top:0}
+.proof .num{font-family:'Londrina Solid';font-weight:900;font-size:clamp(54px,15vw,92px);line-height:.9}
+.proof .num i{font-style:normal;color:#ff4a54}
+.proof p{font-size:14px;color:#c9ccd0;margin-top:6px;max-width:20ch}
+
+/* job picker */
+.jobs{background:var(--sand)}
+.chips{display:flex;gap:10px;overflow-x:auto;padding:4px 0 12px;margin:0 -20px;padding-left:20px;padding-right:20px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font:700 15px/1 'Chivo';color:var(--ink);cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 8px 24px -12px rgba(21,23,26,.35);transition:.18s}
+.chip:active{transform:scale(.97)}
+.chip[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.panel{display:none;grid-gap:18px;margin-top:14px}
+.panel.on{display:grid;animation:up .6s both}
+.panel .ph{display:grid;gap:10px}
+.panel .ph.three{grid-auto-flow:column;grid-auto-columns:68%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:0 20px}
+.panel .ph.three::-webkit-scrollbar{display:none}.panel .ph.three img{scroll-snap-align:start}
+.panel img,.panel video{width:100%;border-radius:22px;object-fit:cover;background:var(--sand2)}
+.panel .txt p.cap{font-size:15px;color:#4a4e53;margin-top:12px}
+.panel .txt h3{font-size:clamp(46px,12vw,72px)}
+.panel .txt .go{margin-top:20px}
+.srcline{font-size:13px;color:#6b7076;margin-top:10px}
+
+/* band */
+.band{position:relative;padding:0;background:var(--ink)}
+.band video{width:100%;height:64vw;min-height:300px;max-height:620px;object-fit:cover}
+.band .cap{position:absolute;left:14px;bottom:14px;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:700;color:var(--ink)}
+
+/* reviews */
+.rev{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.rev:before,.rev:after{content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none;animation:drift 26s ease-in-out infinite alternate}
+.rev:before{width:380px;height:380px;background:var(--sky);right:-140px;top:140px;opacity:.35}
+.rev:after{width:320px;height:320px;background:var(--red);left:-140px;bottom:60px;opacity:.28;animation-delay:-9s}
+@keyframes drift{to{transform:translate(40px,-30px)}}
+.rev .wrap{position:relative;z-index:2}
+.rev .k{color:#8fbbf0}
+.lead{font-family:'Londrina Solid';font-weight:400;font-size:clamp(34px,8.6vw,64px);line-height:1.02;max-width:20ch;margin-bottom:14px;word-spacing:.08em}
+.lead+.by{font-size:15px;color:#c9ccd0;margin-bottom:40px}
+.cards{display:grid;gap:14px}
+.card{border-radius:24px;padding:24px;background:rgba(236,232,223,.09);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 20px 60px -20px rgba(0,0,0,.5)}
+.card p{font-size:16px;color:#f2efe8}
+.card .by{font-size:14px;color:#aeb5bb;margin-top:14px;font-weight:700}
+.stars{color:#ffcf5a;letter-spacing:2px;font-size:15px;margin-bottom:8px}
+
+/* hours */
+.info{background:var(--sand2)}
+.info .wrap{display:grid;gap:34px}
+.hrs{list-style:none;border-top:1.5px solid var(--ink);max-width:480px}
+.hrs li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid rgba(21,23,26,.2);font-size:17px}
+.hrs li b{font-weight:700}
+.addr{font-size:19px;line-height:1.4}
+.addr a{font-weight:700;text-decoration-color:var(--red);text-underline-offset:4px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.shots img{border-radius:18px;aspect-ratio:3/4;object-fit:cover;width:100%}
+
+/* thread / quote */
+.quote{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.quote:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:var(--sky);filter:blur(90px);opacity:.35;left:-160px;top:-60px;animation:drift 28s ease-in-out infinite alternate}
+.quote .wrap{position:relative;z-index:2;display:grid;gap:30px}
+.quote .k{color:#8fbbf0}
+.thread{border-radius:28px;padding:22px;max-width:520px}
+.thread{background:rgba(236,232,223,.1);border:1px solid rgba(255,255,255,.25);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 30px 70px -24px rgba(0,0,0,.6)}
+.bub{padding:13px 18px;border-radius:20px;font-size:16px;line-height:1.4;max-width:88%;margin-bottom:10px;overflow-wrap:anywhere}
+.bub.out{background:var(--sky);margin-left:auto;border-bottom-right-radius:6px}
+.bub.in2{background:rgba(255,255,255,.16);border-bottom-left-radius:6px}
+.fill{font-size:clamp(19px,5vw,24px);line-height:2.2;font-weight:500;margin-bottom:22px}
+.fill input,.fill select{font:700 17px/1 'Chivo';color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:0 14px;min-height:46px;margin:0 2px;max-width:100%;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.fill input{width:11ch}.fill input.w{width:15ch}
+.fill select option{color:#15171a}
+.fill input::placeholder{color:rgba(255,255,255,.55);font-weight:400}
+.fill input:focus,.fill select:focus{outline:2px solid var(--red);outline-offset:2px;background:rgba(255,255,255,.16)}
+.note{font-size:13px;color:#aeb5bb;margin-top:14px}
+
+footer{background:#0d0f11;color:#aeb5bb;padding:40px 20px 120px;font-size:14px}
+footer .wrap{display:grid;gap:8px}
+footer a{color:#fff}
+
+/* dock */
+.dock{position:fixed;z-index:60;left:12px;right:12px;bottom:12px;display:flex;gap:8px;padding:8px;border-radius:999px;max-width:520px;margin:0 auto}
+.dock a{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;transition:transform .18s}
+.dock a:active{transform:scale(.97)}
+.dock .c{background:var(--red);color:#fff}
+.dock .t{background:rgba(255,255,255,.6);color:var(--ink)}
+
+@media(min-width:900px){
+ body{padding-bottom:0}.dock{display:none}
+ footer{padding-bottom:40px}
+ nav{left:24px;right:24px}nav .links{display:flex}nav .nm{display:inline}nav .sm{display:none}
+ section{padding:130px 40px}
+ .hero{display:grid;grid-template-columns:1.1fr .9fr;overflow:visible;background:var(--sand);color:var(--ink)}
+ .hero:after{display:none}
+ .hero .vid{position:relative;margin:92px 40px 40px 0}
+ .hero .vid video,.hero .vid .poster{border-radius:32px;background:var(--ink)}
+ .panel .ph.three{grid-auto-flow:row;grid-auto-columns:auto;overflow:visible;margin:0;padding:0}
+ .hero video,.hero .poster{position:absolute}
+ .hero .in{position:relative;left:auto;right:auto;bottom:auto;align-self:end;padding:0 0 64px 56px;grid-row:1;grid-column:1}
+ .hero .vid{grid-row:1;grid-column:2}
+ .hero h1{font-size:clamp(96px,9.4vw,150px)}
+ .hero h1 .r{color:var(--red)}
+ .hero .tag{color:var(--sky)}
+ .hero .sub{color:#3b3f44;font-size:19px;max-width:34ch}
+ .hero .acts .btn.ghost{color:var(--ink);border-color:var(--ink)}
+ .rate{top:auto;bottom:56px;right:auto;left:-70px;width:250px;padding:18px 20px}
+ .rate q{display:block;font-size:14px;line-height:1.4;margin-top:10px;font-style:normal;color:#f2efe8}
+ .proof .wrap{grid-template-columns:repeat(4,1fr)}
+ .proof div.s{border-top:0;border-left:1px solid rgba(255,255,255,.14);padding:56px 28px}
+ .proof div.s:first-child{border-left:0;padding-left:0}
+ .panel.on{grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+ .panel.rev2.on{grid-template-columns:.85fr 1.15fr}
+ .panel .ph.three{grid-template-columns:repeat(3,1fr)}
+ .chips{margin:0;padding-left:0}
+ .cards{grid-template-columns:repeat(3,1fr)}
+ .info .wrap{grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+ .quote .wrap{grid-template-columns:.9fr 1.1fr;gap:80px;align-items:center}
+ .band video{height:min(48vw,640px)}
+ .band .cap{left:40px;bottom:30px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav class="glass">
+ <b>MightNeed A Detail</b>
+ <div class="links"><a href="#jobs">Jobs</a><a href="#reviews">Reviews</a><a href="#hours">Hours</a><a href="#quote">Quote</a></div>
+ <a class="btn" href="tel:+16025767927"><span class="nm">Call 602-576-7927</span><span class="sm">Call</span></a>
+</nav>
+
+<header class="hero">
+ <div class="vid">
+  <img class="poster" src="video/hero-poster.jpg" alt="">
+  <video autoplay muted loop playsinline preload="auto" poster="video/hero-poster.jpg"><source src="video/hero.mp4" type="video/mp4"></video>
+  <aside class="rate glass">
+   <div class="n">5.0 <span style="font-size:.5em">/ 5</span></div>
+   <small>76 Google reviews</small>
+   <q>&ldquo;He left my car looking new!!&rdquo;<br>Jessica P., Google</q>
+  </aside>
+ </div>
+ <div class="in">
+  <p class="tag">CAR DETAILING &middot; PHOENIX, AZ</p>
+  <h1 class="d"><span>Dull in.</span><span class="r">Shine out.</span></h1>
+  <p class="sub">Interior and exterior detailing from MightNeed A Detail. Text for a quote.</p>
+  <div class="acts"><a class="btn" href="#quote">Get a quote</a><a class="btn ghost" href="tel:+16025767927">Call now</a></div>
+ </div>
+</header>
+
+<div class="proof">
+ <div class="wrap">
+  <div class="s"><div class="num"><span data-n="5" data-d="1">5.0</span></div><p>Google rating</p></div>
+  <div class="s"><div class="num"><span data-n="76">76</span></div><p>Google reviews</p></div>
+  <div class="s"><div class="num"><span data-n="1301" data-c="1">1,301</span></div><p>Instagram followers on @mightneed_a_detail</p></div>
+  <div class="s"><div class="num"><span data-n="427">427</span></div><p>Instagram posts of finished jobs</p></div>
+ </div>
+</div>
+
+<section class="jobs" id="jobs">
+ <div class="wrap">
+  <p class="k rv">WHAT THEY DO</p>
+  <h2 class="d rv">Pick the job.</h2>
+  <div class="chips" role="tablist" aria-label="Jobs">
+   <button class="chip" role="tab" aria-selected="true" data-p="p1">Inside and out</button>
+   <button class="chip" role="tab" aria-selected="false" data-p="p2">Quick clean-up</button>
+   <button class="chip" role="tab" aria-selected="false" data-p="p3">Brought back to life</button>
+   <button class="chip" role="tab" aria-selected="false" data-p="p4">Interior detail</button>
+  </div>
+
+  <div class="panel on" id="p1">
+   <div class="ph three"><img src="video/jeep-1.jpg" alt="White Jeep Wrangler in a parking lot" loading="lazy" style="aspect-ratio:3/4"><img src="video/jeep-4.5.jpg" alt="Jeep covered in foam" loading="lazy" style="aspect-ratio:3/4"><img src="video/jeep-5.5.jpg" alt="Jeep after rinse" loading="lazy" style="aspect-ratio:3/4"></div>
+   <div class="txt"><h3 class="d">Interior and exterior detail</h3><p class="cap">&ldquo;Interior and exterior detail on this jeep!&rdquo; From their Instagram, Nov 17.</p>
+    <a class="btn go" href="#quote" data-job="interior and exterior detail">Text about this</a></div>
+  </div>
+
+  <div class="panel rev2" id="p2">
+   <div class="txt"><h3 class="d">Quick clean-up</h3><p class="cap">&ldquo;Quick clean up on a Prius.&rdquo; From their Instagram, Oct 25.</p>
+    <a class="btn go" href="#quote" data-job="quick clean-up">Text about this</a></div>
+   <div class="ph three"><img src="img/p6.jpg" alt="Silver Prius in a parking lot" loading="lazy" style="aspect-ratio:3/4"><img src="img/p7.jpg" alt="Prius front seats and dash" loading="lazy" style="aspect-ratio:3/4"><img src="img/p8.jpg" alt="Prius rear seats" loading="lazy" style="aspect-ratio:3/4"></div>
+  </div>
+
+  <div class="panel" id="p3">
+   <div class="ph three"><img src="img/p4r.jpg" alt="Black Porsche with red brake calipers" loading="lazy" style="aspect-ratio:3/4"><img src="img/p3.jpg" alt="Silver Audi wheel" loading="lazy" style="aspect-ratio:3/4"><img src="img/p11.jpg" alt="Prius interior" loading="lazy" style="aspect-ratio:3/4"></div>
+   <div class="txt"><h3 class="d">Brought back to life</h3><p class="cap">&ldquo;Had to bring this beautiful car back to life!&rdquo; From their Instagram, Nov 4.</p>
+    <a class="btn go" href="#quote" data-job="full detail">Text about this</a></div>
+  </div>
+
+  <div class="panel rev2" id="p4">
+   <div class="txt"><h3 class="d">Interior detail</h3><p class="cap">&ldquo;Full interior detail and basic outside wash on this family sub.&rdquo; From their Instagram, Oct 16. Reviewer Markie W. says &ldquo;He got the stains out.&rdquo;</p>
+    <a class="btn go" href="#quote" data-job="interior detail">Text about this</a></div>
+   <div class="ph three"><img src="img/p12.jpg" alt="Truck interior with wrapped steering wheel" loading="lazy" style="aspect-ratio:3/4"><img src="img/p9.jpg" alt="Prius interior door open" loading="lazy" style="aspect-ratio:3/4"><img src="img/p10.jpg" alt="Prius front seat" loading="lazy" style="aspect-ratio:3/4"></div>
+  </div>
+ </div>
+</section>
+
+<div class="band">
+ <video autoplay muted loop playsinline preload="metadata" poster="video/band2-poster.jpg"><source src="video/band2.mp4" type="video/mp4"></video>
+ <div class="cap glass">Foam, rinse, done. Jeep job, Nov 17.</div>
+</div>
+
+<section class="rev" id="reviews">
+ <div class="wrap">
+  <p class="k rv">76 GOOGLE REVIEWS &middot; 5.0</p>
+  <p class="lead rv">&ldquo;Shoutout Andres for the fire detail, he left my car looking new!! Super respectful and nice guy, and truly puts care into his work. Highly recommended!&rdquo;</p>
+  <p class="by">Jessica P., Google</p>
+  <div class="cards">
+   <div class="card rv"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Amazing service! He did a great job detailing my car and was professional, kind, and communicated well throughout the process. He honored his original quote and took great care of my personal belongings, even organizing my open house signs neatly back in my car! I really appreciate his attention to detail and highly recommend him!&rdquo;</p><div class="by">Roxanne L., Google</div></div>
+   <div class="card rv"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;He did such an amazing job cleaning my car! He got the stains out and made my car feel like brand new again. You can really tell he takes pride in his work and pays attention to the little details. He was also such a kind and friendly &hellip;&rdquo;</p><div class="by">Markie W., Google</div></div>
+   <div class="card rv"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;First time I book with this company and definitely will not be the last. Did a great job on my vehicle and is a great person to work with. 100% percent recommend.&rdquo;</p><div class="by">Edwin C., Google</div></div>
+  </div>
+ </div>
+</section>
+
+<section class="info" id="hours">
+ <div class="wrap">
+  <div>
+   <p class="k rv">WHERE AND WHEN</p>
+   <h2 class="d rv">South Phoenix.</h2>
+   <p class="addr rv">2121 E Thomas Rd<br>Phoenix, AZ 85016<br><a href="tel:+16025767927">602-576-7927</a><br><a href="https://www.instagram.com/mightneed_a_detail/" rel="noopener">@mightneed_a_detail on Instagram</a></p>
+   <div class="shots rv"><img src="img/p6.jpg" alt="Silver Prius after a clean-up" loading="lazy"><img src="img/p4r.jpg" alt="Black Porsche" loading="lazy"></div>
+  </div>
+  <div>
+   <p class="k rv">HOURS ON GOOGLE</p>
+   <ul class="hrs rv">
+    <li><b>Sunday</b><span>7 a.m. &ndash; 3 p.m.</span></li>
+    <li><b>Monday</b><span>10 a.m. &ndash; 12 a.m.</span></li>
+    <li><b>Tuesday</b><span>12 a.m. &ndash; 7 p.m.</span></li>
+    <li><b>Wednesday</b><span>1:30 a.m. &ndash; 7 p.m.</span></li>
+    <li><b>Thursday</b><span>10 a.m. &ndash; 7 p.m.</span></li>
+    <li><b>Friday</b><span>10 a.m. &ndash; 5 p.m.</span></li>
+    <li><b>Saturday</b><span>7 a.m. &ndash; 3 p.m.</span></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="quote" id="quote">
+ <div class="wrap">
+  <div>
+   <p class="k rv">FREE QUOTE</p>
+   <h2 class="d rv">Text for a quote.</h2>
+   <p class="rv" style="color:#c9ccd0;max-width:34ch">Fill in the blanks. Your phone opens a text to 602-576-7927 with it already written.</p>
+  </div>
+  <form class="thread rv" id="qf" autocomplete="off">
+   <div class="bub in2">Hey your car is ready</div>
+   <p class="fill">Hi, I&rsquo;m <input id="fn" class="w" placeholder="your name" aria-label="Your name"> and I have a <input id="fv" class="w" placeholder="car or truck" aria-label="Your vehicle"> that needs <select id="fj" aria-label="Job"><option>an interior and exterior detail</option><option>an interior detail</option><option>a quick clean-up</option><option>a full detail</option></select>.</p>
+   <div class="bub out" id="prev"></div>
+   <button class="btn" type="submit" style="width:100%">Open text</button>
+   <p class="note">Opens your messages app. Nothing is sent until you press send.</p>
+  </form>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <div><b style="color:#fff">MightNeed A Detail</b> &middot; Car detailing service &middot; 2121 E Thomas Rd, Phoenix, AZ 85016</div>
+  <div><a href="tel:+16025767927">602-576-7927</a> &middot; Google rating 5.0 from 76 reviews</div>
+  <div>Preview built by JPF. Not live yet.</div>
+ </div>
+</footer>
+
+<div class="dock glass"><a class="c" href="tel:+16025767927">Call</a><a class="t" href="#quote">Text</a></div>
+
+<script>
+(function(){
+ var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+ var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ /* tabs */
+ var chips=$$('.chip'),panels=$$('.panel');
+ function show(id){chips.forEach(function(c){c.setAttribute('aria-selected',c.dataset.p===id)});panels.forEach(function(p){p.classList.toggle('on',p.id===id)});
+  $$('video',$('#'+id)).forEach(function(v){try{v.play()}catch(e){}})}
+ chips.forEach(function(c){c.addEventListener('click',function(){show(c.dataset.p)})});
+ /* job buttons set the form */
+ $$('[data-job]').forEach(function(a){a.addEventListener('click',function(){
+  var s=$('#fj'),want=a.dataset.job;
+  for(var i=0;i<s.options.length;i++){if(s.options[i].text.indexOf(want)>-1){s.selectedIndex=i}}
+  upd()})});
+ /* sms */
+ var NUM='+16025767927';
+ function msg(){var n=$('#fn').value.trim()||'[name]',v=$('#fv').value.trim()||'[vehicle]',j=$('#fj').value;
+  return 'Hi, I’m '+n+' and I have a '+v+' that needs '+j+'. Can I get a quote?'}
+ function upd(){$('#prev').textContent=msg()}
+ ['fn','fv','fj'].forEach(function(i){$('#'+i).addEventListener('input',upd)});upd();
+ $('#qf').addEventListener('submit',function(e){e.preventDefault();location.href='sms:'+NUM+'?&body='+encodeURIComponent(msg())});
+ /* reveal + count */
+ function count(el){var n=+el.dataset.n,d=+el.dataset.d||0,c=el.dataset.c;if(rm){return}
+  var t0=null;function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/1100,1),v=n*(1-Math.pow(1-p,3));
+   el.textContent=d?v.toFixed(1):(c?Math.round(v).toLocaleString('en-US'):Math.round(v));if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+ if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');if(e.target.dataset.n)count(e.target);io.unobserve(e.target)}})},{threshold:.15});
+  $$('.rv').forEach(function(e){io.observe(e)});$$('[data-n]').forEach(function(e){io.observe(e)});
+ }else{$$('.rv').forEach(function(e){e.classList.add('on')})}
+})();
+</script>
+</body>
+</html>

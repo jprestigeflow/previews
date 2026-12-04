@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karmic Shine | Car Detailing in Fort McMurray</title>
+<meta name="description" content="Karmic Shine, car detailing in Fort McMurray, AB. 4.9 stars from 34 Google reviews. Call (780) 545-8003.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pragati+Narrow:wght@400;700&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ direction: white-truck showroom page, tire-black bands, chrome-wheel reel; one big name, one tall Denali photo, pick-a-rig section.
+ palette: Denali white #f3f2ee (their GMC Denali post), tire black #0f1113 (tires/Ram interior), chrome #c8ced5 (Denali chrome wheels reel),
+          Blazer blue #2438a8 (blue SUV photo, accent only), Audi grey #8c9196 (grey Audi photos)
+ fonts: Pragati Narrow 700 display + Red Hat Text body
+ signature: rig picker, tap a vehicle they did, see the photo and what is said about it
+ order: hero, numbers, rig picker, services ledger with wheel reel, Ram interior video, reviews, quote sentence, footer
+ motion: hero settle on load, count-up once, picker crossfade; reduced-motion respected */
+:root{--white:#f3f2ee;--ink:#0f1113;--chrome:#c8ced5;--blue:#2438a8;--grey:#8c9196;--paper:#fbfaf7;
+--r-pill:999px;--r-lg:26px;--r-sm:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--white);color:var(--ink);font-family:'Red Hat Text',system-ui,sans-serif;font-size:17px;line-height:1.55;overflow-x:hidden;padding-bottom:96px}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,.disp{font-family:'Pragati Narrow',sans-serif;font-weight:700;letter-spacing:-.01em;line-height:.9;text-transform:uppercase;word-spacing:.08em}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{width:min(1240px,100% - 32px);margin-inline:auto}
+.chromerule{height:3px;background:linear-gradient(90deg,var(--ink),var(--chrome) 30%,#fff 50%,var(--chrome) 70%,var(--ink));border:0}
+
+/* nav */
+.nav{position:fixed;z-index:50;top:12px;left:12px;right:12px;margin-inline:auto;max-width:1240px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 20px;border-radius:var(--r-pill);
+background:rgba(243,242,238,.62);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 20px 50px -24px rgba(15,17,19,.4)}
+.nav .num{display:none}.nav b{white-space:nowrap;font-family:'Pragati Narrow';font-size:26px;text-transform:uppercase;letter-spacing:.02em}
+.nav .links{display:none;gap:26px;font-weight:500;font-size:15px}
+.nav .links a{text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 24px;border-radius:var(--r-pill);background:var(--ink);color:#fff;font-weight:700;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:700;transition:transform .18s,background .18s}
+.btn:active{transform:scale(.97)}
+.btn.blue{background:var(--blue)}
+.btn.ghost{background:rgba(255,255,255,.5);color:var(--ink);border:1px solid rgba(15,17,19,.2)}
+
+/* hero */
+.hero{position:relative;padding-top:78px}
+.hero .hl{width:min(1240px,100% - 32px);margin-inline:auto}
+.hero .photo{position:relative;height:60svh;min-height:430px;margin:0 12px;border-radius:var(--r-lg);overflow:hidden;background:#cfd2d4}
+.hero .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transform:scale(1.08);animation:settle 1.4s cubic-bezier(.2,.7,.2,1) forwards}
+.hero .photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,17,19,0) 45%,rgba(15,17,19,.55))}
+@keyframes settle{to{transform:scale(1)}}
+.glass{background:rgba(243,242,238,.58);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 24px 60px -24px rgba(15,17,19,.45)}
+.hero .card{position:absolute;z-index:3;left:28px;right:28px;bottom:28px;padding:16px 18px;border-radius:22px;max-width:360px;animation:rise .9s .5s both cubic-bezier(.2,.7,.2,1)}
+.hero .card .stars{font-family:'Pragati Narrow';font-size:30px;font-weight:700;line-height:1}
+.hero .card small{display:block;font-size:14px;color:#2a2d30;margin-top:4px}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero h1{font-size:clamp(88px,26vw,150px);margin:22px 0 0;line-height:.82}
+.hero h1 span{display:block;color:var(--blue)}
+.hero .sub{display:flex;flex-direction:column;gap:18px;margin-top:20px;font-size:18px;max-width:520px}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+
+/* numbers */
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:20px 12px;padding:52px 0 8px}
+.nums div{border-top:3px solid var(--ink);padding-top:10px}
+.nums .n{font-family:'Pragati Narrow';font-weight:700;font-size:clamp(54px,14vw,96px);line-height:.9}
+.nums p{font-size:14px;color:#3a3d40}
+
+section{padding:72px 0}
+.kicker{font-size:14px;font-weight:700;color:var(--blue);margin-bottom:10px}
+h2{font-size:clamp(52px,14vw,110px)}
+
+/* picker */
+.picker{display:grid;gap:18px;margin-top:30px}
+.stage{position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/3.2;background:#1a1c1f}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}
+.stage img.on{opacity:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 18px;border-radius:var(--r-pill);border:1px solid rgba(15,17,19,.22);background:rgba(255,255,255,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font:inherit;font-weight:500;cursor:pointer;transition:transform .18s,background .18s,color .18s}
+.chip:active{transform:scale(.97)}
+.chip[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.read{padding:6px 2px}
+.read h3{font-size:clamp(44px,11vw,70px)}
+.read p{margin-top:12px;max-width:46ch}
+.read .src{font-size:13px;color:#4a4e52;margin-top:10px}
+
+/* services ledger + reel */
+.dark{background:var(--ink);color:var(--white);border-radius:34px;margin:0 8px}
+.dark .kicker{color:var(--chrome)}
+.ledger{display:grid;gap:34px;margin-top:30px}
+.rows{list-style:none}
+.rows li{display:grid;grid-template-columns:44px 1fr;gap:6px 12px;padding:20px 0;border-top:1px solid rgba(200,206,213,.28)}
+.rows li:last-child{border-bottom:1px solid rgba(200,206,213,.28)}
+.rows .i{font-family:'Pragati Narrow';font-size:30px;color:var(--chrome);line-height:1}
+.rows h3{font-size:36px;line-height:1}
+.rows q{grid-column:2;font-size:15px;color:#c7ccd1;quotes:"\201C" "\201D"}
+.reel{position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:3/4;background:#222}
+.reel video{width:100%;height:100%;object-fit:cover}
+.reel .tag{position:absolute;left:14px;bottom:14px;padding:8px 16px;border-radius:var(--r-pill);font-size:14px;font-weight:500;color:var(--ink)}
+
+/* ram video */
+.ram{display:grid;gap:22px;align-items:center}
+.ram video{width:100%;border-radius:var(--r-lg);aspect-ratio:16/10;object-fit:cover;background:#222}
+.ram p{max-width:44ch}
+
+/* reviews */
+.lead q{display:block;font-family:'Pragati Narrow';font-weight:700;text-transform:none;font-size:clamp(30px,7.4vw,58px);line-height:1.02;letter-spacing:-.005em;quotes:"\201C" "\201D"}
+.lead cite{display:block;margin-top:16px;font-style:normal;font-weight:700}
+.rv{display:grid;gap:14px;margin-top:38px}
+.rv figure{padding:22px;border-radius:22px;background:rgba(255,255,255,.62);border:1px solid rgba(15,17,19,.1);box-shadow:inset 0 1px 0 #fff,0 18px 40px -26px rgba(15,17,19,.4)}
+.rv blockquote{font-size:16px}
+.rv figcaption{margin-top:12px;font-size:14px;font-weight:700}
+.rv figcaption span{font-weight:400;color:#4a4e52}
+
+/* quote */
+.quote{background:var(--blue);color:#fff;border-radius:34px;margin:0 8px;position:relative;overflow:hidden}
+.quote:before{content:"";position:absolute;width:520px;height:520px;right:-180px;top:-200px;border-radius:50%;background:radial-gradient(circle,rgba(200,206,213,.35),transparent 65%)}
+.qp{position:relative;margin-top:26px;padding:24px 20px;border-radius:var(--r-lg);background:rgba(15,17,19,.28);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.sentence{font-size:clamp(21px,5.2vw,30px);line-height:2.1;font-weight:500}
+.sentence input,.sentence select{font:inherit;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);border-radius:14px;padding:2px 12px;min-height:44px;max-width:100%;width:min(100%,16ch);margin:0 2px}
+.sentence select{width:auto}
+.sentence select option{color:#000}
+.sentence input::placeholder{color:rgba(255,255,255,.65)}
+.sentence input:focus,.sentence select:focus{outline:3px solid #fff;outline-offset:2px}
+.qp .btn{background:#fff;color:var(--ink);margin-top:20px}
+.qp small{display:block;margin-top:12px;color:rgba(255,255,255,.85);font-size:14px}
+
+footer{padding:56px 0 40px;font-size:15px}
+footer .big{font-family:'Pragati Narrow';font-weight:700;font-size:clamp(46px,12vw,96px);line-height:.9;text-transform:uppercase}
+footer .big a{text-decoration:none}
+footer .meta{margin-top:20px;display:grid;gap:4px}
+footer .pv{margin-top:26px;color:#4a4e52}
+
+/* dock */
+.dock{position:fixed;z-index:60;left:12px;right:12px;bottom:12px;margin-inline:auto;max-width:460px;display:flex;gap:8px;padding:8px;border-radius:var(--r-pill);
+background:rgba(243,242,238,.64);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 20px 50px -20px rgba(15,17,19,.5)}
+.dock a{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:var(--r-pill);text-decoration:none;font-weight:700;transition:transform .18s}
+.dock a:active{transform:scale(.97)}
+.dock .c{background:var(--blue);color:#fff}
+.dock .t{background:rgba(15,17,19,.08)}
+
+
+@media(min-width:900px){
+body{padding-bottom:0;font-size:18px}
+.nav .links{display:flex}
+.nav .num{display:inline}
+.dock{display:none}
+.hero{padding-top:92px;width:min(1240px,100% - 32px);margin-inline:auto;display:grid;grid-template-columns:1fr minmax(360px,34vw);gap:40px;align-items:stretch}
+.hero .photo{order:2;height:min(86svh,860px);min-height:620px;margin:0}
+.hero .photo img{object-position:50% 50%}
+.hero .photo:after{background:linear-gradient(180deg,rgba(15,17,19,0) 65%,rgba(15,17,19,.4))}
+.hero .card{left:20px;right:20px;bottom:20px;max-width:none}
+.hero .hl{order:1;width:auto;margin:0;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:6px}
+.hero h1{font-size:clamp(150px,17.5vw,270px);margin:0 0 28px;margin-right:-120px;position:relative;z-index:4}
+.hero .sub{flex-direction:column;align-items:flex-start;max-width:520px;margin:0}
+.nums{grid-template-columns:repeat(4,1fr);gap:28px;padding-top:80px}
+section{padding:120px 0}
+.picker{grid-template-columns:1.5fr 1fr;gap:44px;align-items:start}
+.picker .stage{aspect-ratio:16/11}
+.picker .side{display:grid;gap:26px}
+.ledger{grid-template-columns:1.25fr 1fr;gap:70px;align-items:start}
+.reel{aspect-ratio:3/4}
+.ram{grid-template-columns:1.4fr 1fr;gap:56px}
+.rv{grid-template-columns:repeat(4,1fr)}
+.lead{max-width:1000px}
+.qp{padding:40px 44px}
+.sentence{line-height:2.15}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.hero .photo img{transform:none}.rv-in{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <b>Karmic Shine</b>
+  <div class="links"><a href="#rigs">Their work</a><a href="#services">What gets done</a><a href="#reviews">Reviews</a><a href="#quote">Get a quote</a></div>
+  <a class="btn blue" href="tel:+17805458003">Call <span class="num">(780) 545-8003</span></a>
+</nav>
+
+<header class="hero">
+  <div class="photo">
+    <img src="img/denali.jpg" alt="White GMC Denali with polished chrome wheels, detailed by Karmic Shine in Fort McMurray" fetchpriority="high">
+    <div class="card glass">
+      <div class="stars">4.9 <span style="font-size:20px">out of 5</span></div>
+      <small>34 Google reviews. Car detailing in Fort McMurray, AB.</small>
+    </div>
+  </div>
+  <div class="hl">
+    <h1>Karmic<br><span>Shine</span></h1>
+    <div class="sub">
+      <p><b>Car detailing in Fort McMurray.</b> Trucks, SUVs and cars cleaned and polished by hand. Message them with your vehicle and they will quote you.</p>
+      <div class="cta"><a class="btn blue" href="tel:+17805458003">Call (780) 545-8003</a><a class="btn ghost" href="#quote">Get a quote</a></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <div class="nums" aria-label="Numbers from Google and Instagram">
+    <div><div class="n" data-count="4.9" data-dec="1">4.9</div><p>Google rating</p></div>
+    <div><div class="n" data-count="34">34</div><p>Google reviews</p></div>
+    <div><div class="n" data-count="97">97</div><p>Posts on Instagram, @thatkarmicshine</p></div>
+    <div><div class="n">AB</div><p>Fort McMurray, AB. 141 Fontaine Cres</p></div>
+  </div>
+</div>
+
+<section id="rigs">
+  <div class="wrap">
+    <p class="kicker">Their work</p>
+    <h2>Pick a rig.</h2>
+    <div class="picker">
+      <div class="stage" id="stage" aria-live="polite">
+        <img class="on" src="img/denali.jpg" alt="White GMC Denali with chrome wheels" style="object-position:50% 70%">
+        <img src="img/p7.jpg" alt="Black Mercedes with polished paint and dark wheels" loading="lazy">
+        <img src="img/p8.jpg" alt="Grey Audi front wheel and fender" loading="lazy">
+        <img src="img/p9.jpg" alt="Grey Audi side profile in a driveway" loading="lazy">
+        <img src="img/p10.jpg" alt="Ford Explorer interior door and seat" loading="lazy">
+        <img src="img/p11.jpg" alt="Blue SUV with black wheels" loading="lazy">
+        <img src="img/p12.jpg" alt="Grey Ram 1500 pickup" loading="lazy">
+      </div>
+      <div class="side">
+        <div class="read" id="read">
+          <h3 id="rt">GMC Denali</h3>
+          <p id="rp">Their Instagram post says it best: "GMC Denali at its best!" White paint and polished chrome wheels.</p>
+          <p class="src" id="rs">From their Instagram, September 2026</p>
+        </div>
+        <div class="chips" role="tablist" aria-label="Vehicles">
+          <button class="chip" role="tab" aria-selected="true" data-i="0">GMC Denali</button>
+          <button class="chip" role="tab" aria-selected="false" data-i="1">Black Mercedes</button>
+          <button class="chip" role="tab" aria-selected="false" data-i="2">Audi front</button>
+          <button class="chip" role="tab" aria-selected="false" data-i="3">Audi side</button>
+          <button class="chip" role="tab" aria-selected="false" data-i="4">Ford Explorer</button>
+          <button class="chip" role="tab" aria-selected="false" data-i="5">Blue SUV</button>
+          <button class="chip" role="tab" aria-selected="false" data-i="6">Ram 1500</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="dark">
+  <div class="wrap">
+    <p class="kicker">What gets done</p>
+    <h2>Inside, out, wheels.</h2>
+    <div class="ledger">
+      <ol class="rows">
+        <li><span class="i">01</span><h3>Interior deep clean</h3><q>2025 Dodge Ram was completely destroyed inside. Pet hair, stains, spills, Salt and dirt</q></li>
+        <li><span class="i">02</span><h3>Paint, polish and wax</h3><q>Every square inch of the car, in and out was cleaned, polished, waxed and more.</q></li>
+        <li><span class="i">03</span><h3>Wheels and tires</h3><q>GMC Denali at its best!</q></li>
+        <li><span class="i">04</span><h3>Glass and windshield</h3><q>My windshield was in horrible condition.</q></li>
+        <li><span class="i">05</span><h3>Engine bay</h3><q>The paint, glass, interior, engine bay all glistening.</q></li>
+        <li><span class="i">06</span><h3>Fallout and rust spots</h3><q>Cleaned up everything I pointed out (fallout/rust spots in the paint, I cannot not find one left)</q></li>
+      </ol>
+      <div class="reel">
+        <video src="video/band.mp4" poster="video/band-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Chrome wheels on a white Denali"></video>
+        <span class="tag glass">White Denali, wheels and sills</span>
+      </div>
+    </div>
+    <p style="margin-top:34px;font-size:14px;color:#b9bec4">Service lines are taken from their Instagram posts and Google reviews. Ask them what else they do.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap ram">
+    <video src="video/hero.mp4" poster="video/hero-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Ram interior carpet and sill"></video>
+    <div>
+      <p class="kicker">The floors</p>
+      <h2 style="font-size:clamp(46px,11vw,84px)">Ram floors, redone.</h2>
+      <p style="margin-top:16px">A 2025 Dodge Ram, "completely destroyed inside", with pet hair, stains, spills, salt and dirt. This is their reel of a Ram interior.</p>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <p class="kicker">34 reviews on Google, 4.9 stars</p>
+    <div class="lead rv-in">
+      <q>My 10 year old car looks brand new. This man is an artist. He is very passionate about his craft.</q>
+      <cite>Alex P., Google, a year ago</cite>
+    </div>
+    <div class="rv">
+      <figure class="rv-in"><blockquote>"My paint was in horrible condition. My windshield was in horrible condition. I brought it in not expecting too much as the paint was in pretty bad shape. He made my car look brand new. It's phenomenal."</blockquote><figcaption>Mable C. <span>Google, 2 months ago</span></figcaption></figure>
+      <figure class="rv-in"><blockquote>"My truck looks amazing. I love the craftsmanship and pride that Ishan put into his work. Will totally use him again and I highly recommend him"</blockquote><figcaption>Margaret M. <span>Google, 6 months ago</span></figcaption></figure>
+      <figure class="rv-in"><blockquote>"Did an unreal job, I am so happy with how it came out. Cleaned up everything I pointed out and still went above and beyond on the rest, I will definitely be coming back!"</blockquote><figcaption>Landon L. <span>Google, 5 months ago</span></figcaption></figure>
+      <figure class="rv-in"><blockquote>"I had an excellent experience with Ishan! He was extremely professional from start to finish; friendly, reliable, thorough, and clearly takes pride in his work."</blockquote><figcaption>Mark J. <span>Google, 3 months ago</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="quote" class="quote">
+  <div class="wrap">
+    <p class="kicker" style="color:#dfe6ff">Get a quote</p>
+    <h2>Tell them the rig.</h2>
+    <form class="qp" id="qf" autocomplete="on">
+      <p class="sentence">Hi Karmic Shine, it's
+        <input id="qn" name="name" placeholder="your name" aria-label="Your name" required>.
+        I have a
+        <input id="qv" name="vehicle" placeholder="your vehicle" aria-label="Your vehicle" required>
+        and I need
+        <select id="qs" aria-label="What you need"><option>an interior clean</option><option>a polish and wax</option><option>wheels and tires</option><option>the full detail</option><option>something else</option></select>.
+        Can you quote me?</p>
+      <button class="btn" type="submit">Text this to Karmic Shine</button>
+      <small>Opens a text to (780) 545-8003. Or call and talk to them.</small>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <hr class="chromerule" style="margin-bottom:34px">
+    <div class="big"><a href="tel:+17805458003">(780) 545-8003</a></div>
+    <div class="meta">
+      <span>Karmic Shine, car detailing service</span>
+      <span>141 Fontaine Cres, Fort McMurray, AB T9H 0B1</span>
+      <span>Hours are not listed on Google. Call or text to book.</span>
+      <span>Instagram: @thatkarmicshine</span>
+    </div>
+    <p class="pv">Preview built by JPF. Not live yet.</p>
+  </div>
+</footer>
+
+<div class="dock" aria-label="Call or text">
+  <a class="c" href="tel:+17805458003">Call</a>
+  <a class="t" href="sms:+17805458003">Text</a>
+</div>
+
+<script>
+(function(){
+  var data=[
+   ["GMC Denali","Their Instagram post says it best: \"GMC Denali at its best!\" White paint and polished chrome wheels.","From their Instagram, September 2026"],
+   ["Black Mercedes","Deep black paint with the reflections of the garage in it, and clean dark wheels.","Photo from their Google listing"],
+   ["Audi, front wheel","Grey Audi, front wheel and fender.","Photo from their Google listing"],
+   ["Audi, side","Same grey Audi, parked in the driveway, glass and paint clean.","Photo from their Google listing"],
+   ["Ford Explorer","Door, seat and sill plate on a Ford Explorer. Interior work is a big part of what they post.","Photo from their Google listing"],
+   ["Blue SUV","Blue paint, black wheels, clean glass.","Photo from their Google listing"],
+   ["Ram 1500","Grey Ram 1500 pickup. One reviewer: \"My truck looks amazing.\"","Photo from their Google listing"]
+  ];
+  var imgs=[].slice.call(document.querySelectorAll('#stage img')),chips=[].slice.call(document.querySelectorAll('.chip'));
+  function pick(i){
+    imgs.forEach(function(m,k){m.classList.toggle('on',k===i)});
+    chips.forEach(function(c,k){c.setAttribute('aria-selected',k===i)});
+    document.getElementById('rt').textContent=data[i][0];
+    document.getElementById('rp').textContent=data[i][1];
+    document.getElementById('rs').textContent=data[i][2];
+  }
+  chips.forEach(function(c){c.addEventListener('click',function(){pick(+c.dataset.i)})});
+
+  var form=document.getElementById('qf');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var msg="Hi Karmic Shine, it's "+document.getElementById('qn').value+". I have a "+document.getElementById('qv').value+" and I need "+document.getElementById('qs').value+". Can you quote me?";
+    location.href="sms:+17805458003?&body="+encodeURIComponent(msg);
+  });
+
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){
+    if(!en.isIntersecting)return;
+    en.target.classList.add('in');
+    if(en.target.dataset.count&&!reduce){
+      var t=+en.target.dataset.count,d=+(en.target.dataset.dec||0),s=performance.now();
+      (function f(n){var p=Math.min(1,(n-s)/1100);en.target.textContent=(t*(1-Math.pow(1-p,3))).toFixed(d);if(p<1)requestAnimationFrame(f)})(s);
+    }
+    io.unobserve(en.target);
+  })},{threshold:.25});
+  [].forEach.call(document.querySelectorAll('.rv-in,[data-count]'),function(n){io.observe(n)});
+})();
+</script>
+</body>
+</html>

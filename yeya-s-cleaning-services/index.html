@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>yeya’s Cleaning Services LLC | House cleaning in Minneapolis</title>
+<meta name="description" content="Move-out and regular house cleaning in Minneapolis, MN. 5.0 on Google from 11 reviews. Call or text (952) 649-9583.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lustria&family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ direction: empty-unit hand-off. The page is a walkthrough of rooms Mireya's team has cleaned, closing with the key tag.
+ palette: wall greige #e9e7e1 (their painted walls, p8/p12) / cabinet navy #18202c (kitchen cabinets, p4) / maple #b4651f (hardwood floors, p2/p8) /
+          tile white #f8f7f3 (shower tile, p9) / bath blush #d9a898 (the pink bathroom tile, p1/p6).
+ fonts: Lustria (display) + Lato (body)
+ signature: "Walk the unit" room picker: glass room chips, big photo, extra angles, checklist that ticks as you visit rooms.
+ order: hero + key tag, walk the unit, services ledger + clip, owner words, reviews, quote sentence, hours/area.
+ motion: one hero load-in, key tag swing, count-up numbers, gentle reveals on 3 blocks only. */
+:root{
+  --wall:#e9e7e1; --wall2:#dedcd4; --ink:#18202c; --ink2:#2b3544; --maple:#b4651f; --maple-d:#8c4a12; --tile:#f8f7f3; --blush:#d9a898;
+  --line:rgba(24,32,44,.16); --r-big:26px; --r-sm:15px;
+  --serif:'Lustria',Georgia,serif; --sans:'Lato',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--wall);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;overflow-x:hidden;padding-bottom:96px}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--maple);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;word-spacing:.06em;line-height:1.02}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;border:0;cursor:pointer;transition:transform .18s,background .18s,box-shadow .18s;font-family:var(--sans)}
+.btn:active{transform:scale(.97)}
+.btn-ink{background:var(--ink);color:var(--tile);box-shadow:0 14px 30px -14px rgba(24,32,44,.7)}
+.btn-ink:hover{background:var(--ink2)}
+.btn-line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn-line:hover{background:rgba(24,32,44,.07)}
+.glass{background:rgba(248,247,243,.62);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 20px 50px -22px rgba(24,32,44,.45)}
+
+/* nav pill */
+.nav{position:fixed;z-index:50;top:12px;left:12px;right:12px;margin-inline:auto;max-width:1180px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 20px;border-radius:999px}
+.nav b{font-family:var(--serif);font-weight:400;font-size:20px;white-space:nowrap}
+.nav .btn{min-height:44px;padding:0 20px;font-size:16px;white-space:nowrap}
+.nav .full{display:none}
+.nav-links{display:none;gap:26px;font-weight:700;font-size:15px}
+.nav-links a{text-decoration:none;opacity:.8}.nav-links a:hover{opacity:1}
+
+/* hero */
+.hero{position:relative;padding-top:0}
+.hero-photo{position:relative;height:50svh;min-height:380px;max-height:640px;overflow:hidden;border-radius:0 0 34px 34px;background:var(--wall2)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;transform:scale(1.06);animation:settle 1.6s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes settle{to{transform:scale(1)}}
+.hero-photo::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(to top,rgba(24,32,44,.28),transparent)}
+.hero-card{position:absolute;z-index:3;left:16px;bottom:18px;display:flex;align-items:center;gap:14px;padding:12px 18px 12px 14px;border-radius:22px;animation:rise .9s .5s both cubic-bezier(.2,.7,.2,1)}
+.hero-card .big{font-family:var(--serif);font-size:38px;line-height:1}
+.hero-card small{display:block;font-size:14px;font-weight:700;line-height:1.25}
+.stars{display:flex;gap:2px;margin-bottom:3px}
+.stars svg{width:15px;height:15px;fill:var(--maple)}
+.hero-copy{position:relative;padding:30px 0 6px}
+.hero h1{font-size:clamp(54px,15.2vw,66px);animation:rise .9s .15s both cubic-bezier(.2,.7,.2,1)}
+.hero h1 em{font-style:normal;color:var(--maple-d)}
+.hero p.lead{margin-top:18px;font-size:19px;max-width:30ch;animation:rise .9s .3s both cubic-bezier(.2,.7,.2,1)}
+.hero .cta{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;animation:rise .9s .4s both cubic-bezier(.2,.7,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.tag{position:absolute;z-index:4;right:18px;top:calc(max(50svh,380px) - 14px);width:100px;transform-origin:50% 8px;animation:swing 3.2s 1.2s ease-in-out infinite}
+@keyframes swing{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.tag svg{width:100%;height:auto;filter:drop-shadow(0 14px 14px rgba(24,32,44,.28))}
+
+/* sections */
+section{padding:72px 0}
+.kicker{font-size:15px;font-weight:700;color:var(--maple-d);margin-bottom:12px}
+h2{font-size:clamp(40px,10.5vw,64px)}
+.sub{margin-top:14px;max-width:46ch;opacity:.85}
+
+/* walk the unit */
+.walk{background:var(--ink);color:var(--tile);border-radius:36px 36px 0 0;position:relative;overflow:hidden}
+.walk::before,.walk::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.38;pointer-events:none;animation:drift 26s ease-in-out infinite alternate}
+.walk::before{width:340px;height:340px;background:var(--maple);top:-80px;right:-90px}
+.walk::after{width:300px;height:300px;background:#3b5169;bottom:-60px;left:-80px;animation-delay:-9s}
+@keyframes drift{to{transform:translate(40px,30px)}}
+.walk .kicker{color:var(--blush)}
+.walk .wrap{position:relative;z-index:2}
+.chips{display:flex;gap:10px;margin:28px -16px 0;padding:0 16px 6px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;scroll-snap-align:start;min-height:46px;padding:0 20px;border-radius:999px;font:700 16px var(--sans);color:var(--tile);background:rgba(248,247,243,.1);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);cursor:pointer;transition:background .2s,color .2s,transform .15s}
+.chip:active{transform:scale(.97)}
+.chip[aria-selected=true]{background:var(--tile);color:var(--ink)}
+.stage{margin-top:20px;display:grid;gap:18px}
+.frame{position:relative;border-radius:var(--r-big);overflow:hidden;aspect-ratio:4/5;background:#0e141c}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.frame img.on{opacity:1}
+.frame .count{position:absolute;left:12px;top:12px;z-index:2;padding:7px 14px;border-radius:999px;font-weight:700;font-size:14px;color:var(--ink)}
+.thumbs{position:absolute;right:12px;bottom:12px;z-index:2;display:flex;gap:8px}
+.thumbs button{width:52px;height:52px;border-radius:14px;border:2px solid rgba(255,255,255,.6);overflow:hidden;padding:0;cursor:pointer;opacity:.85;background:#0e141c}
+.thumbs button img{position:static;opacity:1;width:100%;height:100%;object-fit:cover}
+.thumbs button[aria-pressed=true]{border-color:var(--maple);opacity:1}
+.sheet{border-radius:var(--r-big);padding:22px 22px 20px;background:rgba(248,247,243,.08);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.sheet h3{font-size:28px;margin-bottom:4px}
+.sheet .tiny{font-size:14px;opacity:.75;margin-bottom:12px}
+.rows{list-style:none}
+.rows li{display:flex;align-items:center;gap:14px;padding:13px 0;border-top:1px solid rgba(255,255,255,.14);font-weight:700}
+.rows li:first-child{border-top:0}
+.box{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid rgba(255,255,255,.45);display:grid;place-items:center;transition:background .3s,border-color .3s}
+.box svg{width:16px;height:16px;stroke:var(--ink);stroke-width:3.4;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .4s .1s}
+.rows li.done .box{background:var(--maple);border-color:var(--maple)}
+.rows li.done .box svg{stroke-dashoffset:0;stroke:#fff}
+.rows li.now{color:var(--tile)}
+.rows li:not(.done){opacity:.7}
+.rows li.now{opacity:1}
+.pull{margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);font-family:var(--serif);font-size:21px;line-height:1.3}
+.pull cite{display:block;margin-top:8px;font:700 14px var(--sans);opacity:.75}
+
+/* services ledger */
+.ledger{margin-top:34px;border-top:2px solid var(--ink)}
+.ledger article{display:grid;grid-template-columns:44px 1fr;gap:6px 14px;padding:22px 0;border-bottom:1px solid var(--line)}
+.ledger .n{font-family:var(--serif);font-size:30px;color:var(--maple);line-height:1}
+.ledger h3{font-size:30px}
+.ledger p{grid-column:2;opacity:.85}
+.ledger .src{grid-column:2;font-size:14px;opacity:.65}
+.clip{margin-top:28px;display:grid;gap:14px}
+.clip .vid{position:relative;border-radius:var(--r-big);overflow:hidden;aspect-ratio:1/1;background:var(--wall2);max-width:520px}
+.clip video{width:100%;height:100%;object-fit:cover}
+.clip .cap{font-size:15px;opacity:.8}
+.clip .cap b{font-family:var(--serif);font-weight:400;font-size:22px;display:block;opacity:1;line-height:1.2;margin-bottom:4px}
+
+/* owner */
+.owner{background:var(--tile);border-radius:36px;margin:0 8px}
+.owner blockquote{font-family:var(--serif);font-size:clamp(28px,7.4vw,46px);line-height:1.14;letter-spacing:-.01em;word-spacing:.05em}
+.owner blockquote em{font-style:normal;color:var(--maple-d)}
+.owner .who{margin-top:22px;display:flex;align-items:center;gap:14px;font-weight:700}
+.owner .who i{width:44px;height:44px;border-radius:50%;background:var(--blush);display:grid;place-items:center;font:400 22px var(--serif);font-style:normal;color:var(--ink)}
+.owner .who span{font-weight:400;font-size:14px;opacity:.75;display:block}
+
+/* reviews */
+.reviews{position:relative;overflow:hidden}
+.reviews::before,.reviews::after{content:"";position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;animation:drift 28s ease-in-out infinite alternate}
+.reviews::before{width:300px;height:300px;background:rgba(217,168,152,.65);top:140px;left:-110px}
+.reviews::after{width:320px;height:320px;background:rgba(180,101,31,.22);bottom:60px;right:-120px;animation-delay:-12s}
+.reviews .wrap{position:relative;z-index:2}
+.score{display:flex;align-items:flex-end;gap:18px;margin-bottom:26px}
+.score .num{font-family:var(--serif);font-size:84px;line-height:.85}
+.score .meta{padding-bottom:4px;font-weight:700;line-height:1.25}
+.lead-quote{font-family:var(--serif);font-size:clamp(26px,6.6vw,42px);line-height:1.16;word-spacing:.05em}
+.lead-quote cite{display:block;margin-top:14px;font:700 15px var(--sans)}
+.cards{margin-top:34px;display:grid;gap:14px}
+.card{border-radius:22px;padding:22px}
+.card p{font-size:17px}
+.card cite{display:block;margin-top:12px;font:700 14px var(--sans);opacity:.8}
+.card .stars{margin-bottom:10px}
+
+/* quote */
+.quote{background:var(--ink);color:var(--tile);border-radius:36px 36px 0 0;position:relative;overflow:hidden}
+.quote::before{content:"";position:absolute;width:360px;height:360px;border-radius:50%;background:var(--maple);filter:blur(90px);opacity:.34;right:-120px;top:-60px;animation:drift 24s ease-in-out infinite alternate}
+.quote .wrap{position:relative;z-index:2}
+.qpanel{margin-top:28px;border-radius:var(--r-big);padding:26px 22px;background:rgba(248,247,243,.09);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 30px 60px -30px rgba(0,0,0,.6)}
+.sentence{font-family:var(--serif);font-size:clamp(25px,6.4vw,34px);line-height:1.7;word-spacing:.05em}
+.sentence input,.sentence select{font:inherit;color:var(--tile);background:rgba(248,247,243,.12);border:0;border-bottom:2px solid var(--blush);border-radius:10px 10px 0 0;padding:2px 10px;min-height:48px;max-width:100%;vertical-align:middle;outline:none;-webkit-appearance:none;appearance:none;transition:background .2s,border-color .2s}
+.sentence input{width:min(100%,9em)}
+.sentence input::placeholder{color:rgba(248,247,243,.5)}
+.sentence select{padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23d9a898' stroke-width='2.4'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;font-size:.8em}
+.sentence select option{color:#18202c;font:400 17px var(--sans)}
+.sentence input:focus,.sentence select:focus{background:rgba(248,247,243,.2);border-color:var(--maple)}
+.send{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.send .btn-ink{background:var(--tile);color:var(--ink)}
+.send .btn-ink:hover{background:#fff}
+.send small{font-size:14px;opacity:.75;flex:1 1 220px}
+.btn-line.on-dark{color:var(--tile);box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+
+/* area */
+.info{display:grid;gap:26px;margin-top:6px}
+.hours{list-style:none;max-width:420px}
+.hours li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid rgba(248,247,243,.18);font-weight:700}
+.hours li span{font-weight:400;opacity:.8}
+.hours li.off span{opacity:.55}
+.info h3{font-size:30px;margin-bottom:10px}
+.info address{font-style:normal;line-height:1.6}
+.info a{color:var(--blush)}
+footer{background:var(--ink);color:rgba(248,247,243,.7);padding:18px 0 120px;font-size:14px;border-top:1px solid rgba(248,247,243,.12)}
+
+/* dock */
+.dock{position:fixed;z-index:60;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));margin-inline:auto;max-width:440px;display:flex;gap:8px;padding:8px;border-radius:999px;transition:transform .4s}
+.dock a{flex:1;min-height:52px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;text-decoration:none;transition:transform .15s}
+.dock a:active{transform:scale(.97)}
+.dock .call{background:var(--ink);color:var(--tile)}
+.dock .txt{background:rgba(24,32,44,.08);color:var(--ink)}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+
+@media(min-width:820px){
+  body{padding-bottom:0}
+  .nav{top:16px;padding-left:26px}
+  .nav-links{display:flex}
+  .nav .full{display:inline}
+  .dock{display:none}
+  footer{padding-bottom:28px}
+  .hero{display:grid;grid-template-columns:1.02fr .98fr;align-items:stretch;min-height:min(100svh,800px);max-width:1280px;margin-inline:auto;padding:0 28px;gap:48px}
+  .hero-copy{order:1;align-self:center;padding:120px 0 60px}
+  .hero-photo{order:2;height:min(700px,calc(100svh - 136px));min-height:520px;max-height:none;margin:96px 0 40px;border-radius:34px}
+  .hero h1{font-size:clamp(96px,9.4vw,132px)}
+  .hero p.lead{font-size:21px;max-width:28ch}
+  .hero-card{left:20px;bottom:20px}
+  .tag{right:auto;left:calc(50% - 40px);top:84px;width:118px}
+  section{padding:120px 0}
+  h2{font-size:clamp(60px,6.2vw,92px)}
+  .stage{grid-template-columns:1.35fr .8fr;gap:28px;align-items:stretch}
+  .frame{aspect-ratio:auto;min-height:620px}
+  .chips{margin:34px 0 0;padding:0;flex-wrap:wrap;overflow:visible}
+  .sheet{padding:30px}
+  .ledger article{grid-template-columns:72px 1.1fr 1.3fr;padding:34px 0;gap:0 24px;align-items:baseline}
+  .ledger .n{font-size:44px}
+  .ledger h3{font-size:40px}
+  .ledger p,.ledger .src{grid-column:auto}
+  .ledger .src{display:none}
+  .clip{grid-template-columns:420px 1fr;align-items:center;gap:40px}
+  .owner{margin:0 24px;padding:20px 0}
+  .owner .wrap{max-width:1040px}
+  .cards{grid-template-columns:repeat(2,1fr);gap:18px}
+  .info{grid-template-columns:1fr 1fr 1fr;gap:56px}
+  .qpanel{padding:48px 52px}
+  .sentence{line-height:1.75}
+  .score .num{font-size:130px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .hero-photo img{transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav glass" aria-label="Main">
+  <b>yeya’s Cleaning</b>
+  <div class="nav-links"><a href="#walk">The rooms</a><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#quote">Ask for a quote</a></div>
+  <a class="btn btn-ink" href="tel:+19526499583">Call<span class="full">(952) 649-9583</span></a>
+</nav>
+
+<header class="hero">
+  <div class="hero-photo">
+    <img src="img/p2.jpg" alt="Empty living room with freshly cleaned maple hardwood floor and ceiling fan" width="1050" height="1400" fetchpriority="high">
+    <div class="hero-card glass">
+      <span class="big" data-count="5.0" data-dec="1">5.0</span>
+      <span><span class="stars" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m10 1 2.6 6.2 6.7.5-5.1 4.4 1.6 6.5L10 15l-5.8 3.6 1.6-6.5L.7 7.7l6.7-.5z"/></svg><svg viewBox="0 0 20 20"><path d="m10 1 2.6 6.2 6.7.5-5.1 4.4 1.6 6.5L10 15l-5.8 3.6 1.6-6.5L.7 7.7l6.7-.5z"/></svg><svg viewBox="0 0 20 20"><path d="m10 1 2.6 6.2 6.7.5-5.1 4.4 1.6 6.5L10 15l-5.8 3.6 1.6-6.5L.7 7.7l6.7-.5z"/></svg><svg viewBox="0 0 20 20"><path d="m10 1 2.6 6.2 6.7.5-5.1 4.4 1.6 6.5L10 15l-5.8 3.6 1.6-6.5L.7 7.7l6.7-.5z"/></svg><svg viewBox="0 0 20 20"><path d="m10 1 2.6 6.2 6.7.5-5.1 4.4 1.6 6.5L10 15l-5.8 3.6 1.6-6.5L.7 7.7l6.7-.5z"/></svg></span><small>11 Google reviews</small></span>
+    </div>
+  </div>
+  <div class="tag" aria-hidden="true">
+    <svg viewBox="0 0 120 200" fill="none">
+      <path d="M60 4 C46 4 40 18 60 40 C80 18 74 4 60 4Z" stroke="#18202c" stroke-width="3.5" fill="none"/>
+      <path d="M26 54 Q26 38 42 38 H78 Q94 38 94 54 V172 Q94 190 76 190 H44 Q26 190 26 172Z" fill="#f8f7f3" stroke="#18202c" stroke-width="3"/>
+      <circle cx="60" cy="56" r="7" fill="#e9e7e1" stroke="#18202c" stroke-width="3"/>
+      <text x="60" y="94" text-anchor="middle" font-family="Lustria,serif" font-size="17" fill="#18202c">Yeya’s</text>
+      <line x1="40" y1="104" x2="80" y2="104" stroke="#b4651f" stroke-width="2.5"/>
+      <text x="60" y="126" text-anchor="middle" font-family="Lato,sans-serif" font-weight="700" font-size="11" fill="#18202c">Mpls, MN</text>
+      <text x="60" y="160" text-anchor="middle" font-family="Lato,sans-serif" font-weight="900" font-size="9" fill="#8c4a12">(952) 649-9583</text>
+    </svg>
+  </div>
+  <div class="wrap hero-copy">
+    <h1>Handed back <em>spotless.</em></h1>
+    <p class="lead">Move-out and regular house cleaning in Minneapolis, by Mireya and her team.</p>
+    <div class="cta">
+      <a class="btn btn-ink" href="tel:+19526499583">Call Mireya</a>
+      <a class="btn btn-line" href="#quote">Ask for a quote</a>
+    </div>
+  </div>
+</header>
+
+<section class="walk" id="walk">
+  <div class="wrap">
+    <p class="kicker">Walk the unit</p>
+    <h2>Room by room, <br>after the clean.</h2>
+    <p class="sub" style="color:rgba(248,247,243,.82)">Real rooms from the work. Tap a room to look around.</p>
+    <div class="chips" role="tablist" aria-label="Rooms" id="chips"></div>
+    <div class="stage">
+      <div class="frame" id="frame" aria-live="polite">
+        <span class="count glass" id="count">Room 1 of 5</span>
+        <div class="thumbs" id="thumbs"></div>
+      </div>
+      <div class="sheet">
+        <h3>The walkthrough</h3>
+        <p class="tiny">Each room ticks off as you look.</p>
+        <ul class="rows" id="rows"></ul>
+        <p class="pull">“She has been thorough, punctual and communicative.”<cite>Marta V., Google</cite></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <p class="kicker">What Mireya cleans</p>
+    <h2>Homes, condos <br>and rentals.</h2>
+    <div class="ledger">
+      <article class="rv">
+        <span class="n">1</span><h3>Move-out cleaning</h3>
+        <p>Leaving a home or turning over a rental. In her own words: “We specialize in move-out cleaning services!”</p>
+        <span class="src">Source: Instagram post</span>
+      </article>
+      <article class="rv">
+        <span class="n">2</span><h3>Regular cleaning</h3>
+        <p>The same home on a steady schedule. One of her posts reads “Cleaning Day! Miércoles limpieza Regular.”</p>
+        <span class="src">Source: Instagram post</span>
+      </article>
+      <article class="rv">
+        <span class="n">3</span><h3>Homes and rental property</h3>
+        <p>“I’d love to help keep your home or rental property spotless.” Reviews mention a condo and a family home.</p>
+        <span class="src">Source: Instagram story, Google reviews</span>
+      </article>
+    </div>
+    <div class="clip">
+      <div class="vid"><video src="video/hero.mp4" poster="video/hero-poster.jpg" muted loop playsinline preload="metadata" id="vid" aria-label="Vacuuming a rug on a hardwood floor"></video></div>
+      <p class="cap"><b>Cleaning Day.</b>A regular Wednesday clean, from Yeya’s Instagram.</p>
+    </div>
+  </div>
+</section>
+
+<section class="owner">
+  <div class="wrap rv">
+    <p class="kicker">Meet the owner</p>
+    <blockquote>“My name is Mireya, owner of Yeya’s Cleaning, <em>a local and reliable residential cleaning company</em> proudly serving the Minneapolis area.”</blockquote>
+    <div class="who"><i>M</i><div>Mireya<span>Owner. Her words, from Instagram.</span></div></div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="score rv">
+      <span class="num" data-count="5.0" data-dec="1">5.0</span>
+      <span class="meta">on Google<br><span data-count="11">11</span> reviews</span>
+    </div>
+    <blockquote class="lead-quote rv">“I was first referred to her when we needed a move-out clean when selling our home. We then thought she was so great that we hired her for regular service.”<cite>Marta V., Google</cite></blockquote>
+    <div class="cards">
+      <figure class="card glass rv"><div class="stars" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m10 1 2.6 6.2 6.7.5-5.1 4.4 1.6 6.5L10 15l-5.8 3.6 1.6-6.5L.7 7.7l6.7-.5z"/></svg><svg viewBox="0 0 20 20"><path d="m10 1 2.6 6.2 6.7.5-5.1 4.4 1.6 6.5L10 15l-5.8 3.6 1.6-6.5L.7 7.7l6.7-.5z"/></svg><svg viewBox="0 0 20 20"><path d="m10 1 2.6 6.2 6.7.5-5.1 4.4 1.6 6.5L10 15l-5.8 3.6 1.6-6.5L.7 7.7l6.7-.5z"/></svg><svg viewBox="0 0 20 20"><path d="m10 1 2.6 6.2 6.7.5-5.1 4.4 1.6 6.5L10 15l-5.8 3.6 1.6-6.5L.7 7.7l6.7-.5z"/></svg><svg viewBox="0 0 20 20"><path d="m10 1 2.6 6.2 6.7.5-5.1 4.4 1.6 6.5L10 15l-5.8 3.6 1.6-6.5L.7 7.7l6.7-.5z"/></svg></div><p>“We are so thrilled to have Mireya cleaning our condo. She has exceeded all our expectations! Her cleaning is so thorough, all of her communications have been clear and precise, and she has been very punctual, respectful, and accommodating.”</p><cite>Gary T., Google</cite></figure>
+      <figure class="card glass rv"><div class="stars" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m10 1 2.6 6.2 6.7.5-5.1 4.4 1.6 6.5L10 15l-5.8 3.6 1.6-6.5L.7 7.7l6.7-.5z"/></svg><svg viewBox="0 0 20 20"><path d="m10 1 2.6 6.2 6.7.5-5.1 4.4 1.6 6.5L10 15l-5.8 3.6 1.6-6.5L.7 7.7l6.7-.5z"/></svg><svg viewBox="0 0 20 20"><path d="m10 1 2.6 6.2 6.7.5-5.1 4.4 1.6 6.5L10 15l-5.8 3.6 1.6-6.5L.7 7.7l6.7-.5z"/></svg><svg viewBox="0 0 20 20"><path d="m10 1 2.6 6.2 6.7.5-5.1 4.4 1.6 6.5L10 15l-5.8 3.6 1.6-6.5L.7 7.7l6.7-.5z"/></svg><svg viewBox="0 0 20 20"><path d="m10 1 2.6 6.2 6.7.5-5.1 4.4 1.6 6.5L10 15l-5.8 3.6 1.6-6.5L.7 7.7l6.7-.5z"/></svg></div><p>“Their attention to detail is top-tier—nothing gets overlooked. Every time they clean, the place looks spotless and feels fresh.”</p><cite>Nilen P., Google</cite></figure>
+      <figure class="card glass rv"><div class="stars" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m10 1 2.6 6.2 6.7.5-5.1 4.4 1.6 6.5L10 15l-5.8 3.6 1.6-6.5L.7 7.7l6.7-.5z"/></svg><svg viewBox="0 0 20 20"><path d="m10 1 2.6 6.2 6.7.5-5.1 4.4 1.6 6.5L10 15l-5.8 3.6 1.6-6.5L.7 7.7l6.7-.5z"/></svg><svg viewBox="0 0 20 20"><path d="m10 1 2.6 6.2 6.7.5-5.1 4.4 1.6 6.5L10 15l-5.8 3.6 1.6-6.5L.7 7.7l6.7-.5z"/></svg><svg viewBox="0 0 20 20"><path d="m10 1 2.6 6.2 6.7.5-5.1 4.4 1.6 6.5L10 15l-5.8 3.6 1.6-6.5L.7 7.7l6.7-.5z"/></svg><svg viewBox="0 0 20 20"><path d="m10 1 2.6 6.2 6.7.5-5.1 4.4 1.6 6.5L10 15l-5.8 3.6 1.6-6.5L.7 7.7l6.7-.5z"/></svg></div><p>“Outstanding work and service, both for our personal home and my clients homes. Thanks Mireya!”</p><cite>Dana C., Google</cite></figure>
+      <figure class="card glass rv"><div class="stars" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m10 1 2.6 6.2 6.7.5-5.1 4.4 1.6 6.5L10 15l-5.8 3.6 1.6-6.5L.7 7.7l6.7-.5z"/></svg><svg viewBox="0 0 20 20"><path d="m10 1 2.6 6.2 6.7.5-5.1 4.4 1.6 6.5L10 15l-5.8 3.6 1.6-6.5L.7 7.7l6.7-.5z"/></svg><svg viewBox="0 0 20 20"><path d="m10 1 2.6 6.2 6.7.5-5.1 4.4 1.6 6.5L10 15l-5.8 3.6 1.6-6.5L.7 7.7l6.7-.5z"/></svg><svg viewBox="0 0 20 20"><path d="m10 1 2.6 6.2 6.7.5-5.1 4.4 1.6 6.5L10 15l-5.8 3.6 1.6-6.5L.7 7.7l6.7-.5z"/></svg><svg viewBox="0 0 20 20"><path d="m10 1 2.6 6.2 6.7.5-5.1 4.4 1.6 6.5L10 15l-5.8 3.6 1.6-6.5L.7 7.7l6.7-.5z"/></svg></div><p>“With Mireya and her cleaning team, we always have the highest quality professional cleaning, on time and with great attention to detail. 100 percent recommended.”</p><cite>Jose C., Google</cite></figure>
+    </div>
+  </div>
+</section>
+
+<section class="quote" id="quote">
+  <div class="wrap">
+    <p class="kicker" style="color:var(--blush)">Ask for a quote</p>
+    <h2>Fill in the blanks. <br>Send it to Mireya.</h2>
+    <form class="qpanel" id="qf" autocomplete="on">
+      <p class="sentence">Hi Mireya, I’m
+        <input id="qn" name="name" type="text" placeholder="your name" aria-label="Your name" autocomplete="given-name" required>
+        and I need
+        <select id="qs" name="job" aria-label="What you need">
+          <option>a move-out clean</option>
+          <option>regular cleaning</option>
+          <option>a home or condo clean</option>
+          <option>a rental property clean</option>
+          <option>help, not sure yet</option>
+        </select>
+        in
+        <input id="qa" name="area" type="text" placeholder="your area" aria-label="Your area" autocomplete="address-level2">.
+        Can you send me a quote?</p>
+      <div class="send">
+        <button class="btn btn-ink" type="submit">Text it to Mireya</button>
+        <small>Opens your messages app with this note ready to send to (952) 649-9583.</small>
+      </div>
+    </form>
+    <p style="margin-top:22px"><a class="btn btn-line on-dark" href="tel:+19526499583">Or call (952) 649-9583</a></p>
+  </div>
+</section>
+
+<section class="quote" style="padding-top:0;border-radius:0" id="area">
+  <div class="wrap info">
+    <div><h3>Hours on Google</h3>
+      <ul class="hours">
+        <li>Monday <span>Open 24 hours</span></li><li>Tuesday <span>Open 24 hours</span></li><li>Wednesday <span>Open 24 hours</span></li><li>Thursday <span>Open 24 hours</span></li><li>Friday <span>Open 24 hours</span></li><li>Saturday <span>Open 24 hours</span></li><li class="off">Sunday <span>Closed</span></li>
+      </ul></div>
+    <div><h3>Where</h3><address>2003 Hillside Ave N<br>Minneapolis, MN 55411<br>Serving the Minneapolis area</address></div>
+    <div><h3>Reach her</h3><address>Mireya, Owner<br><a href="tel:+19526499583">(952) 649-9583</a><br><a href="sms:+19526499583">Text (952) 649-9583</a><br><a href="mailto:yeyascleaning@gmail.com">yeyascleaning@gmail.com</a></address></div>
+  </div>
+</section>
+
+<footer><div class="wrap">Preview built by JPF. Not live yet. · yeya’s Cleaning Services LLC, Minneapolis, MN</div></footer>
+
+<div class="dock glass" role="navigation" aria-label="Call or text">
+  <a class="call" href="tel:+19526499583">Call</a>
+  <a class="txt" href="sms:+19526499583">Text</a>
+</div>
+
+<script>
+(function(){
+  var rooms=[
+    {n:'Living room',p:['img/p2.jpg','img/p12.jpg','img/p5.jpg'],pos:['50% 60%','50% 60%','50% 50%'],a:['Living room with a clean maple hardwood floor','Open room with a pale wood floor','Living room with fireplace and clean carpet']},
+    {n:'Kitchen',p:['img/p4.jpg','img/p8.jpg'],pos:['50% 50%','50% 60%'],a:['Kitchen with navy cabinets, white counters and a chandelier','Kitchen with island and shiny wood floor']},
+    {n:'Bathroom',p:['img/p7.jpg','img/p1.jpg','img/p6.jpg'],pos:['50% 55%','30% 60%','50% 55%'],a:['Half bathroom with pedestal sink and round mirror','Bathroom vanity and sink','Bathroom with tub and tile floor']},
+    {n:'Shower',p:['img/p9.jpg','img/p10.jpg'],pos:['50% 55%','50% 55%'],a:['Tiled shower with glass door','Clean shower stall with frosted door']},
+    {n:'Laundry',p:['img/p3.jpg'],pos:['50% 55%'],a:['Laundry room with washer and dryer']}
+  ];
+  var chips=document.getElementById('chips'),frame=document.getElementById('frame'),thumbs=document.getElementById('thumbs'),rows=document.getElementById('rows'),count=document.getElementById('count');
+  var visited={},cur=0,pic=0,imgs=[];
+  var check='<svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg>';
+  rooms.forEach(function(r,i){
+    var b=document.createElement('button');b.className='chip';b.type='button';b.setAttribute('role','tab');b.textContent=r.n;b.onclick=function(){go(i,0)};chips.appendChild(b);r.btn=b;
+    var li=document.createElement('li');li.innerHTML='<span class="box">'+check+'</span><span>'+r.n+'</span>';rows.appendChild(li);r.li=li;li.style.cursor='pointer';li.onclick=function(){go(i,0)};
+    r.imgs=r.p.map(function(src,k){var im=document.createElement('img');im.src=src;im.alt=r.a[k];im.loading=i?'lazy':'eager';im.style.objectPosition=r.pos[k];im.width=1050;im.height=1400;frame.insertBefore(im,count);return im});
+  });
+  function go(i,k){
+    cur=i;pic=k;visited[i]=true;
+    rooms.forEach(function(r,j){
+      r.btn.setAttribute('aria-selected',j===i);
+      r.li.classList.toggle('now',j===i);r.li.classList.toggle('done',!!visited[j]);
+      r.imgs.forEach(function(im,m){im.classList.toggle('on',j===i&&m===k)});
+    });
+    count.textContent='Room '+(i+1)+' of '+rooms.length;
+    thumbs.innerHTML='';
+    if(rooms[i].p.length>1){rooms[i].p.forEach(function(src,m){var t=document.createElement('button');t.type='button';t.setAttribute('aria-pressed',m===k);t.setAttribute('aria-label','Angle '+(m+1));t.innerHTML='<img alt="" src="'+src+'">';t.onclick=function(){go(i,m)};thumbs.appendChild(t)})}
+  }
+  go(0,0);
+  // auto-tick when section scrolls in: show it working
+  // count up
+  var ease=function(t){return 1-Math.pow(1-t,3)};
+  function run(el){var to=parseFloat(el.dataset.count),dec=+el.dataset.dec||0,t0=null;function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1100);el.textContent=(to*ease(p)).toFixed(dec);if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-count]').forEach(function(c){if(!reduce)run(c)});if(e.target.dataset&&e.target.dataset.count&&!reduce)run(e.target);io.unobserve(e.target)}})},{threshold:.18});
+  document.querySelectorAll('.rv,.hero-card').forEach(function(el){io.observe(el)});
+  // video play only when visible
+  var v=document.getElementById('vid');
+  if(v){var vo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!reduce){v.play().catch(function(){})}else{v.pause()}})},{threshold:.4});vo.observe(v)}
+  // quote form
+  document.getElementById('qf').addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('qn').value.trim(),s=document.getElementById('qs').value,a=document.getElementById('qa').value.trim();
+    var body='Hi Mireya, I’m '+(n||'a new customer')+' and I need '+s+(a?' in '+a:'')+'. Can you send me a quote?';
+    location.href='sms:+19526499583?&body='+encodeURIComponent(body);
+  });
+})();
+</script>
+</body>
+</html>

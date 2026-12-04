@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>REDAA Detailing | Mobile car detailing in Austin, TX</title>
+<meta name="description" content="REDAA Detailing is 100% mobile car detailing in Austin, TX. We come to your home or workplace.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Truculenta:opsz,wght@12..72,300..900&family=Oxygen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ direction: driveway route. The page is one day on the road: "stops" at real driveways, a red route line draws down the page as you scroll.
+ palette: concrete #e9e6df (their driveways), ink #13151a (asphalt/black wheels), McLaren red #b8202e (red GT + Chevelle + Silverado paint), sky #8fb8dd (Austin sky in the Maserati shot, tiny use), paper #f6f4ef
+ fonts: Truculenta (display, 900, tight) + Oxygen (body)
+ signature: Today's route, 6 stops with their own cars, line + pin follow the scroll
+ order: hero > numbers > route > services ledger > reviews > area/hours > fill-in quote
+ motion: one hero load-in, route line follows scroll, numbers count once, reduced-motion respected */
+:root{--c:#e9e6df;--p:#f6f4ef;--k:#13151a;--r:#b8202e;--s:#8fb8dd;--mut:#5b5e63;
+--pill:999px;--big:28px;--sm:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Oxygen',system-ui,sans-serif;background:var(--c);color:var(--k);font-size:16px;line-height:1.55;overflow-x:hidden;padding-bottom:96px}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,.disp{font-family:'Truculenta',Impact,sans-serif;font-weight:900;font-variation-settings:'opsz' 72;line-height:.86;letter-spacing:-.01em;text-transform:uppercase;word-spacing:.12em}
+:focus-visible{outline:3px solid var(--r);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:48px;padding:0 26px;border-radius:var(--pill);font:700 15px 'Oxygen',sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .18s,background .18s,box-shadow .18s}
+.btn:active{transform:scale(.97)}
+.btn.red{background:var(--r);color:#fff;box-shadow:0 10px 30px -10px rgba(184,32,46,.7)}
+.btn.red:hover{background:#9c1a27}
+.btn.ghost{background:rgba(255,255,255,.55);color:var(--k);border:1px solid rgba(255,255,255,.6)}
+.glass{background:rgba(246,244,239,.58);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 20px 60px -20px rgba(19,21,26,.35)}
+.glass.dark{background:rgba(19,21,26,.5);border-color:rgba(255,255,255,.18);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 20px 60px -20px rgba(0,0,0,.5)}
+
+/* nav */
+nav{position:fixed;top:12px;left:12px;right:12px;z-index:50;height:56px;border-radius:var(--pill);display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 22px;max-width:1180px;margin:0 auto}
+nav .logo{font-family:'Truculenta';font-weight:900;font-size:26px;letter-spacing:.02em;text-decoration:none;font-variation-settings:'opsz' 72}
+nav .logo b{color:var(--r)}
+nav .links{display:none;gap:28px;font-size:14px;font-weight:700}
+nav .links a{text-decoration:none;opacity:.8}
+nav .links a:hover{opacity:1;color:var(--r)}
+nav .btn{min-height:44px;padding:0 20px}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;overflow:hidden;background:var(--k)}
+.hero .ph{position:absolute;inset:0}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;transform:scale(1.12);animation:settle 1.6s cubic-bezier(.2,.7,.2,1) forwards}
+.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,21,26,.35) 0%,rgba(19,21,26,0) 28%,rgba(19,21,26,.1) 45%,rgba(19,21,26,.88) 100%)}
+.hero .in{position:relative;z-index:2;padding:0 20px 104px;max-width:1180px;width:100%;margin:0 auto}
+.hero h1{font-size:clamp(84px,25vw,150px);margin-bottom:18px}
+.hero h1 span{display:block;opacity:0;transform:translateY(40px);animation:up .9s .25s cubic-bezier(.2,.7,.2,1) forwards}
+.hero h1 span+span{animation-delay:.42s;color:var(--r);-webkit-text-stroke:0}
+.hero p.lead{font-size:17px;max-width:30em;opacity:0;animation:up .9s .65s forwards;color:#eceae4}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;opacity:0;animation:up .9s .8s forwards}
+.hero .gcard{position:absolute;z-index:3;top:88px;right:16px;border-radius:22px;padding:14px 18px;max-width:230px;opacity:0;animation:up .9s 1s forwards}
+.gcard .st{display:flex;align-items:baseline;gap:8px}
+.gcard .st b{font-family:'Truculenta';font-size:42px;font-weight:900;line-height:1;font-variation-settings:'opsz' 72}
+.gcard .st small{font-size:12px;opacity:.85}
+.gcard p{font-size:13px;line-height:1.4;margin-top:6px;opacity:.95}
+@keyframes up{to{opacity:1;transform:none}}
+@keyframes settle{to{transform:scale(1)}}
+
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(3,1fr);max-width:1180px;margin:0 auto;padding:56px 20px 8px;gap:8px}
+.nums div{border-left:2px solid var(--k);padding-left:12px}
+.nums b{display:block;font-family:'Truculenta';font-weight:900;font-size:clamp(44px,13vw,96px);line-height:.9;font-variation-settings:'opsz' 72}
+.nums b i{font-style:normal;color:var(--r)}
+.nums span{font-size:13px;color:var(--mut);display:block;margin-top:6px;line-height:1.3}
+
+/* route */
+.sec{max-width:1180px;margin:0 auto;padding:88px 20px 0}
+.sec h2{font-size:clamp(56px,15vw,120px);margin-bottom:14px}
+.sec h2 em{font-style:normal;color:var(--r)}
+.sec .sub{max-width:34em;color:var(--mut);margin-bottom:44px}
+.route{position:relative;padding-left:44px}
+.route .track{position:absolute;left:14px;top:8px;bottom:8px;width:4px;border-radius:4px;background:repeating-linear-gradient(180deg,rgba(19,21,26,.25) 0 8px,transparent 8px 16px)}
+.route .fill{position:absolute;left:14px;top:8px;width:4px;border-radius:4px;background:var(--r);height:0}
+.route .pin{position:absolute;left:5px;width:22px;height:22px;border-radius:50%;background:var(--r);border:4px solid var(--c);box-shadow:0 0 0 2px var(--r);top:8px;z-index:3;transition:none}
+.stop{position:relative;margin-bottom:56px}
+.stop::before{content:"";position:absolute;left:-36px;top:14px;width:20px;height:20px;border-radius:50%;background:var(--c);border:3px solid var(--k);z-index:2;transition:background .3s,border-color .3s}
+.stop.on::before{background:var(--r);border-color:var(--r)}
+.stop .no{font-family:'Truculenta';font-weight:900;font-size:15px;letter-spacing:.14em;color:var(--r);text-transform:uppercase;margin-bottom:8px;display:block;font-variation-settings:'opsz' 12}
+.stop figure{border-radius:var(--big);overflow:hidden;background:var(--k);box-shadow:0 30px 60px -30px rgba(19,21,26,.5)}
+.stop figure img,.stop figure video{width:100%;height:auto;object-fit:cover}
+.stop figure.tall img,.stop figure.tall video{aspect-ratio:4/5}
+.stop figure.wide img{aspect-ratio:16/8.4}
+.stop h3{font-size:clamp(40px,11vw,64px);margin:16px 0 6px}
+.stop p{color:var(--mut);max-width:28em}
+.stop q{display:block;font-size:17px;color:var(--k);margin-top:8px;quotes:none;font-style:normal;border-left:3px solid var(--r);padding-left:12px}
+.stop q small{display:block;font-size:12px;color:var(--mut);margin-top:4px}
+.endpin{font-family:'Truculenta';font-weight:900;font-size:clamp(34px,9vw,52px);text-transform:uppercase;line-height:.9;margin-top:-8px;font-variation-settings:'opsz' 72}
+.endpin a{color:var(--r)}
+
+/* services */
+.ledger{border-top:2px solid var(--k);margin-top:8px}
+.ledger li{list-style:none;display:grid;grid-template-columns:48px 1fr;gap:6px 10px;padding:20px 0;border-bottom:1px solid rgba(19,21,26,.2);align-items:baseline;transition:padding .25s}
+.ledger li:hover{padding-left:10px}
+.ledger li span{font-family:'Truculenta';font-weight:900;color:var(--r);font-size:20px;font-variation-settings:'opsz' 12}
+.ledger li b{font-family:'Truculenta';font-weight:900;font-size:clamp(32px,8.6vw,54px);line-height:.95;text-transform:uppercase;font-variation-settings:'opsz' 72;word-spacing:.1em}
+.ledger li small{grid-column:2;color:var(--mut);font-size:14px}
+.also{margin-top:22px;color:var(--mut);font-size:15px;max-width:36em}
+.also b{color:var(--k)}
+
+/* reviews */
+.rev{position:relative;margin-top:88px;background:var(--k);color:#f2efe8;padding:84px 0 88px;overflow:hidden}
+.rev::before,.rev::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;animation:drift 26s ease-in-out infinite alternate}
+.rev::before{width:420px;height:420px;background:rgba(184,32,46,.35);top:-120px;right:-120px}
+.rev::after{width:360px;height:360px;background:rgba(143,184,221,.18);bottom:-120px;left:-100px;animation-delay:-9s}
+@keyframes drift{to{transform:translate(-60px,50px)}}
+.rev .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 20px}
+.rev .stars{color:var(--r);letter-spacing:.2em;font-size:18px;margin-bottom:14px}
+.rev .big{font-family:'Oxygen';font-weight:700;font-size:clamp(28px,7.4vw,60px);line-height:1.1;letter-spacing:-.02em;max-width:20em}
+.rev .by{margin-top:14px;font-size:14px;opacity:.75}
+.rgrid{display:grid;gap:12px;margin-top:40px}
+.rcard{border-radius:22px;padding:20px 22px}
+.rcard p{font-size:15px;line-height:1.5}
+.rcard small{display:block;margin-top:10px;font-size:12px;opacity:.7}
+.gsrc{margin-top:26px;font-size:13px;opacity:.65}
+
+/* area */
+.area{display:grid;gap:22px}
+.area .card{background:var(--p);border-radius:var(--big);padding:26px}
+.area h3{font-size:40px;margin-bottom:10px}
+.area p{color:var(--mut)}
+.area .big{font-size:20px;color:var(--k);line-height:1.35}
+
+/* quote */
+.quote{position:relative;margin-top:96px;padding:80px 0 40px;background:var(--r);color:#fff;overflow:hidden}
+.quote::before{content:"";position:absolute;width:480px;height:480px;border-radius:50%;background:rgba(143,184,221,.3);filter:blur(80px);right:-160px;top:-160px;animation:drift 24s ease-in-out infinite alternate}
+.quote .wrap{position:relative;max-width:1180px;margin:0 auto;padding:0 20px}
+.quote h2{font-size:clamp(56px,15vw,120px);margin-bottom:26px}
+.qf{border-radius:var(--big);padding:26px 22px;max-width:760px}
+.qf p.sent{font-size:clamp(19px,5vw,26px);line-height:2.05;color:#fff}
+.qf input,.qf select{font:700 16px 'Oxygen',sans-serif;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);border-radius:12px;padding:6px 12px;min-height:44px;margin:0 2px;max-width:100%;width:auto}
+.qf input::placeholder{color:rgba(255,255,255,.65)}
+.qf input:focus,.qf select:focus{outline:3px solid #fff;outline-offset:2px}
+.qf select option{color:#13151a}
+.qf .go{margin-top:16px;background:#fff;color:var(--r)}
+.qf .note{font-size:13px;opacity:.85;margin-top:12px}
+.qf .go:hover{background:#f6f4ef}
+footer{padding:30px 20px 40px;text-align:center;font-size:13px;color:var(--mut)}
+footer a{color:var(--k)}
+
+/* dock */
+.dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;height:64px;border-radius:var(--pill);display:flex;gap:8px;padding:8px;max-width:520px;margin:0 auto}
+.dock a{flex:1;display:flex;align-items:center;justify-content:center;border-radius:var(--pill);font:700 15px 'Oxygen',sans-serif;text-decoration:none;min-height:48px;transition:transform .18s}
+.dock a:active{transform:scale(.97)}
+.dock .c{background:var(--r);color:#fff}
+.dock .t{background:rgba(255,255,255,.7);color:var(--k)}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+
+@media(min-width:860px){
+ body{padding-bottom:0;font-size:17px}
+ nav .links{display:flex}
+ nav{left:50%;right:auto;transform:translateX(-50%);width:calc(100% - 32px)}
+ .dock{display:none}
+ .hero{display:grid;grid-template-columns:1.05fr .95fr;min-height:100vh;background:var(--c);color:var(--k)}
+ .hero .ph{position:relative;grid-column:2;grid-row:1;inset:auto;margin:16px 16px 16px 0;border-radius:var(--big);overflow:hidden}
+ .hero .ph::after{background:linear-gradient(180deg,rgba(19,21,26,0) 60%,rgba(19,21,26,.35))}
+ .hero .in{grid-column:1;grid-row:1;align-self:end;padding:0 24px 72px max(24px,calc((100vw - 1180px)/2 + 20px));max-width:none;margin:0}
+ .hero h1{font-size:clamp(110px,11.4vw,170px)}
+ .hero p.lead{color:var(--mut);font-size:19px}
+ .hero .gcard{top:auto;bottom:48px;right:auto;left:calc(52.5% - 60px);max-width:290px;padding:18px 20px}
+ .hero .btn.ghost{background:transparent;border:2px solid var(--k)}
+ .hero .btn.ghost:hover{background:var(--k);color:#fff}
+ .nums{padding-top:80px}
+ .sec{padding-top:128px}
+ .route{padding-left:0}
+ .route .track,.route .fill{left:50%;margin-left:-2px}
+ .route .pin{left:50%;margin-left:-11px}
+ .stop{display:grid;grid-template-columns:1fr 1fr;gap:0 80px;align-items:center;margin-bottom:96px}
+ .stop::before{left:50%;margin-left:-10px;top:50%}
+ .stop:nth-child(odd) figure{grid-column:1}
+ .stop:nth-child(odd) .txt{grid-column:2}
+ .stop:nth-child(even) figure{grid-column:2;grid-row:1}
+ .stop:nth-child(even) .txt{grid-column:1;grid-row:1;text-align:right}
+ .stop:nth-child(even) .txt q{border-left:0;border-right:3px solid var(--r);padding:0 12px 0 0}
+ .stop:nth-child(even) .txt p,.stop:nth-child(even) .txt q{margin-left:auto}
+ .endpin{text-align:center}
+ .ledger li{grid-template-columns:90px 1fr 340px;padding:26px 0}
+ .ledger li small{grid-column:3;grid-row:1;text-align:left}
+ .rgrid{grid-template-columns:repeat(3,1fr)}
+ .area{grid-template-columns:1.2fr 1fr 1fr}
+ .qf{padding:40px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .hero .ph img{transform:none}.hero h1 span,.hero p.lead,.hero .cta,.hero .gcard,.rv{opacity:1;transform:none}
+ html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<nav class="glass">
+ <a class="logo" href="#top">REDAA<b>.</b></a>
+ <div class="links"><a href="#route">Our work</a><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#quote">Get a quote</a></div>
+ <a class="btn red" href="tel:+15127707402">Call (512) 770-7402</a>
+</nav>
+
+<header class="hero" id="top">
+ <div class="ph"><img src="img/p10.jpg" alt="Red McLaren GT detailed by REDAA Detailing in a driveway in Austin, TX" fetchpriority="high"></div>
+ <div class="in">
+  <h1><span>We come</span><span>to you.</span></h1>
+  <p class="lead">REDAA Detailing is 100% mobile car detailing in Austin, TX. We bring the detail to your home or workplace.</p>
+  <div class="cta"><a class="btn red" href="#quote">Get a quote</a><a class="btn ghost" href="#route">See the work</a></div>
+ </div>
+ <div class="gcard glass dark">
+  <div class="st"><b>5.0</b><small>23 Google reviews</small></div>
+  <p>&ldquo;Redaa Detailing is the BEST!!!!!&rdquo;</p>
+ </div>
+</header>
+
+<section class="nums" aria-label="At a glance">
+ <div><b data-n="5" data-d="1">5.0</b><span>Google rating</span></div>
+ <div><b data-n="23">23</b><span>Google reviews</span></div>
+ <div><b><i data-n="100">100</i>%</b><span>mobile, at your home or workplace</span></div>
+</section>
+
+<section class="sec" id="route">
+ <h2 class="rv">Today&rsquo;s <em>route</em></h2>
+ <p class="sub rv">Real cars from REDAA&rsquo;s own posts and Google listing, one stop at a time.</p>
+ <div class="route" id="routeBox">
+  <div class="track"></div><div class="fill" id="fill"></div><div class="pin" id="pin"></div>
+
+  <article class="stop">
+   <figure class="tall"><img src="img/p2.jpg" alt="Maserati GranTurismo detailed by REDAA in a driveway" loading="lazy"></figure>
+   <div class="txt"><span class="no">Stop 01</span><h3>Maserati GranTurismo</h3>
+    <p>Italian luxury, timeless design.</p>
+    <q>More than just a wash, it&rsquo;s a lifestyle.<small>REDAA on Instagram</small></q></div>
+  </article>
+
+  <article class="stop">
+   <figure class="tall"><img src="img/p8.jpg" alt="Red McLaren GT after a detail" loading="lazy"></figure>
+   <div class="txt"><span class="no">Stop 02</span><h3>McLaren GT</h3>
+    <p>Back in for its maintenance detail to keep it showroom fresh.</p>
+    <q>One of my favorite cars to work on.<small>REDAA on Instagram</small></q></div>
+  </article>
+
+  <article class="stop">
+   <figure class="tall"><img src="img/p4.jpg" alt="Classic red Chevelle after a deep clean" loading="lazy"></figure>
+   <div class="txt"><span class="no">Stop 03</span><h3>Chevelle, 50+ years old</h3>
+    <p>Deep clean, from neglected to showroom fresh.</p>
+    <q>We don&rsquo;t just clean cars. We bring them back to life.<small>REDAA on Instagram</small></q></div>
+  </article>
+
+  <article class="stop">
+   <figure class="wide"><img src="img/silverado-day.jpg" alt="Red Chevy Silverado with black wheels after a detail" loading="lazy"></figure>
+   <div class="txt"><span class="no">Stop 04</span><h3>Red Silverado</h3>
+    <p>Red paint and black wheels, done at the curb.</p></div>
+  </article>
+
+  <article class="stop">
+   <figure class="tall"><img src="img/p9.jpg" alt="Jeep Rubicon pickup detailed in a driveway" loading="lazy"></figure>
+   <div class="txt"><span class="no">Stop 05</span><h3>Jeep Rubicon</h3>
+    <p>Detailed on site, no shop visit.</p></div>
+  </article>
+
+  <article class="stop">
+   <figure class="tall"><video src="video/hero.mp4" poster="video/hero-poster.jpg" muted loop playsinline preload="none" id="clip" aria-label="Chevelle deep clean clip"></video></figure>
+   <div class="txt"><span class="no">Stop 06</span><h3>Deep interior cleaning</h3>
+    <p>The Chevelle clip, straight from their page. Seats, carpet and under the hood.</p></div>
+  </article>
+
+  <article class="stop">
+   <figure class="tall"><img src="img/p12.jpg" alt="White Porsche in a driveway after a mobile detail" loading="lazy"></figure>
+   <div class="txt"><span class="no">Stop 07</span><h3>White Porsche</h3>
+    <p>Detailed where it is parked.</p></div>
+  </article>
+ </div>
+ <p class="endpin rv">Your driveway is next. <a href="#quote">Get a quote</a></p>
+</section>
+
+<section class="sec" id="services">
+ <h2 class="rv">What we <em>do</em></h2>
+ <p class="sub rv">The services REDAA lists on their page.</p>
+ <ul class="ledger">
+  <li class="rv"><span>01</span><b>Interior &amp; exterior detailing</b></li>
+  <li class="rv"><span>02</span><b>Deep interior cleaning</b></li>
+  <li class="rv"><span>03</span><b>Paint correction</b></li>
+  <li class="rv"><span>04</span><b>Ceramic coatings</b></li>
+  <li class="rv"><span>05</span><b>Maintenance details</b></li>
+ </ul>
+ <p class="also">Also on their recent posts: <b>Level 2 details</b> and <b>pet hair removal</b>. 100% mobile, at your home or workplace.</p>
+</section>
+
+<section class="rev" id="reviews">
+ <div class="wrap">
+  <div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+  <p class="big rv">&ldquo;They did my sons Bronco yesterday and the Bronco looks like it just came off the sellers lot.&rdquo;</p>
+  <p class="by">Hill Country Animal Hospital, Google</p>
+  <div class="rgrid">
+   <div class="rcard glass dark rv"><p>&ldquo;I had a last min accident with someone throwing up and they were able to come to me same day and did a fantastic job!!!&rdquo;</p><small>Natalie A., Google</small></div>
+   <div class="rcard glass dark rv"><p>&ldquo;Richie has done an excellent job when detailing two of my cars and also applying ceramic coating to one of them!&rdquo;</p><small>Gian D., Google</small></div>
+   <div class="rcard glass dark rv"><p>&ldquo;First time booking an interior/exterior detail and he did not disappoint.&rdquo;</p><small>Jizel P., Google</small></div>
+  </div>
+  <p class="gsrc">5.0 from 23 Google reviews.</p>
+ </div>
+</section>
+
+<section class="sec" id="area">
+ <h2 class="rv">Where we <em>go</em></h2>
+ <div class="area" style="margin-top:30px">
+  <div class="card rv"><h3>Service area</h3><p class="big">Austin, TX and surrounding areas, including Elgin.</p></div>
+  <div class="card rv"><h3>Hours</h3><p>Google lists REDAA as open 24 hours, every day of the week.</p></div>
+  <div class="card rv"><h3>Call or text</h3><p class="big"><a href="tel:+15127707402">(512) 770-7402</a></p></div>
+ </div>
+</section>
+
+<section class="quote" id="quote">
+ <div class="wrap">
+  <h2 class="rv">Get a quote</h2>
+  <form class="qf glass dark rv" id="qf">
+   <p class="sent">Hi, I&rsquo;m <input id="qn" placeholder="your name" aria-label="Your name" required>. I need a
+    <select id="qs" aria-label="Service"><option>interior &amp; exterior detail</option><option>deep interior cleaning</option><option>paint correction</option><option>ceramic coating</option><option>maintenance detail</option></select>
+    on my <input id="qv" placeholder="car or truck" aria-label="Your vehicle" required> in <input id="qa" placeholder="Austin, Elgin..." aria-label="Your area" required>.</p>
+   <button class="btn go" type="submit">Text this to REDAA</button>
+   <p class="note">Opens a text message to (512) 770-7402. Nothing is sent until you press send.</p>
+  </form>
+ </div>
+</section>
+
+<footer>Preview built by JPF. Not live yet.</footer>
+
+<div class="dock glass" role="navigation" aria-label="Call or text"><a class="c" href="tel:+15127707402">Call</a><a class="t" href="sms:+15127707402">Text</a></div>
+
+<script>
+(function(){
+ var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ // reveal
+ var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+ document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+ // count up
+ function count(el){var n=+el.dataset.n,d=+el.dataset.d||0,t0=null;if(rm){el.textContent=n.toFixed(d);return}
+  function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1100),v=n*(1-Math.pow(1-p,3));el.textContent=v.toFixed(d);if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+ var co=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){count(x.target);co.unobserve(x.target)}})},{threshold:.6});
+ document.querySelectorAll('[data-n]').forEach(function(el){co.observe(el)});
+ // route line
+ var box=document.getElementById('routeBox'),fill=document.getElementById('fill'),pin=document.getElementById('pin'),stops=[].slice.call(box.querySelectorAll('.stop'));
+ function route(){var r=box.getBoundingClientRect(),vh=innerHeight,total=r.height-16;
+  var p=Math.max(0,Math.min(1,(vh*.55-r.top)/total));var h=p*total;
+  fill.style.height=h+'px';pin.style.top=(8+h-11)+'px';
+  stops.forEach(function(s){var sr=s.getBoundingClientRect();s.classList.toggle('on',sr.top+sr.height*.5<vh*.55)});}
+ addEventListener('scroll',route,{passive:true});addEventListener('resize',route);route();
+ // clip plays when visible
+ var clip=document.getElementById('clip');
+ if(clip&&!rm){var vo=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){clip.play().catch(function(){})}else{clip.pause()}})},{threshold:.4});vo.observe(clip)}
+ // quote -> sms
+ document.getElementById('qf').addEventListener('submit',function(ev){ev.preventDefault();
+  var b='Hi REDAA, I’m '+qn.value.trim()+'. I need a '+qs.value+' on my '+qv.value.trim()+' in '+qa.value.trim()+'. Can I get a quote?';
+  location.href='sms:+15127707402?&body='+encodeURIComponent(b)});
+})();
+</script>
+</body>
+</html>

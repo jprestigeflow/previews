@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Epoxy Works Niagara | Epoxy floor coatings, St. Catharines</title>
+<meta name="description" content="Epoxy Works Niagara, epoxy floor contractor in St. Catharines, ON. Call (289) 969-2661.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@500;700;800;900&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ direction: caution-tape + slab. Full-bleed photo of the finished grey warehouse floor, a yellow tape band cuts the page, before/after slider is the centrepiece.
+ palette: slab #1f2428 (their black gloss floor, p2) / steel #8c9397 (grey floor, p1) / concrete #e7e4dd (bare concrete, p3) / tape #f1c40f (caution tape in p1) / flake #3f8f55 (green flake, p10-11, used once)
+ fonts: Alumni Sans 800 (display, condensed) + Libre Franklin (body)
+ signature: before/after slider, damaged concrete vs coated, with glass handle
+ order: hero, tape band, slider, what they coat, flake pair, reviews, quote + hours, footer
+ motion: one load sequence (photo settles, headline lines rise); slider is user driven */
+:root{--slab:#1f2428;--slab2:#2a3035;--steel:#8c9397;--conc:#e7e4dd;--tape:#f1c40f;--flake:#3f8f55;--ink:#14181b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Libre Franklin',sans-serif;background:var(--conc);color:var(--ink);font-size:17px;line-height:1.55;overflow-x:hidden;padding-bottom:96px}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--tape);outline-offset:3px}
+.disp{font-family:'Alumni Sans',sans-serif;font-weight:800;line-height:.86;letter-spacing:.005em;word-spacing:.04em}
+
+/* nav */
+.nav{position:fixed;z-index:50;top:12px;left:12px;right:12px;max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 20px;border-radius:999px;background:rgba(31,36,40,.52);border:1px solid rgba(255,255,255,.2);box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 20px 50px -20px rgba(20,24,27,.5);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);color:#fff}
+.nav b{font-family:'Alumni Sans';font-weight:800;font-size:24px;letter-spacing:.02em;line-height:1;white-space:nowrap}
+.nav a.call{background:var(--tape);color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:12px 20px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;transition:transform .18s}
+.nav a.call:active,.btn:active,.dock a:active{transform:scale(.98)}
+.nav ul{display:none;list-style:none;gap:26px;font-size:15px;font-weight:500}
+.nav ul a{text-decoration:none;opacity:.9}
+@media(min-width:900px){.nav ul{display:flex}.nav{padding-left:26px}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;background:var(--slab);overflow:hidden}
+.hero .ph{position:absolute;inset:0;background:url(img/p1.jpg) 30% 50%/cover;animation:settle 1.6s cubic-bezier(.2,.7,.2,1) both}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,24,27,.55) 0%,rgba(20,24,27,0) 26%,rgba(20,24,27,.35) 40%,rgba(20,24,27,.9) 100%)}
+.hero .in{position:relative;z-index:2;width:100%;max-width:1240px;margin:0 auto;padding:110px 22px 96px;display:grid;gap:24px}.sub{margin-top:6px}
+h1{font-size:clamp(80px,22vw,176px)}
+h1 span{display:block;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+h1 span:nth-child(2){animation-delay:.12s;color:var(--tape)}
+h1 span:nth-child(3){animation-delay:.24s}
+.sub{font-size:18px;max-width:30ch;font-weight:500;animation:rise .9s .4s both}
+.cta{display:flex;flex-wrap:wrap;gap:10px;animation:rise .9s .5s both}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .18s,background .18s}
+.btn.y{background:var(--tape);color:var(--ink)}
+.btn.y:hover{background:#ffd93a}
+.btn.g{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.card{border-radius:24px;padding:14px 18px;background:rgba(31,36,40,.55);border:1px solid rgba(255,255,255,.2);box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 24px 60px -24px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);animation:float 1s .7s both;max-width:340px}
+.card .r{display:flex;align-items:baseline;gap:10px}
+.card .r b{font-family:'Alumni Sans';font-weight:800;font-size:58px;line-height:.8}
+.card .r small{font-size:14px;opacity:.9}
+.card p{font-size:15px;margin-top:8px;line-height:1.4}
+@media(min-width:900px){.hero .in{padding:120px 22px 56px;grid-template-columns:1fr auto;align-items:end}.hero .in>.l{display:grid;gap:26px}.card{margin-bottom:6px}}
+@keyframes settle{from{transform:scale(1.1)}to{transform:scale(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes float{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+
+/* tape */
+.tape{background:var(--tape);color:var(--ink);overflow:hidden;white-space:nowrap;transform:rotate(-1.4deg);width:104%;margin:-18px -2% 0;position:relative;z-index:3;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.tape div{display:inline-block;font-family:'Alumni Sans';font-weight:800;font-size:26px;letter-spacing:.08em;padding:8px 0;animation:belt 40s linear infinite}
+.tape span{margin:0 18px}
+@keyframes belt{to{transform:translateX(-50%)}}
+
+section{padding:88px 22px}
+.wrap{max-width:1180px;margin:0 auto}
+h2{font-size:clamp(56px,13vw,120px);margin-bottom:22px}
+.lede{max-width:52ch;font-size:18px}
+
+/* slider */
+.ba{background:var(--conc);padding-top:104px}
+.ba .cap{display:grid;gap:18px;margin-bottom:30px}
+.sl{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/3.1;background:var(--slab);box-shadow:0 30px 70px -30px rgba(20,24,27,.55);touch-action:pan-y;user-select:none}
+.sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sl .top{clip-path:inset(0 0 0 50%)}
+.sl .tag{position:absolute;top:14px;padding:7px 14px;border-radius:14px;font-size:14px;font-weight:600;color:#fff;background:rgba(31,36,40,.6);border:1px solid rgba(255,255,255,.25);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.sl .t1{left:14px}.sl .t2{right:14px}
+.sl .bar{position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1.5px;background:var(--tape);pointer-events:none}
+.sl .knob{position:absolute;top:50%;left:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;display:grid;place-items:center;background:rgba(31,36,40,.5);border:1px solid rgba(255,255,255,.4);box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 10px 30px rgba(0,0,0,.4);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);pointer-events:none;color:#fff;font-size:22px;letter-spacing:-3px;font-weight:700}
+.sl input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.sl input:focus-visible+.knob{outline:3px solid var(--tape)}
+.note{font-size:14.5px;margin-top:14px;color:#3b4247;max-width:62ch}
+.note a{text-underline-offset:3px}
+
+/* work list */
+.work{background:var(--slab);color:#eceae4}
+.work h2{color:#fff}
+.rows{margin-top:34px;border-top:1px solid rgba(255,255,255,.18)}
+.row{display:grid;gap:8px;padding:26px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.row h3{font-family:'Alumni Sans';font-weight:800;font-size:clamp(40px,8vw,64px);line-height:.9;color:#fff}
+.row p{max-width:56ch;color:#c9ccc9;font-size:16.5px}
+@media(min-width:900px){.row{grid-template-columns:5fr 6fr;gap:40px;align-items:start}}
+.row.hot h3{color:var(--tape)}
+
+/* flake */
+.flake{padding:0;background:var(--slab)}
+.pair{display:grid;grid-template-columns:1fr 1fr}
+.pair img{width:100%;height:min(86vw,720px);object-fit:cover}
+.flake .cap{padding:30px 22px 70px;max-width:1180px;margin:0 auto;display:grid;gap:10px;color:#eceae4}
+.flake .cap h2{color:#fff;margin:0;font-size:clamp(48px,11vw,96px)}
+.flake .cap h2 i{font-style:normal;color:#7fd093}
+.flake .cap p{max-width:60ch;color:#c9ccc9}
+
+/* reviews */
+.rev{background:var(--conc)}
+.big{font-family:'Libre Franklin';font-weight:600;font-size:clamp(28px,5.6vw,52px);line-height:1.12;letter-spacing:-.025em;max-width:22ch;margin-top:26px}
+.who{margin-top:18px;font-weight:600;font-size:16px}
+.who em{font-style:normal;color:#5a6166;font-weight:400}
+.more{display:grid;gap:14px;margin-top:56px}
+.more blockquote{padding:22px 22px 20px;border-radius:22px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.7);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 20px 50px -26px rgba(20,24,27,.4);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);font-size:16.5px;position:relative}
+.more cite{display:block;margin-top:12px;font-style:normal;font-weight:600;font-size:15px}
+.more cite em{font-style:normal;font-weight:400;color:#5a6166}
+@media(min-width:900px){.more{grid-template-columns:repeat(3,1fr)}}
+.orbs{position:relative;overflow:hidden;isolation:isolate}
+.orbs:before,.orbs:after{content:"";position:absolute;z-index:-1;width:520px;height:520px;border-radius:50%;filter:blur(30px);animation:drift 26s ease-in-out infinite alternate}
+.orbs:before{background:radial-gradient(circle,rgba(241,196,15,.38),transparent 68%);right:-160px;top:18%}
+.orbs:after{background:radial-gradient(circle,rgba(140,147,151,.5),transparent 68%);left:-200px;bottom:-60px;animation-delay:-9s}
+@keyframes drift{to{transform:translate(-60px,40px)}}
+
+/* quote */
+.q{background:var(--slab);color:#fff;padding-bottom:70px}
+.q h2{color:#fff}
+.panel{margin-top:30px;border-radius:28px;padding:26px 22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 30px 70px -30px rgba(0,0,0,.7);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%)}
+.sent{font-size:clamp(22px,4.4vw,34px);line-height:1.9;font-weight:500;letter-spacing:-.01em}
+.sent input,.sent select{font:inherit;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:4px 14px;min-height:48px;max-width:100%;width:auto;margin:2px 2px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.sent input{width:min(14ch,100%)}
+.sent input::placeholder{color:#aab0b3}
+.sent select option{color:#14181b}
+.sent input:focus,.sent select:focus{outline:none;border-color:var(--tape);box-shadow:0 0 0 3px rgba(241,196,15,.35)}
+.panel .btn{margin-top:20px}
+.fine{font-size:14px;color:#aeb4b7;margin-top:12px}
+.info{display:grid;gap:34px;margin-top:64px}
+.info h3{font-family:'Alumni Sans';font-weight:800;font-size:40px;line-height:1;color:var(--tape);margin-bottom:10px}
+.hrs{display:grid;grid-template-columns:auto 1fr;gap:6px 24px;font-size:16.5px;max-width:320px}
+.hrs dt{color:#c9ccc9}.hrs dd{text-align:right}
+.info p{color:#c9ccc9;max-width:42ch}
+.info a{color:#fff;font-weight:700}
+@media(min-width:900px){.info{grid-template-columns:1fr 1fr}}
+.q.orbs:before{background:radial-gradient(circle,rgba(241,196,15,.16),transparent 68%)}
+.q.orbs:after{background:radial-gradient(circle,rgba(63,143,85,.2),transparent 68%)}
+
+footer{background:#14181b;color:#9aa1a5;padding:26px 22px 120px;font-size:14px;text-align:center}
+
+/* dock */
+.dock{position:fixed;z-index:60;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:flex;gap:8px;padding:8px;border-radius:999px;background:rgba(31,36,40,.55);border:1px solid rgba(255,255,255,.2);box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 20px 50px -16px rgba(20,24,27,.7);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);max-width:520px;margin:0 auto}
+.dock a{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:999px;text-decoration:none;font-weight:700;font-size:16px;color:#fff;transition:transform .18s}
+.dock a.c{background:var(--tape);color:var(--ink);flex:1.3}
+@media(min-width:900px){.dock{display:none}body{padding-bottom:0}footer{padding-bottom:26px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <b>Epoxy Works Niagara</b>
+  <ul><li><a href="#before">Before and after</a></li><li><a href="#work">Our work</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#quote">Get a quote</a></li></ul>
+  <a class="call" href="tel:+12899692661">Call now</a>
+</nav>
+
+<header class="hero">
+  <div class="ph" role="img" aria-label="Freshly coated grey epoxy floor in a St. Catharines warehouse"></div>
+  <div class="in">
+    <div class="l">
+      <h1 class="disp"><span>Epoxy</span><span>floors</span><span>that hold.</span></h1>
+      <p class="sub">Epoxy floor coatings in St. Catharines, Ontario. Garages, basements, shops and warehouses.</p>
+      <div class="cta"><a class="btn y" href="tel:+12899692661">Call (289) 969-2661</a><a class="btn g" href="#quote">Text us for a quote</a></div>
+    </div>
+    <aside class="card" aria-label="Google rating">
+      <div class="r"><b>5.0</b><small>Google rating<br>16 reviews</small></div>
+      <p>&ldquo;Would recommend them.&rdquo;<br><span style="opacity:.8">Heather B., Google</span></p>
+    </aside>
+  </div>
+</header>
+
+<div class="tape" aria-hidden="true"><div><span>EPOXY WORKS NIAGARA</span><span>ST. CATHARINES, ON</span><span>EPOXY WORKS NIAGARA</span><span>ST. CATHARINES, ON</span><span>EPOXY WORKS NIAGARA</span><span>ST. CATHARINES, ON</span><span>EPOXY WORKS NIAGARA</span><span>ST. CATHARINES, ON</span><span>EPOXY WORKS NIAGARA</span><span>ST. CATHARINES, ON</span><span>EPOXY WORKS NIAGARA</span><span>ST. CATHARINES, ON</span></div></div>
+
+<section class="ba" id="before">
+  <div class="wrap">
+    <div class="cap">
+      <h2 class="disp">Acid ate this floor.</h2>
+      <p class="lede">A warehouse floor damaged by repeated phosphoric acid exposure. They restored it with a six-coat novolac epoxy system. Drag to see the difference.</p>
+    </div>
+    <div class="sl" id="sl">
+      <img src="img/p3.jpg" alt="Damaged concrete warehouse floor before coating" loading="lazy">
+      <img class="top" id="top" src="img/p4.jpg" alt="Same floor with the grey epoxy coat going down" loading="lazy">
+      <span class="tag t1">Damaged concrete</span><span class="tag t2">Coat going down</span>
+      <div class="bar" id="bar"></div>
+      <input type="range" min="0" max="100" value="50" id="rng" aria-label="Drag to compare the floor before and after coating">
+      <div class="knob" id="knob" aria-hidden="true">&lsaquo;&rsaquo;</div>
+    </div>
+    <p class="note">Job post, Instagram, Nov 23, 2026: &ldquo;We restored this concrete floor at @adept_ag after repeated exposure to phosphoric acid damaged the surface. We installed a six-coat novolac epoxy system to help protect the warehouse floor from future acid exposure and stand up to daily operations.&rdquo;</p>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="wrap">
+    <h2 class="disp">What gets coated</h2>
+    <div class="rows">
+      <div class="row hot"><h3>Warehouse and shop floors</h3><p>Six-coat novolac epoxy over acid-damaged concrete in a warehouse. A new epoxy floor for an automotive shop and its detail room.</p></div>
+      <div class="row"><h3>Flooded basements</h3><p>After the recent flooding in St. Catharines: a moisture vapor barrier under the epoxy base coat, then a fully broadcast flake system, water-resistant and easy to clean.</p></div>
+      <div class="row"><h3>Garage floors</h3><p>Worn, damaged garage floors refinished with epoxy. Customers say the process was explained fully before the work started.</p></div>
+      <div class="row"><h3>Sunroom floors</h3><p>Epoxy on a concrete sunroom floor, with colour suggestions from the installer.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flake" aria-label="Flake floor">
+  <div class="pair"><img src="img/p10.jpg" alt="Finished white and green flake epoxy basement floor" loading="lazy"><img src="img/p11.jpg" alt="Close-up of white and green flake" loading="lazy"></div>
+  <div class="cap">
+    <h2 class="disp">White and <i>green</i> flake</h2>
+    <p>A custom white and green flake floor for a basement pub, installed after the flooding in St. Catharines. Posted Nov 17, 2026.</p>
+  </div>
+</section>
+
+<section class="rev orbs" id="reviews">
+  <div class="wrap">
+    <h2 class="disp">5.0 on Google</h2>
+    <p class="lede">16 Google reviews.</p>
+    <p class="big">&ldquo;My garage floor was in terrible condition. Epoxy Works did a great job refinishing it. They were prompt &amp; courteous &amp; explained the procedure fully. Would recommend them.&rdquo;</p>
+    <p class="who">Heather B. <em>Google</em></p>
+    <div class="more">
+      <blockquote>&ldquo;Professional, courteous, artistic, knowledgeable. Peter recently did an epoxy floor on our concrete sunroom. He had wonderful suggestions for the colours and the results are amazing.&rdquo;<cite>Sheri O. <em>Google</em></cite></blockquote>
+      <blockquote>&ldquo;Peter did a fantastic job on my garage floor. I would not hesitate to reccomend Peter to all family and friends.&rdquo;<cite>Sean R. <em>Google</em></cite></blockquote>
+      <blockquote>&ldquo;Peter definitely did not disappoint! He fit us in on super short notice, and got the job done super quick!&rdquo;<cite>Timothy F. <em>Google</em></cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="q orbs" id="quote">
+  <div class="wrap">
+    <h2 class="disp">Get a quote</h2>
+    <p class="lede" style="color:#c9ccc9">Fill in the sentence. It opens a text to (289) 969-2661.</p>
+    <form class="panel" id="f">
+      <div class="sent">Hi, I'm <input id="nm" placeholder="your name" aria-label="Your name" autocomplete="given-name" required> and I need a quote for a
+        <select id="what" aria-label="Type of floor"><option>garage</option><option>basement</option><option>shop or warehouse</option><option>sunroom</option><option>different</option></select> floor in <input id="ct" value="St. Catharines" aria-label="Your city" autocomplete="address-level2">.</div>
+      <button class="btn y" type="submit">Send as a text</button>
+      <p class="fine">Prefer to talk? <a href="tel:+12899692661" style="color:#fff;font-weight:700">Call (289) 969-2661</a></p>
+    </form>
+    <div class="info">
+      <div><h3>Hours</h3><dl class="hrs"><dt>Monday to Friday</dt><dd>8 a.m. to 5 p.m.</dd><dt>Saturday</dt><dd>8 a.m. to 2 p.m.</dd><dt>Sunday</dt><dd>Closed</dd></dl></div>
+      <div><h3>Where</h3><p>Based in St. Catharines, ON. Phone <a href="tel:+12899692661">(289) 969-2661</a>.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>Preview built by JPF. Not live yet.</footer>
+
+<div class="dock" role="navigation" aria-label="Call or text"><a class="c" href="tel:+12899692661">Call now</a><a href="sms:+12899692661">Text us</a></div>
+
+<script>
+(function(){
+  var r=document.getElementById('rng'),t=document.getElementById('top'),b=document.getElementById('bar'),k=document.getElementById('knob');
+  function s(){var v=r.value;t.style.clipPath='inset(0 0 0 '+v+'%)';b.style.left=v+'%';k.style.left=v+'%'}
+  r.addEventListener('input',s);s();
+  document.getElementById('f').addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('nm').value.trim(),w=document.getElementById('what').value,c=document.getElementById('ct').value.trim()||'St. Catharines';
+    var m="Hi, I'm "+n+" and I need a quote for a "+w+" floor in "+c+".";
+    location.href='sms:+12899692661?&body='+encodeURIComponent(m);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Atlanta Shine | Window Tint, Headlights and Car Detailing, Atlanta GA</title>
+<meta name="description" content="Atlanta Shine on Headland Dr, Atlanta GA. Window tint, headlight work, wheels and calipers, hand car wash and detailing. Call 404-594-9673.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hammersmith+One&family=Asap:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ 1 Direction: shop-sign board. Black Corvette makeover opens the page, a "what does your car need" board is the signature, tint-shop honesty throughout.
+ 2 Palette: asphalt #0d0d0f (their Corvette + lot), Corvette red #d8282f (red trim on the black Vet in their Oct 18 post and the red of their billboard), sign yellow #f4d03f (billboard lettering, used tiny), concrete #e8e5de (shop floor/wall), caliper lime #b9d93a (Corvette brake calipers, one tiny tick).
+ 3 Fonts: Hammersmith One (display) + Asap (body).
+ 4 Signature: the Board. Tap a need (tint, headlights, wheels, wash, decals), photo + their words change, and it fills the text-us sentence at the bottom.
+ 5 Order: hero video / board / Vet makeover strip / decals reel / reviews / visit + hours / fill-in quote.
+ 6 Motion: one load entrance, gentle reveal on scroll, counters once. Reduced-motion respected.
+*/
+:root{
+  --ink:#0d0d0f; --ink2:#17171a; --red:#d8282f; --yel:#f4d03f; --con:#e8e5de; --lime:#b9d93a;
+  --line:rgba(255,255,255,.14);
+  --disp:'Hammersmith One','Arial Narrow',Impact,sans-serif;
+  --body:'Asap',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--ink);color:var(--con);font-size:17px;line-height:1.55;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--yel);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.disp{font-family:var(--disp);font-weight:400;letter-spacing:-.005em;word-spacing:.12em;line-height:.92;text-transform:uppercase}
+.tick{display:inline-block;width:28px;height:5px;background:var(--red);border-radius:3px;margin-bottom:18px}
+.tick.lime{background:var(--lime)}
+
+/* glass */
+.glass{background:rgba(23,23,26,.52);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 24px 60px -24px rgba(0,0,0,.6)}
+
+/* nav */
+.nav{position:fixed;z-index:50;top:12px;left:12px;right:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 20px;border-radius:999px;max-width:1180px;margin-inline:auto}
+.nav b{font-family:var(--disp);font-weight:400;font-size:19px;letter-spacing:.02em;text-transform:uppercase;word-spacing:.1em}
+.nav b i{font-style:normal;color:var(--red)}
+.nav .links{display:none;gap:26px;font-weight:600;font-size:15px}
+.nav .links a{text-decoration:none;opacity:.85}
+.nav .links a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 24px;border-radius:999px;border:0;font:700 16px var(--body);text-decoration:none;cursor:pointer;background:var(--red);color:#fff;transition:transform .18s,background .18s;white-space:nowrap}
+.btn:hover{background:#ea3a41}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3)}
+.btn.ghost:hover{background:rgba(255,255,255,.2)}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#000}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:34% 50%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,13,15,.0),rgba(13,13,15,0)),linear-gradient(180deg,rgba(13,13,15,.55) 0%,rgba(13,13,15,0) 24%,rgba(13,13,15,0) 36%,rgba(13,13,15,.92) 90%,var(--ink) 100%)}
+.hero .wrap{position:relative;z-index:2;padding:0 0 118px}
+.hero h1{font-size:clamp(66px,19vw,196px);color:#fff}
+.hero h1 span{display:block}
+.hero h1 .r{color:var(--red)}
+.hero .sub{margin-top:18px;font-size:clamp(18px,4.6vw,23px);max-width:23em;font-weight:500;color:#f2efe8}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.gcard{position:absolute;z-index:3;right:20px;top:92px;width:min(250px,calc(100% - 40px));padding:16px 18px;border-radius:24px}
+.gcard .row{display:flex;align-items:baseline;gap:8px}
+.gcard .n{font-family:var(--disp);font-size:42px;line-height:1}
+.gcard .s{color:var(--yel);letter-spacing:2px;font-size:16px}
+.gcard small{display:block;font-size:13.5px;opacity:.9;margin-top:2px}
+.gcard p{font-size:14.5px;margin-top:10px;line-height:1.4;border-top:1px solid var(--line);padding-top:10px}
+.in{opacity:0;transform:translateY(16px);animation:in .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes in{to{opacity:1;transform:none}}
+
+/* sections */
+section{padding:88px 0}
+h2.disp{font-size:clamp(44px,11vw,104px);color:#fff}
+h2 em{font-style:normal;color:var(--red)}
+.lead{max-width:34em;margin-top:18px;font-size:18px;opacity:.88}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s}
+.rv.on{opacity:1;transform:none}
+
+/* board */
+.board{background:var(--ink);position:relative}
+.board .stage{margin-top:34px;display:grid;gap:18px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-height:48px;padding:0 20px;border-radius:16px;font:700 16px var(--body);color:var(--con);cursor:pointer;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);transition:transform .18s,background .18s}
+.chip:active{transform:scale(.97)}
+.chip[aria-selected=true]{background:var(--yel);color:#141414;border-color:var(--yel)}
+.panel{display:grid;gap:0;border-radius:26px;overflow:hidden;background:var(--ink2);border:1px solid var(--line)}
+.panel .ph{position:relative;aspect-ratio:16/11;background:#000}
+.panel .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.panel .tx{padding:26px 24px 28px}
+.panel h3{font-family:var(--disp);font-weight:400;font-size:clamp(30px,7vw,48px);text-transform:uppercase;line-height:1;word-spacing:.1em;color:#fff}
+.panel p{margin-top:12px;opacity:.9}
+.panel .src{margin-top:14px;font-size:13.5px;opacity:.65}
+.panel .btn{margin-top:20px}
+
+/* vet strip */
+.vet{background:var(--con);color:var(--ink);padding:0}
+.vet .top{padding:84px 0 36px}
+.vet h2{color:var(--ink)}
+.vet .lead{color:#2a2a2d}
+.strip{display:grid;grid-template-columns:1fr;gap:6px}
+.strip figure{position:relative;overflow:hidden;aspect-ratio:4/3}
+.strip img{width:100%;height:100%;object-fit:cover}
+.strip figcaption{position:absolute;left:14px;bottom:12px;font-size:13.5px;font-weight:600;color:#fff;background:rgba(13,13,15,.7);padding:4px 10px;border-radius:99px}
+.vet .note{padding:26px 0 70px;font-size:14.5px;color:#4a4a4e}
+
+/* decals */
+.decals{background:var(--ink2);position:relative;overflow:hidden}
+.decals .grid{display:grid;gap:34px;align-items:center}
+.reel{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:3/4;max-width:420px;background:#000;border:1px solid var(--line)}
+.reel video{width:100%;height:100%;object-fit:cover}
+.reel .lab{position:absolute;left:14px;bottom:14px;padding:6px 14px;border-radius:99px;font-size:13.5px;font-weight:600}
+
+/* reviews */
+.reviews{position:relative;overflow:hidden;background:var(--ink)}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.34;pointer-events:none;animation:drift 26s ease-in-out infinite alternate}
+.orb.a{width:440px;height:440px;background:var(--red);left:-140px;top:30%}
+.orb.b{width:360px;height:360px;background:#5a1215;right:-120px;bottom:6%;animation-duration:32s}
+@keyframes drift{to{transform:translate(60px,-40px)}}
+.reviews .wrap{position:relative;z-index:1}
+.big{font-family:var(--disp);font-size:clamp(30px,7.4vw,62px);line-height:1.08;color:#fff;margin-top:30px;max-width:19em;word-spacing:.08em}
+.big small{display:block;font-family:var(--body);font-size:16px;color:var(--yel);margin-top:18px;font-weight:600}
+.rc{display:grid;gap:14px;margin-top:44px}
+.rcard{padding:22px;border-radius:24px}
+.rcard p{font-size:16.5px}
+.rcard cite{display:block;margin-top:12px;font-size:14.5px;font-style:normal;font-weight:700;color:var(--yel)}
+.rating-line{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-top:18px}
+.rating-line .n{font-family:var(--disp);font-size:clamp(46px,12vw,84px);line-height:1;color:#fff}
+.rating-line span{font-size:17px;opacity:.9}
+
+/* visit */
+.visit{background:var(--con);color:var(--ink)}
+.visit h2{color:var(--ink)}
+.visit .cols{display:grid;gap:34px;margin-top:34px}
+.hrs{list-style:none;border-top:2px solid var(--ink)}
+.hrs li{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid rgba(13,13,15,.2);font-weight:600}
+.hrs li.today{background:rgba(216,40,47,.12);margin-inline:-12px;padding-inline:12px;border-radius:8px}
+.hrs li span:last-child{font-weight:500}
+.addr{font-size:20px;font-weight:600;line-height:1.4}
+.visit .btn.ghost{background:transparent;border-color:var(--ink);color:var(--ink)}
+.visit .btn.ghost:hover{background:rgba(13,13,15,.08)}
+.openb{display:inline-block;margin-top:12px;font-weight:700;font-size:14.5px;padding:5px 14px;border-radius:99px;background:var(--ink);color:var(--con)}
+
+/* quote */
+.quote{position:relative;overflow:hidden;background:var(--ink)}
+.quote .orb.a{left:auto;right:-160px;top:-10%}
+.quote .wrap{position:relative;z-index:1}
+.qp{position:relative;z-index:1;margin-top:34px;border-radius:30px;padding:26px 22px 28px;max-width:860px}
+.qp .sent{font-size:clamp(20px,5vw,27px);line-height:2.05;font-weight:500;color:#fff}
+.qp select,.qp input{font:600 inherit/1.2 var(--body);font-size:inherit;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);border-bottom:2px solid var(--yel);border-radius:12px;padding:6px 12px;min-height:46px;max-width:100%;vertical-align:middle;appearance:none;-webkit-appearance:none}
+.qp select{padding-right:30px;background-image:linear-gradient(45deg,transparent 50%,#fff 50%),linear-gradient(135deg,#fff 50%,transparent 50%);background-position:calc(100% - 17px) 52%,calc(100% - 12px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+.qp select option{color:#111;background:#fff}
+.qp input::placeholder{color:rgba(255,255,255,.55)}
+.qp input:focus,.qp select:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(216,40,47,.45)}
+.qp input.w1{width:min(100%,12em)} .qp input.w2{width:min(100%,9em)}
+.qp .go{margin-top:18px}
+.qp .fine{margin-top:14px;font-size:14px;opacity:.75}
+
+footer{padding:38px 0 120px;background:#070708;font-size:14.5px;color:#b8b5ae}
+footer .wrap{display:flex;flex-direction:column;gap:6px}
+
+/* dock */
+.dock{position:fixed;z-index:60;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:flex;gap:8px;padding:8px;border-radius:999px;max-width:520px;margin-inline:auto}
+.dock a{flex:1;min-height:50px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16.5px;text-decoration:none;transition:transform .18s}
+.dock a:active{transform:scale(.97)}
+.dock .c{background:var(--red);color:#fff}
+.dock .t{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28)}
+
+@media(min-width:820px){
+  .nav .links{display:flex}
+  .nav{left:50%;right:auto;transform:translateX(-50%);width:min(1100px,calc(100% - 32px))}
+  .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(13,13,15,.82) 0%,rgba(13,13,15,.55) 40%,rgba(13,13,15,0) 68%)}
+  .hero h1{font-size:clamp(120px,12.5vw,168px)}
+  .hero .wrap{padding-bottom:72px}
+  .hero video,.hero .poster{object-position:50% 56%}
+  .gcard{top:auto;bottom:72px;right:max(24px,calc((100vw - 1180px)/2));width:280px}
+  section{padding:140px 0}
+  .panel{grid-template-columns:1.25fr 1fr}
+  .panel .ph{aspect-ratio:auto;min-height:440px}
+  .panel .tx{padding:44px 40px;display:flex;flex-direction:column;justify-content:center}
+  .strip{grid-template-columns:1.4fr 1fr 1fr;gap:6px}
+  .strip figure{aspect-ratio:auto;min-height:420px}
+  .vet .top{padding:130px 0 56px}
+  .decals .grid{grid-template-columns:1fr 420px;gap:80px}
+  .rc{grid-template-columns:repeat(3,1fr)}
+  .visit .cols{grid-template-columns:1fr 1fr;gap:80px}
+  .dock{display:none}
+  footer{padding-bottom:44px}
+  .qp{padding:46px 48px}
+}
+@media(max-width:819px){ .nav .btn{min-height:44px;padding:0 18px} }
+@media(prefers-reduced-motion:reduce){ .in,.rv{animation:none;opacity:1;transform:none;transition:none} .orb{animation:none} html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<nav class="nav glass" aria-label="Main">
+  <b>Atlanta <i>Shine</i></b>
+  <div class="links"><a href="#board">Services</a><a href="#vet">Our work</a><a href="#reviews">Reviews</a><a href="#visit">Hours</a><a href="#quote">Quote</a></div>
+  <a class="btn" href="tel:+14045949673">Call 404-594-9673</a>
+</nav>
+
+<header class="hero" id="top">
+  <img class="poster" src="video/band-poster2.jpg" alt="Black Corvette with red trim parked on the lot at Atlanta Shine">
+  <video autoplay muted loop playsinline preload="metadata" poster="video/band-poster2.jpg" aria-hidden="true"><source src="video/band.mp4" type="video/mp4"></video>
+  <aside class="gcard glass in" style="animation-delay:.9s" aria-label="Google rating">
+    <div class="row"><span class="n">4.6</span><span class="s" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+    <small>275 Google reviews</small>
+    <p>&ldquo;They really pay attention to detail.&rdquo;<br><b style="font-size:13.5px;color:var(--yel)">Cassandra K., Google</b></p>
+  </aside>
+  <div class="wrap">
+    <h1 class="disp"><span class="in" style="animation-delay:.15s">Atlanta</span><span class="in r" style="animation-delay:.3s">Shine</span></h1>
+    <p class="sub in" style="animation-delay:.5s">Window tint, headlights, wheels and calipers, hand car wash and detailing. Headland Dr, Atlanta.</p>
+    <div class="cta in" style="animation-delay:.65s">
+      <a class="btn" href="tel:+14045949673">Call 404-594-9673</a>
+      <a class="btn ghost" href="#board">What does your car need?</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="board" id="board">
+  <div class="wrap">
+    <span class="tick"></span>
+    <h2 class="disp rv">What does your <em>car</em> need?</h2>
+    <p class="lead rv">Tap one. Every line below comes from their posts and Google reviews.</p>
+    <div class="stage rv">
+      <div class="chips" role="tablist" aria-label="Services">
+        <button class="chip" role="tab" aria-selected="true" data-k="tint">Window tint</button>
+        <button class="chip" role="tab" aria-selected="false" data-k="lights">Headlights</button>
+        <button class="chip" role="tab" aria-selected="false" data-k="wheels">Wheels and calipers</button>
+        <button class="chip" role="tab" aria-selected="false" data-k="wash">Hand wash and detail</button>
+        <button class="chip" role="tab" aria-selected="false" data-k="decals">Logos and decals</button>
+      </div>
+      <div class="panel" role="tabpanel">
+        <div class="ph"><img id="pimg" src="img/tint-crop.jpg" alt="Silver Nissan with tinted windows in the Atlanta Shine bay"></div>
+        <div class="tx">
+          <h3 id="ptitle">Window tint</h3>
+          <p id="ptext"></p>
+          <p class="src" id="psrc"></p>
+          <a class="btn" id="pbtn" href="#quote">Text about this</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="vet" id="vet">
+  <div class="top wrap">
+    <span class="tick"></span>
+    <h2 class="disp rv">Black and red. <em>Vet</em> makeover.</h2>
+    <p class="lead rv">A Corvette, from the lot on Headland Dr. They posted the makeover on Oct 18 and the teaser on Oct 15.</p>
+  </div>
+  <div class="strip">
+    <figure><img src="img/vette-low.jpg" alt="Front of the black Corvette with red trim" loading="lazy"><figcaption>Front, red trim</figcaption></figure>
+    <figure><img src="img/vette-side.jpg" alt="Side of the Corvette with lime calipers" loading="lazy"><figcaption>Wheels and calipers</figcaption></figure>
+    <figure><img src="img/vette-3q.jpg" alt="Rear three-quarter of the Corvette" loading="lazy"><figcaption>Rear quarter</figcaption></figure>
+  </div>
+  <div class="wrap note">Photos from their Instagram, @atlanta_shine.</div>
+</section>
+
+<section class="decals">
+  <div class="wrap grid">
+    <div>
+      <span class="tick lime"></span>
+      <h2 class="disp rv">Got a <em>truck?</em> Put your name on it.</h2>
+      <p class="lead rv">Their Nov 28 post: branding a semi with logo and DOT stickers. If you run trucks or vans, text them what you need on the door.</p>
+      <p class="rv" style="margin-top:22px"><a class="btn" href="#quote" data-svc="Logos and decals">Text about decals</a></p>
+    </div>
+    <div class="reel rv">
+      <video autoplay muted loop playsinline preload="none" poster="video/hero-poster.jpg"><source src="video/hero.mp4" type="video/mp4"></video>
+      <span class="lab glass">Logo and DOT stickers going on</span>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="orb a"></div><div class="orb b"></div>
+  <div class="wrap">
+    <span class="tick"></span>
+    <h2 class="disp rv">What <em>customers</em> say</h2>
+    <div class="rating-line rv"><span class="n" id="cnt1" data-to="4.6">4.6</span><span>on Google from <b id="cnt2" data-to="275">275</b> reviews</span></div>
+    <blockquote class="big rv">&ldquo;The service was top tier. The entire staff was friendly and helpful. My vehicle looked amazing and smelled great. They really pay attention to detail.&rdquo;<small>Cassandra K., Google</small></blockquote>
+    <div class="rc">
+      <figure class="rcard glass rv"><p>&ldquo;Hands down the best window tint business in Atlanta. They tinted my Audi Q8, BMW XM, BMW 8 series, Range Rover Sport, Lexus SUV and I have an appointment this Friday for my BMW M4.&rdquo;</p><cite>G. D., Google</cite></figure>
+      <figure class="rcard glass rv"><p>&ldquo;Wow, excellent job &quot;Atlanta Shine&quot;! I was a bit skeptical about the location but the customer service(nice young lady at front desk) I received, and the cleanliness of my car made it all worth it. I will be back!&rdquo;</p><cite>Marilyn C., Google</cite></figure>
+      <figure class="rcard glass rv"><p>&ldquo;I RECEIVED AN AMAZING HAND CAR WASH ALONG WITH MY WINDOWS TINTED BEAUTIFULLY. EXCEEDED MY EXPECTATIONS.&rdquo;</p><cite>Joyce B., Google</cite></figure>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap">
+    <span class="tick"></span>
+    <h2 class="disp rv">Come by. <em>Headland</em> Dr.</h2>
+    <div class="cols">
+      <div class="rv">
+        <p class="addr">Atlanta Shine<br>2975 Headland Dr<br>Atlanta, GA 30311</p>
+        <span class="openb" id="openb">Hours below</span>
+        <p style="margin-top:24px;display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn" href="tel:+14045949673">Call 404-594-9673</a>
+          <a class="btn ghost" href="https://www.google.com/maps/place/Atlanta+Shine/data=!4m7!3m6!1s0x88f51d996da3a7af:0xff1e1c4438ce87c0!8m2!3d33.6915263!4d-84.4861591" rel="noopener">Open in Maps</a>
+        </p>
+      </div>
+      <ul class="hrs rv" id="hrs">
+        <li data-d="1"><span>Monday</span><span>10 a.m. to 6 p.m.</span></li>
+        <li data-d="2"><span>Tuesday</span><span>10 a.m. to 6 p.m.</span></li>
+        <li data-d="3"><span>Wednesday</span><span>10 a.m. to 6 p.m.</span></li>
+        <li data-d="4"><span>Thursday</span><span>10 a.m. to 6 p.m.</span></li>
+        <li data-d="5"><span>Friday</span><span>10 a.m. to 6 p.m.</span></li>
+        <li data-d="6"><span>Saturday</span><span>9 a.m. to 6 p.m.</span></li>
+        <li data-d="0"><span>Sunday</span><span>Closed</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="quote" id="quote">
+  <div class="orb a"></div>
+  <div class="wrap">
+    <span class="tick"></span>
+    <h2 class="disp rv">Text them. <em>Get</em> a price.</h2>
+    <form class="qp glass rv" id="qf" autocomplete="off">
+      <p class="sent">Hi Atlanta Shine, I need<br>
+        <select id="qs" aria-label="What you need">
+          <option>Window tint</option><option>Headlight work</option><option>Wheels and calipers</option><option>Hand wash and detail</option><option>Logos and decals</option><option>Something else</option>
+        </select>
+        for my <input id="qc" class="w1" placeholder="car or truck" aria-label="Your vehicle">.<br>My name is <input id="qn" class="w2" placeholder="your name" aria-label="Your name">.</p>
+      <button class="btn go" type="submit">Open my text</button>
+      <p class="fine">This opens a text message to 404-594-9673 on your phone. You hit send.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>Atlanta Shine &middot; 2975 Headland Dr, Atlanta, GA 30311 &middot; <a href="tel:+14045949673">404-594-9673</a></div>
+    <div>Preview built by JPF. Not live yet.</div>
+  </div>
+</footer>
+
+<nav class="dock glass" aria-label="Call or text">
+  <a class="c" href="tel:+14045949673">Call now</a>
+  <a class="t" href="#quote">Text a quote</a>
+</nav>
+
+<script>
+(function(){
+  var S={
+    tint:{t:'Window tint',img:'img/tint-crop.jpg',alt:'Silver Nissan with tinted windows in the Atlanta Shine bay',
+      x:'Cars, SUVs and more. A customer wrote that they tinted an Audi Q8, BMW XM, BMW 8 series, Range Rover Sport, Lexus SUV and a BMW M4. Another post shows a strip and re-tint on a BMW X4 with premium ceramic film.',
+      s:'From Google reviews and their Oct 10 post.',q:'Window tint'},
+    lights:{t:'Headlights',img:'img/headlight-crop.jpg',alt:'Close view of a headlight lens at Atlanta Shine',
+      x:'Headlight restoration to remove the oxidation, headlight tinting, and headlight swaps. Their Oct 11 post lists headlight restoration at $75.',
+      s:'From their Oct 11, Oct 13 posts. Ask for today’s price.',q:'Headlight work'},
+    wheels:{t:'Wheels and calipers',img:'img/vette-side.jpg',alt:'Corvette wheel with painted calipers',
+      x:'Painted wheels and calipers. In their words: it’s crazy how the small things can make such a big difference.',
+      s:'From their Oct 12 post.',q:'Wheels and calipers'},
+    wash:{t:'Hand wash and detail',img:'img/bmw-crop.jpg',alt:'Black BMW sedan wet and clean on the Atlanta Shine lot',
+      x:'A customer got a hand car wash along with her windows tinted. Another wrote the cleanliness of her car “made it all worth it.”',
+      s:'From Google reviews.',q:'Hand wash and detail'},
+    decals:{t:'Logos and decals',img:'video/hero-poster.jpg',alt:'Two people applying a logo decal to a white semi truck',
+      x:'Logo and DOT stickers on trucks. Their Nov 28 post shows a semi getting branded.',
+      s:'From their Nov 28 post.',q:'Logos and decals'}
+  };
+  var chips=document.querySelectorAll('.chip'),img=document.getElementById('pimg');
+  function pick(k){
+    var d=S[k];
+    chips.forEach(function(c){c.setAttribute('aria-selected',c.dataset.k===k)});
+    img.style.opacity=0;
+    setTimeout(function(){img.src=d.img;img.alt=d.alt;img.style.opacity=1;},160);
+    document.getElementById('ptitle').textContent=d.t;
+    document.getElementById('ptext').textContent=d.x;
+    document.getElementById('psrc').textContent=d.s;
+    document.getElementById('pbtn').dataset.svc=d.q;
+  }
+  chips.forEach(function(c){c.addEventListener('click',function(){pick(c.dataset.k)})});
+  pick('tint');
+  function setSvc(v){var s=document.getElementById('qs');for(var i=0;i<s.options.length;i++){if(s.options[i].text===v){s.selectedIndex=i}}}
+  document.querySelectorAll('[data-svc]').forEach(function(a){a.addEventListener('click',function(){setSvc(a.dataset.svc)})});
+
+  document.getElementById('qf').addEventListener('submit',function(e){
+    e.preventDefault();
+    var s=document.getElementById('qs').value,c=document.getElementById('qc').value.trim(),n=document.getElementById('qn').value.trim();
+    var m='Hi Atlanta Shine, I need '+s.toLowerCase()+(c?' for my '+c:'')+'.'+(n?' My name is '+n+'.':'')+' What is the price?';
+    location.href='sms:+14045949673?&body='+encodeURIComponent(m);
+  });
+
+  // today + open badge (Atlanta time)
+  try{
+    var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',hour12:false}).formatToParts(new Date());
+    var wd=p.find(function(x){return x.type==='weekday'}).value,hr=parseInt(p.find(function(x){return x.type==='hour'}).value,10)%24;
+    var di={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[wd];
+    var li=document.querySelector('#hrs li[data-d="'+di+'"]');if(li)li.classList.add('today');
+    var open=(di>=1&&di<=5&&hr>=10&&hr<18)||(di===6&&hr>=9&&hr<18);
+    document.getElementById('openb').textContent=open?'Open now, until 6 p.m.':(di===0?'Closed today':'Closed right now');
+  }catch(e){}
+
+  // reveal + counters
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('on');io.unobserve(en.target)}})},{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+  if(!reduce){
+    var co=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;co.unobserve(en.target);
+      var el=en.target,to=parseFloat(el.dataset.to),dec=String(el.dataset.to).indexOf('.')>-1?1:0,t0=performance.now();
+      (function f(t){var k=Math.min(1,(t-t0)/1200);k=1-Math.pow(1-k,3);el.textContent=(to*k).toFixed(dec);if(k<1)requestAnimationFrame(f)})(t0);
+    })},{threshold:.6});
+    ['cnt1','cnt2'].forEach(function(id){co.observe(document.getElementById(id))});
+    document.querySelectorAll('video').forEach(function(v){v.play&&v.play().catch(function(){})});
+  }else{document.querySelectorAll('video').forEach(function(v){v.removeAttribute('autoplay');v.pause()})}
+})();
+</script>
+</body>
+</html>

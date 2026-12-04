@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Epoxy Guys | Epoxy Floors in Dallas, TX</title>
+<meta name="description" content="Epoxy Guys, epoxy flooring in Dallas, TX. 5.0 on Google from 36 reviews. Call (254) 233-7699.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Climate+Crisis&family=Wix+Madefor+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ direction: dark-premium, pour-led. One bright marble-metallic floor owns the top, a red/blue pour is the motif.
+ palette: base #0c1017 (slate of their flake floor), ink #f3f4f6 (white marble floor), flake grey #8d95a3 (grey flake floor),
+          accent coral #ff4b47 (red of the metallic pour in their video), pour blue #1f6bff (blue of same pour, orbs only).
+ fonts: Climate Crisis (display, melted-pour feel) + Wix Madefor Text (body).
+ signature: "Pick the pour" finish chooser, glass chips swap their real floors (metallic / flake / colour pour).
+ order: hero, rating strip, pour chooser, gallery bands, lead review + quotes, area/hours, quote sentence form, footer.
+ motion: hero photo scale-in then type settle, count-up numbers, gentle photo reveals; reduced-motion off.
+*/
+:root{--base:#0c1017;--base2:#131925;--ink:#f3f4f6;--flake:#8d95a3;--red:#ff4b47;--blue:#1f6bff;--r-big:26px;--r-sm:15px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--base);color:var(--ink);font:400 16px/1.6 "Wix Madefor Text",system-ui,sans-serif;overflow-x:hidden;padding-bottom:96px}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.display{font-family:"Climate Crisis",Impact,sans-serif;font-weight:400;line-height:.98;letter-spacing:-.01em;word-spacing:.14em;text-transform:uppercase}
+.wrap{width:min(1180px,100% - 40px);margin:0 auto}
+.glass{background:rgba(14,19,28,.55);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 20px 60px -20px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px;font-family:inherit;transition:transform .18s,background .18s}
+.btn:active{transform:scale(.98)}
+.btn-red{background:var(--red);color:#1a0505}
+.btn-red:hover{background:#ff6b67}
+.btn-ghost{color:var(--ink)}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+
+/* nav */
+nav{position:fixed;z-index:30;top:12px;left:12px;right:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 20px;border-radius:999px;max-width:1180px;margin:0 auto}
+nav .logo{font-family:"Climate Crisis",sans-serif;font-size:15px;text-decoration:none;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
+nav .links{display:none;gap:26px;font-size:15px}
+nav .links a{text-decoration:none;opacity:.85}
+nav .links a:hover{opacity:1}
+nav .btn{min-height:44px;padding:0 20px;white-space:nowrap}nav .lg{display:none}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero picture,.hero img.bg{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.hero img.bg{object-fit:cover;object-position:60% 70%;animation:zoom 1.6s cubic-bezier(.2,.7,.2,1) both}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,16,23,.55) 0%,rgba(12,16,23,.05) 28%,rgba(12,16,23,.45) 66%,var(--base) 100%)}
+.hero .in{padding:0 0 110px;width:min(1180px,100% - 40px);margin:0 auto;position:relative}
+.hero h1{font-size:clamp(46px,14vw,70px)}
+.hero h1 span{color:var(--red);display:block}
+.hero .sub{margin-top:18px;max-width:30ch;font-size:18px;color:#e6e8ec}
+.hero .cta{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+.hero .cta .btn-ghost{border:1px solid rgba(255,255,255,.35)}
+.rate{position:absolute;right:0;bottom:56px;display:none;padding:22px 26px;border-radius:var(--r-big);max-width:300px;animation:float .9s .9s both}
+.rate b{font-family:"Climate Crisis",sans-serif;font-size:40px;font-weight:400;display:block;line-height:1.25}
+.rate small{display:block;margin-top:6px;color:#dfe2e8;font-size:14px}
+.rate p{margin-top:12px;font-size:14px;line-height:1.5;color:#eef0f3}
+.rate em{display:block;margin-top:6px;color:var(--flake);font-size:13px;font-style:normal}
+.mrate{margin-top:22px;padding:14px 18px;border-radius:var(--r-sm);display:flex;align-items:center;gap:14px;animation:float .9s .9s both}
+.mrate b{font-family:"Climate Crisis",sans-serif;font-weight:400;font-size:28px;line-height:1.25}
+.mrate span{font-size:14px;line-height:1.35;color:#e6e8ec}
+@keyframes zoom{from{transform:scale(1.18)}to{transform:scale(1)}}
+@keyframes float{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.hero h1,.hero .sub,.hero .cta{animation:float .8s .35s both}
+
+/* sections */
+section{padding:84px 0}
+h2{font-size:clamp(34px,9.5vw,64px);margin-bottom:20px}
+h2 em{font-style:normal;color:var(--red)}
+.lede{max-width:52ch;color:#c9cdd6}
+
+/* chooser */
+.pick{position:relative;overflow:hidden;background:var(--base2)}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;animation:drift 26s ease-in-out infinite alternate}
+.orb.a{width:420px;height:420px;background:radial-gradient(circle,rgba(255,75,71,.28),transparent 70%);top:-100px;right:-120px}
+.orb.b{width:480px;height:480px;background:radial-gradient(circle,rgba(31,107,255,.26),transparent 70%);bottom:-160px;left:-160px;animation-duration:30s}
+@keyframes drift{to{transform:translate(40px,30px)}}
+.stage{position:relative;margin-top:34px;display:grid;gap:18px}
+.view{position:relative;border-radius:var(--r-big);overflow:hidden;aspect-ratio:4/5;background:#000}
+.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.view img.on{opacity:1}
+.chips{display:flex;flex-direction:column;gap:10px}
+.chip{display:block;text-align:left;width:100%;padding:16px 18px;border-radius:var(--r-sm);color:var(--ink);font:inherit;cursor:pointer;min-height:44px;transition:transform .18s,border-color .18s,background .18s}
+.chip:active{transform:scale(.98)}
+.chip b{display:block;font-size:17px}
+.chip span{display:block;font-size:14px;color:#c4c9d3;margin-top:2px}
+.chip[aria-pressed=true]{border-color:var(--red);background:rgba(255,75,71,.18)}
+
+/* gallery */
+.band{position:relative;margin:0;overflow:hidden}
+.band img{width:100%;height:62vh;min-height:340px;object-fit:cover}
+.band figcaption{position:absolute;left:20px;bottom:18px;font-size:14px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.duo{display:grid;gap:12px;margin-top:12px}
+.duo figure{overflow:hidden;border-radius:var(--r-big)}
+.duo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.duo.wrap{margin-top:12px}
+
+/* reviews */
+.lead-q{font-size:clamp(24px,6.2vw,44px);line-height:1.22;font-weight:500;max-width:30ch;letter-spacing:-.01em}
+.lead-q:before{content:"\201C";color:var(--red);font-family:"Climate Crisis",sans-serif}
+.who{margin-top:16px;color:var(--flake);font-size:15px}
+.cards{display:grid;gap:14px;margin-top:44px}
+.card{padding:22px;border-radius:var(--r-big)}
+.card p{font-size:15.5px;line-height:1.55}
+.card .who{margin-top:12px}
+.revs{position:relative;overflow:hidden}
+
+/* area */
+.facts{display:grid;gap:26px;margin-top:30px}
+.facts h3{font-size:14px;color:var(--flake);font-weight:500;margin-bottom:6px;letter-spacing:.02em}
+.facts p{font-size:20px;line-height:1.35}
+.facts a{text-decoration:none;border-bottom:2px solid var(--red)}
+.svc{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.svc span{padding:11px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.22);font-size:15px}
+
+/* quote */
+.quote{position:relative;overflow:hidden;background:var(--base2)}
+.panel{position:relative;padding:28px 22px;border-radius:var(--r-big);margin-top:30px}
+.sentence{font-size:clamp(19px,5.2vw,26px);line-height:2.1;font-weight:500}
+.sentence input,.sentence select{font:inherit;color:var(--ink);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);border-radius:12px;padding:4px 12px;min-height:46px;max-width:100%;transition:border-color .18s,box-shadow .18s}
+.sentence input{width:11ch}
+.sentence input#area{width:14ch}
+.sentence select option{color:#111}
+.sentence input:focus,.sentence select:focus{outline:0;border-color:var(--red);box-shadow:0 0 0 3px rgba(255,75,71,.35)}
+.sentence ::placeholder{color:#9aa2b0}
+.panel .btn{margin-top:22px;width:100%}
+.panel small{display:block;margin-top:12px;color:#bcc2cd;font-size:14px}
+
+footer{padding:36px 0 30px;text-align:center;color:var(--flake);font-size:14px;border-top:1px solid rgba(255,255,255,.08)}
+
+/* dock */
+.dock{position:fixed;z-index:40;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:8px;padding:8px;border-radius:999px;width:min(420px,100% - 24px)}
+.dock .btn{flex:1;min-height:48px;padding:0 12px}
+.dock .btn-ghost{background:rgba(255,255,255,.08)}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+
+@media(min-width:820px){
+ nav{left:24px;right:24px}
+ nav .links{display:flex}
+ section{padding:130px 0}
+ nav .lg{display:inline}nav .sm{display:none}
+ .hero h1{font-size:clamp(64px,7.6vw,104px)}
+ .hero .in{padding-bottom:76px}
+ .rate{display:block;bottom:auto;top:-300px}
+ .mrate{display:none}
+ .hero .sub{max-width:36ch;font-size:20px}
+ .stage{grid-template-columns:1.5fr 1fr;align-items:stretch;gap:26px}
+ .view{aspect-ratio:auto;min-height:560px}
+ .chips{justify-content:center}
+ .band img{height:78vh}
+ .duo{grid-template-columns:1fr 1fr}
+ .cards{grid-template-columns:repeat(2,1fr)}
+ .facts{grid-template-columns:repeat(3,1fr)}
+ .panel{padding:48px}
+ .panel .btn{width:auto;padding:0 40px}
+ .dock{display:none}
+ body{padding-bottom:0}
+}
+@media(prefers-reduced-motion:reduce){
+ *{animation:none!important;transition:none!important}
+ .rv{opacity:1;transform:none}
+ html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<nav class="glass" aria-label="Main">
+ <a class="logo" href="#top">Epoxy Guys</a>
+ <div class="links"><a href="#pick">Floors</a><a href="#work">Work</a><a href="#reviews">Reviews</a><a href="#quote">Quote</a></div>
+ <a class="btn btn-red" href="tel:+12542337699"><span class="lg">Call (254) 233-7699</span><span class="sm">Call now</span></a>
+</nav>
+
+<header class="hero" id="top">
+ <picture>
+  <source media="(min-width:820px)" srcset="img/marble-wide.jpg">
+  <img class="bg" src="img/marble-tall.jpg" alt="Glossy white and grey metallic epoxy floor in a Dallas home">
+ </picture>
+ <div class="in">
+  <h1 class="display">Epoxy floors <span>that move.</span></h1>
+  <p class="sub">Metallic, flake and custom epoxy floors from Epoxy Guys in Dallas, TX.</p>
+  <div class="cta">
+   <a class="btn btn-red" href="#quote">Get a quote</a>
+   <a class="btn btn-ghost" href="tel:+12542337699">Call (254) 233-7699</a>
+  </div>
+  <div class="mrate glass"><b>5.0</b><span>on Google from 36 reviews</span></div>
+  <aside class="rate glass" aria-label="Google rating">
+   <b>5.0</b><small>on Google, 36 reviews</small>
+   <p>&ldquo;Phenomenal attention to detail and excellent service.&rdquo;</p>
+   <em>Aaron P., Google</em>
+  </aside>
+ </div>
+</header>
+
+<section class="pick" id="pick">
+ <div class="orb a"></div><div class="orb b"></div>
+ <div class="wrap" style="position:relative">
+  <h2 class="display rv">Pick the <em>pour.</em></h2>
+  <p class="lede rv">Tap a finish to see a real Epoxy Guys floor.</p>
+  <div class="stage rv">
+   <div class="view" aria-live="polite">
+    <img class="on" data-k="0" src="img/p10.jpg" alt="Metallic epoxy floor with grey swirls" loading="lazy">
+    <img data-k="1" src="img/p8.jpg" alt="Grey flake epoxy garage floor" loading="lazy">
+    <img data-k="2" src="img/pour.jpg" alt="Red and blue epoxy colour pour being rolled out" loading="lazy">
+   </div>
+   <div class="chips">
+    <button class="chip glass" data-k="0" aria-pressed="true"><b>Metallic</b><span>Colour that flows through the pour.</span></button>
+    <button class="chip glass" data-k="1" aria-pressed="false"><b>Flake</b><span>Speckled system, shown here in grey.</span></button>
+    <button class="chip glass" data-k="2" aria-pressed="false"><b>Colour pour</b><span>Custom colours, rolled out by hand.</span></button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="work" style="padding-bottom:0">
+ <div class="wrap">
+  <h2 class="display rv">Their <em>work.</em></h2>
+  <p class="lede rv">Real floors from the Epoxy Guys crew.</p>
+ </div>
+ <figure class="band rv" style="margin-top:40px">
+  <img src="img/p12.jpg" alt="Dark flake epoxy floor running through a kitchen and living area" loading="lazy" style="object-position:50% 65%">
+  <figcaption>Dark flake floor</figcaption>
+ </figure>
+ <div class="duo wrap">
+  <figure class="rv"><img src="img/p8.jpg" alt="Grey flake epoxy garage floor" loading="lazy"></figure>
+  <figure class="rv"><img src="img/p11.jpg" alt="Glossy coated wood surface" loading="lazy" style="object-position:50% 40%"></figure>
+ </div>
+</section>
+
+<section class="revs" id="reviews">
+ <div class="orb a" style="top:auto;bottom:-140px"></div>
+ <div class="wrap" style="position:relative">
+  <h2 class="display rv"><span class="count" data-to="5.0" data-dec="1">5.0</span> <em>on Google.</em></h2>
+  <p class="lede rv"><span class="count" data-to="36">36</span> reviews from Dallas customers.</p>
+  <div class="rv" style="margin-top:44px">
+   <p class="lead-q">We are beyond happy with what these guys did. Chris and his team delivered. Phenomenal attention to detail and excellent service. Hire these guys for any of your epoxy flooring needs ASAP. I mean just look. The work speaks for itself.</p>
+   <p class="who">Aaron P., Google</p>
+  </div>
+  <div class="cards">
+   <div class="card glass rv"><p>&ldquo;We used Chris and his team for a small but tedious project that other contractors weren’t interested in. Chris said no job is too small or too big. Easy to work with and the job came out great.&rdquo;</p><p class="who">Drew V., Google</p></div>
+   <div class="card glass rv"><p>&ldquo;The crew with Dallas Epoxy Guys did an amazing job. They were very detailed, courteous, patient with our schedule, just an overall great experience. They are a professional, hard working group of guys that got the job done in one day. Very …&rdquo;</p><p class="who">Mari G., Google</p></div>
+   <div class="card glass rv"><p>&ldquo;Christopher knocked it out of the park on our floor. We wanted something different and just gave him creative design. His team was very professional and courteous. His attention to detail was spot on. We will definitely be doing …&rdquo;</p><p class="who">Branded Customs, Google</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="area" style="padding-top:20px">
+ <div class="wrap">
+  <h2 class="display rv">Based in <em>Dallas.</em></h2>
+  <div class="svc rv"><span>Metallic epoxy</span><span>Flake systems</span><span>Custom designs</span><span>Stained concrete</span></div>
+  <div class="facts rv">
+   <div><h3>Where</h3><p>Dallas, TX</p></div>
+   <div><h3>Call or text</h3><p><a href="tel:+12542337699">(254) 233-7699</a></p></div>
+   <div><h3>Hours</h3><p>Call to ask</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="quote" id="quote">
+ <div class="orb b" style="top:-120px;bottom:auto;left:auto;right:-160px"></div>
+ <div class="wrap" style="position:relative">
+  <h2 class="display rv">Get a <em>quote.</em></h2>
+  <p class="lede rv">Fill in the blanks. It opens a text to Epoxy Guys.</p>
+  <form class="panel glass rv" id="qf" autocomplete="on">
+   <p class="sentence">
+    Hi, I&rsquo;m <input id="nm" name="name" placeholder="your name" aria-label="Your name" required>.
+    I want a <select id="fl" aria-label="Floor type"><option>metallic</option><option>flake</option><option>stained concrete</option><option>not sure yet</option></select>
+    floor in <input id="area" name="area" placeholder="your area" aria-label="Your area" required>.
+   </p>
+   <button class="btn btn-red" type="submit">Text Epoxy Guys</button>
+   <small>Or call <a href="tel:+12542337699">(254) 233-7699</a>.</small>
+  </form>
+ </div>
+</section>
+
+<footer>Preview built by JPF. Not live yet.</footer>
+
+<div class="dock glass" role="group" aria-label="Call or text">
+ <a class="btn btn-red" href="tel:+12542337699">Call</a>
+ <a class="btn btn-ghost" href="sms:+12542337699">Text</a>
+</div>
+
+<script>
+(function(){
+ // chooser
+ var chips=document.querySelectorAll('.chip'),imgs=document.querySelectorAll('.view img');
+ chips.forEach(function(c){c.addEventListener('click',function(){
+  var k=c.dataset.k;
+  chips.forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false')});
+  imgs.forEach(function(i){i.classList.toggle('on',i.dataset.k===k)});
+ })});
+ // reveals + count up
+ var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  e.target.classList.add('in');io.unobserve(e.target);
+  e.target.querySelectorAll&&e.target.querySelectorAll('.count').forEach(count);
+ })},{threshold:.15});
+ document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+ function count(el){
+  if(rm||el.dataset.done)return;el.dataset.done=1;
+  var to=parseFloat(el.dataset.to),dec=+el.dataset.dec||0,t0=performance.now();
+  (function s(t){var p=Math.min(1,(t-t0)/1200);el.textContent=(to*(1-Math.pow(1-p,3))).toFixed(dec);if(p<1)requestAnimationFrame(s)})(t0);
+ }
+ // quote -> sms
+ document.getElementById('qf').addEventListener('submit',function(e){
+  e.preventDefault();
+  var b="Hi, I'm "+document.getElementById('nm').value.trim()+". I want a "+document.getElementById('fl').value+" floor in "+document.getElementById('area').value.trim()+".";
+  location.href="sms:+12542337699?&body="+encodeURIComponent(b);
+ });
+})();
+</script>
+</body>
+</html>

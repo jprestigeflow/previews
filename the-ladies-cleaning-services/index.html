@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The Ladies Cleaning Services LLC | House cleaning in Omaha, NE</title>
+<meta name="description" content="The Ladies Cleaning Services LLC: house cleaning, deep cleaning and office cleaning in Omaha, Nebraska. 5.0 on Google from 143 reviews.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aleo:wght@500;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ direction: black-polo crew poster. The page is cut from their uniform: black polo ink, cream wall, the logo's rose and cyan used sparingly.
+ palette: polo ink #17120f (uniform in every photo) / paper #f8f3ec (white walls + bedding) / logo rose #d4578c + deep rose #a22d5a (the pink on the shirt logo) / logo cyan #38b0d8 (the cyan LADIES lettering)
+ fonts: Aleo 800 display (heavy warm serif), Source Sans 3 body
+ signature: "Before the guests / After the guests" switch, built from their Thanksgiving and holiday posts, with their kitchen, stove, bed and bathroom photos
+ order: hero photo, numbers, services list, guest switch, look-for-the-shirt, reviews, quote sentence, footer
+ motion: hero photo settles + headline rises once, numbers count up once, switch crossfades, reduced-motion respected */
+:root{
+  --ink:#17120f; --ink2:#2a221d; --paper:#f8f3ec; --paper2:#efe6d9; --rose:#d4578c; --rose-d:#a22d5a; --cyan:#38b0d8;
+  --mut:#6b5f57; --line:rgba(23,18,15,.14);
+  --disp:'Aleo',Georgia,serif; --body:'Source Sans 3',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:hidden;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);font-size:17px;line-height:1.55;overflow-x:hidden;padding-bottom:92px}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.wrap{width:min(1180px,100% - 40px);margin:0 auto}
+h1,h2,h3{font-family:var(--disp);font-weight:800;line-height:.98;letter-spacing:-.01em;word-spacing:.08em}
+.lbl{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rose-d)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;border:0;cursor:pointer;transition:transform .18s,background .18s,box-shadow .18s;font-family:var(--body)}
+.btn:active{transform:scale(.97)}
+.btn-rose{background:var(--rose-d);color:#fff;box-shadow:0 12px 30px -12px rgba(162,45,90,.7)}
+.btn-rose:hover{background:#8d2350}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.btn-ghost:hover{background:rgba(255,255,255,.26)}
+
+/* NAV glass pill */
+.nav{position:fixed;z-index:50;top:12px;left:12px;right:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 20px;border-radius:999px;background:rgba(23,18,15,.5);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 16px 40px -18px rgba(23,18,15,.6);color:#fff;max-width:1180px;margin:0 auto}
+.nav b{font-family:var(--disp);font-size:20px;font-weight:800;white-space:nowrap}
+.nav .links{display:none;gap:26px;font-size:15px;font-weight:600}
+.nav .links a{text-decoration:none;opacity:.9}
+.nav .links a:hover{opacity:1;color:#fff}
+.nav .btn{min-height:44px;padding:0 20px;font-size:16px}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;background:var(--ink);color:#fff;overflow:hidden}
+.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero picture img{object-position:50% 40%;animation:settle 1.8s cubic-bezier(.2,.7,.2,1) both}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,18,15,.35) 0%,rgba(23,18,15,0) 28%,rgba(23,18,15,.55) 62%,rgba(23,18,15,.92) 100%)}
+.hero .in{position:relative;z-index:2;width:min(1180px,100% - 40px);margin:0 auto;padding:0 0 104px}
+.hero h1{font-size:clamp(76px,22vw,230px);line-height:.86;animation:rise 1.1s .25s cubic-bezier(.2,.7,.2,1) both}
+.hero h1 i{font-style:normal;color:var(--rose)}
+.hero .sub{font-size:clamp(19px,2.6vw,26px);max-width:520px;margin:14px 0 22px;color:rgba(255,255,255,.92);animation:rise 1s .5s both}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;animation:rise 1s .65s both}
+.gcard{margin-top:26px;width:min(380px,100%);padding:16px 18px;border-radius:24px;background:rgba(248,243,236,.16);backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);border:1px solid rgba(255,255,255,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 24px 60px -24px rgba(0,0,0,.6);animation:rise 1s .85s both}
+.gcard .top{display:flex;align-items:center;gap:10px;font-weight:700}
+.gcard .top strong{font-family:var(--disp);font-size:34px;line-height:1}
+.stars{color:#ffd9e8;letter-spacing:2px;font-size:15px}
+.gcard p{font-size:15px;line-height:1.45;margin-top:8px;color:#fff}
+.gcard small{display:block;margin-top:6px;opacity:.85;font-size:14px}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes settle{from{transform:scale(1.08)}to{transform:scale(1)}}
+
+/* NUMBERS */
+.nums{background:var(--ink);color:var(--paper);padding:56px 0}
+.nums .wrap{display:grid;grid-template-columns:1fr 1fr;gap:34px 20px}
+.num strong{display:block;font-family:var(--disp);font-size:clamp(56px,9vw,104px);font-weight:800;line-height:.9;color:#fff}
+.num strong sup{font-size:.4em;color:var(--rose);vertical-align:top;margin-left:2px}
+.num span{display:block;margin-top:8px;font-size:15px;color:rgba(248,243,236,.78);max-width:200px}
+
+/* SERVICES list */
+.svc{padding:88px 0 72px}
+.svc .grid{display:grid;gap:40px}
+.svc h2{font-size:clamp(46px,7vw,92px)}
+.svc ol{list-style:none;border-top:1px solid var(--ink)}
+.svc li{display:grid;grid-template-columns:44px 1fr;gap:6px 8px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.svc li em{font-style:normal;font-family:var(--disp);font-weight:800;color:var(--rose-d);font-size:20px}
+.svc li b{font-family:var(--disp);font-size:clamp(25px,3.4vw,34px);font-weight:700;line-height:1.05}
+.svc li span{grid-column:2;color:var(--mut);font-size:16px}
+.svc .meta{margin-top:26px;display:grid;gap:4px;font-size:16px}
+.svc .meta b{font-weight:700}
+
+/* SIGNATURE guests switch */
+.guests{background:var(--paper2);padding:84px 0 92px;position:relative;overflow:hidden}
+.guests:before{content:"";position:absolute;width:520px;height:520px;right:-160px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(212,87,140,.22),rgba(212,87,140,0) 68%);animation:drift 26s ease-in-out infinite alternate}
+.guests:after{content:"";position:absolute;width:460px;height:460px;left:-180px;bottom:-140px;border-radius:50%;background:radial-gradient(circle,rgba(56,176,216,.2),rgba(56,176,216,0) 68%);animation:drift 30s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(50px,36px)}}
+.guests .wrap{position:relative;z-index:1}
+.guests h2{font-size:clamp(46px,7.4vw,100px);max-width:900px}
+.guests .intro{max-width:560px;margin:16px 0 26px;color:var(--mut)}
+.sw{display:inline-flex;padding:5px;border-radius:999px;background:rgba(255,255,255,.55);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 14px 36px -18px rgba(23,18,15,.4);position:relative;width:100%;max-width:460px}
+.sw button{flex:1;min-height:50px;border:0;background:none;border-radius:999px;font:700 17px var(--body);color:var(--ink);cursor:pointer;position:relative;z-index:1;transition:color .25s}
+.sw button[aria-selected=true]{color:#fff}
+.sw .pill{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;background:var(--ink);transition:transform .35s cubic-bezier(.3,.8,.2,1)}
+.sw[data-v="1"] .pill{transform:translateX(100%)}
+.panel{display:none;margin-top:32px;grid-template-columns:1fr;gap:14px}
+.panel.on{display:grid;animation:fade .5s both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.panel .big{border-radius:26px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 70px -32px rgba(23,18,15,.55)}
+.panel .big img,.panel .sm img{width:100%;height:100%;object-fit:cover}
+.panel .side{display:grid;gap:14px}
+.panel .sm{border-radius:20px;overflow:hidden;aspect-ratio:4/3}
+.panel .txt{padding:6px 2px 0}
+.panel .txt h3{font-size:clamp(30px,3.6vw,42px);margin-bottom:14px;line-height:1.02}
+.panel .txt li{list-style:none;padding:12px 0;border-top:1px solid var(--line);font-size:17px}
+.panel .txt li b{font-weight:700}
+
+/* SHIRT */
+.shirt{background:var(--ink);color:var(--paper);padding:84px 0}
+.shirt .grid{display:grid;gap:34px;align-items:center}
+.shirt .ph{border-radius:26px;overflow:hidden;aspect-ratio:788/940;max-width:480px;box-shadow:0 36px 80px -34px #000}
+.shirt .ph img{width:100%;height:100%;object-fit:cover}
+.shirt h2{font-size:clamp(46px,6.6vw,92px);color:#fff}
+.shirt h2 i{font-style:normal;color:var(--cyan)}
+.shirt p{margin:16px 0 22px;max-width:480px;color:rgba(248,243,236,.82)}
+.shirt .tel{display:block;font-family:var(--disp);font-weight:800;font-size:clamp(40px,8.6vw,84px);line-height:1;color:var(--rose);text-decoration:none;margin-bottom:22px;white-space:nowrap}
+.shirt .set{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:30px}
+.shirt .set div{border-radius:18px;overflow:hidden;aspect-ratio:1}
+.shirt .set img{width:100%;height:100%;object-fit:cover}
+
+/* REVIEWS */
+.rev{padding:92px 0 40px}
+.rev .lead{font-family:var(--disp);font-weight:700;font-size:clamp(28px,4.6vw,58px);line-height:1.12;max-width:1000px;letter-spacing:-.005em}
+.rev .lead:before{content:"\201C";display:block;color:var(--rose);font-size:1.6em;line-height:.8;height:.45em;margin-bottom:10px}
+.rev .who{margin-top:20px;font-weight:700;font-size:17px}
+.rev .who span{color:var(--mut);font-weight:500}
+.rev .row{display:grid;gap:16px;margin-top:48px}
+.rc{padding:22px;border-radius:24px;background:rgba(255,255,255,.62);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 22px 50px -28px rgba(23,18,15,.4)}
+.rc p{font-size:17px}
+.rc b{display:block;margin-top:12px;font-size:15px}
+.rc b span{color:var(--mut);font-weight:500}
+.revwrap{position:relative;overflow:hidden}
+.revwrap:before{content:"";position:absolute;width:420px;height:420px;right:-140px;bottom:-60px;border-radius:50%;background:radial-gradient(circle,rgba(212,87,140,.2),rgba(212,87,140,0) 68%);animation:drift 28s ease-in-out infinite alternate;pointer-events:none}
+.revwrap .wrap{position:relative}
+
+/* QUOTE */
+.quote{padding:72px 0 92px}
+.qp{padding:28px 22px 30px;border-radius:30px;background:linear-gradient(135deg,rgba(23,18,15,.9),rgba(42,34,29,.86));color:var(--paper);box-shadow:0 40px 90px -40px rgba(23,18,15,.8);position:relative;overflow:hidden}
+.qp:before{content:"";position:absolute;width:380px;height:380px;right:-120px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(212,87,140,.38),rgba(212,87,140,0) 68%)}
+.qp>*{position:relative}
+.qp h2{font-size:clamp(42px,6vw,80px);color:#fff;margin:10px 0 22px}
+.sentence{font-family:var(--disp);font-weight:700;font-size:clamp(24px,3.4vw,38px);line-height:1.5}
+.sentence input,.sentence select{font:inherit;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:2px 14px;min-height:46px;margin:2px 2px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25);max-width:100%;width:100%}
+.sentence select option{color:#000;font-family:var(--body)}
+.sentence input::placeholder{color:rgba(255,255,255,.5)}
+.sentence input:focus,.sentence select:focus{outline:3px solid var(--rose);outline-offset:1px}
+.sentence .fld{display:block}
+.qp .go{margin-top:26px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.qp .go small{font-size:15px;color:rgba(248,243,236,.75);max-width:340px}
+
+/* FOOT */
+footer{padding:36px 0 40px;border-top:1px solid var(--line);font-size:15px;color:var(--mut)}
+footer .wrap{display:grid;gap:8px}
+footer b{color:var(--ink)}
+
+/* DOCK */
+.dock{position:fixed;z-index:60;left:12px;right:12px;bottom:12px;display:flex;gap:8px;padding:8px;border-radius:999px;background:rgba(23,18,15,.55);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 20px 50px -18px rgba(23,18,15,.7);max-width:520px;margin:0 auto}
+.dock a{flex:1;min-height:48px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:700;text-decoration:none;color:#fff;transition:transform .18s}
+.dock a:active{transform:scale(.97)}
+.dock .c{background:var(--rose-d)}
+.dock .t{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3)}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+
+@media (min-width:860px){
+  body{font-size:18px;padding-bottom:0}
+  .nav .links{display:flex}
+  .nav{left:24px;right:24px;top:16px}
+  .hero .in{padding-bottom:56px}
+  .hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+  .gcard{margin:0 0 6px}
+  .nums .wrap{grid-template-columns:repeat(4,1fr)}
+  .svc .grid{grid-template-columns:.9fr 1.1fr;gap:80px}
+  .panel.on{grid-template-columns:1.05fr .7fr .85fr;gap:20px;align-items:start}
+  .panel .big{aspect-ratio:4/5.2}
+  .shirt .grid{grid-template-columns:.8fr 1.2fr;gap:80px}
+  .rev .row{grid-template-columns:repeat(3,1fr)}
+  .qp{padding:56px}
+  .sentence .fld{display:inline}
+  .sentence input{width:290px}.sentence select{width:auto}
+  .dock{display:none}
+}
+@media (max-width:859px){
+  .nav .btn{display:none}
+  .nav{padding:12px 20px;justify-content:center}
+  .hero picture img{object-position:40% 50%}
+  .hero h1{font-size:clamp(84px,25vw,120px)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <b>The Ladies</b>
+  <div class="links"><a href="#services">Services</a><a href="#guests">Holiday cleaning</a><a href="#reviews">Reviews</a><a href="#quote">Get a quote</a></div>
+  <a class="btn btn-rose" href="tel:+14028509803">Call 402-850-9803</a>
+</nav>
+
+<header class="hero">
+  <picture>
+    <source media="(min-width:860px)" srcset="img/p9.jpg">
+    <img src="img/p6.jpg" alt="Two of The Ladies vacuuming and sweeping a sunny living room in Omaha" fetchpriority="high">
+  </picture>
+  <div class="in wrap">
+    <div class="row">
+      <div>
+        <h1>The Ladies<i>.</i></h1>
+        <p class="sub">The Ladies Cleaning Services LLC. House cleaning and deep cleaning in Omaha, Nebraska.</p>
+        <div class="acts">
+          <a class="btn btn-rose" href="tel:+14028509803">Call 402-850-9803</a>
+          <a class="btn btn-ghost" href="#quote">Get a quote by text</a>
+        </div>
+      </div>
+      <aside class="gcard" aria-label="Google rating">
+        <div class="top"><strong>5.0</strong><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>143 Google reviews</span></div>
+        <p>&ldquo;They did a deep clean two weeks ago, we did a remodel and they came back today for post construction touch up and we couldn&rsquo;t be happier.&rdquo;</p>
+        <small>Dan H., Google</small>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<section class="nums" aria-label="By the numbers">
+  <div class="wrap">
+    <div class="num rv"><strong data-to="5" data-dec="1">5.0</strong><span>Google rating</span></div>
+    <div class="num rv"><strong data-to="143">143</strong><span>Google reviews</span></div>
+    <div class="num rv"><strong data-to="20">20</strong><span>women on the team, from one first client</span></div>
+    <div class="num rv"><strong data-to="11">11</strong><span>nearly 11 years, family-owned, serving Omaha</span></div>
+  </div>
+</section>
+
+<section class="svc" id="services">
+  <div class="wrap grid">
+    <div class="rv">
+      <p class="lbl">What they clean</p>
+      <h2>Homes and offices, top to bottom.</h2>
+      <div class="meta">
+        <span><b>Where:</b> Omaha, Nebraska and across the metro</span>
+        <span><b>Hours:</b> Open 24 hours, every day (Google listing)</span>
+        <span><b>Call or text:</b> <a href="tel:+14028509803">402-850-9803</a></span>
+      </div>
+    </div>
+    <ol class="rv">
+      <li><em>01</em><b>Routine house cleaning</b><span>For Omaha homeowners and businesses.</span></li>
+      <li><em>02</em><b>Deep cleaning</b><span>Every room, not just a surface wipe down.</span></li>
+      <li><em>03</em><b>Kitchen deep cleaning</b><span>Appliances, counters and cabinets.</span></li>
+      <li><em>04</em><b>Post-holiday cleaning</b><span>Reset the house after the guests and the cooking.</span></li>
+      <li><em>05</em><b>Post-construction touch up</b><span>After a remodel, as Dan H. had done.</span></li>
+      <li><em>06</em><b>Office and business cleaning</b><span>They have cleaned Kristin L.&rsquo;s office for about a year.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="guests" id="guests">
+  <div class="wrap">
+    <p class="lbl rv">The holiday season</p>
+    <h2 class="rv">Before the guests. After the guests.</h2>
+    <p class="intro rv">Their holiday posts say it: families call before Thanksgiving or Christmas for a professional house cleaning, and again for a deep cleaning once the chaos is over. Pick a side.</p>
+    <div class="sw rv" role="tablist" data-v="0">
+      <span class="pill"></span>
+      <button role="tab" aria-selected="true" aria-controls="p0" id="t0">Before the guests</button>
+      <button role="tab" aria-selected="false" aria-controls="p1" id="t1">After the guests</button>
+    </div>
+
+    <div class="panel on" id="p0" role="tabpanel" aria-labelledby="t0">
+      <div class="big"><img src="img/p1.jpg" alt="One of The Ladies wiping down a built-in oven and wood kitchen cabinets" loading="lazy"></div>
+      <div class="side">
+        <div class="sm"><img src="img/p12.jpg" alt="Cleaning a gas stovetop grate" loading="lazy"></div>
+        <div class="sm"><img src="img/p10.jpg" alt="Cleaning kitchen cabinets and the microwave" loading="lazy"></div>
+      </div>
+      <div class="txt">
+        <h3>Ready for the big dinner.</h3>
+        <ul>
+          <li><b>Kitchen deep clean.</b> Appliances, counters and cabinets, spotless before the big day.</li>
+          <li><b>Whole home deep clean.</b> Every room, not just a surface wipe down.</li>
+          <li><b>Routine house cleaning</b> so the house is guest-ready.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="panel" id="p1" role="tabpanel" aria-labelledby="t1">
+      <div class="big"><img src="img/p7.jpg" alt="One of The Ladies making a bed with fresh white linens" loading="lazy"></div>
+      <div class="side">
+        <div class="sm"><img src="img/p3.jpg" alt="Cleaning a white bathroom counter and mirror" loading="lazy"></div>
+        <div class="sm"><img src="img/p5.jpg" alt="A finished living room with clean carpet and bright windows" loading="lazy"></div>
+      </div>
+      <div class="txt">
+        <h3>Recover without lifting a finger.</h3>
+        <ul>
+          <li><b>Residential and deep cleaning</b> after a house full of guests and holiday cooking.</li>
+          <li><b>Kitchen to guest rooms.</b> They handle the post-holiday clean.</li>
+          <li><b>Post-construction touch up</b> if you did a remodel too.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="shirt">
+  <div class="wrap grid">
+    <div class="ph rv"><img src="img/p2c.jpg" alt="The back of a Ladies Cleaning Services black polo with the logo and phone number, vacuuming a bedroom" loading="lazy"></div>
+    <div class="rv">
+      <p class="lbl" style="color:var(--cyan)">Look for the black shirt</p>
+      <h2>Their number is <i>on the back.</i></h2>
+      <p>A team of 20 women, family-owned for nearly 11 years. Meet Noemi, co-owner. The number on the polo is the same one on this page.</p>
+      <a class="tel" href="tel:+14028509803">402-850-9803</a>
+      <a class="btn btn-rose" href="#quote">Get a quote by text</a>
+      <div class="set">
+        <div><img src="img/p4.jpg" alt="Two Ladies cleaning a bathroom vanity with a caddy of supplies" loading="lazy"></div>
+        <div><img src="img/p8.jpg" alt="Wiping down a glass door beside a Welcome to our Home sign" loading="lazy"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rev revwrap" id="reviews">
+  <div class="wrap">
+    <p class="lbl rv">5.0 on Google, 143 reviews</p>
+    <blockquote class="lead rv" style="margin-top:34px">Noemi and her team have cleaned my office for about a year and have done an extraordinary job. She just cleaned my home for the first time, and her team went so far above and beyond!</blockquote>
+    <p class="who rv">Kristin L. <span>&middot; Google</span></p>
+    <div class="row">
+      <figure class="rc rv"><p>&ldquo;Highly recommend! They did a fantastic job cleaning our home&mdash;efficient, thorough, and very reasonably priced.&rdquo;</p><b>Amarie P. <span>&middot; Google</span></b></figure>
+      <figure class="rc rv"><p>&ldquo;Love, love, love these ladies! Fridays are my favorite days because I know my house will be sparkling. Plus, they are in and out in an hour!&rdquo;</p><b>Janna B. <span>&middot; Google</span></b></figure>
+      <figure class="rc rv"><p>&ldquo;I had such a great experience with this cleaning company! They did an incredible job on my apartment and were very thorough from start to finish.&rdquo;</p><b>Brittney M. <span>&middot; Google</span></b></figure>
+    </div>
+  </div>
+</section>
+
+<section class="quote" id="quote">
+  <div class="wrap">
+    <div class="qp rv">
+      <p class="lbl" style="color:#ffd0e2">Ask for a quote</p>
+      <h2>Tell them what you need.</h2>
+      <form id="qf" class="sentence">
+        Hi, I&rsquo;m
+        <span class="fld"><input id="qn" placeholder="your name" aria-label="Your name" autocomplete="given-name" required></span>
+        and I need
+        <span class="fld"><select id="qs" aria-label="What you need">
+          <option>a house cleaning</option><option>a deep cleaning</option><option>a kitchen deep clean</option><option>a post-holiday clean</option><option>a post-construction touch up</option><option>office cleaning</option>
+        </select></span>
+        in
+        <span class="fld"><input id="qa" placeholder="your part of Omaha" aria-label="Your area" required></span>
+        <div class="go">
+          <button class="btn btn-rose" type="submit">Text this to The Ladies</button>
+          <small>Opens a text to 402-850-9803 on your phone. Nothing is sent until you press send.</small>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span><b>The Ladies Cleaning Services LLC</b> &middot; House cleaning service &middot; Omaha, NE &middot; <a href="tel:+14028509803">402-850-9803</a></span>
+    <span>Preview built by JPF. Not live yet.</span>
+  </div>
+</footer>
+
+<div class="dock" role="group" aria-label="Call or text">
+  <a class="c" href="tel:+14028509803">Call</a>
+  <a class="t" href="#quote">Text a quote</a>
+</div>
+
+<script>
+(function(){
+  var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // reveal
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window && !rm){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    els.forEach(function(e){io.observe(e)});
+  }else els.forEach(function(e){e.classList.add('in')});
+  setTimeout(function(){els.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight)e.classList.add('in')})},400);
+  // count up once
+  var cs=document.querySelectorAll('[data-to]');
+  function run(el){
+    var to=+el.dataset.to,dec=+(el.dataset.dec||0),t0=null;
+    if(rm){el.textContent=to.toFixed(dec);return}
+    function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/1200,1),v=to*(1-Math.pow(1-p,3));el.textContent=v.toFixed(dec);if(p<1)requestAnimationFrame(f)}
+    requestAnimationFrame(f);
+  }
+  if('IntersectionObserver' in window){
+    var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){run(e.target);io2.unobserve(e.target)}})},{threshold:.6});
+    cs.forEach(function(c){io2.observe(c)});
+  }
+  // switch
+  var sw=document.querySelector('.sw'),tabs=sw.querySelectorAll('button');
+  tabs.forEach(function(b,i){b.addEventListener('click',function(){
+    sw.dataset.v=i;
+    tabs.forEach(function(x,j){x.setAttribute('aria-selected',j===i);document.getElementById('p'+j).classList.toggle('on',j===i)});
+  })});
+  // quote -> sms
+  document.getElementById('qf').addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('qn').value.trim(),s=document.getElementById('qs').value,a=document.getElementById('qa').value.trim();
+    var body="Hi, I'm "+n+" and I need "+s+" in "+a+".";
+    location.href='sms:+14028509803?&body='+encodeURIComponent(body);
+  });
+})();
+</script>
+</body>
+</html>

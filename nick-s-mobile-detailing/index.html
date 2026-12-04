@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Nick's Mobile Detailing | Mobile car detailing in Raleigh, NC</title>
+<meta name="description" content="Nick's Mobile Detailing brings professional interior and exterior detailing to your home, workplace or preferred location in Raleigh, NC and surrounding areas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Belleza&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ Direction: pearl-white Lexus IS with saddle-tan leather. Light, quiet, app-like. One dark "cabin tour" band is the signature.
+ Palette: pearl #eeece8 (the white Lexus paint, p1/p3), garage ink #14171b (black Mercedes paint, p12), saddle tan #c28a52 (Lexus interior leather, p5-p10),
+          logo red #d4202b (red swoosh in Nick's own logo graphic, p11), pine shade #2a3a2e (tree line behind the cars).
+ Fonts: Belleza (display) + Rubik (body).
+ Signature: Cabin tour of the tan Lexus IS interior, six stops, glass chips switch the photo.
+ Order: hero (black Mercedes) > live hours + rating strip > cabin tour (ink) > foam to shine set > services ledger > reviews (lead quote + glass cards) > quote sentence > footer.
+ Motion: one hero load-in, count-up of 5.0 and 222, hero card float, soft scroll reveal on 3 blocks only. */
+:root{--pearl:#eeece8;--paper:#f7f6f3;--ink:#14171b;--ink2:#1d2228;--tan:#c28a52;--tan-d:#8a5a28;--red:#d4202b;--pine:#2a3a2e;--mute:#5b6168;--line:rgba(20,23,27,.14);--r-pill:999px;--r-big:26px;--r-sm:15px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--pearl);color:var(--ink);font-family:'Rubik',system-ui,sans-serif;font-size:16px;line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--tan);outline-offset:3px;border-radius:6px}
+.d{font-family:'Belleza',serif;font-weight:400;letter-spacing:-.01em;word-spacing:.08em;line-height:.98}
+.wrap{width:min(1200px,100% - 32px);margin-inline:auto}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:500}
+.glass{background:rgba(247,246,243,.62);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 20px 60px -20px rgba(20,23,27,.32)}
+.glass-d{background:rgba(20,23,27,.5);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 20px 60px -20px rgba(0,0,0,.5);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:var(--r-pill);font-weight:500;font-size:16px;text-decoration:none;border:0;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s;font-family:inherit}
+.btn:active{transform:scale(.98)}
+.btn-tan{background:var(--tan);color:var(--ink);box-shadow:0 10px 30px -12px rgba(138,90,40,.8)}
+.btn-tan:hover{background:#cf9660;transform:translateY(-1px)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ink:hover{background:#262c33}
+.btn-line{border:1px solid var(--line);background:transparent}
+
+/* NAV */
+.nav{position:fixed;z-index:50;top:12px;left:12px;right:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 20px;border-radius:var(--r-pill);max-width:1200px;margin-inline:auto}
+.brand{font-family:'Belleza',serif;font-size:22px;text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.brand i{width:9px;height:9px;border-radius:50%;background:var(--red);display:inline-block}
+.nav nav{display:none;gap:28px;font-size:15px}
+.nav nav a{text-decoration:none;padding:10px 2px}
+.nav nav a:hover{color:var(--tan-d)}
+.nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+
+/* HERO */
+.hero{position:relative;display:grid;grid-template-columns:1fr;padding-top:0}
+.hero-photo{position:relative;aspect-ratio:1/1;max-height:560px;width:100%;overflow:hidden;background:var(--ink)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 70%;transform:scale(1.12);animation:settle 1.6s cubic-bezier(.2,.7,.2,1) .1s forwards}
+@keyframes settle{to{transform:scale(1)}}
+.hero-card{position:absolute;left:16px;bottom:16px;right:16px;border-radius:var(--r-big);padding:16px 18px;display:flex;gap:16px;align-items:center;animation:floatin 1s cubic-bezier(.2,.7,.2,1) .9s both}
+@keyframes floatin{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.hero-card .big{font-family:'Belleza',serif;font-size:44px;line-height:1}
+.hero-card small{display:block;font-size:13px;color:var(--mute);line-height:1.35}
+.hero-card p{font-size:14px;line-height:1.4}
+.hero-copy{padding:28px 16px 40px;width:min(1200px,100%);margin-inline:auto}
+.hero-copy .eyebrow{letter-spacing:.07em;font-size:12.5px;display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.hero-copy .eyebrow:before{content:"";width:28px;height:2px;background:var(--red)}
+h1{font-size:clamp(56px,15vw,64px)}
+h1 span{display:block;opacity:0;transform:translateY(24px);animation:floatin .9s cubic-bezier(.2,.7,.2,1) forwards}
+h1 span:nth-child(2){animation-delay:.15s}h1 span:nth-child(3){animation-delay:.3s}
+h1 em{font-style:normal;color:var(--tan-d)}
+.lede{margin:22px 0 28px;font-size:18px;max-width:34ch;color:#2c3238}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+
+/* STRIP */
+.strip{border-block:1px solid var(--line);background:var(--paper)}
+.strip .wrap{display:grid;grid-template-columns:1fr;gap:0}
+.cell{padding:22px 4px;border-bottom:1px solid var(--line)}
+.cell:last-child{border-bottom:0}
+.cell .num{font-family:'Belleza',serif;font-size:56px;line-height:1}
+.cell .lab{font-size:14px;color:var(--mute);margin-top:6px}
+.live{display:flex;align-items:center;gap:12px;font-size:20px;font-family:'Belleza',serif}
+.dot{width:12px;height:12px;border-radius:50%;background:#b5b9bd;flex:none;box-shadow:0 0 0 0 rgba(0,0,0,0)}
+.dot.on{background:#2f9e5a;animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,158,90,.45)}70%{box-shadow:0 0 0 10px rgba(47,158,90,0)}100%{box-shadow:0 0 0 0 rgba(47,158,90,0)}}
+
+/* CABIN TOUR */
+.tour{background:var(--ink);color:#fff;padding:72px 0 80px;position:relative;overflow:hidden}
+.tour .orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.38;pointer-events:none}
+.tour .o1{width:420px;height:420px;background:var(--tan);right:-120px;top:-80px;animation:drift 26s ease-in-out infinite}
+.tour .o2{width:380px;height:380px;background:var(--pine);left:-120px;bottom:-60px;animation:drift 30s ease-in-out infinite reverse}
+@keyframes drift{50%{transform:translate(40px,30px)}}
+.tour .eyebrow{color:rgba(255,255,255,.65)}
+.tour h2{font-size:clamp(44px,12vw,56px);margin:10px 0 14px}
+.tour h2 em{font-style:normal;color:var(--tan)}
+.tour .sub{color:rgba(255,255,255,.78);max-width:46ch;font-size:17px}
+.tour-grid{position:relative;display:grid;grid-template-columns:1fr;gap:20px;margin-top:34px}
+.stage{position:relative;border-radius:var(--r-big);overflow:hidden;aspect-ratio:3/4;background:#0c0e10}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease;transform:scale(1.03)}
+.stage img.on{opacity:1;animation:kb 9s ease-out forwards}
+@keyframes kb{to{transform:scale(1.09)}}
+.stage .cap{position:absolute;left:14px;bottom:14px;right:14px;border-radius:var(--r-sm);padding:12px 16px;font-size:15px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.stage .cap b{font-weight:500}
+.stage .cap span{font-family:'Belleza',serif;font-size:20px;color:var(--tan)}
+.chips{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 10px;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;scroll-snap-align:start;min-height:48px;padding:0 18px;border-radius:var(--r-pill);font:500 15px 'Rubik',sans-serif;cursor:pointer;transition:transform .18s,background .18s,color .18s;display:flex;align-items:center;gap:10px;white-space:nowrap;color:#fff}
+.chip i{font-style:normal;font-family:'Belleza',serif;font-size:18px;color:var(--tan)}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed=true]{background:var(--tan);color:var(--ink);border-color:var(--tan)}
+.chip[aria-pressed=true] i{color:var(--ink)}
+.tour-note{margin-top:8px;font-size:15px;color:rgba(255,255,255,.7);border-left:2px solid var(--red);padding-left:14px;max-width:44ch}
+
+/* EXTERIOR SET */
+.ext{padding:80px 0}
+.ext h2,.svc h2,.rev h2,.quote h2{font-size:clamp(44px,12vw,56px);margin:10px 0 28px}
+.set{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.set figure{position:relative;border-radius:var(--r-big);overflow:hidden;background:var(--ink)}
+.set img{width:100%;height:100%;object-fit:cover}
+.set figcaption{position:absolute;left:10px;bottom:10px;padding:7px 14px;border-radius:var(--r-pill);font-size:13px;font-weight:500}
+.set .a{grid-column:1/3;aspect-ratio:4/3}
+.set .b,.set .c{aspect-ratio:3/4}
+.set .d2{grid-column:1/3;aspect-ratio:16/10}
+.set .a img{object-position:50% 45%}
+.set .d2 img{object-position:50% 52%}
+.ext-copy{margin-top:26px;font-size:17px;max-width:48ch;color:#2c3238}
+
+/* SERVICES */
+.svc{padding:24px 0 84px}
+.ledger{border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:44px 1fr;gap:6px 12px;padding:22px 0;border-bottom:1px solid var(--line)}
+.row .n{font-family:'Belleza',serif;font-size:24px;color:var(--tan-d);grid-row:1/3}
+.row h3{font-family:'Belleza',serif;font-weight:400;font-size:28px;line-height:1.05}
+.row p{color:#3a4047;font-size:16px;max-width:52ch}
+.row ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:6px;font-size:15px;color:var(--mute)}
+.row li:before{content:"";display:inline-block;width:14px;height:2px;background:var(--red);vertical-align:middle;margin-right:8px}
+.where{margin-top:36px;display:grid;gap:14px;padding:26px;border-radius:var(--r-big);background:var(--ink);color:#fff}
+.where h3{font-family:'Belleza',serif;font-weight:400;font-size:34px;line-height:1.02}
+.where p{color:rgba(255,255,255,.8)}
+
+/* REVIEWS */
+.rev{position:relative;padding:84px 0;background:var(--paper);overflow:hidden;border-top:1px solid var(--line)}
+.rev .orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.45;pointer-events:none}
+.rev .o1{width:380px;height:380px;background:var(--tan);left:-140px;top:40%;animation:drift 28s ease-in-out infinite}
+.rev .o2{width:340px;height:340px;background:#9fb0a2;right:-120px;bottom:-60px;animation:drift 24s ease-in-out infinite reverse}
+.lead-q{position:relative;font-family:'Belleza',serif;font-size:clamp(30px,8vw,34px);line-height:1.12;max-width:26ch}
+.lead-q:before{content:"\201C";position:absolute;left:-4px;top:-54px;font-size:110px;color:var(--red);line-height:1}
+.lead-by{margin-top:18px;font-size:15px;color:var(--mute)}
+.lead-by b{color:var(--ink);font-weight:500}
+.rgrid{position:relative;display:grid;gap:14px;margin-top:40px}
+.rc{border-radius:var(--r-big);padding:22px}
+.rc p{font-size:16px}
+.rc .by{margin-top:14px;font-size:14px;color:var(--mute)}
+.rc .by b{color:var(--ink);font-weight:500}
+
+/* QUOTE */
+.quote{position:relative;padding:84px 0 70px;overflow:hidden}
+.quote .orb{position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(80px);opacity:.5;background:var(--tan);right:-160px;top:20px;pointer-events:none;animation:drift 27s ease-in-out infinite}
+.qpanel{position:relative;border-radius:30px;padding:26px 20px}
+.sentence{font-family:'Belleza',serif;font-size:26px;line-height:1.7}
+.sentence input,.sentence select{font:500 17px 'Rubik',sans-serif;color:var(--ink);background:rgba(255,255,255,.7);border:1px solid rgba(20,23,27,.2);border-radius:14px;padding:0 14px;min-height:48px;max-width:100%;vertical-align:middle;margin:2px 0;transition:box-shadow .18s,border-color .18s}
+.sentence input{width:min(100%,220px)}
+.sentence select{width:min(100%,300px)}
+.sentence input:focus,.sentence select:focus{outline:0;border-color:var(--tan);box-shadow:0 0 0 4px rgba(194,138,82,.35)}
+.qfoot{margin-top:22px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.qfoot small{font-size:14px;color:var(--mute);max-width:36ch}
+
+/* FOOTER */
+footer{background:var(--ink);color:#fff;padding:60px 0 110px}
+footer .hrs{display:grid;gap:0;margin-top:20px;max-width:420px}
+footer .hrs div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:15px}
+footer .hrs div.today{color:var(--tan)}
+footer h2{font-size:clamp(40px,11vw,52px);margin-bottom:10px}
+footer .fa{display:grid;gap:30px}
+footer a{color:#fff}
+.fine{margin-top:40px;font-size:14px;color:rgba(255,255,255,.62)}
+
+/* DOCK */
+.dock{position:fixed;z-index:60;left:12px;right:12px;bottom:12px;display:flex;gap:8px;padding:8px;border-radius:var(--r-pill);max-width:460px;margin-inline:auto}
+.dock a{flex:1;min-height:48px;border-radius:var(--r-pill);display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:500;font-size:16px;transition:transform .18s}
+.dock a:active{transform:scale(.97)}
+.dock .c{background:var(--tan);color:var(--ink)}
+.dock .t{background:rgba(255,255,255,.55);color:var(--ink)}
+svg.i{width:18px;height:18px;flex:none}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+
+@media(min-width:800px){
+ .dock{display:none}
+ footer{padding-bottom:40px}
+ .nav{left:24px;right:24px;padding:10px 10px 10px 26px}
+ .nav nav{display:flex}
+ .hero{grid-template-columns:minmax(0,6fr) minmax(0,6fr);min-height:100vh;min-height:100svh;align-items:stretch}
+ .hero-photo{order:2;aspect-ratio:auto;max-height:none;height:100%;min-height:760px}
+ .hero-photo img{object-position:50% 62%}
+ .hero-card{left:auto;right:28px;bottom:28px;max-width:400px}
+ .hero-copy{order:1;padding:150px 24px 80px max(24px,calc((100vw - 1200px)/2));align-self:center;width:auto}
+ h1{font-size:clamp(64px,7.4vw,108px)}
+ .lede{font-size:20px}
+ .strip .wrap{grid-template-columns:1.1fr 1fr 1fr;}
+ .cell{border-bottom:0;border-right:1px solid var(--line);padding:34px 32px}
+ .cell:first-child{padding-left:0}
+ .cell:last-child{border-right:0}
+ .cell .num{font-size:72px}
+ .tour{padding:130px 0}
+ .tour h2,.ext h2,.svc h2,.rev h2,.quote h2{font-size:clamp(60px,6.4vw,88px)}
+ .tour-grid{grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:56px;align-items:start;margin-top:56px}
+ .stage{aspect-ratio:4/5;max-height:760px}
+ .chips{flex-direction:column;overflow:visible;margin:0;padding:0;order:2}
+ .chip{min-height:60px;border-radius:20px;padding:0 22px;font-size:17px;justify-content:flex-start;white-space:normal}
+ .ext{padding:130px 0}
+ .set{grid-template-columns:repeat(12,1fr);gap:16px}
+ .set .a{grid-column:1/8;grid-row:1/3;aspect-ratio:auto}
+ .set .b{grid-column:8/13;aspect-ratio:auto;grid-row:1}
+ .set .c{grid-column:8/13;aspect-ratio:auto;grid-row:2}
+ .set .d2{grid-column:1/13;aspect-ratio:21/8;grid-row:3}
+ .set{grid-template-rows:260px 260px auto}
+ .row{grid-template-columns:90px 1fr 1fr;gap:0 30px;padding:34px 0;align-items:start}
+ .row .n{grid-row:auto;font-size:30px}
+ .row h3{font-size:42px}
+ .row p{grid-column:3;grid-row:1}
+ .row ul{grid-column:3;grid-row:2}
+ .where{grid-template-columns:1.2fr 1fr;align-items:center;padding:50px;gap:40px}
+ .where h3{font-size:48px}
+ .rev{padding:130px 0}
+ .lead-q{font-size:clamp(44px,4.4vw,62px);max-width:22ch}
+ .lead-q:before{top:-70px;font-size:150px}
+ .rgrid{grid-template-columns:repeat(4,1fr);margin-top:64px}
+ .quote{padding:130px 0 120px}
+ .qpanel{padding:56px}
+ .sentence{font-size:38px;line-height:1.75}
+ footer .fa{grid-template-columns:1.2fr 1fr;gap:80px}
+}
+@media(prefers-reduced-motion:reduce){
+ *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ h1 span,.hero-card{opacity:1!important;transform:none!important}
+ .hero-photo img{transform:none}
+ .rv{opacity:1;transform:none}
+ .stage img{transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav glass">
+  <a class="brand" href="#top" aria-label="Nick's Mobile Detailing, home"><i></i>Nick's Mobile Detailing</a>
+  <nav aria-label="Main">
+    <a href="#tour">Interior</a>
+    <a href="#exterior">Exterior</a>
+    <a href="#services">Services</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#quote">Quote</a>
+  </nav>
+  <a class="btn btn-tan" href="tel:+19195396837"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>Call</span></a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-photo">
+    <img src="img/p12.jpg" alt="Black Mercedes sedan detailed by Nick's Mobile Detailing, parked in a Raleigh driveway in late sun" fetchpriority="high">
+    <div class="hero-card glass">
+      <div class="big" data-count="5.0" data-dec="1">5.0</div>
+      <div>
+        <p><b>222 Google reviews</b></p>
+        <small>Kristina C.: "Every time he details my car, it looks and feels brand new."</small>
+      </div>
+    </div>
+  </div>
+  <div class="hero-copy">
+    <p class="eyebrow">Nick's Mobile Detailing &middot; Raleigh, NC</p>
+    <h1 class="d"><span>Detailed</span><span>right where</span><span><em>it's parked.</em></span></h1>
+    <p class="lede">Professional interior and exterior car detailing, brought to your home, workplace or preferred location.</p>
+    <div class="cta-row">
+      <a class="btn btn-tan" href="tel:+19195396837">Call 919-539-6837</a>
+      <a class="btn btn-line" href="#quote">Get a quote</a>
+    </div>
+  </div>
+</section>
+
+<section class="strip" aria-label="At a glance">
+  <div class="wrap">
+    <div class="cell">
+      <div class="live"><span class="dot" id="dot"></span><span id="liveText">Checking hours</span></div>
+      <div class="lab" id="liveSub">Raleigh and surrounding areas</div>
+    </div>
+    <div class="cell">
+      <div class="num" data-count="5.0" data-dec="1">5.0</div>
+      <div class="lab">Google rating</div>
+    </div>
+    <div class="cell">
+      <div class="num" data-count="222" data-dec="0">222</div>
+      <div class="lab">Google reviews</div>
+    </div>
+  </div>
+</section>
+
+<section class="tour" id="tour">
+  <div class="orb o1"></div><div class="orb o2"></div>
+  <div class="wrap">
+    <p class="eyebrow">Interior detail</p>
+    <h2 class="d">A cabin tour, <em>seat by seat.</em></h2>
+    <p class="sub">Tan leather Lexus IS, six stops. Nick's own words: "From the seats and carpets to the smallest details, every area gets attention."</p>
+
+    <div class="tour-grid">
+      <div class="stage" id="stage" aria-live="polite">
+        <img class="on" src="img/p5.jpg" alt="Lexus IS front seat, tan leather and dash, driver door open" loading="lazy">
+        <img src="img/p6.jpg" alt="Lexus IS front row with floor mats and sunroof" loading="lazy">
+        <img src="img/p7.jpg" alt="Lexus IS rear footwell and seat back" loading="lazy">
+        <img src="img/p8.jpg" alt="Lexus IS rear seat through the back door" loading="lazy">
+        <img src="img/p9.jpg" alt="Lexus IS dash, vents and tan leather" loading="lazy">
+        <img src="img/p10.jpg" alt="Lexus IS front seat from the door sill" loading="lazy">
+        <div class="cap glass-d"><b id="capText">Front seat and dash</b><span id="capNum">01 / 06</span></div>
+      </div>
+      <div>
+        <div class="chips" id="chips" role="group" aria-label="Cabin tour stops">
+          <button class="chip glass-d" aria-pressed="true" data-i="0"><i>01</i>Front seat and dash</button>
+          <button class="chip glass-d" aria-pressed="false" data-i="1"><i>02</i>Front row and mats</button>
+          <button class="chip glass-d" aria-pressed="false" data-i="2"><i>03</i>Rear footwell</button>
+          <button class="chip glass-d" aria-pressed="false" data-i="3"><i>04</i>Back seat</button>
+          <button class="chip glass-d" aria-pressed="false" data-i="4"><i>05</i>Dash and vents</button>
+          <button class="chip glass-d" aria-pressed="false" data-i="5"><i>06</i>Seat from the door</button>
+        </div>
+        <p class="tour-note">Interior refresh or complete detail, Nick works through the cabin and brings it to you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ext" id="exterior">
+  <div class="wrap">
+    <p class="eyebrow">Exterior detail</p>
+    <h2 class="d">Foam on. <span style="color:var(--tan-d)">Shine</span> out.</h2>
+    <div class="set">
+      <figure class="a rv"><img src="img/p2.jpg" alt="White Lexus IS covered in foam in a Raleigh parking lot" loading="lazy"><figcaption class="glass">Foam on the Lexus IS</figcaption></figure>
+      <figure class="b rv"><img src="img/p3.jpg" alt="White Lexus IS side view, clean and shining" loading="lazy" style="object-position:50% 55%"><figcaption class="glass">Driver side</figcaption></figure>
+      <figure class="c rv"><img src="img/p4.jpg" alt="White Lexus IS front view" loading="lazy" style="object-position:50% 38%"><figcaption class="glass">Front</figcaption></figure>
+      <figure class="d2 rv"><img src="img/p1.jpg" alt="White Lexus IS side profile in the afternoon sun" loading="lazy"><figcaption class="glass">Side profile</figcaption></figure>
+    </div>
+    <p class="ext-copy">Winter paint protection from Nick: a professional exterior detail with enhanced gloss and shine and water-repelling protection.</p>
+  </div>
+</section>
+
+<section class="svc" id="services">
+  <div class="wrap">
+    <p class="eyebrow">What Nick does</p>
+    <h2 class="d">Four ways to a clean car.</h2>
+    <div class="ledger">
+      <div class="row"><span class="n">01</span><h3>Interior detail</h3><p>An interior refresh, from the seats and carpets to the smallest details.</p></div>
+      <div class="row"><span class="n">02</span><h3>Exterior detail</h3><p>A professional exterior detail with attention to gloss and shine.</p></div>
+      <div class="row"><span class="n">03</span><h3>Enhanced Detail: Interior &amp; Exterior</h3><p>The complete detail. A seasonal refresh or a more thorough cleaning, with attention to the details that make a difference.</p></div>
+      <div class="row"><span class="n">04</span><h3>Winter paint protection</h3><p>Exterior detail plus paint protection for the season.</p><ul><li>Enhanced gloss and shine</li><li>Water-repelling protection</li></ul></div>
+    </div>
+    <div class="where">
+      <div><h3 class="d">He comes to you.</h3></div>
+      <p>Home, workplace or preferred location. Nick's Mobile Detailing serves Raleigh and surrounding areas. Message to book.</p>
+    </div>
+  </div>
+</section>
+
+<section class="rev" id="reviews">
+  <div class="orb o1"></div><div class="orb o2"></div>
+  <div class="wrap">
+    <p class="eyebrow">222 Google reviews, 5.0</p>
+    <h2 class="d">What owners say.</h2>
+    <blockquote class="lead-q rv">Nick arrived and provided the best detail I have ever seen bringing my 2020 Volvo XC90 to showroom condition! No dog fur or kid crumbs anywhere!</blockquote>
+    <p class="lead-by"><b>Susan C.</b>, Google</p>
+    <div class="rgrid">
+      <figure class="rc glass"><p>"Nick did a fantastic job on an interior detail of my car. He was communicative, punctual, stayed a bit longer than scheduled, and even got some stains out that I didn't think would be possible."</p><div class="by"><b>Shiv S.</b>, Google</div></figure>
+      <figure class="rc glass"><p>"My car is sparkling and so shiny. Nick did amazing and was so detailed. He took his time and was very intentional."</p><div class="by"><b>Clare M.</b>, Google</div></figure>
+      <figure class="rc glass"><p>"Nick did a great job detailing my Subaru! My car hadn't been cleaned in over a year and has never been detailed, so it was not in the best shape. Now the inside looks almost brand new!"</p><div class="by"><b>Sarah S.</b>, Google</div></figure>
+      <figure class="rc glass"><p>"Nick is the absolute best at what he does! He's kind, passionate, and truly cares about his work."</p><div class="by"><b>Kristina C.</b>, Google</div></figure>
+    </div>
+  </div>
+</section>
+
+<section class="quote" id="quote">
+  <div class="orb"></div>
+  <div class="wrap">
+    <p class="eyebrow">Get a quote</p>
+    <h2 class="d">Tell Nick what you need.</h2>
+    <form class="qpanel glass" id="qform">
+      <p class="sentence">Hi Nick, I'm
+        <input id="qn" name="name" type="text" placeholder="your name" autocomplete="given-name" required aria-label="Your name">.
+        My vehicle is a
+        <input id="qv" name="vehicle" type="text" placeholder="year, make, model" aria-label="Your vehicle">
+        in
+        <input id="qa" name="area" type="text" placeholder="your area" aria-label="Your area">
+        and I'm looking for
+        <select id="qs" name="service" aria-label="Service">
+          <option>an interior detail</option>
+          <option>an exterior detail</option>
+          <option>an Enhanced Detail, interior and exterior</option>
+          <option>winter paint protection</option>
+          <option>help choosing</option>
+        </select>.</p>
+      <div class="qfoot">
+        <button class="btn btn-ink" type="submit">Text this to Nick</button>
+        <small>Opens a text to 919-539-6837 with your note filled in.</small>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap fa">
+    <div>
+      <h2 class="d">Nick's Mobile Detailing</h2>
+      <p>Car detailing service<br>8854 Thornton Garden Ln, Raleigh, NC 27616<br>Serving Raleigh and surrounding areas</p>
+      <p style="margin-top:16px"><a href="tel:+19195396837"><b>919-539-6837</b></a> &middot; <a href="sms:+19195396837">Text</a></p>
+    </div>
+    <div>
+      <p class="eyebrow" style="color:rgba(255,255,255,.6)">Hours</p>
+      <div class="hrs" id="hrs">
+        <div data-d="1"><span>Monday</span><span>10:30 am to 4:30 pm</span></div>
+        <div data-d="2"><span>Tuesday</span><span>10:30 am to 4:30 pm</span></div>
+        <div data-d="3"><span>Wednesday</span><span>1 pm to 5 pm</span></div>
+        <div data-d="4"><span>Thursday</span><span>10:30 am to 4:30 pm</span></div>
+        <div data-d="5"><span>Friday</span><span>10:30 am to 4:30 pm</span></div>
+        <div data-d="6"><span>Saturday</span><span>11 am to 3 pm</span></div>
+        <div data-d="0"><span>Sunday</span><span>Closed</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap"><p class="fine">Preview built by JPF. Not live yet.</p></div>
+</footer>
+
+<div class="dock glass" aria-label="Call or text Nick">
+  <a class="c" href="tel:+19195396837"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Call</a>
+  <a class="t" href="sms:+19195396837"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Text</a>
+</div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* cabin tour */
+  var names=['Front seat and dash','Front row and mats','Rear footwell','Back seat','Dash and vents','Seat from the door'];
+  var imgs=document.querySelectorAll('#stage img'), chips=document.querySelectorAll('#chips .chip');
+  var capT=document.getElementById('capText'), capN=document.getElementById('capNum'), cur=0, timer=null;
+  function show(i){
+    cur=i;
+    imgs.forEach(function(m,k){m.classList.toggle('on',k===i)});
+    chips.forEach(function(c,k){c.setAttribute('aria-pressed',k===i?'true':'false')});
+    capT.textContent=names[i]; capN.textContent='0'+(i+1)+' / 06';
+  }
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    clearInterval(timer); show(+c.dataset.i);
+    var box=document.getElementById('chips');
+    if(box.scrollWidth>box.clientWidth){ box.scrollTo({left:c.offsetLeft-16,behavior:'smooth'}); }
+  })});
+  var stage=document.getElementById('stage');
+  if(!reduce && 'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){ if(!timer){timer=setInterval(function(){show((cur+1)%6)},3800);} }
+      else { clearInterval(timer); timer=null; }
+    })},{threshold:.5}).observe(stage);
+  }
+
+  /* reveal + count up */
+  function countUp(el){
+    var to=parseFloat(el.dataset.count), dec=+el.dataset.dec||0;
+    if(reduce){el.textContent=to.toFixed(dec);return;}
+    var t0=null;
+    function step(t){ if(!t0)t0=t; var p=Math.min((t-t0)/1100,1); var v=to*(1-Math.pow(1-p,3));
+      el.textContent=v.toFixed(dec); if(p<1)requestAnimationFrame(step); else el.textContent=to.toFixed(dec);}
+    requestAnimationFrame(step);
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(!e.isIntersecting)return; io.unobserve(e.target);
+      if(e.target.dataset.count)countUp(e.target); else e.target.classList.add('in');
+    })},{threshold:.2});
+    document.querySelectorAll('[data-count],.rv').forEach(function(n){io.observe(n)});
+  } else { document.querySelectorAll('.rv').forEach(function(n){n.classList.add('in')}); }
+
+  /* live hours, Raleigh time */
+  var H={0:null,1:[630,990],2:[630,990],3:[780,1020],4:[630,990],5:[630,990],6:[660,900]};
+  var DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function fmt(m){var h=Math.floor(m/60),mm=m%60,ap=h>=12?'pm':'am';h=h%12||12;return h+(mm?':'+(mm<10?'0':'')+mm:'')+' '+ap}
+  function tick(){
+    var parts;
+    try{parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());}catch(e){parts=null}
+    var d,mins;
+    if(parts){var wd=parts.find(function(p){return p.type==='weekday'}).value;var hh=+parts.find(function(p){return p.type==='hour'}).value%24;var mi=+parts.find(function(p){return p.type==='minute'}).value;d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(wd);mins=hh*60+mi;}
+    else{var n=new Date();d=n.getDay();mins=n.getHours()*60+n.getMinutes();}
+    var dot=document.getElementById('dot'),t=document.getElementById('liveText'),s=document.getElementById('liveSub');
+    var today=H[d], open=today&&mins>=today[0]&&mins<today[1];
+    dot.classList.toggle('on',!!open);
+    if(open){t.textContent='Open now';s.textContent='Until '+fmt(today[1])+' today. Raleigh and surrounding areas.';}
+    else{
+      var nd=d,nt=null;
+      if(today&&mins<today[0]){nt=today;}
+      else{for(var k=1;k<=7;k++){var x=(d+k)%7;if(H[x]){nd=x;nt=H[x];break;}}}
+      t.textContent='Closed right now';
+      s.textContent='Opens '+(nt===today&&nd===d?'today':DN[nd])+' at '+fmt(nt[0])+'. Message anytime.';
+    }
+    document.querySelectorAll('#hrs div').forEach(function(r){r.classList.toggle('today',+r.dataset.d===d)});
+  }
+  tick(); setInterval(tick,60000);
+
+  /* quote sentence -> sms */
+  document.getElementById('qform').addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('qn').value.trim(),v=document.getElementById('qv').value.trim(),a=document.getElementById('qa').value.trim(),s=document.getElementById('qs').value;
+    var body="Hi Nick, I'm "+n+"."+(v?" My vehicle is a "+v+".":"")+(a?" I'm in "+a+".":"")+" I'm looking for "+s+". Can I get a quote?";
+    window.location.href='sms:+19195396837?&body='+encodeURIComponent(body);
+  });
+})();
+</script>
+</body>
+</html>

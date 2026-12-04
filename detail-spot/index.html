@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Detail Spot | Paint correction and detailing in Kitchener</title>
+<meta name="description" content="Detail Spot, 342 Victoria St N, Kitchener. Paint correction, wet sanding, ceramic coating, tint, paint protection film, interior and exterior detailing. Call (519) 400-9666.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ 1 Direction: white showroom floor under bright lights. Light base, ink type, lots of air, one red line.
+ 2 Palette: #f4f4f2 base (their white bay wall) / #ffffff paper / #111214 ink (carbon hood, black tees) / #8b8e92 concrete grey (shop floor) / #e3242b tape red (the masking-tape line in their paint-correction video).
+ 3 Fonts: Michroma (wide, squared, same feel as the DETAIL SPOT wordmark on their wall) for display + labels; Schibsted Grotesk for body.
+ 4 Signature: "Under the hex lights": their honeycomb ceiling light drawn as a 7-cell honeycomb; tap a cell (a service from their bio) to light it and see the cars they posted that got it.
+ 5 Order: hero (RESET. over the Gallardo in the white bay) / correction video + M4 / lead review / hex lights / one car Oct 31 set / 5.0 and 88 count-up + reviews / text-a-quote sentence form + hours / footer.
+ 6 Motion: one load sequence (photo un-scales, red tape line draws, headline settles, under 1.4 s); on scroll only photos un-clip and the two numbers count once. Reduced motion = all static.
+*/
+:root{--base:#f4f4f2;--paper:#fff;--ink:#111214;--ink2:#3b3d41;--grey:#8b8e92;--line:#dcdcd8;--red:#e3242b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--base);color:var(--ink);font:400 17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+.d{font-family:"Michroma",sans-serif;font-weight:400;letter-spacing:-.02em;line-height:1.02;text-transform:uppercase}
+.lab{font:400 14px/1.3 "Michroma",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+.g{padding-inline:16px}
+.max{max-width:1304px;margin-inline:auto}
+
+/* nav */
+.nav{position:absolute;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:18px 16px}
+.logo{font:400 15px/1.05 "Michroma",sans-serif;letter-spacing:.14em;text-decoration:none;text-transform:uppercase}
+.logo i{display:block;width:100%;height:2px;background:var(--red);margin-top:5px}
+.nav .call{display:none}
+
+/* hero */
+.hero{position:relative;padding-top:86px}
+.hero .kick{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.hero .kick span{font:500 22px/1 "Schibsted Grotesk";letter-spacing:-.01em}
+.hero h1{font-size:clamp(58px,16.4vw,226px);line-height:.9;margin-top:6px;position:relative;z-index:3;white-space:nowrap}
+.hero h1 b{color:var(--red);font-weight:400}
+.tape{height:7px;background:var(--red);margin:14px 0 0;transform-origin:left;width:62%}
+.hero .sub{max-width:30ch;margin:18px 0 0;color:var(--ink2);font-size:17px}
+.shot{position:relative;margin-top:26px;overflow:hidden;background:#e9e9e6}
+.shot img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 70%}
+.card{position:absolute;left:12px;bottom:12px;background:var(--paper);padding:16px 18px 14px;box-shadow:0 18px 40px -18px #11121455;display:grid;gap:6px;min-width:210px}
+.card .big{font:400 30px/1 "Michroma";letter-spacing:-.02em}
+.card .big em{font-style:normal;color:var(--red);font-size:20px;vertical-align:4px;margin-left:6px;letter-spacing:.1em}
+.card small{font-size:14px;color:var(--ink2)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.b{display:inline-flex;align-items:center;gap:10px;padding:16px 22px;font:700 16px/1 "Schibsted Grotesk";text-decoration:none;border:1.5px solid var(--ink)}
+.b.k{background:var(--ink);color:#fff}
+.b.r{background:var(--red);border-color:var(--red);color:#fff}
+.b .ar{display:inline-block;width:18px;height:1.5px;background:currentColor;position:relative}
+.b .ar::after{content:"";position:absolute;right:0;top:-4px;width:8px;height:8px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg)}
+
+/* correction band */
+.corr{padding:96px 0 88px}
+.corr .grid{display:grid;gap:28px}
+.corr h2{font-size:clamp(34px,9.4vw,84px)}
+.corr h2 b{color:var(--red);font-weight:400}
+.corr .vid{position:relative;overflow:hidden;background:#ddd}
+.corr video{width:100%;aspect-ratio:3/4;object-fit:cover}
+.corr .m4{display:none}
+.corr p{max-width:52ch;color:var(--ink2)}
+.list{list-style:none;border-top:1.5px solid var(--ink);margin-top:8px}
+.list li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:18px;font-weight:500}
+.list li span{color:var(--grey);font-weight:400;font-size:15px;text-align:right}
+.src{font-size:14px;color:var(--grey);margin-top:14px}
+.src a{color:var(--ink)}
+
+/* lead quote */
+.lead{background:var(--paper);padding:96px 0}
+.lead blockquote p{font:400 clamp(24px,5.6vw,52px)/1.22 "Michroma";letter-spacing:-.03em;text-transform:none;max-width:24ch}
+.lead blockquote p mark{background:none;color:var(--red)}
+.lead cite{display:block;margin-top:26px;font:500 15px "Schibsted Grotesk";font-style:normal;color:var(--ink2)}
+.lead .tick{width:56px;height:7px;background:var(--red);margin-bottom:28px}
+
+/* hex lights */
+.hexsec{padding:96px 0}
+.hexsec h2{font-size:clamp(34px,9.4vw,84px);margin-bottom:12px}
+.hexsec .intro{color:var(--ink2);max-width:42ch;margin-bottom:28px}
+.hexwrap{display:grid;gap:30px;align-items:center}
+.hexsvg{width:100%;max-width:560px;margin-inline:auto;overflow:visible}
+.cell{cursor:pointer;outline:none}
+.cell polygon{fill:var(--paper);stroke:var(--ink);stroke-width:2.2;transition:fill .35s,stroke .35s,filter .35s}
+.cell text{font:700 14.5px "Schibsted Grotesk";letter-spacing:0;fill:var(--ink);text-anchor:middle;pointer-events:none;transition:fill .35s}
+.cell:hover polygon,.cell:focus-visible polygon{stroke:var(--red)}
+.cell.on polygon{fill:var(--ink);stroke:var(--red);stroke-width:3;filter:drop-shadow(0 0 14px #e3242b66)}
+.cell.on text{fill:#fff}
+.panel{border-top:1.5px solid var(--ink);padding-top:22px;min-height:360px}
+.panel h3{font-size:clamp(26px,7vw,44px);margin:10px 0 12px}
+.panel .what{color:var(--ink2);max-width:44ch}
+.jobs{list-style:none;margin-top:20px}
+.jobs li{display:grid;grid-template-columns:86px 1fr;gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.jobs time{font:400 14px/1.4 "Michroma";color:var(--red);letter-spacing:.04em}
+.jobs b{font-weight:700;display:block}
+.jobs span{color:var(--ink2);font-size:16px}
+.panel .none{color:var(--grey);margin-top:18px;font-size:16px}
+
+/* one car */
+.car{background:var(--paper);padding:96px 0 80px}
+.car .head{display:grid;gap:14px;margin-bottom:30px}
+.car h2{font-size:clamp(34px,9.4vw,84px)}
+.car .head p{color:var(--ink2);max-width:40ch}
+.strip{display:grid;align-items:start;grid-auto-flow:column;grid-auto-columns:78%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px 6px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip figure{scroll-snap-align:start;overflow:hidden}
+.strip img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.strip figcaption{font-size:14px;color:var(--grey);padding:10px 0 0;background:var(--paper)}
+
+/* numbers + reviews */
+.rv{padding:96px 0}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:18px;border-bottom:1.5px solid var(--ink);padding-bottom:30px}
+.nums div{display:grid;gap:8px}
+.nums b{font:400 clamp(64px,19vw,190px)/.9 "Michroma";letter-spacing:-.04em}
+.nums b.red{color:var(--red)}
+.nums span{font-size:15px;color:var(--ink2)}
+.qs{display:grid;gap:0}
+.qs blockquote{padding:28px 0;border-bottom:1px solid var(--line)}
+.qs p{font-size:20px;line-height:1.45;font-weight:500;letter-spacing:-.01em}
+.qs cite{display:block;margin-top:12px;font-size:14px;font-style:normal;color:var(--grey)}
+
+/* quote form */
+.ask{background:var(--ink);color:#fff;padding:96px 0 64px}
+.ask .lab{color:#9a9da2}
+.ask h2{font-size:clamp(34px,9.4vw,84px);margin:12px 0 30px}
+.ask h2 b{color:var(--red);font-weight:400}
+.mad{font:500 clamp(24px,5.4vw,44px)/1.6 "Schibsted Grotesk";letter-spacing:-.02em;max-width:22em;color:#c9cbce}
+.mad input,.mad select{font:inherit;color:#fff;background:transparent;border:0;border-bottom:2px solid #4a4c51;padding:0 2px;border-radius:0;outline:none;min-width:0;-webkit-appearance:none;appearance:none}
+.mad input:focus,.mad select:focus{border-bottom-color:var(--red)}
+.mad input::placeholder{color:#6d7075}
+.mad input[name=n]{width:6.5em}
+.mad input[name=v]{width:9em}
+.mad select{width:auto;max-width:100%;cursor:pointer;padding-right:1.1em;background:linear-gradient(45deg,transparent 50%,#e3242b 50%) right 6px center/7px 7px no-repeat,linear-gradient(-45deg,transparent 50%,#e3242b 50%) right 0 center/7px 7px no-repeat}
+.mad select option{color:#111;background:#fff}
+.mad button{margin-top:26px;font:700 17px/1 "Schibsted Grotesk";letter-spacing:0;background:var(--red);color:#fff;border:0;padding:18px 26px;cursor:pointer;display:inline-flex;gap:12px;align-items:center}
+.ask .note{font-size:15px;color:#9a9da2;margin-top:14px;max-width:44ch}
+.visit{display:grid;gap:30px;margin-top:80px;padding-top:30px;border-top:1px solid #2c2e32}
+.visit h3{font-size:22px;margin-bottom:12px}
+.hours{list-style:none}
+.hours li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #2c2e32;font-size:16px}
+.hours .x{color:#7d8085}
+.visit a.big{font:400 clamp(26px,7.4vw,54px)/1.1 "Michroma";letter-spacing:-.03em;text-decoration:none;display:block}
+.visit address{font-style:normal;color:#c9cbce;margin-top:10px}
+.visit address a{color:#fff}
+footer{background:var(--ink);color:#7d8085;font-size:14px;padding:0 0 100px}
+footer .max{border-top:1px solid #2c2e32;padding-top:24px}
+
+/* dock */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:1.4fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line)}
+.dock a{display:flex;justify-content:center;align-items:center;padding:15px 10px;font:700 16px/1 "Schibsted Grotesk";text-decoration:none}
+.dock .c{background:var(--ink);color:#fff}
+.dock .t{background:var(--red);color:#fff}
+
+/* motion */
+.js .shot img{transform:scale(1.12);transition:transform 1.3s cubic-bezier(.2,.7,.2,1)}
+.js .tape{transform:scaleX(0);transition:transform .7s cubic-bezier(.7,0,.2,1) .35s}
+.js .hero h1{opacity:0;transform:translateY(14px);letter-spacing:.04em;transition:opacity .8s ease .15s,transform .9s cubic-bezier(.2,.7,.2,1) .15s,letter-spacing 1.1s cubic-bezier(.2,.7,.2,1) .15s}
+.js .card{opacity:0;transform:translateY(10px);transition:opacity .5s ease .9s,transform .5s ease .9s}
+.ready .shot img{transform:none}.ready .tape{transform:none}.ready .hero h1{opacity:1;transform:none;letter-spacing:-.02em}.ready .card{opacity:1;transform:none}
+.js .rev{clip-path:inset(10% 0 0 0);transition:clip-path 1s cubic-bezier(.2,.7,.2,1)}
+.js .rev img,.js .rev video{transform:scale(1.08);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.js .rev.in{clip-path:inset(0)}.js .rev.in img,.js .rev.in video{transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.js .shot img,.js .tape,.js .hero h1,.js .card,.js .rev,.js .rev img,.js .rev video{transform:none!important;opacity:1!important;clip-path:none!important;letter-spacing:-.02em}}
+
+@media(min-width:700px){
+ .g{padding-inline:32px}
+ .strip{grid-auto-columns:40%;padding:0 32px 6px}
+}
+@media(min-width:980px){
+ body{font-size:18px}
+ .nav{padding:26px max(32px,calc((100vw - 1240px)/2))}
+ .nav .call{display:inline-flex;padding:12px 18px;font-size:15px}
+ .hero{padding-top:84px}
+ .hero .kick span{font-size:28px}
+ .hero .sub{margin:0;font-size:18px}
+ .hgrid{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto auto 1fr;column-gap:56px}
+ .kick{grid-column:1;grid-row:1;margin-top:40px}
+ .hero h1{grid-column:1;grid-row:2;font-size:clamp(110px,calc((100vw - 640px)/4.95),150px);margin-top:clamp(40px,11vh,130px)}
+ .shot{grid-column:2;grid-row:1/5;margin-top:0;overflow:visible}
+ .shot img{aspect-ratio:3/4;height:clamp(600px,calc(100vh - 130px),780px);width:auto;object-position:50% 50%}
+ .tape{grid-column:1;grid-row:3;width:62%;margin-top:26px}
+ .hero .row{grid-column:1;grid-row:4;align-self:end;display:grid;gap:26px;padding-bottom:8px}
+ .hero .sub{max-width:34ch}
+ .btns{margin-top:0}
+ .card{left:-120px;bottom:48px;padding:22px 26px 18px;min-width:280px}
+ .card .big{font-size:40px}
+ .corr{padding:150px 0 130px}
+ .corr .grid{grid-template-columns:1.25fr .75fr .9fr;gap:28px;align-items:end}
+ .corr .m4{display:block;overflow:hidden}
+ .corr .m4 img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 70%}
+ .corr .txt{grid-column:1/-1;order:-1;display:grid;grid-template-columns:1.25fr 1.65fr;gap:28px;align-items:end;margin-bottom:40px}
+ .corr .txt h2{grid-column:1/-1}
+ .corr .side{align-self:end}
+ .lead{padding:160px 0}
+ .lead blockquote{margin-left:16%}
+ .hexsec{padding:150px 0}
+ .hexwrap{grid-template-columns:1.05fr 1fr;gap:70px}
+ .car{padding:150px 0 130px}
+ .car .head{grid-template-columns:1.3fr 1fr;align-items:end}
+ .strip{grid-auto-columns:calc((100% - 64px - 36px)/4);overflow:visible;padding:0 32px}
+ .strip figure:nth-child(even){margin-top:80px}
+ .rv{padding:150px 0}
+ .nums{gap:60px}
+ .qs{grid-template-columns:repeat(3,1fr);column-gap:48px}
+ .qs blockquote{border-bottom:0;padding-top:34px}
+ .ask{padding:150px 0 130px}
+ .visit{grid-template-columns:1.2fr 1fr;gap:80px;margin-top:120px}
+ .dock{display:none}
+ footer{padding-bottom:40px}
+}
+@media(min-width:1304px){.strip{padding-inline:calc((100vw - 1240px)/2);grid-auto-columns:calc((1240px - 36px)/4)}}
+
+/* GLASS PASS (Nov 24): frosted white glass on the light floor, smoked ink glass in the dark quote bay.
+   Applied to: nav pill, call/text dock, hero rating card, hex service panel (over soft orbs), quote form panel (over soft orbs).
+   Left plain: correction band, lead quote, one car strip, numbers + reviews, visit/hours, footer. */
+:root{--gl:rgba(255,255,255,.62);--glb:rgba(255,255,255,.5);--glsh:0 20px 60px -20px rgba(17,18,20,.3);--ease:cubic-bezier(.2,.7,.2,1)}
+html{scroll-padding-top:96px}
+.glass{background:var(--gl);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid var(--glb);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),var(--glsh)}
+
+/* buttons: pills, press + focus */
+.b,.mad button,.dock a{border-radius:999px;transition:transform .18s var(--ease),background-color .18s,color .18s,border-color .18s,box-shadow .18s}
+.b{min-height:48px}
+.b:hover{transform:translateY(-1px)}
+.b:active,.mad button:active,.dock a:active{transform:scale(.98)}
+.b:not(.k):not(.r):hover{background:var(--ink);color:#fff}
+.b.r:hover,.mad button:hover{background:#c91d24}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.cell:focus-visible polygon{stroke:var(--red);stroke-width:3.4}
+
+/* nav: floating frosted pill */
+.nav{position:fixed;inset:12px 12px auto;padding:9px 9px 9px 20px;border-radius:999px;min-height:58px;transition:box-shadow .3s}
+.nav .q{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--ink);color:#fff;font:700 15px/1 "Schibsted Grotesk";text-decoration:none;transition:transform .18s var(--ease)}
+.nav .q:active{transform:scale(.98)}
+.logo{padding:4px 0}
+.hero{padding-top:96px}
+
+/* hero card: frosted chip over the photo */
+.card{border-radius:24px;padding:16px 20px 15px}
+.card.glass{background:rgba(255,255,255,.66)}
+
+/* hex: orb field + glass panel */
+.hexsec{position:relative;overflow:hidden;isolation:isolate}
+.orbs{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.orbs i{position:absolute;border-radius:50%;filter:blur(40px);animation:drift 26s ease-in-out infinite alternate}
+.hexsec .orbs i:nth-child(1){width:520px;height:520px;right:-140px;top:22%;background:radial-gradient(circle,rgba(227,36,43,.16),rgba(227,36,43,0) 68%)}
+.hexsec .orbs i:nth-child(2){width:620px;height:620px;left:-200px;bottom:-160px;background:radial-gradient(circle,rgba(139,142,146,.32),rgba(139,142,146,0) 68%);animation-duration:30s;animation-direction:alternate-reverse}
+.hexsec .orbs i:nth-child(3){width:380px;height:380px;left:40%;top:-120px;background:radial-gradient(circle,rgba(255,255,255,.9),rgba(255,255,255,0) 70%);animation-duration:22s}
+@keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-40px,30px,0) scale(1.08)}}
+.panel{border-top:0;padding:22px 20px 14px;border-radius:26px}
+.panel .jobs li:last-child{border-bottom:0}
+.cell polygon{fill:rgba(255,255,255,.78)}
+
+/* quote bay: smoked glass over dark orbs */
+.ask{position:relative;overflow:hidden;isolation:isolate}
+.ask .orbs i:nth-child(1){width:560px;height:560px;left:-180px;top:120px;background:radial-gradient(circle,rgba(227,36,43,.26),rgba(227,36,43,0) 66%)}
+.ask .orbs i:nth-child(2){width:600px;height:600px;right:-220px;top:360px;background:radial-gradient(circle,rgba(139,142,146,.24),rgba(139,142,146,0) 66%);animation-duration:30s;animation-direction:alternate-reverse}
+.ask .orbs i:nth-child(3){display:none}
+.mad.glass{background:rgba(17,18,20,.5);border-color:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 20px 60px -20px rgba(0,0,0,.5);border-radius:26px;padding:24px 20px 22px;max-width:none}
+.mad input,.mad select{background-color:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:.02em .4em;box-shadow:inset 0 1px 0 rgba(255,255,255,.08);transition:border-color .18s,box-shadow .18s,background-color .18s;min-height:44px;vertical-align:baseline}
+.mad select{padding-right:1.4em;background-position:right 16px center,right 10px center}
+.mad input:focus,.mad select:focus{border-color:var(--red);background-color:rgba(255,255,255,.1);box-shadow:0 0 0 3px rgba(227,36,43,.35)}
+.mad input:focus-visible,.mad select:focus-visible{outline:none}
+.mad input::placeholder{color:#8f9297}
+.mad button{min-height:52px}
+.ask .note{color:#a9acb1}
+
+/* dock: frosted pill */
+.dock{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));padding:7px;border-radius:999px;border-top:1px solid var(--glb);grid-template-columns:1.5fr 1fr;gap:6px}
+.dock.glass{background:rgba(255,255,255,.64)}
+.dock a{min-height:48px;padding:0 10px}
+footer{padding-bottom:120px}
+
+.card.glass{background:rgba(255,255,255,.76)}
+.card small{color:#2e3034}
+.mad input[name=v]{width:10.4em}
+.mad button .ar::after{content:"";position:absolute;right:0;top:-4px;width:8px;height:8px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg)}
+.cell.on polygon{filter:drop-shadow(0 8px 18px rgba(17,18,20,.28))}
+@media (prefers-reduced-motion:reduce){.orbs i{animation:none!important}html{scroll-behavior:auto}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:rgba(255,255,255,.94)}.mad.glass{background:#1a1b1e}}
+
+@media(min-width:700px){
+ .mad.glass{padding:34px 36px 30px}
+ .panel{padding:28px 30px 18px}
+}
+@media(min-width:980px){
+ html{scroll-padding-top:110px}
+ .nav{inset:16px 0 auto;left:50%;transform:translateX(-50%);width:min(1272px,calc(100vw - 32px));padding:10px 10px 10px 26px}
+ .nav .q{display:none}
+ .nav .call{min-height:46px;padding:0 22px}
+ .hero{padding-top:108px}
+ .card{border-radius:26px;padding:22px 28px 19px}
+ .mad.glass{padding:44px 48px 40px;max-width:1080px}
+ footer{padding-bottom:40px}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<nav class="nav glass">
+  <a class="logo" href="#">Detail<br>Spot<i></i></a>
+  <a class="b k call" href="tel:+15194009666">Call (519) 400-9666</a>
+  <a class="q" href="#ask">Get a quote</a>
+</nav>
+
+<header class="hero">
+  <div class="g max hgrid">
+    <div class="kick"><span>In for a</span><span class="lab">Kitchener, ON</span></div>
+    <h1 class="d">Reset<b>.</b></h1>
+    <div class="shot">
+      <img src="img/p1.jpg" alt="White Lamborghini Gallardo Superleggera in the Detail Spot bay, under their honeycomb lights, DETAIL SPOT on the wall">
+      <div class="card glass">
+        <span class="lab">Google</span>
+        <span class="big">5.0<em>&#9733;&#9733;&#9733;&#9733;&#9733;</em></span>
+        <small>88 reviews. Mon to Fri, 10 to 6.</small>
+      </div>
+    </div>
+    <div class="tape"></div>
+    <div class="row">
+      <p class="sub">Paint correction, wet sanding, ceramic coating, tint, paint protection film, interior and exterior detailing. 342 Victoria St N.</p>
+      <div class="btns">
+        <a class="b r" href="#ask">Get a quote by text <span class="ar"></span></a>
+        <a class="b" href="tel:+15194009666">(519) 400-9666</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="corr">
+  <div class="g max grid">
+    <div class="txt">
+      <span class="lab">Paint correction specialist</span>
+      <h2 class="d">Swirls out.<br><b>Gloss</b> back.</h2>
+      <p>That is what their Instagram calls them: paint correction specialist. Their bio lists 10 years experience. Here, a carbon hood on a BMW M4, taped off and polished, straight from their feed.</p>
+    </div>
+    <div class="vid rev"><video autoplay muted loop playsinline preload="metadata" poster="video/hero-poster.jpg" aria-label="A Detail Spot detailer polishing a taped-off carbon hood on a blue BMW M4"><source src="video/hero.mp4" type="video/mp4"></video></div>
+    <div class="m4 rev"><img loading="lazy" src="img/p12.jpg" alt="Blue BMW M4 in the Detail Spot bay"></div>
+    <div class="side">
+      <ul class="list">
+        <li>Paint correction <span>wet sanding, texture removal</span></li>
+        <li>Ceramic coating</li>
+        <li>Tint <span>and paint protection film</span></li>
+        <li>Interior and exterior detailing</li>
+      </ul>
+      <p class="src">From <a href="https://www.instagram.com/detail.spot/">@detail.spot</a> on Instagram.</p>
+    </div>
+  </div>
+</section>
+
+<section class="lead">
+  <div class="g max">
+    <blockquote>
+      <div class="tick"></div>
+      <p>&ldquo;My Mercedes coupe had scratches all over the paint, and I honestly didn&rsquo;t think it could look new again. When I came back to pick it up, I was shocked, it looked <mark>just like the day I bought it from the dealership.</mark>&rdquo;</p>
+      <cite>Mandeep G., Google</cite>
+    </blockquote>
+  </div>
+</section>
+
+<section class="hexsec" id="services">
+  <div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="g max">
+    <span class="lab">Under the hex lights</span>
+    <h2 class="d">Pick a <span style="color:var(--red)">cell</span>.</h2>
+    <p class="intro">Their bay is lit by a honeycomb ceiling light. Each cell here is a service from their bio. Tap one to see the cars they posted that got it.</p>
+    <div class="hexwrap">
+      <svg class="hexsvg" viewBox="-153 -147 306 294" role="group" aria-label="Services">
+        <g id="cells"></g>
+      </svg>
+      <div class="panel glass" aria-live="polite">
+        <span class="lab" id="pk">Service</span>
+        <h3 class="d" id="pt"></h3>
+        <p class="what" id="pw"></p>
+        <ul class="jobs" id="pj"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="car">
+  <div class="g max head">
+    <div><span class="lab">Oct 31, 2026</span><h2 class="d" style="margin-top:12px">One car.<br>Every <span style="color:var(--red)">detail</span>.</h2></div>
+    <p>A Lamborghini Gallardo Superleggera in for a reset: full wash, premium interior, wrap removal. Their words, their photos.</p>
+  </div>
+  <div class="strip">
+    <figure class="rev"><img loading="lazy" src="img/p2.jpg" alt="Bronze wheel and yellow caliper on the white Gallardo"><figcaption>Wheels and the Superleggera stripe</figcaption></figure>
+    <figure class="rev"><img loading="lazy" src="img/p6.jpg" alt="Gallardo interior seen from the door sill"><figcaption>Premium interior</figcaption></figure>
+    <figure class="rev"><img loading="lazy" src="img/p4.jpg" alt="Front wheel close up, bronze rim and yellow caliper"><figcaption>Front wheel, cleaned</figcaption></figure>
+    <figure class="rev"><img loading="lazy" src="img/p11.jpg" alt="Rear of the white Gallardo in the shop"><figcaption>Back in the bay</figcaption></figure>
+  </div>
+</section>
+
+<section class="rv">
+  <div class="g max">
+    <div class="nums">
+      <div><b class="red" data-to="5.0" data-dec="1">5.0</b><span>Google rating</span></div>
+      <div><b data-to="88" data-dec="0">88</b><span>Google reviews</span></div>
+    </div>
+    <div class="qs">
+      <blockquote><p>&ldquo;David is absolutely amazing and we never want to go to another detailing place again!&rdquo;</p><cite>Katherine O., Google</cite></blockquote>
+      <blockquote><p>&ldquo;david did a super good job painting my calipers, paint matched them perfectly to my car, They look super clean compared to before, just overall excellent work, fast responses &amp; good customer experience. Would highly recommend&rdquo;</p><cite>Av, Google</cite></blockquote>
+      <blockquote><p>&ldquo;David is the best in the area. Hands down, I probably give him one of the worst vehicles to work on due to the nature of my work environment.&rdquo;</p><cite>Andrew T., Google</cite></blockquote>
+    </div>
+    <p class="src"><a href="https://www.google.com/maps/place/Detail+spot/data=!4m7!3m6!1s0x882bf5f3b89d033d:0x59b8ab3b817142ad">Read all 88 on Google</a></p>
+  </div>
+</section>
+
+<section class="ask" id="ask">
+  <div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="g max">
+    <span class="lab">Text for a quote</span>
+    <h2 class="d">Tell David<br>about the <b>car</b>.</h2>
+    <form class="mad glass" id="q">
+      Hi David, I&rsquo;m <input name="n" required autocomplete="given-name" placeholder="your name" aria-label="Your name">
+      and I drive a <input name="v" placeholder="year, make, model" aria-label="Vehicle">.
+      I&rsquo;m after <select name="s" aria-label="What you need">
+        <option>paint correction</option>
+        <option>ceramic coating</option>
+        <option>tint</option>
+        <option>paint protection film</option>
+        <option>an interior detail</option>
+        <option>an exterior detail</option>
+        <option>a full reset</option>
+      </select>.
+      <br><button type="submit">Send it as a text <span class="ar" style="display:inline-block;width:18px;height:1.5px;background:currentColor;position:relative"></span></button>
+    </form>
+    <p class="note">This opens a text to (519) 400-9666 with your words filled in. Add photos of the car before you send.</p>
+
+    <div class="visit">
+      <div>
+        <span class="lab">Call or text</span>
+        <a class="big" href="tel:+15194009666" style="margin-top:12px">(519) 400&#8209;9666</a>
+        <address>342 Victoria St N, Kitchener, ON N2H 5E2<br><a href="https://www.google.com/maps/place/Detail+spot/data=!4m7!3m6!1s0x882bf5f3b89d033d:0x59b8ab3b817142ad">Directions</a></address>
+      </div>
+      <div>
+        <h3 class="lab" style="color:#9a9da2">Hours</h3>
+        <ul class="hours">
+          <li><span>Monday to Friday</span><span>10 a.m. to 6 p.m.</span></li>
+          <li class="x"><span>Saturday</span><span>Closed</span></li>
+          <li class="x"><span>Sunday</span><span>Closed</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="g max"><div class="max">Detail Spot, Kitchener. Preview built by JPF. Not live yet.</div></div></footer>
+
+<div class="dock glass">
+  <a class="c" href="tel:+15194009666">Call (519) 400-9666</a>
+  <a class="t" href="sms:+15194009666">Text</a>
+</div>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.add('ready')})});
+
+  /* hex lights: services from their IG bio, jobs from their own post captions */
+  var S=[
+    {k:'Paint correction',l:['Paint','correction'],w:'Their speciality. The bio lists it first.',j:[
+      ['Jul 29 2026','2024 Chevy Silverado 3500','Three step paint correction, done together with another detailer.'],
+      ['Mar 13 2026','2026 Acura MDX Type S','Single stage paint correction.'],
+      ['Sep 2026','BMW M4 Competition','The taped carbon hood in the video above.']]},
+    {k:'Wet sanding',l:['Wet','sanding'],w:'Listed in their bio as part of paint correction, with texture removal.',j:[]},
+    {k:'Ceramic coating',l:['Ceramic','coating'],w:'Listed in their bio.',j:[
+      ['Mar 13 2026','2026 Acura MDX Type S','5 year ceramic coating.'],
+      ['May 8 2026','BMW X5M','Windshield coating, with a full wash, premium interior and summer wheel swap.']]},
+    {k:'Tint',l:['Tint'],w:'Listed in their bio.',j:[
+      ['Mar 20 2026','2015 Mercedes E63S','Ceramic tint all around.']]},
+    {k:'Paint protection film',l:['Paint','protection','film'],w:'Listed in their bio, next to tint.',j:[]},
+    {k:'Interior detailing',l:['Interior','detailing'],w:'Listed in their bio.',j:[
+      ['Oct 31 2026','Lamborghini Gallardo Superleggera','Premium interior.'],
+      ['Mar 20 2026','2015 Mercedes E63S','Premium interior with pedal removal. Alcantara pilling removed from the steering wheel.'],
+      ['Apr 17 2026','Mercedes C63S','Premium interior.'],
+      ['Jan 27 2026','BMW M6','Enhanced interior.']]},
+    {k:'Exterior detailing',l:['Exterior','detailing'],w:'Listed in their bio.',j:[
+      ['Oct 31 2026','Lamborghini Gallardo Superleggera','Full wash and wrap removal.'],
+      ['Mar 24 2026','2017 Ford Raptor','Full wash. Front bumper, skid plate and rear bumper repainted.'],
+      ['Mar 6 2026','Ford Raptor R','Post winter clean, engine bay detail.'],
+      ['Jan 29 2026','Ford F150','Back to showroom condition.']]}
+  ];
+  var r=56,h=Math.sqrt(3)*r, pos=[[0,0],[-h/2-2,-1.5*r-3],[h/2+2,-1.5*r-3],[h+4,0],[h/2+2,1.5*r+3],[-h/2-2,1.5*r+3],[-h-4,0]];
+  var ns='http://www.w3.org/2000/svg', G=document.getElementById('cells'), cells=[];
+  function pts(cx,cy){var a=[];for(var i=0;i<6;i++){var t=Math.PI/180*(60*i-90);a.push((cx+r*Math.cos(t)).toFixed(1)+','+(cy+r*Math.sin(t)).toFixed(1))}return a.join(' ')}
+  S.forEach(function(s,i){
+    var g=document.createElementNS(ns,'g');g.setAttribute('class','cell');g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',s.k);
+    var p=document.createElementNS(ns,'polygon');p.setAttribute('points',pts(pos[i][0],pos[i][1]));g.appendChild(p);
+    var t=document.createElementNS(ns,'text');var n=s.l.length;
+    s.l.forEach(function(w,j){var ts=document.createElementNS(ns,'tspan');ts.setAttribute('x',pos[i][0]);ts.setAttribute('y',(pos[i][1]+4+(j-(n-1)/2)*17).toFixed(1));ts.textContent=w;t.appendChild(ts)});
+    g.appendChild(t);
+    g.addEventListener('click',function(){pick(i)});
+    g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(i)}});
+    G.appendChild(g);cells.push(g);
+  });
+  function pick(i){
+    var s=S[i];cells.forEach(function(c,k){c.classList.toggle('on',k===i);c.setAttribute('aria-pressed',k===i)});
+    document.getElementById('pt').textContent=s.k;
+    document.getElementById('pw').textContent=s.w;
+    document.getElementById('pk').textContent=s.j.length?'Cars they posted':'Service';
+    var ul=document.getElementById('pj');ul.innerHTML='';
+    if(!s.j.length){var li=document.createElement('li');li.style.display='block';li.innerHTML='<span>No post for this one yet. Text a photo of the car for a quote.</span>';ul.appendChild(li)}
+    s.j.forEach(function(x){var li=document.createElement('li');li.innerHTML='<time>'+x[0]+'</time><div><b>'+x[1]+'</b><span>'+x[2]+'</span></div>';ul.appendChild(li)});
+  }
+  pick(0);
+
+  /* scroll: photos un-clip, numbers count once */
+  if(!('IntersectionObserver' in window)||reduce){document.querySelectorAll('.rev').forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+  document.querySelectorAll('.rev').forEach(function(e){io.observe(e)});
+  var co=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;co.unobserve(e.target);var b=e.target,to=parseFloat(b.dataset.to),d=+b.dataset.dec,t0=null;
+    function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1200);k=1-Math.pow(1-k,3);b.textContent=(to*k).toFixed(d);if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)})},{threshold:.4});
+  document.querySelectorAll('[data-to]').forEach(function(b){b.textContent=(0).toFixed(+b.dataset.dec);co.observe(b)});
+})();
+
+document.getElementById('q').addEventListener('submit',function(e){
+  e.preventDefault();var d=new FormData(e.target);
+  var b='Hi David, I\'m '+d.get('n')+(d.get('v')?' and I drive a '+d.get('v'):'')+'. I\'m after '+d.get('s')+'.';
+  location.href='sms:+15194009666?&body='+encodeURIComponent(b);
+});
+</script>
+</body>
+</html>

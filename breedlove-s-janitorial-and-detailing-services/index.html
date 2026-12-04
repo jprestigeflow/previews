@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Breedlove's Janitorial &amp; Detailing Services, LLC | Car detailing and janitorial, Charlotte NC</title>
+<meta name="description" content="Car detailing and janitorial service in Charlotte, NC. 5.0 on Google from 40 reviews. Call 704-957-2384.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#050b14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend+Zetta:wght@400;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ 1 Direction: dark glass, video-led. Foam-wash reel owns the top, one tagline from their own flyer as the headline. Two services, one team.
+ 2 Palette: ink #050b14 (their logo's night-navy background), disc navy #0b1c3a (logo disc), leaf teal #3fc2b4 (logo leaf, the one accent), spark #eaf9ff (logo sparkle), heart blue #2f62d6 (logo heart, tiny use only).
+ 3 Fonts: Lexend Zetta (wide display, echoes the glossy logo ring) + Public Sans body.
+ 4 Signature: Detailing / Janitorial switch in glass chips. Each side lists only what their flyer lists.
+ 5 Order: hero video, number strip, service switch, work grid, power-wash band, review wall, hours+area, quote sentence, footer.
+ 6 Motion: video autoplay, one load stagger, gentle photo reveals, numbers count once. Reduced motion respected.
+*/
+:root{
+  --ink:#050b14; --ink2:#08121f; --disc:#0b1c3a; --teal:#3fc2b4; --teal-d:#2a9d91; --spark:#eaf9ff; --heart:#2f62d6;
+  --mute:#9fb3c4; --line:rgba(234,249,255,.14);
+  --r-pill:999px; --r-big:26px; --r-sm:15px;
+  --disp:'Lexend Zetta',system-ui,sans-serif; --body:'Public Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--spark);font:400 16px/1.6 var(--body);overflow-x:hidden;padding-bottom:96px}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.disp{font-family:var(--disp);font-weight:700;letter-spacing:-.015em;word-spacing:.12em;line-height:1.08}
+.label{font:600 13px/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:var(--r-pill);font:700 16px/1 var(--body);text-decoration:none;border:0;cursor:pointer;transition:transform .16s,background .16s,box-shadow .16s}
+.btn:active{transform:scale(.97)}
+.btn-main{background:var(--teal);color:#04161a;box-shadow:0 12px 30px -12px rgba(63,194,180,.7)}
+.btn-main:hover{background:#58d4c6}
+.btn-ghost{background:rgba(234,249,255,.08);color:var(--spark);border:1px solid rgba(234,249,255,.28)}
+.btn-ghost:hover{background:rgba(234,249,255,.16)}
+
+/* glass base */
+.glass{background:rgba(9,22,42,.56);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(234,249,255,.2);box-shadow:inset 0 1px 0 rgba(234,249,255,.28),0 22px 60px -22px rgba(0,0,0,.6)}
+
+/* NAV pill */
+.nav{position:fixed;z-index:50;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;margin:auto;max-width:1120px;height:60px;border-radius:var(--r-pill);display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 8px}
+.nav .brand{display:flex;align-items:center;gap:11px;text-decoration:none;min-width:0}
+.nav .brand img{width:42px;height:42px;border-radius:50%;flex:none}
+.nav .brand b{font:700 13px/1.15 var(--body);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav .links{display:none;gap:28px;margin-right:18px;font:600 14px var(--body)}
+.nav .links a{text-decoration:none;color:var(--mute);padding:10px 0;transition:color .15s}
+.nav .links a:hover{color:var(--spark)}
+.nav .btn{min-height:44px;padding:0 16px;font-size:14px;white-space:nowrap}
+.hide-sm{display:none}
+.nav .right{display:flex;align-items:center}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero-media{position:absolute;inset:0;z-index:-2}
+.hero-media video,.hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,11,20,.7) 0%,rgba(5,11,20,.5) 30%,rgba(5,11,20,.6) 55%,rgba(5,11,20,.93) 82%,var(--ink) 100%)}
+.hero-in{width:min(1180px,100% - 40px);margin:0 auto;padding:110px 0 110px;display:grid;gap:22px}
+.hero h1{font-size:clamp(38px,11.2vw,54px);text-shadow:0 2px 30px rgba(0,0,0,.45)}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero .sub{max-width:34ch;font-size:17px;color:#d7e6f1}
+.hero .sub b{color:var(--spark)}
+.hero-call{display:none}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-card{border-radius:var(--r-big);padding:18px 20px;display:grid;gap:8px;max-width:420px}
+.hero-card .stars{color:var(--teal);letter-spacing:.18em;font-size:15px}
+.hero-card .big{font:700 30px/1 var(--disp);letter-spacing:-.02em}
+.hero-card .big small{font:500 14px var(--body);color:var(--mute);letter-spacing:0;margin-left:6px}
+.hero-card q{font-size:15px;line-height:1.5;color:#e5f1f8;quotes:"\201C" "\201D"}
+.hero-card cite{font:600 13px var(--body);color:var(--mute);font-style:normal}
+.load{opacity:0;transform:translateY(16px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.load.d1{animation-delay:.15s}.load.d2{animation-delay:.3s}.load.d3{animation-delay:.45s}.load.d4{animation-delay:.6s}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* NUMBERS strip */
+.nums{padding:56px 0 8px}
+.nums .wrap{display:grid;grid-template-columns:1fr 1fr;gap:30px 20px}
+.num b{display:block;font:700 clamp(34px,9vw,60px)/1 var(--disp);letter-spacing:-.03em;color:var(--spark)}
+.num b i{font-style:normal;color:var(--teal)}
+.num b span{display:inline;margin:0;font:inherit;color:inherit;max-width:none}
+.num>span{display:block;margin-top:10px;font-size:14px;color:var(--mute);max-width:22ch}
+
+/* SECTIONS */
+section{padding:84px 0}
+.h2{font-size:clamp(28px,7.4vw,56px);margin:12px 0 0;max-width:16ch}
+.lede{margin-top:18px;max-width:52ch;color:#c4d5e2;font-size:17px}
+
+/* SIGNATURE: service switch */
+.sw{background:linear-gradient(180deg,var(--ink) 0%,var(--ink2) 100%)}
+.chips{display:inline-flex;gap:6px;padding:6px;border-radius:var(--r-pill);margin-top:30px}
+.chip{min-height:46px;padding:0 24px;border-radius:var(--r-pill);border:0;background:transparent;color:var(--mute);font:700 15px var(--body);cursor:pointer;transition:background .18s,color .18s,transform .15s}
+.chip:active{transform:scale(.97)}
+.chip[aria-selected=true]{background:var(--teal);color:#04161a}
+.swgrid{display:grid;gap:26px;margin-top:30px}
+.panel{display:none}
+.panel.on{display:grid;gap:26px;animation:fadein .5s ease both}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.svc-list{list-style:none;display:grid;gap:0;border-top:1px solid var(--line)}
+.svc-list li{display:flex;align-items:center;gap:16px;padding:17px 2px;border-bottom:1px solid var(--line);font:600 18px/1.3 var(--body)}
+.svc-list li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 5px rgba(63,194,180,.16);flex:none}
+.pimg{border-radius:var(--r-big);overflow:hidden;position:relative;background:var(--disc)}
+.pimg img{width:100%;height:100%;object-fit:cover}
+.pimg.car{aspect-ratio:1/1.02}
+.pimg.flyer{aspect-ratio:1/1.02;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#12315e 0,var(--disc) 60%)}
+.pimg.flyer img{width:auto;height:112%;object-fit:contain;border-radius:14px;box-shadow:0 30px 60px -20px #000;margin-top:34px}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+
+/* WORK grid */
+.work{padding-top:40px}
+.grid{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:190px;gap:10px;margin-top:34px}
+.grid figure{border-radius:20px;overflow:hidden;background:var(--disc);position:relative}
+.grid figure:nth-child(2n){border-radius:20px 20px 20px 54px}
+.grid img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.grid figure:hover img{transform:scale(1.04)}
+.g1{grid-column:1/3;grid-row:span 2}
+.g1 img{object-position:50% 70%}
+.g3{grid-row:span 2}
+.g5{grid-column:1/3}
+.g6{grid-column:1/3}
+.rv{opacity:0;transform:scale(.97) translateY(14px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.nojs .rv{opacity:1;transform:none}
+
+/* POWER WASH band */
+.band{position:relative;min-height:70vh;display:flex;align-items:center;overflow:hidden;isolation:isolate;padding:0}
+.band video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.band::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,11,20,.88) 0%,rgba(5,11,20,.55) 70%,rgba(5,11,20,.4) 100%)}
+.band .wrap{padding:90px 0}
+.band q{display:block;font:700 clamp(22px,5.6vw,40px)/1.25 var(--disp);letter-spacing:-.02em;word-spacing:.1em;max-width:22ch;quotes:"\201C" "\201D"}
+.band cite{display:block;margin-top:22px;font:600 14px var(--body);color:var(--teal);font-style:normal}
+
+/* REVIEWS */
+.rev{position:relative;overflow:hidden;isolation:isolate}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);z-index:-1;pointer-events:none;animation:drift 26s ease-in-out infinite alternate}
+.orb.a{width:420px;height:420px;background:rgba(63,194,180,.22);top:-60px;right:-120px}
+.orb.b{width:520px;height:520px;background:rgba(47,98,214,.26);bottom:-160px;left:-180px;animation-duration:32s}
+@keyframes drift{to{transform:translate(40px,30px)}}
+.lead-q{margin-top:34px;font:700 clamp(22px,5.6vw,44px)/1.28 var(--disp);letter-spacing:-.02em;word-spacing:.1em;max-width:30ch}
+.lead-q::before{content:"\201C"}.lead-q::after{content:"\201D"}
+.lead-by{margin-top:22px;font:600 15px var(--body);color:var(--teal)}
+.rcards{display:grid;gap:14px;margin-top:44px}
+.rcard{border-radius:var(--r-big);padding:24px 24px 22px}
+.rcard p{font-size:17px;line-height:1.55}
+.rcard p::before{content:"\201C"}.rcard p::after{content:"\201D"}
+.rcard cite{display:block;margin-top:14px;font:600 14px var(--body);font-style:normal;color:var(--teal)}
+.rcard .s{color:var(--teal);letter-spacing:.16em;font-size:13px;margin-bottom:10px}
+
+/* HOURS + AREA */
+.info{display:grid;gap:40px}
+.hours{list-style:none;border-top:1px solid var(--line)}
+.hours li{display:flex;justify-content:space-between;gap:12px;padding:14px 2px;border-bottom:1px solid var(--line);font-size:17px}
+.hours li span:last-child{color:var(--mute)}
+.hours li.today{color:var(--teal);font-weight:700}
+.hours li.today span:last-child{color:var(--teal)}
+.openpill{display:inline-flex;align-items:center;gap:9px;margin-top:16px;padding:8px 16px;border-radius:var(--r-pill);font:600 14px var(--body)}
+.openpill::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--mute)}
+.openpill.open::before{background:#52e0a0;box-shadow:0 0 0 4px rgba(82,224,160,.2)}
+.addr{font-size:19px;line-height:1.5;margin-top:18px}
+.addr a{color:var(--teal);text-underline-offset:4px}
+
+/* QUOTE */
+.quote{position:relative;overflow:hidden;isolation:isolate;background:var(--ink2)}
+.quote .orb.a{top:auto;bottom:-120px;right:-100px;background:rgba(63,194,180,.2)}
+.quote .orb.b{top:-100px;left:-160px;bottom:auto;background:rgba(47,98,214,.28)}
+.qpanel{margin-top:34px;border-radius:var(--r-big);padding:28px 22px 26px;max-width:880px}
+.sentence{font:500 clamp(20px,5.2vw,30px)/2 var(--body)}
+.sentence .fld{display:inline-block;vertical-align:baseline;min-width:7ch;max-width:100%;margin:0 2px;padding:0 14px;height:48px;line-height:46px;border-radius:14px;border:1px solid rgba(234,249,255,.3);background:rgba(5,11,20,.5);color:var(--spark);font:600 18px var(--body);outline:0;transition:border-color .15s,box-shadow .15s}
+.sentence .fld::placeholder{color:#7f95a8;font-weight:500}
+.sentence .fld:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(63,194,180,.25)}
+.sentence select.fld{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--teal) 50%),linear-gradient(135deg,var(--teal) 50%,transparent 50%);background-position:calc(100% - 18px) 21px,calc(100% - 12px) 21px;background-size:6px 6px;background-repeat:no-repeat;color-scheme:dark}
+.qpanel .go{margin-top:26px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.qpanel .go small{color:var(--mute);font-size:14px;max-width:34ch}
+
+/* FOOTER */
+footer{padding:46px 0 24px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:grid;gap:10px}
+footer b{color:var(--spark)}
+footer .pv{margin-top:8px;color:var(--spark)}
+
+/* DOCK (phone) */
+.dock{position:fixed;z-index:60;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));margin:auto;max-width:460px;display:flex;gap:8px;padding:8px;border-radius:var(--r-pill)}
+.dock .btn{flex:1;min-height:52px;padding:0 12px}
+
+@media (min-width:900px){
+  body{padding-bottom:0}
+  .dock{display:none}
+  .nav .links{display:flex}
+  .hide-sm{display:inline}
+  .hero-call{display:inline-flex}
+  .nav .btn{padding:0 20px;font-size:15px}
+  .nav .brand b{font-size:15px}
+  .hero-in{grid-template-columns:1.1fr .9fr;align-items:end;padding:140px 0 64px;gap:40px}
+  .hero-media{left:auto;width:52%;border-radius:0 0 0 0}
+  .hero::after{background:linear-gradient(90deg,var(--ink) 0%,var(--ink) 46%,rgba(5,11,20,.55) 56%,rgba(5,11,20,0) 78%),linear-gradient(180deg,rgba(5,11,20,.5) 0%,rgba(5,11,20,0) 22%,rgba(5,11,20,0) 70%,rgba(5,11,20,.85) 100%)}
+  .hero h1{font-size:clamp(54px,6.4vw,92px)}
+  .hero .sub{font-size:19px}
+  .hero-card{justify-self:end;align-self:end;margin-bottom:8px;width:360px}
+  .nums .wrap{grid-template-columns:repeat(4,1fr);gap:30px}
+  section{padding:140px 0}
+  .work{padding-top:60px}
+  .swgrid{grid-template-columns:1fr}
+  .panel.on{grid-template-columns:1.05fr .95fr;gap:70px;align-items:center}
+  .svc-list li{font-size:20px;padding:20px 2px}
+  .pimg.car,.pimg.flyer{aspect-ratio:1/1}
+  .grid{grid-template-columns:repeat(6,1fr);grid-auto-rows:270px;gap:14px}
+  .g1{grid-column:1/3;grid-row:span 2}
+  .g2{grid-column:3/5}
+  .g3{grid-column:5/7;grid-row:span 2}
+  .g4{grid-column:3/5}
+  .g5{grid-column:1/4}
+  .g6{grid-column:4/7}
+  .band{min-height:78vh}
+  .rcards{grid-template-columns:repeat(3,1fr)}
+  .info{grid-template-columns:1fr 1fr;gap:90px}
+  .qpanel{padding:48px 52px 44px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .load,.rv{opacity:1;transform:none;animation:none;transition:none}
+  .orb{animation:none}
+  .panel.on{animation:none}
+}
+</style>
+</head>
+<body class="nojs">
+
+<nav class="nav glass" aria-label="Main">
+  <a class="brand" href="#top" aria-label="Breedlove's Janitorial and Detailing, top of page">
+    <img src="img/logo.jpg" alt="" width="42" height="42">
+    <b>Breedlove's Janitorial &amp; Detailing</b>
+  </a>
+  <div class="right">
+    <div class="links">
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#hours">Hours</a>
+      <a href="#quote">Quote</a>
+    </div>
+    <a class="btn btn-main" href="tel:+17049572384"><span class="hide-sm">Call&nbsp;</span><span class="num-t">704-957-2384</span></a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-media">
+    <video autoplay muted loop playsinline preload="auto" poster="video/hero-c-poster.jpg" aria-label="Breedlove's team foam washing a car in Charlotte">
+      <source src="video/hero-c.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="hero-in">
+    <div>
+      <p class="label load" style="text-shadow:0 1px 12px #000">Car detailing &amp; janitorial &middot; Charlotte, NC</p>
+      <h1 class="disp load d1" style="margin-top:16px">Clean<br>spaces.<br><em>Sharp</em><br>places.</h1>
+      <p class="sub load d2" style="margin-top:22px"><b>Breedlove's Janitorial &amp; Detailing Services, LLC.</b> One team, two services. Cars and spaces done right.</p>
+      <div class="cta load d3" style="margin-top:26px">
+        <a class="btn btn-main hero-call" href="tel:+17049572384">Call 704-957-2384</a>
+        <a class="btn btn-ghost" href="#quote">Get a quote by text</a>
+      </div>
+    </div>
+    <aside class="hero-card glass load d4" aria-label="Google rating">
+      <div class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <div class="big">5.0<small>on Google, 40 reviews</small></div>
+      <q>It hasn&rsquo;t glistened like this in a couple of years.</q>
+      <cite>Kera B., Google</cite>
+    </aside>
+  </div>
+</header>
+
+<div class="nums">
+  <div class="wrap">
+    <div class="num"><b><span data-count="5" data-dec="1">5.0</span></b><span>Google rating</span></div>
+    <div class="num"><b><span data-count="40">40</span></b><span>Google reviews</span></div>
+    <div class="num"><b>2</b><span>services, one team: detailing and janitorial</span></div>
+    <div class="num"><b>6<i>/</i>7</b><span>days open, Tuesday to Sunday</span></div>
+  </div>
+</div>
+
+<section class="sw" id="services">
+  <div class="wrap">
+    <p class="label">One team. Two services.</p>
+    <h2 class="h2 disp">Pick what needs the shine.</h2>
+    <div class="chips glass" role="tablist" aria-label="Choose a service">
+      <button class="chip" role="tab" id="t-det" aria-selected="true" aria-controls="p-det">Detailing</button>
+      <button class="chip" role="tab" id="t-jan" aria-selected="false" aria-controls="p-jan">Janitorial</button>
+    </div>
+    <div class="swgrid">
+      <div class="panel on" id="p-det" role="tabpanel" aria-labelledby="t-det">
+        <div>
+          <p class="lede" style="margin-top:0">We don&rsquo;t just clean, we detail.</p>
+          <ul class="svc-list" style="margin-top:22px">
+            <li>Exterior wash &amp; wax</li>
+            <li>Interior deep cleaning</li>
+            <li>Carpet &amp; upholstery care</li>
+            <li>Paint enhancement</li>
+            <li>Headlight restoration</li>
+            <li>Full detail packages</li>
+          </ul>
+          <p class="note">Mobile detail by appointment, and quick washes on weekends, per customer reviews.</p>
+        </div>
+        <div class="pimg car"><img src="img/p2s.jpg" alt="Three freshly detailed cars lined up at dusk" loading="lazy"></div>
+      </div>
+      <div class="panel" id="p-jan" role="tabpanel" aria-labelledby="t-jan" hidden>
+        <div>
+          <p class="lede" style="margin-top:0">Spotless spaces. Healthier places.</p>
+          <ul class="svc-list" style="margin-top:22px">
+            <li>Office &amp; commercial cleaning</li>
+            <li>Restroom sanitation</li>
+            <li>Floor care &amp; maintenance</li>
+            <li>Trash removal</li>
+            <li>Move-in / move-out cleaning</li>
+            <li>Custom cleaning plans</li>
+          </ul>
+          <p class="note">Power washing too. A customer had their camper washed and said it looks like new.</p>
+        </div>
+        <div class="pimg flyer"><img src="img/p7.jpg" alt="Breedlove's flyer: Clean spaces. Sharp places." loading="lazy"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="wrap">
+    <p class="label">Their work</p>
+    <h2 class="h2 disp">Fresh off the wash.</h2>
+    <div class="grid">
+      <figure class="g1 rv"><img src="img/p3s.jpg" alt="Black Kia SUV after a detail" loading="lazy"></figure>
+      <figure class="g2 rv"><img src="img/p12c.jpg" alt="Red coupe washed in a parking lot" loading="lazy"></figure>
+      <figure class="g3 rv"><img src="img/p6c.jpg" alt="Gloved hand scrubbing a wheel under foam" loading="lazy"></figure>
+      <figure class="g4 rv"><img src="img/p10c.jpg" alt="White SUV side after wash" loading="lazy"></figure>
+      <figure class="g5 rv"><img src="img/p5s.jpg" alt="Silver sedan with fresh foam at golden hour" loading="lazy" style="object-position:50% 60%"></figure>
+      <figure class="g6 rv"><img src="img/p4s.jpg" alt="Black Jaguar sedan after detail" loading="lazy" style="object-position:50% 55%"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-label="Power washing">
+  <video autoplay muted loop playsinline preload="metadata" poster="video/band-poster.jpg" aria-hidden="true">
+    <source src="video/band.mp4" type="video/mp4">
+  </video>
+  <div class="wrap">
+    <p class="label" style="margin-bottom:20px">Power washing</p>
+    <q>They did an amazing job power washing my camper. It looks as good as when we bought it three years ago!</q>
+    <cite>Veronica C., Google</cite>
+  </div>
+</section>
+
+<section class="rev" id="reviews">
+  <div class="orb a"></div><div class="orb b"></div>
+  <div class="wrap">
+    <p class="label">5.0 on Google. 40 reviews.</p>
+    <p class="lead-q">Mr. Breedlove and his team did an amazing job detailing this beauty yesterday. It hasn&rsquo;t glistened like this in a couple of years.</p>
+    <p class="lead-by">Kera B., Google</p>
+    <div class="rcards">
+      <div class="rcard glass">
+        <div class="s" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>He&rsquo;s always professional, timely and does excellent work.</p>
+        <cite>Marcus G., Google</cite>
+      </div>
+      <div class="rcard glass">
+        <div class="s" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>Very professional, on time, and polite. We'll definitely be using them again.</p>
+        <cite>Veronica C., Google</cite>
+      </div>
+      <div class="rcard glass">
+        <div class="s" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>He said leave me your key and while you are working I will take care of you.</p>
+        <cite>Kera B., Google</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="hours">
+  <div class="wrap info">
+    <div>
+      <p class="label">Where and when</p>
+      <h2 class="h2 disp">Charlotte, NC.</h2>
+      <p class="addr">2801 Crisman St<br>Charlotte, NC 28208<br><a href="https://www.google.com/maps/place/Breedlove%27s+Janitorial+%26+Detailing+Services,+LLC/data=!4m7!3m6!1s0x925d7ce406688c7:0x821f9d2d5634f47!8m2!3d35.237737!4d-80.8864486!16s%2Fg%2F11xvznmjl7!19sChIJx4hmQM7XJQkRR09j1dL5IQg" rel="noopener">Open in Google Maps</a></p>
+      <p class="addr" style="margin-top:10px">Call <a href="tel:+17049572384">704-957-2384</a></p>
+      <p class="openpill glass" id="openpill">Hours below</p>
+    </div>
+    <ul class="hours" id="hrs" aria-label="Opening hours">
+      <li data-d="0"><span>Sunday</span><span>10 a.m. to 5 p.m.</span></li>
+      <li data-d="1"><span>Monday</span><span>Closed</span></li>
+      <li data-d="2"><span>Tuesday</span><span>9 a.m. to 6 p.m.</span></li>
+      <li data-d="3"><span>Wednesday</span><span>9 a.m. to 6 p.m.</span></li>
+      <li data-d="4"><span>Thursday</span><span>9 a.m. to 6 p.m.</span></li>
+      <li data-d="5"><span>Friday</span><span>9 a.m. to 6 p.m.</span></li>
+      <li data-d="6"><span>Saturday</span><span>9 a.m. to 5:30 p.m.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="quote" id="quote">
+  <div class="orb a"></div><div class="orb b"></div>
+  <div class="wrap">
+    <p class="label">Free quote by text</p>
+    <h2 class="h2 disp" style="max-width:18ch">Tell them what needs the shine.</h2>
+    <form class="qpanel glass" id="qf" autocomplete="off">
+      <p class="sentence">Hi, I&rsquo;m
+        <input class="fld" id="qn" type="text" placeholder="your name" aria-label="Your name" style="width:11ch">
+        and I need
+        <select class="fld" id="qs" aria-label="What you need">
+          <option>a car detail</option>
+          <option>a wash and wax</option>
+          <option>an interior deep clean</option>
+          <option>headlight restoration</option>
+          <option>office cleaning</option>
+          <option>a move-out clean</option>
+          <option>power washing</option>
+        </select>
+        for my
+        <input class="fld" id="qv" type="text" placeholder="car or space" aria-label="Your car or space" style="width:13ch">
+        in
+        <input class="fld" id="qa" type="text" placeholder="area" aria-label="Your area" style="width:10ch">.
+      </p>
+      <div class="go">
+        <button class="btn btn-main" type="submit">Text this to Breedlove's</button>
+        <small>Opens your messages app with this note ready to send to 704-957-2384.</small>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Breedlove's Janitorial &amp; Detailing Services, LLC</b> &middot; 2801 Crisman St, Charlotte, NC 28208 &middot; <a href="tel:+17049572384">704-957-2384</a></p>
+    <p><a href="https://www.instagram.com/breedlovejanitorialllc/" rel="noopener">Instagram @breedlovejanitorialllc</a></p>
+    <p class="pv">Preview built by JPF. Not live yet.</p>
+  </div>
+</footer>
+
+<div class="dock glass" role="group" aria-label="Call or text">
+  <a class="btn btn-main" href="tel:+17049572384">Call now</a>
+  <a class="btn btn-ghost" href="#quote">Text a quote</a>
+</div>
+
+<script>
+(function(){
+  var d=document, b=d.body; b.classList.remove('nojs'); d.documentElement.classList.add('js');
+  var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  /* service switch */
+  var tabs=[].slice.call(d.querySelectorAll('.chip'));
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);var p=d.getElementById(x.getAttribute('aria-controls'));p.hidden=!on;p.classList.toggle('on',on);});
+  });});
+
+  /* quote -> sms */
+  d.getElementById('qf').addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=d.getElementById('qn').value.trim(),s=d.getElementById('qs').value,v=d.getElementById('qv').value.trim(),a=d.getElementById('qa').value.trim();
+    var msg="Hi Breedlove's, I'm "+(n||"a new customer")+" and I need "+s+(v?" for my "+v:"")+(a?" in "+a:"")+". Can I get a quote?";
+    location.href="sms:+17049572384?&body="+encodeURIComponent(msg);
+  });
+
+  /* open now (Charlotte time) */
+  try{
+    var parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());
+    var g=function(t){return parts.filter(function(p){return p.type===t})[0].value};
+    var map={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}, day=map[g('weekday')], mins=(+g('hour')%24)*60+(+g('minute'));
+    var H={0:[600,1020],2:[540,1080],3:[540,1080],4:[540,1080],5:[540,1080],6:[540,1050]};
+    var li=d.querySelector('#hrs li[data-d="'+day+'"]'); if(li) li.classList.add('today');
+    var pill=d.getElementById('openpill'), h=H[day];
+    if(h && mins>=h[0] && mins<h[1]){pill.classList.add('open');pill.textContent='Open now'}
+    else pill.textContent=(day===1?'Closed today':'Closed right now');
+  }catch(e){}
+
+  /* reveals + counters */
+  if(!rm && 'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.08});
+    d.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+    var co=new IntersectionObserver(function(es){es.forEach(function(x){
+      if(!x.isIntersecting)return; co.unobserve(x.target);
+      var el=x.target,to=+el.dataset.count,dec=+(el.dataset.dec||0),t0=performance.now();
+      (function tick(t){var k=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-k,3);el.textContent=(to*e).toFixed(dec);if(k<1)requestAnimationFrame(tick)})(t0);
+    })},{threshold:.6});
+    d.querySelectorAll('[data-count]').forEach(function(el){co.observe(el)});
+  }else{d.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')})}
+})();
+</script>
+</body>
+</html>

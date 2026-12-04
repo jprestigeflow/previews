@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fehr Auto Care | Car detailing in Chatham-Kent</title>
+<meta name="description" content="Fehr Auto Care, car detailing in Chatham-Kent. Call (519) 818-4662.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Goldman:wght@400;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ direction: dark premium, before/after-led. The cleaned Ram is the hero; the slider is the proof.
+ palette: #0e0c0d warm black (their logo bg), #c1121f red (logo), #d9a441 gold (the car in the logo), #f4f1ee off-white, #1b1618 panel
+ fonts: Goldman (display, sporty, squared) + Outfit (body)
+ signature: before/after drag slider over their own Ram 3500 photos (7 views)
+ order: hero, slider, services list, painted fairing gallery, reviews, quote sentence, hours/area, footer
+ motion: one hero entrance; slider is user-driven; reduced motion respected
+*/
+:root{--ink:#0e0c0d;--panel:#1b1618;--red:#c1121f;--redhi:#e4303c;--gold:#d9a441;--paper:#f4f1ee;--mute:#b9b0b2}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--paper);font:400 17px/1.55 Outfit,system-ui,sans-serif;overflow-x:hidden;padding-bottom:0}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+h1,h2,h3,.disp{font-family:Goldman,sans-serif;font-weight:700;letter-spacing:.005em;word-spacing:.12em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+section{padding:84px 0}
+@media(min-width:900px){section{padding:140px 0}}
+
+/* glass */
+.glass{background:rgba(27,22,24,.55);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 24px 60px -24px rgba(0,0,0,.6)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border-radius:999px;font:600 16px Outfit;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .18s,background .18s}
+.btn:active{transform:scale(.97)}
+.btn.red{background:var(--red);color:#fff}.btn.red:hover{background:var(--redhi)}
+.btn.ghost{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);color:#fff}.btn.ghost:hover{background:rgba(255,255,255,.2)}
+
+/* nav */
+nav{position:fixed;z-index:50;top:12px;left:12px;right:12px;max-width:1000px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 6px 6px 22px;border-radius:999px}
+nav b{font:700 17px Goldman;letter-spacing:.04em;white-space:nowrap}
+nav .links{display:none;gap:26px;font-size:15px}
+nav .links a{text-decoration:none;color:var(--mute)}nav .links a:hover{color:#fff}
+nav .sm{display:inline}nav .lg{display:none}@media(min-width:520px){nav .sm{display:none}nav .lg{display:inline}}
+nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+@media(min-width:800px){nav .links{display:flex}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:0 0 104px;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 50%;animation:zoom 1.6s cubic-bezier(.2,.7,.2,1) both}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,12,13,.55) 0,rgba(14,12,13,0) 28%,rgba(14,12,13,.55) 62%,var(--ink) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero h1{font-size:clamp(58px,16.5vw,120px);line-height:.92;max-width:9ch;animation:rise 1s .35s cubic-bezier(.2,.7,.2,1) both}
+.hero h1 span{display:block}
+@media(min-width:900px){.hero{padding-bottom:64px}.hero h1{font-size:clamp(60px,6.1vw,92px);max-width:none;white-space:nowrap;line-height:1}.hero h1 span{display:inline;margin-right:.28em}.hero p.sub{max-width:44ch}}
+.hero h1 .s{color:var(--gold)}
+.hero p.sub{margin:22px 0 28px;max-width:30ch;font-size:19px;color:#e9e3e4;animation:rise 1s .5s both}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;animation:rise 1s .6s both}
+.rate{position:absolute;z-index:2;right:22px;top:92px;padding:16px 20px;border-radius:24px;animation:rise 1s .9s both}
+.rate .n{font:700 40px/1 Goldman;color:var(--gold)}
+.rate small{display:block;font-size:14px;color:#ece6e7;margin-top:4px}
+@media(min-width:900px){.rate{top:auto;bottom:80px;right:max(22px,calc((100vw - 1200px)/2 + 22px));padding:22px 28px}.rate .n{font-size:64px}}
+@keyframes zoom{from{transform:scale(1.14)}to{transform:scale(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+
+/* slider */
+.sh{max-width:16ch;font-size:clamp(38px,8vw,92px);line-height:1}
+.lead{color:var(--mute);max-width:46ch;margin-top:16px}
+.ba{margin-top:44px;position:relative}
+.stage{position:relative;width:100%;aspect-ratio:2/1;border-radius:28px;overflow:hidden;background:var(--panel);touch-action:pan-y;user-select:none;transition:aspect-ratio .3s}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage .af{clip-path:inset(0 0 0 var(--p,50%))}
+.stage .tag{position:absolute;bottom:14px;padding:8px 16px;border-radius:999px;font:700 14px Goldman;letter-spacing:.06em;color:#fff;z-index:3}
+.tag.l{left:14px}.tag.r{right:14px}
+.handle{position:absolute;top:0;bottom:0;left:var(--p,50%);width:2px;background:#fff;z-index:4;transform:translateX(-1px);pointer-events:none}
+.handle i{position:absolute;top:50%;left:50%;width:56px;height:56px;margin:-28px;border-radius:999px;display:grid;place-items:center;font:700 18px Goldman;font-style:normal;color:#fff}
+.stage input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:5;margin:0}
+.stage:focus-within{outline:3px solid var(--gold);outline-offset:3px}
+.chips{display:flex;gap:10px;overflow-x:auto;padding:18px 2px 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:44px;padding:0 20px;border-radius:16px;font:500 15px Outfit;color:#fff;cursor:pointer;transition:transform .18s,background .18s}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+
+/* services */
+.svc{background:var(--paper);color:var(--ink)}
+.svc .lead{color:#5a5153}
+.grid2{display:grid;gap:40px}
+@media(min-width:900px){.grid2{grid-template-columns:5fr 6fr;gap:80px}}
+.list{list-style:none;padding:0}
+.list li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:20px 0;border-top:1px solid rgba(14,12,13,.18);font:700 clamp(21px,3.2vw,32px)/1.15 Goldman;word-spacing:.1em}
+.list li:last-child{border-bottom:1px solid rgba(14,12,13,.18)}
+.list li em{font:italic 400 14px Outfit;color:var(--red);flex:none}
+.svc .btn.red{margin-top:30px}
+
+/* fairing */
+.fair .imgs{display:grid;gap:12px;margin-top:40px;grid-template-columns:1fr 1fr}
+.fair .imgs img{width:100%;height:100%;object-fit:cover;border-radius:22px;aspect-ratio:1/1}
+.fair .imgs img:first-child{grid-column:1/-1;aspect-ratio:3/2}
+@media(min-width:900px){.fair .imgs{grid-template-columns:2fr 1fr 1fr}.fair .imgs img:first-child{grid-column:auto;aspect-ratio:auto;min-height:420px}}
+.fair .cap{margin-top:20px;max-width:56ch;color:var(--mute)}
+
+/* reviews */
+.rv{position:relative;overflow:hidden;background:radial-gradient(60% 50% at 85% 10%,rgba(193,18,31,.28),transparent 70%),radial-gradient(50% 40% at 5% 90%,rgba(217,164,65,.14),transparent 70%),var(--ink)}
+.big{font:400 clamp(26px,5vw,56px)/1.18 Goldman;max-width:24ch;margin:36px 0 12px;word-spacing:.1em}
+.who{color:var(--gold);font-weight:500}
+.cards{display:grid;gap:16px;margin-top:56px}
+@media(min-width:800px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{padding:26px;border-radius:24px}
+.card p{font-size:17px}.card .who{margin-top:14px;font-size:15px}
+
+/* quote */
+.q .panel{padding:30px 22px;border-radius:28px;margin-top:36px;background:rgba(27,22,24,.7)}
+@media(min-width:800px){.q .panel{padding:56px}}
+.sent{font:400 clamp(21px,3.4vw,34px)/2 Outfit;font-weight:300}
+.sent input,.sent select{font:600 1em Outfit;color:var(--gold);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:2px 14px;min-height:46px;max-width:100%;width:11ch;transition:border .18s}
+.sent select{width:auto}.sent select option{color:#111}
+.sent input::placeholder{color:#8f8688;font-weight:300}
+.sent input:focus,.sent select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,164,65,.3)}
+.sent input.wide{width:min(100%,14ch)}
+.q form .btn{margin-top:26px}
+
+/* info */
+.info .cols{display:grid;gap:32px}
+@media(min-width:800px){.info .cols{grid-template-columns:repeat(3,1fr)}}
+.info h3{font-size:15px;color:var(--gold);font-weight:700;margin-bottom:8px;letter-spacing:.06em}
+.info p,.info a{font-size:20px}
+.info .ph{font:700 clamp(30px,7vw,64px)/1 Goldman;text-decoration:none;display:block;margin-top:8px}
+
+footer{padding:34px 0 120px;border-top:1px solid rgba(255,255,255,.12);color:var(--mute);font-size:14px}
+@media(min-width:800px){footer{padding-bottom:40px}}
+
+/* dock */
+.dock{position:fixed;z-index:60;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:flex;gap:8px;padding:8px;border-radius:999px}
+.dock .btn{flex:1;min-height:48px}
+@media(min-width:800px){.dock{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav class="glass">
+  <b>FEHR AUTO CARE</b>
+  <div class="links"><a href="#work">Before and after</a><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#quote">Quote</a></div>
+  <a class="btn red" href="tel:+15198184662"><span class="lg">Call (519) 818-4662</span><span class="sm">Call</span></a>
+</nav>
+
+<header class="hero">
+  <img src="img/ba6-after.jpg" alt="Dodge Ram 3500 Long Horn after a Fehr Auto Care detail, parked at dusk">
+  <div class="rate glass"><div class="n">5.0</div><small>from 19 Google reviews</small></div>
+  <div class="wrap">
+    <h1><span>Clean.</span><span class="s">Shine.</span><span>Protect.</span></h1>
+    <p class="sub">Car detailing in Chatham-Kent. Your vehicle, cleaned with care.</p>
+    <div class="ctas"><a class="btn red" href="tel:+15198184662">Call (519) 818-4662</a><a class="btn ghost" href="#work">See the before and after</a></div>
+  </div>
+</header>
+
+<section id="work">
+  <div class="wrap">
+    <h2 class="sh">Drag. See the difference.</h2>
+    <p class="lead">A Dodge Ram 3500 Long Horn that got the silver package. Same truck, same spot, before on the left, after on the right.</p>
+    <div class="ba">
+      <div class="stage" id="stage" style="--p:50%">
+        <img id="imgB" alt="Before">
+        <img id="imgA" class="af" alt="After">
+        <span class="tag l glass">BEFORE</span><span class="tag r glass">AFTER</span>
+        <div class="handle"><i class="glass">&harr;</i></div>
+        <input type="range" min="0" max="100" value="50" id="rng" aria-label="Drag to compare before and after">
+      </div>
+      <div class="chips" id="chips"></div>
+      <p class="note">Photos from their Instagram, @fehrautocare.</p>
+    </div>
+  </div>
+</section>
+
+<section class="svc" id="services">
+  <div class="wrap grid2">
+    <div>
+      <h2 class="sh">What we clean.</h2>
+      <p class="lead">Cars and trucks, and by their customers' own words, boats, sleds, Sea-Doos, ATVs, motorcycles and dirt racecars. Mobile service available.</p>
+      <a class="btn red" href="#quote">Get a quote</a>
+    </div>
+    <ul class="list">
+      <li>Exterior hand wash</li>
+      <li>Deep interior detailing</li>
+      <li>Wax &amp; polish</li>
+      <li>Tire &amp; rim cleaning</li>
+      <li>Paint correction</li>
+      <li>Chip &amp; scratch removal</li>
+      <li>Clay bar treatments</li>
+      <li>Engine bay cleaning</li>
+      <li>Ceramic coating</li>
+    </ul>
+  </div>
+</section>
+
+<section class="fair">
+  <div class="wrap">
+    <h2 class="sh">Paint, polished by hand and machine.</h2>
+    <div class="imgs">
+      <img src="img/p3.jpg" alt="Painted motorcycle fairing with pinstripe detail after polish" loading="lazy">
+      <img src="img/p4.jpg" alt="Two polished black fairing parts" loading="lazy">
+      <img src="img/p2.jpg" alt="Fairing with flame and pinstripe paint" loading="lazy">
+    </div>
+    <p class="cap">These parts were painted by a client, then wet sanded, cut, machine polished and coated with Nasiol.</p>
+  </div>
+</section>
+
+<section class="rv" id="reviews">
+  <div class="wrap">
+    <h2 class="sh">5.0 on Google. 19 reviews.</h2>
+    <blockquote>
+      <p class="big">So convenient!! Picked up my dirty truck and brought back like new and smelled fresh too. 8 years of dog hair gone. Should have done this yearly.</p>
+      <p class="who">Mike F., Google</p>
+    </blockquote>
+    <div class="cards">
+      <div class="card glass"><p>Got my detailed at Fehr auto care and he went above and beyond. Car looked better than when I bought it. Can’t recommend this guy enough.</p><p class="who">Jesse L., Google</p></div>
+      <div class="card glass"><p>Whether it be Dirt Racecars, ATV's, Personal Vehicles, Water Vessels, Motorcycles, they offer a variety of services to tailor the clean you need. And never disappoint!</p><p class="who">Ben C., Google</p></div>
+      <div class="card glass"><p>I’m very happy with how clean my car is! It looks and smells like new, they even got the smoke smell out!!</p><p class="who">Kelly P., Google</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="q" id="quote">
+  <div class="wrap">
+    <h2 class="sh">Ask for a quote.</h2>
+    <p class="lead">Fill in the sentence. It opens a text to Fehr Auto Care.</p>
+    <form class="panel glass" id="qf">
+      <p class="sent">Hi, I'm <input id="fn" class="wide" placeholder="your name" aria-label="Your name" required>. I have a <input id="fv" class="wide" placeholder="vehicle" aria-label="Your vehicle" required> and I need
+        <select id="fs" aria-label="Service needed"><option>a full detail</option><option>an interior clean</option><option>an exterior hand wash</option><option>wax &amp; polish</option><option>paint correction</option><option>ceramic coating</option><option>an engine bay clean</option><option>something else</option></select>.</p>
+      <button class="btn red" type="submit">Text my quote request</button>
+    </form>
+  </div>
+</section>
+
+<section class="info" style="padding-top:20px">
+  <div class="wrap cols">
+    <div><h3>CALL OR TEXT</h3><a class="ph" href="tel:+15198184662">(519) 818-4662</a></div>
+    <div><h3>WHERE</h3><p>127 William St<br>Chatham-Kent, ON N4B 1M6</p></div>
+    <div><h3>HOURS</h3><p>Open 24 hours, Monday to Saturday.<br>Sunday closed.</p></div>
+  </div>
+</section>
+
+<footer><div class="wrap">Preview built by JPF. Not live yet.</div></footer>
+
+<div class="dock glass"><a class="btn ghost" href="sms:+15198184662">Text</a><a class="btn red" href="tel:+15198184662">Call now</a></div>
+
+<script>
+const sets=[
+ ['Front','ba6','2/1'],['Rear side','ba7','2/1'],['Rear','ba8','2/1'],['Front corner','ba9','2/1'],
+ ['Engine bay','ba10','2/1'],['Interior','ba11','1/2'],['Console','ba12','1/2']];
+const st=document.getElementById('stage'),rng=document.getElementById('rng'),
+ iB=document.getElementById('imgB'),iA=document.getElementById('imgA'),ch=document.getElementById('chips');
+function show(i){
+  const [n,f,ar]=sets[i];
+  st.style.aspectRatio=ar;
+  st.style.maxWidth=ar==='1/2'?'420px':'none';
+  st.style.margin=ar==='1/2'?'0 auto':'0';
+  iB.src='img/'+f+'-before.jpg';iA.src='img/'+f+'-after.jpg';
+  iB.alt=n+', before';iA.alt=n+', after';
+  [...ch.children].forEach((c,k)=>c.setAttribute('aria-pressed',k===i));
+  rng.value=50;st.style.setProperty('--p','50%');
+}
+sets.forEach((s,i)=>{const b=document.createElement('button');b.className='chip glass';b.type='button';b.textContent=s[0];b.onclick=()=>show(i);ch.appendChild(b)});
+rng.addEventListener('input',()=>st.style.setProperty('--p',rng.value+'%'));
+show(0);
+document.getElementById('qf').addEventListener('submit',e=>{
+  e.preventDefault();
+  const m=`Hi Fehr Auto Care, I'm ${fn.value.trim()}. I have a ${fv.value.trim()} and I need ${fs.value}.`;
+  location.href='sms:+15198184662?&body='+encodeURIComponent(m);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Skgdetailhaven | Mobile car detailing in Chatham, ON</title>
+<meta name="description" content="Skgdetailhaven. Interior and exterior car and truck detailing in Chatham, ON. Call (519) 325-8765.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Livvic:wght@400;500;600&family=Red+Rose:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ 1 Direction: night-garage, cinematic. The black Tundra owns the top; the page is black leather and one cool sky accent.
+ 2 Palette: leather #0b0c0e (black leather seats), graphite #17191d (dash plastics), bone #ece8df (paper floor sheet / chrome highlight),
+   sky #7fb6e3 (the sky over the truck in the front photo, accent ~5%), steel #8d949e (grey wheel face).
+ 3 Fonts: Red Rose (display, 700) + Livvic (body).
+ 4 Signature: the Walkaround, tap a point on the truck (front, wheel, cabin, console, rear seat) and the big photo swaps. Their own detail.
+ 5 Order: hero > Google quote > walkaround > what they do (list, not cards) > open 24h + area > quote sentence > footer.
+ 6 Motion: one hero entrance, gentle photo scale on scroll in, count-up on the rating. Reduced-motion respected. */
+:root{--leather:#0b0c0e;--graphite:#17191d;--bone:#ece8df;--sky:#7fb6e3;--steel:#8d949e;--r-pill:999px;--r-big:26px;--r-sm:15px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--leather);color:var(--bone);font-family:'Livvic',system-ui,sans-serif;font-size:17px;line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+.disp{font-family:'Red Rose',serif;font-weight:700;letter-spacing:-.01em;word-spacing:.08em}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+
+/* nav pill */
+nav{position:fixed;z-index:50;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;
+ padding:8px 8px 8px 20px;border-radius:var(--r-pill);background:rgba(11,12,14,.5);
+ -webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
+ border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 20px 50px -22px rgba(0,0,0,.7);max-width:960px;margin-inline:auto}
+nav b{font-family:'Red Rose',serif;font-size:17px;letter-spacing:.01em}
+nav .links{display:none;gap:26px;font-size:15px;color:#cfcbc2}
+nav .links a{text-decoration:none}
+nav .links a:hover{color:var(--sky)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:var(--r-pill);font-weight:600;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .16s,background .16s,box-shadow .16s}
+.btn:active{transform:scale(.98)}
+.btn.main{background:var(--sky);color:#08121b}
+.btn.main:hover{background:#a2cbee}
+.btn.ghost{background:rgba(255,255,255,.08);color:var(--bone);border:1px solid rgba(255,255,255,.22)}
+.btn.ghost:hover{background:rgba(255,255,255,.16)}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;z-index:-2;transform:scale(1.12);animation:settle 1.6s cubic-bezier(.2,.7,.2,1) forwards}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,12,14,.55) 0%,rgba(11,12,14,0) 24%,rgba(11,12,14,.35) 48%,rgba(11,12,14,.94) 88%,var(--leather) 100%)}
+@keyframes settle{to{transform:scale(1)}}
+.hero .wrap{padding:120px 0 40px;display:grid;gap:26px}
+.hero h1{font-size:clamp(58px,15vw,150px);line-height:.92;opacity:0;transform:translateY(24px);animation:rise 1s .25s cubic-bezier(.2,.7,.2,1) forwards}
+.hero h1 span{color:var(--sky)}
+.hero .lede{max-width:46ch;font-size:18px;color:#dad6cd;opacity:0;animation:rise 1s .55s forwards}
+.hero .lede strong{color:var(--bone);font-weight:600}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;opacity:0;animation:rise 1s .7s forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.gcard{border-radius:var(--r-big);padding:18px 20px;max-width:340px;background:rgba(11,12,14,.55);
+ -webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);border:1px solid rgba(255,255,255,.2);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 24px 60px -24px rgba(0,0,0,.8);opacity:0;animation:rise 1s .9s forwards}
+.gcard .rt{display:flex;align-items:baseline;gap:10px}
+.gcard .rt b{font-family:'Red Rose',serif;font-size:44px;line-height:1}
+.gcard .rt small{font-size:14px;color:#cfcbc2}
+.stars{color:var(--sky);letter-spacing:3px;font-size:15px}
+.gcard p{margin-top:8px;font-size:15px;color:#e3dfd6;line-height:1.45}
+.gcard p i{display:block;font-style:normal;color:var(--steel);font-size:13px;margin-top:4px}
+
+section{padding:88px 0}
+.k{font-size:14px;color:var(--sky);font-weight:600;margin-bottom:14px}
+h2{font-size:clamp(40px,7vw,92px);line-height:.98;margin-bottom:28px}
+
+/* lead quote + orbs */
+.proof{position:relative;overflow:hidden;isolation:isolate}
+.proof .orb{position:absolute;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.34;animation:drift 26s ease-in-out infinite alternate}
+.proof .o1{width:420px;height:420px;background:#2d5675;top:-60px;right:-120px}
+.proof .o2{width:360px;height:360px;background:#3b3f47;bottom:-80px;left:-100px;animation-delay:-9s}
+@keyframes drift{to{transform:translate(-40px,50px)}}
+blockquote.big{font-family:'Red Rose',serif;font-weight:600;font-size:clamp(28px,4.6vw,58px);line-height:1.12;max-width:20em;letter-spacing:-.01em}
+blockquote.big+cite,.who{display:block;margin-top:18px;font-style:normal;color:var(--steel);font-size:15px}
+.rev{display:grid;gap:14px;margin-top:56px}
+.rv{border-radius:22px;padding:24px;background:rgba(236,232,223,.06);border:1px solid rgba(255,255,255,.14);
+ -webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.rv p{font-size:17px;color:#e6e2d9}
+
+/* walkaround */
+.walk{background:var(--graphite);padding-bottom:0}
+.stage{position:relative;border-radius:var(--r-big);overflow:hidden;aspect-ratio:4/5;background:#000;margin-top:8px}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s,transform 1.2s}
+.stage img.on{opacity:1;transform:scale(1.02)}
+.stage .tag{position:absolute;left:14px;bottom:14px;padding:10px 16px;border-radius:var(--r-pill);background:rgba(11,12,14,.55);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.2);font-size:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{min-height:44px;padding:0 18px;border-radius:var(--r-pill);font:500 15px 'Livvic',sans-serif;color:var(--bone);cursor:pointer;
+ background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:background .16s,transform .16s,color .16s}
+.chip:active{transform:scale(.98)}
+.chip[aria-pressed=true]{background:var(--sky);color:#08121b;border-color:var(--sky);font-weight:600}
+.walkgrid{display:grid;gap:22px}
+.walk .note{color:#b8b4ab;font-size:15px;margin-top:14px;max-width:44ch}
+.wpad{padding-bottom:88px}
+
+/* services list */
+.svc{border-top:1px solid rgba(255,255,255,.14)}
+.svc li{list-style:none;display:grid;gap:4px;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.svc h3{font-family:'Red Rose',serif;font-size:clamp(26px,3.4vw,40px);font-weight:600;line-height:1.1}
+.svc p{color:#b8b4ab;max-width:52ch}
+.svc em{font-style:normal;color:var(--steel);font-size:14px}
+.split{display:grid;gap:36px}
+.photo2{border-radius:var(--r-big);overflow:hidden;aspect-ratio:4/5}
+.photo2 img{width:100%;height:100%;object-fit:cover}
+
+/* hours + area */
+.open{background:var(--bone);color:var(--leather)}
+.open .k{color:#2d5a7e}
+.open h2{margin-bottom:18px}
+.open p{max-width:50ch;color:#33363c}
+.big24{font-family:'Red Rose',serif;font-weight:700;font-size:clamp(96px,26vw,300px);line-height:.85;letter-spacing:-.03em;color:var(--leather)}
+.open .tel{display:inline-block;margin-top:22px;font-family:'Red Rose',serif;font-size:clamp(32px,6vw,64px);font-weight:700;text-decoration:none;border-bottom:3px solid var(--sky)}
+.fine{font-size:14px;color:#55595f;margin-top:14px}
+
+/* quote */
+.quote{position:relative;overflow:hidden;isolation:isolate}
+.quote .orb{position:absolute;z-index:-1;border-radius:50%;filter:blur(80px);opacity:.3;width:420px;height:420px;background:#2d5675;top:10%;left:-140px;animation:drift 28s ease-in-out infinite alternate}
+.panel{border-radius:var(--r-big);padding:28px 22px;background:rgba(236,232,223,.07);-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);
+ border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 30px 80px -30px rgba(0,0,0,.8)}
+.sent{font-family:'Red Rose',serif;font-weight:400;font-size:clamp(22px,3.2vw,34px);line-height:2;color:#d8d4cb}
+.sent input,.sent select{font:600 1em 'Red Rose',serif;color:var(--bone);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.26);border-radius:14px;padding:2px 12px;min-height:46px;max-width:100%;
+ -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.sent input{width:min(100%,12em)}
+.sent select{width:100%;font-size:.8em;line-height:1.3;padding:8px 12px;text-overflow:ellipsis}
+.sent input::placeholder{color:#7d838c;font-weight:400}
+.sent select option{color:#111}
+.sent input:focus,.sent select:focus{outline:2px solid var(--sky);outline-offset:2px}
+.panel .btn{margin-top:22px;min-height:54px;font-size:17px}
+.alt{margin-top:16px;color:#b8b4ab;font-size:15px}
+.alt a{color:var(--sky)}
+
+footer{padding:36px 0 130px;color:#8d949e;font-size:14px;border-top:1px solid rgba(255,255,255,.1)}
+footer .wrap{display:grid;gap:6px}
+
+/* dock */
+.dock{position:fixed;z-index:60;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;padding:8px;border-radius:var(--r-pill);
+ background:rgba(11,12,14,.55);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.18);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 20px 50px -18px rgba(0,0,0,.8)}
+.dock a{flex:1;min-height:50px}
+.dock a.ghost{flex:.7}
+
+.js .rv,.js .svc li,.js .photo2,.js .stage{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.js .in{opacity:1!important;transform:none!important}
+
+@media(min-width:820px){
+ body{font-size:18px}
+ nav .links{display:flex}
+ .wrap{width:min(1180px,100% - 80px)}
+ section{padding:140px 0}
+ .hero .wrap{padding-bottom:64px;grid-template-columns:1fr auto;align-items:end}
+ .hero h1,.hero .lede,.hero .cta{grid-column:1}
+ .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,12,14,.7) 0%,rgba(11,12,14,.25) 55%,rgba(11,12,14,0) 80%)}
+ .gcard{grid-column:2;grid-row:1/4;align-self:end;justify-self:end;margin-bottom:6px}
+ .rev{grid-template-columns:repeat(2,1fr)}
+ .walkgrid{grid-template-columns:1.5fr 1fr;gap:56px;align-items:start}
+ .stage{aspect-ratio:5/4}
+ .split{grid-template-columns:1.1fr .9fr;gap:70px;align-items:center}
+ .panel{padding:56px}
+ .dock{display:none}
+ footer{padding-bottom:50px}
+ .wpad{padding-bottom:140px}
+}
+@media(prefers-reduced-motion:reduce){
+ *{animation:none!important;transition:none!important}
+ .hero h1,.hero .lede,.hero .cta,.gcard{opacity:1;transform:none}
+ .hero>img{transform:none}
+ html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <b>Skgdetailhaven</b>
+  <span class="links"><a href="#walk">The work</a><a href="#do">What they do</a><a href="#quote">Quote</a></span>
+  <a class="btn main" href="tel:+15193258765">Call (519) 325-8765</a>
+</nav>
+
+<header class="hero">
+  <img src="img/c12.jpg" alt="Black Toyota Tundra after a detail, doors open, Chatham ON" fetchpriority="high">
+  <div class="wrap">
+    <h1 class="disp">Detailed<br>at your <span>door.</span></h1>
+    <p class="lede"><strong>Skgdetailhaven</strong> is mobile car and truck detailing in Chatham, ON. Interior and exterior, done where your vehicle sits.</p>
+    <div class="cta">
+      <a class="btn main" href="tel:+15193258765">Call (519) 325-8765</a>
+      <a class="btn ghost" href="#quote">Get a quote</a>
+    </div>
+    <aside class="gcard" aria-label="Google rating">
+      <div class="rt"><b data-count="5" data-dec="1">5.0</b><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+      <small>on Google, <span data-count="20">20</span> reviews</small>
+      <p>"My car looks and feels new again."<i>Omoye O., Google</i></p>
+    </aside>
+  </div>
+</header>
+
+<section class="proof" id="reviews">
+  <span class="orb o1"></span><span class="orb o2"></span>
+  <div class="wrap">
+    <p class="k">What customers say</p>
+    <blockquote class="big">"Wow! Shane does exceptional detailing work! I have never had a cleaning of my car done so meticulously."</blockquote>
+    <cite class="who">Kara R., Google, 4 months ago</cite>
+    <div class="rev">
+      <figure class="rv"><p>"Shane did a fantastic job on my truck! Very convenient coming to me and getting it done. Super happy with the service would highly recommend"</p><span class="who">Angelo T., Google</span></figure>
+      <figure class="rv"><p>"Use SKG detail Haven for my fleet vehicles and couldn't be happier. He is extremely thorough, meticulous and consistently does a great job on all my vehicles! Highly recommend"</p><span class="who">George T., Google</span></figure>
+      <figure class="rv"><p>"I had my vehicle fully detailed at Skgdetailhaven, and the results blew me away. They managed to get out stains I thought were permanent, and the interior smells fresh and looks brand-new. The wax treatment made my car look like it just …"</p><span class="who">Gul J., Google</span></figure>
+      <figure class="rv"><p>"Punctual and attention to detail. I highly recommend their services. My car looks and feels new again."</p><span class="who">Omoye O., Google</span></figure>
+    </div>
+  </div>
+</section>
+
+<section class="walk" id="walk">
+  <div class="wrap">
+    <p class="k">Their own photos</p>
+    <h2 class="disp">Walk around<br>the truck.</h2>
+    <div class="walkgrid wpad">
+      <div>
+        <div class="stage" id="stage">
+          <img class="on" src="img/c12.jpg" alt="Front of the black Tundra, doors open" data-t="Front">
+          <img src="img/c9.jpg" alt="Wheel with tire shine on the Tundra" data-t="Wheel" loading="lazy">
+          <img src="img/c6.jpg" alt="Front cabin and dash of the Tundra" data-t="Front cabin" loading="lazy">
+          <img src="img/c7.jpg" alt="Centre console and shifter" data-t="Console" loading="lazy">
+          <img src="img/c8.jpg" alt="Rear seat of the Tundra" data-t="Rear seat" loading="lazy">
+          <img src="img/c2.jpg" alt="Passenger side seat and floor mat" data-t="Passenger side" loading="lazy">
+          <span class="tag" id="tag">Front</span>
+        </div>
+      </div>
+      <div>
+        <div class="chips" role="group" aria-label="Pick a view">
+          <button class="chip" aria-pressed="true" data-i="0">Front</button>
+          <button class="chip" aria-pressed="false" data-i="1">Wheel</button>
+          <button class="chip" aria-pressed="false" data-i="2">Front cabin</button>
+          <button class="chip" aria-pressed="false" data-i="3">Console</button>
+          <button class="chip" aria-pressed="false" data-i="4">Rear seat</button>
+          <button class="chip" aria-pressed="false" data-i="5">Passenger side</button>
+        </div>
+        <p class="note">One Toyota Tundra, posted on their Instagram, @skgdetailhaven. Interior and exterior detail.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="do">
+  <div class="wrap split">
+    <div>
+      <p class="k">What they do</p>
+      <h2 class="disp">Inside.<br>Outside.<br>Where you are.</h2>
+      <ul class="svc">
+        <li><h3>Interior detail</h3><p>Seats, floors, dash and console. Customers mention stains that came out and an interior that smells fresh.</p></li>
+        <li><h3>Exterior detail</h3><p>Paint, wheels and tires. Customers mention the wax treatment.</p></li>
+        <li><h3>Mobile service</h3><p>They come to you. One customer wrote "Very convenient coming to me".</p></li>
+        <li><h3>Fleet vehicles</h3><p>A customer has them detail their fleet vehicles. Call to talk about yours.</p></li>
+      </ul>
+    </div>
+    <div class="photo2"><img src="img/c3.jpg" alt="Wheel and tire on the Tundra" loading="lazy" style="object-position:50% 40%"></div>
+  </div>
+</section>
+
+<section class="open" id="area">
+  <div class="wrap">
+    <p class="k">Hours and area</p>
+    <div class="big24" aria-hidden="true">24/7</div>
+    <h2 class="disp">Open 24 hours, Chatham, ON.</h2>
+    <p>Google lists Skgdetailhaven as open 24 hours, seven days a week. They post from Chatham-Kent. Call to book a time and place.</p>
+    <a class="tel" href="tel:+15193258765">(519) 325-8765</a>
+    <p class="fine">Hours as shown on the Google listing.</p>
+  </div>
+</section>
+
+<section class="quote" id="quote">
+  <span class="orb"></span>
+  <div class="wrap">
+    <p class="k">Get a quote</p>
+    <h2 class="disp">Tell them<br>what you drive.</h2>
+    <form class="panel" id="qf" autocomplete="off">
+      <div class="sent">
+        Hi, I'm <input id="qn" placeholder="your name" aria-label="Your name">. I have a <input id="qv" placeholder="truck, SUV, car" aria-label="Your vehicle"> in <input id="qa" placeholder="Chatham" aria-label="Where you are"> and I need
+        <select id="qs" aria-label="Service">
+          <option>an interior and exterior detail</option>
+          <option>an interior detail</option>
+          <option>an exterior detail</option>
+          <option>a quote for fleet vehicles</option>
+        </select>.
+      </div>
+      <button class="btn main" type="submit">Text this to Skgdetailhaven</button>
+      <p class="alt">Opens your messages. Or call <a href="tel:+15193258765">(519) 325-8765</a>.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Skgdetailhaven, Chatham, ON. (519) 325-8765</span>
+    <span>Preview built by JPF. Not live yet.</span>
+  </div>
+</footer>
+
+<div class="dock" role="group" aria-label="Contact">
+  <a class="btn main" href="tel:+15193258765">Call</a>
+  <a class="btn ghost" href="sms:+15193258765">Text</a>
+</div>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var imgs=[].slice.call(document.querySelectorAll('#stage img')),chips=[].slice.call(document.querySelectorAll('.chip')),tag=document.getElementById('tag');
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    var i=+c.dataset.i;
+    imgs.forEach(function(m,j){m.classList.toggle('on',j===i)});
+    chips.forEach(function(x){x.setAttribute('aria-pressed',x===c)});
+    tag.textContent=imgs[i].dataset.t;
+  })});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.rv,.svc li,.photo2,.stage').forEach(function(n){io.observe(n)});
+  setTimeout(function(){document.querySelectorAll('.rv,.svc li,.photo2,.stage').forEach(function(n){n.classList.add('in')})},6000);
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  document.querySelectorAll('[data-count]').forEach(function(n){
+    var to=+n.dataset.count,d=+(n.dataset.dec||0);
+    if(reduce)return;
+    var t0=null;function f(t){t0=t0||t;var p=Math.min((t-t0)/1200,1);n.textContent=(to*(1-Math.pow(1-p,3))).toFixed(d);if(p<1)requestAnimationFrame(f)}
+    setTimeout(function(){requestAnimationFrame(f)},900);
+  });
+  document.getElementById('qf').addEventListener('submit',function(e){
+    e.preventDefault();
+    var g=function(i){return document.getElementById(i).value.trim()};
+    var body="Hi, I'm "+(g('qn')||'a customer')+". I have a "+(g('qv')||'vehicle')+" in "+(g('qa')||'Chatham')+" and I need "+g('qs')+".";
+    location.href='sms:+15193258765?&body='+encodeURIComponent(body);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Smartway Epoxy | Metallic and marble epoxy floors, Caledon ON</title>
+<meta name="description" content="Smartway Epoxy: metallic and marble epoxy floors and concrete preparation in Caledon, Ontario. Rated 5.0 on Google.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Federo&family=Fustat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ direction: swirl-index. Dark graphite page, marble-white job index in the middle. Photo is a tall poured-floor slab that the headline sits on.
+ palette: graphite #15181b (grey metallic floor, photos 1/9), marble #eef0ef (white marble kitchen photos 2-5), pewter #8b9096 (metallic swirl),
+          bronze #a98a63 (bronze metallic floor photo 8), tape green #36b36b (green masking tape in the marble kitchen photos) = the one accent.
+ fonts: Federo (display, deco-geometric, like the marble veining) + Fustat (body).
+ signature: floor index. Four real jobs as a numbered list; tap one and the slab on the right swaps to its photos.
+ order: hero > floor index (light) > concrete prep video + services > Google words (light) > hours, area + quote (glass) > footer.
+ motion: one load entrance (headline rises, card floats in, rating counts up), photo scale on scroll in. Reduced motion = still.
+*/
+:root{
+  --ink:#15181b; --ink2:#1d2125; --marble:#eef0ef; --pewter:#8b9096; --bronze:#a98a63; --tape:#36b36b; --tape-d:#238a4f;
+  --disp:'Federo',Georgia,serif; --body:'Fustat',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--marble);font-family:var(--body);font-size:17px;line-height:1.55;overflow-x:hidden;font-synthesis:none}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:.98;letter-spacing:0;word-spacing:.08em}
+:focus-visible{outline:3px solid var(--tape);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:600;font-size:17px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:var(--body);transition:transform .18s,background .18s,box-shadow .18s}
+.btn:active{transform:scale(.97)}
+.btn.main{background:var(--tape);color:#06190e;box-shadow:0 10px 30px -10px rgba(54,179,107,.55)}
+.btn.main:hover{background:#4bc57d}
+.btn.glass{background:rgba(238,240,239,.1);border-color:rgba(255,255,255,.28);color:var(--marble);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.btn.glass:hover{background:rgba(238,240,239,.18)}
+
+/* nav pill */
+.nav{position:fixed;z-index:50;top:12px;left:50%;transform:translateX(-50%);width:min(1120px,100% - 24px);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 22px;border-radius:999px;background:rgba(21,24,27,.55);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 20px 60px -20px rgba(0,0,0,.5)}
+.nav .mark{font-family:var(--disp);font-size:22px;text-decoration:none;white-space:nowrap}
+.nav .links{display:none;gap:26px;font-size:15px;font-weight:500}
+.nav .links a{text-decoration:none;opacity:.8}
+.nav .links a:hover{opacity:1}
+.nav .btn{min-height:44px;padding:0 20px;font-size:15px;white-space:nowrap}
+.nav .long{display:none}
+@media(min-width:480px){.nav .long{display:inline}}
+@media(min-width:900px){.nav .links{display:flex}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;isolation:isolate;background:var(--ink)}
+.hero .slab{position:absolute;inset:0;z-index:-1}
+.hero .slab img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;transform:scale(1.08);animation:settle 1.6s cubic-bezier(.2,.7,.2,1) forwards}
+.hero .slab::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,24,27,.6) 0%,rgba(21,24,27,.72) 22%,rgba(21,24,27,.78) 46%,rgba(21,24,27,.86) 70%,var(--ink) 100%)}
+@keyframes settle{to{transform:scale(1)}}
+.hero .in{padding:130px 0 54px}
+.hero h1{font-size:clamp(66px,20.5vw,190px);margin-bottom:22px;text-shadow:0 2px 40px rgba(0,0,0,.35)}
+.hero h1 span{display:block;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero h1 span:nth-child(2){animation-delay:.12s;color:var(--marble)}
+.hero h1 em{font-style:normal;color:var(--tape)}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.hero .lede{font-size:clamp(18px,2.1vw,22px);max-width:30ch;margin-bottom:26px;animation:rise .9s .28s both;color:#e3e6e4}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;animation:rise .9s .4s both}
+.card{position:relative;margin-top:34px;max-width:360px;padding:18px 22px;border-radius:26px;background:rgba(21,24,27,.5);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 24px 60px -20px rgba(0,0,0,.6);animation:float 1s .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes float{from{opacity:0;transform:translateY(30px) scale(.97)}to{opacity:1;transform:none}}
+.card .score{display:flex;align-items:baseline;gap:12px}
+.card .big{font-family:var(--disp);font-size:54px;line-height:1}
+.card .stars{display:flex;gap:3px;color:var(--tape)}
+.card .stars svg{width:16px;height:16px}
+.card p{font-size:15px;color:#d5d9d7;margin-top:6px}
+.card hr{border:0;border-top:1px solid rgba(255,255,255,.16);margin:12px 0}
+@media(min-width:900px){
+  .hero{align-items:center;background:var(--ink)}
+  .hero .slab{left:auto;width:48%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%);mask-image:linear-gradient(90deg,transparent 0,#000 38%)}
+  .hero .slab img{object-position:50% 60%}
+  .hero .slab::after{background:linear-gradient(180deg,rgba(21,24,27,.35),rgba(21,24,27,0) 30%,rgba(21,24,27,.45))}
+  .hero .in{padding:140px 0 70px;position:relative}
+  .hero h1{font-size:clamp(120px,13.4vw,200px)}
+  .card{position:absolute;right:0;bottom:70px;margin:0}
+}
+
+/* index (light) */
+.light{background:var(--marble);color:var(--ink)}
+.sec{padding:84px 0}
+@media(min-width:900px){.sec{padding:130px 0}}
+.kick{font-size:14px;font-weight:600;letter-spacing:.04em;color:var(--tape-d);margin-bottom:14px}
+.dark .kick{color:var(--tape)}
+h2{font-size:clamp(46px,9.5vw,110px);margin-bottom:34px}
+.idx{display:grid;gap:26px}
+.tabs{display:grid;border-top:1px solid rgba(21,24,27,.22)}
+.tab{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:6px;text-align:left;padding:15px 0;min-height:64px;background:none;border:0;border-bottom:1px solid rgba(21,24,27,.22);color:inherit;cursor:pointer;font-family:var(--disp);font-size:clamp(24px,5.6vw,38px);line-height:1.05;transition:padding .25s,color .2s}
+.tab small{font-family:var(--body);font-size:14px;font-weight:600;color:var(--pewter)}
+.tab .ar{width:30px;height:30px;border-radius:50%;border:1px solid rgba(21,24,27,.3);display:grid;place-items:center;font-family:var(--body);font-size:15px;transition:.25s}
+.tab[aria-selected="true"]{color:var(--ink);padding-left:8px}
+.tab[aria-selected="true"] .ar{background:var(--tape);border-color:var(--tape);color:#06190e}
+.tab[aria-selected="false"]{color:#51575c}
+.tab:hover{color:var(--ink)}
+.stage{position:relative}
+.stage .pic{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/5;background:#cfd3d2;box-shadow:0 30px 70px -30px rgba(21,24,27,.55)}
+.stage .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .4s}
+.thumbs{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px;padding:8px;border-radius:999px;background:rgba(21,24,27,.45);border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);width:max-content;max-width:calc(100% - 24px);overflow-x:auto;scrollbar-width:none}
+.thumbs::-webkit-scrollbar{display:none}
+.thumbs button{flex:none;width:48px;height:48px;border-radius:50%;overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;background:#000;transition:transform .18s,border-color .18s}
+.thumbs button img{width:100%;height:100%;object-fit:cover}
+.thumbs button[aria-current="true"]{border-color:var(--tape)}
+.thumbs button:active{transform:scale(.94)}
+.cap{margin-top:16px;font-size:16px;max-width:52ch}
+.cap a{color:var(--tape-d);font-weight:600}
+@media(min-width:900px){
+  .idx{grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+  .stage{position:sticky;top:96px}
+  .stage .pic{aspect-ratio:4/5;max-height:78vh;width:min(100%,560px);margin-left:auto}
+  .cap{margin-left:auto;width:min(100%,560px)}
+}
+
+/* hall + services */
+.dark{background:var(--ink)}
+.hall{display:grid;gap:30px;align-items:center}
+.hall .vid{border-radius:26px;overflow:hidden;background:#000;aspect-ratio:720/648;box-shadow:0 30px 80px -30px #000}
+.hall .vid video{width:100%;height:100%;object-fit:cover}
+.hall p{font-size:19px;max-width:40ch;color:#d3d7d5}
+.hall h2{font-size:clamp(46px,9.5vw,96px)}
+@media(min-width:900px){.hall{grid-template-columns:1.1fr 1fr;gap:80px}}
+.svc{margin-top:70px;display:grid;border-top:1px solid rgba(255,255,255,.2)}
+.svc li{list-style:none;display:grid;grid-template-columns:44px 1fr;gap:6px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.2);font-size:19px;align-items:baseline}
+.svc li b{font-family:var(--disp);font-weight:400;font-size:26px}
+.svc li i{font-style:normal;color:var(--pewter);font-size:14px;grid-column:2;margin-top:-2px}
+.svc li span.n{color:var(--tape);font-size:14px;font-weight:600}
+@media(min-width:900px){.svc{grid-template-columns:1fr 1fr;column-gap:70px}}
+
+/* reviews (light) */
+.lead{margin-top:96px;font-family:var(--disp);font-size:clamp(30px,6.4vw,66px);line-height:1.08;letter-spacing:0;max-width:20ch;position:relative;word-spacing:.06em}
+.lead::before{content:"\201C";position:absolute;left:-.02em;top:-.62em;font-size:2.4em;color:var(--tape);line-height:1}
+.who{margin-top:22px;font-weight:600;font-size:16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.who .stars{display:flex;gap:3px;color:var(--tape-d)}
+.who .stars svg{width:16px;height:16px}
+.more{margin-top:56px;display:grid;gap:0;border-top:1px solid rgba(21,24,27,.22)}
+.more blockquote{padding:24px 0;border-bottom:1px solid rgba(21,24,27,.22);font-size:18px}
+.more cite{display:block;margin-top:10px;font-style:normal;font-weight:600;font-size:15px;color:#51575c}
+@media(min-width:900px){.more{grid-template-columns:repeat(2,1fr);column-gap:70px}}
+.src{margin-top:28px;font-size:15px;color:#51575c}
+.src a{color:var(--tape-d);font-weight:600}
+
+/* contact */
+.contact{position:relative;overflow:hidden;isolation:isolate}
+.orb{position:absolute;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.5;animation:drift 26s ease-in-out infinite alternate}
+.orb.a{width:520px;height:520px;background:radial-gradient(circle,#2c7a52,transparent 70%);left:-160px;top:-80px}
+.orb.b{width:480px;height:480px;background:radial-gradient(circle,#6a5538,transparent 70%);right:-140px;bottom:-60px;animation-delay:-9s}
+@keyframes drift{to{transform:translate(70px,50px)}}
+.cgrid{display:grid;gap:44px}
+@media(min-width:900px){.cgrid{grid-template-columns:.9fr 1.1fr;gap:90px;align-items:start}}
+.hours{margin-top:26px;border-top:1px solid rgba(255,255,255,.2)}
+.hours div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.2);font-size:17px}
+.hours div span:last-child{color:#d3d7d5}
+.where{margin-top:22px;color:#d3d7d5;max-width:42ch}
+.where a{color:var(--tape);font-weight:600}
+.panel{padding:28px 22px;border-radius:28px;background:rgba(29,33,37,.55);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(26px) saturate(165%);backdrop-filter:blur(26px) saturate(165%);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 30px 70px -25px rgba(0,0,0,.7)}
+@media(min-width:900px){.panel{padding:40px}}
+.panel h2{font-size:clamp(36px,7vw,60px);margin-bottom:8px}
+.panel .sub{color:#c9cecc;margin-bottom:24px;font-size:16px}
+.sentence{font-size:clamp(20px,4.6vw,26px);line-height:2;font-family:var(--body)}
+.sentence input,.sentence select{font:inherit;font-weight:600;color:var(--marble);background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.26);border-radius:14px;padding:4px 14px;min-height:46px;margin:2px 0;width:min(100%,260px);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.sentence input::placeholder{color:#8f9694;font-weight:400}
+.sentence select option{color:#111;background:#fff}
+.sentence input:focus,.sentence select:focus{outline:2px solid var(--tape);outline-offset:1px;border-color:var(--tape)}
+.panel .btn{margin-top:22px;width:100%}
+.panel .fine{font-size:14px;color:#b4bab8;margin-top:14px}
+footer{padding:34px 0 40px;font-size:14px;color:#9aa09e;border-top:1px solid rgba(255,255,255,.12);background:var(--ink)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+
+/* phone dock */
+.dock{position:fixed;z-index:60;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(21,24,27,.58);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 20px 50px -15px rgba(0,0,0,.65);width:min(360px,100% - 28px)}
+.dock a{flex:1;min-height:50px;font-size:16px}
+.dock a.main{flex:1.4}
+@media(min-width:760px){.dock{display:none}}
+@media(max-width:759px){body{padding-bottom:92px}}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .hero .slab img{transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="mark" href="#top">Smartway Epoxy</a>
+  <nav class="links" aria-label="Sections">
+    <a href="#floors">Floors</a><a href="#prep">Services</a><a href="#words">Reviews</a><a href="#quote">Quote</a>
+  </nav>
+  <a class="btn main" href="tel:+16474044040">Call<span class="long">&nbsp;(647) 404-4040</span></a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="slab"><img src="img/p9.jpg" alt="Grey metallic epoxy floor with a bright reflection, a job from Smartway Epoxy"></div>
+  <div class="wrap in">
+    <h1><span>Smartway</span><span><em>Epoxy</em></span></h1>
+    <p class="lede">Metallic and marble epoxy floors in Caledon, Ontario.</p>
+    <div class="cta">
+      <a class="btn main" href="tel:+16474044040">Call (647) 404-4040</a>
+      <a class="btn glass" href="#quote">Get a quote</a>
+    </div>
+    <aside class="card" aria-label="Google rating and hours">
+      <div class="score">
+        <span class="big"><span class="count" data-to="5" data-dec="1">5.0</span></span>
+        <div>
+          <div class="stars" aria-label="5 out of 5 stars"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 14.5 4.6 17.5l1.2-6L1.3 7.3l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 14.5 4.6 17.5l1.2-6L1.3 7.3l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 14.5 4.6 17.5l1.2-6L1.3 7.3l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 14.5 4.6 17.5l1.2-6L1.3 7.3l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 14.5 4.6 17.5l1.2-6L1.3 7.3l6.1-.7z"/></svg></div>
+          <p><span class="count" data-to="10">10</span> Google reviews</p>
+        </div>
+      </div>
+      <hr>
+      <p>Open Tuesday to Sunday, 7 a.m. to 11 p.m. Monday from 7:30 a.m.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="sec light" id="floors">
+  <div class="wrap">
+    <p class="kick">The floor index</p>
+    <h2>Pick a floor. See the job.</h2>
+    <div class="idx">
+      <div class="tabs" role="tablist" aria-label="Jobs">
+        <button class="tab" role="tab" aria-selected="true" data-job="0"><small>01</small><span>Marble kitchen</span><span class="ar" aria-hidden="true">+</span></button>
+        <button class="tab" role="tab" aria-selected="false" data-job="1"><small>02</small><span>Matte metallic</span><span class="ar" aria-hidden="true">+</span></button>
+        <button class="tab" role="tab" aria-selected="false" data-job="2"><small>03</small><span>Grey swirl</span><span class="ar" aria-hidden="true">+</span></button>
+        <button class="tab" role="tab" aria-selected="false" data-job="3"><small>04</small><span>Slab prep</span><span class="ar" aria-hidden="true">+</span></button>
+      </div>
+      <div class="stage">
+        <div class="pic">
+          <img id="stageImg" src="img/p2.jpg" alt="White marble-look epoxy kitchen floor with black veining">
+          <div class="thumbs" id="thumbs" aria-label="More photos of this job"></div>
+        </div>
+        <p class="cap" id="cap"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="prep">
+  <div class="wrap">
+    <div class="hall">
+      <div class="vid rv">
+        <video id="hallVid" muted loop playsinline preload="metadata" poster="video/hall-poster.jpg" aria-label="Crew grinding and preparing a very large concrete hall floor">
+          <source src="video/hall.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div>
+        <p class="kick">Before the coating</p>
+        <h2>The slab comes first.</h2>
+        <p>Their page lists epoxy solutions and concrete preparation together. This clip shows a crew working a very large floor.</p>
+      </div>
+    </div>
+    <ul class="svc" aria-label="What Smartway Epoxy does">
+      <li><span class="n">01</span><b>Metallic epoxy floors</b><i>Posted: grey and bronze swirl floors</i></li>
+      <li><span class="n">02</span><b>Marble-look epoxy design</b><i>Posted: a custom Toronto kitchen</i></li>
+      <li><span class="n">03</span><b>Garage floors</b><i>In a Google review</i></li>
+      <li><span class="n">04</span><b>Epoxy with flakes</b><i>In a Google review</i></li>
+      <li><span class="n">05</span><b>Stairs</b><i>In a Google review</i></li>
+      <li><span class="n">06</span><b>Porch floors</b><i>In a Google review</i></li>
+      <li><span class="n">07</span><b>Concrete preparation</b><i>Posted on their Instagram</i></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec light" id="words">
+  <div class="wrap">
+    <p class="kick">What customers wrote on Google</p>
+    <blockquote class="lead rv">I got my garage floor done last summer, and I couldn’t be happier with the results! These guys absolutely killed it—my garage looks like a high-end showroom now.</blockquote>
+    <div class="who"><span>Preet S., Google</span><span class="stars" aria-label="5 stars"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 14.5 4.6 17.5l1.2-6L1.3 7.3l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 14.5 4.6 17.5l1.2-6L1.3 7.3l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 14.5 4.6 17.5l1.2-6L1.3 7.3l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 14.5 4.6 17.5l1.2-6L1.3 7.3l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 14.5 4.6 17.5l1.2-6L1.3 7.3l6.1-.7z"/></svg></span></div>
+    <div class="more">
+      <blockquote>I found Smartway Epoxy through TikTok and they did an amazing job on my garage floor. They fixed the damages, leveled it properly, and the epoxy with flakes came out looking sharp and durable. Highly recommend!<cite>Jashan S., Google</cite></blockquote>
+      <blockquote>I found this account on Instagram and decided to use them to do my porch. Smartway epoxy did an excellent job and they were very professional. It was a one day job and they made sure all my questions were answered. Great service and great people. 10/10 would recommend.<cite>Subhgun B., Google</cite></blockquote>
+      <blockquote>Great work done, I asked Pawans crew to come in to get my floors done last minute, and they were so generous. They were on time, understanding, and did an amazing job, definitely recommend them to anyone who’s looking to get Epoxy done.<cite>Gamma F., Google</cite></blockquote>
+      <blockquote>I recently hired Smartway Epoxy to upgrade the stairs leading to my basement, and they did an outstanding job!<cite>Gagun C., Google</cite></blockquote>
+    </div>
+    <p class="src">5.0 from 10 Google reviews. Five shown here. <a href="https://www.google.com/maps/place/Smartway+Epoxy/data=!4m7!3m6!1s0x8934dbf9f1efb703:0xf8784ca7662b1bfd!8m2!3d43.7198354!4d-79.3776555!16s%2Fg%2F11vxpn974l!19sChIJA7fv8fnbNIkR_RsrZqdMePg?authuser=0&hl=en&g_ep=EgoyMDI2MTEyMi4wIJJjKgBIAVAD&rclk=1" rel="noopener">See them on Google</a></p>
+  </div>
+</section>
+
+<section class="sec dark contact" id="quote">
+  <i class="orb a"></i><i class="orb b"></i>
+  <div class="wrap cgrid">
+    <div>
+      <p class="kick">Hours and area</p>
+      <h2>Open late. Call or text.</h2>
+      <div class="hours" aria-label="Hours">
+        <div><span>Monday</span><span>7:30 a.m. to 11 p.m.</span></div>
+        <div><span>Tuesday to Sunday</span><span>7 a.m. to 11 p.m.</span></div>
+      </div>
+      <p class="where">Listed in Caledon, Ontario. Their posts show work in Toronto too. The number on their Instagram posts is <a href="tel:+16475021520">(647) 502-1520</a>.</p>
+    </div>
+    <form class="panel" id="qform" autocomplete="on">
+      <h2>Tell them the job.</h2>
+      <p class="sub">Fill in the sentence. It opens a text to Smartway Epoxy.</p>
+      <p class="sentence">Hi, I’m
+        <input name="n" required placeholder="your name" aria-label="Your name" autocomplete="given-name">
+        in
+        <input name="c" required placeholder="your city" aria-label="Your city" autocomplete="address-level2">.
+        I want a quote for
+        <select name="w" aria-label="What you need">
+          <option>a metallic floor</option>
+          <option>a marble-look floor</option>
+          <option>a garage floor</option>
+          <option>stairs</option>
+          <option>a porch</option>
+          <option>concrete preparation</option>
+          <option>something else</option>
+        </select>.</p>
+      <button class="btn main" type="submit">Text my quote request</button>
+      <p class="fine">Or call <a href="tel:+16474044040">(647) 404-4040</a>.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Smartway Epoxy, Caledon, Ontario. (647) 404-4040</span>
+    <span>Preview built by JPF. Not live yet.</span>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Call or text">
+  <a class="btn main" href="tel:+16474044040">Call</a>
+  <a class="btn glass" href="sms:+16474044040">Text</a>
+</nav>
+
+<script>
+(function(){
+  var jobs=[
+    {alt:"White marble-look epoxy floor with black veining in a kitchen",imgs:["img/p2.jpg","img/p3.jpg","img/p4.jpg","img/p5.jpg"],cap:"Custom metallic marble design for a Toronto kitchen, from their July 2026 post.",src:"https://www.instagram.com/p/Dav3UkYFFPN/"},
+    {alt:"Matte metallic epoxy floor in a long retail space",imgs:["img/p8.jpg","img/p9.jpg","img/p10.jpg","img/p6.jpg","img/p7.jpg"],cap:"Matte metallic epoxy floor, from their April 2026 post.",src:"https://www.instagram.com/p/DWzUGz9FBn3/"},
+    {alt:"Grey metallic swirl epoxy floor",imgs:["img/p1.jpg","img/p12.jpg"],cap:"Grey metallic floors from their February and December 2026 posts.",src:"https://www.instagram.com/p/DgY42P5tV3P/"},
+    {alt:"Concrete grinder working on a large floor",imgs:["img/p11.jpg"],cap:"Grinding a slab before it is coated, from their March 2026 video.",src:"https://www.instagram.com/p/DWj1Gy2jCFY/"}
+  ];
+  var tabs=[].slice.call(document.querySelectorAll('.tab')),img=document.getElementById('stageImg'),th=document.getElementById('thumbs'),cap=document.getElementById('cap');
+  function show(j,k){
+    var J=jobs[j];img.style.opacity=.15;
+    setTimeout(function(){img.src=J.imgs[k];img.alt=J.alt;img.style.opacity=1},140);
+    [].forEach.call(th.children,function(b,i){b.setAttribute('aria-current',i===k)});
+  }
+  function pick(j){
+    var J=jobs[j];
+    tabs.forEach(function(t,i){t.setAttribute('aria-selected',i===j)});
+    th.innerHTML='';th.style.display=J.imgs.length>1?'flex':'none';
+    J.imgs.forEach(function(s,k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Photo '+(k+1));b.innerHTML='<img src="'+s+'" alt="" loading="lazy">';b.onclick=function(){show(j,k)};th.appendChild(b)});
+    cap.innerHTML=J.cap+' <a href="'+J.src+'" rel="noopener">See the post</a>';
+    show(j,0);
+  }
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){pick(i)})});
+  pick(0);
+
+  var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var v=document.getElementById('hallVid');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('on');if(e.target.contains(v)&&!rm)v.play().catch(function(){})}
+      else if(e.target.contains(v)){v.pause()}
+    })},{threshold:.2});
+    document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+  }else document.querySelectorAll('.rv').forEach(function(el){el.classList.add('on')});
+
+  if(!rm){document.querySelectorAll('.count').forEach(function(el){
+    var to=+el.dataset.to,d=+el.dataset.dec||0,t0=null;
+    function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/1100,1);el.textContent=(to*(1-Math.pow(1-p,3))).toFixed(d);if(p<1)requestAnimationFrame(f)}
+    el.textContent=(0).toFixed(d);setTimeout(function(){requestAnimationFrame(f)},700);
+  })}
+
+  document.getElementById('qform').addEventListener('submit',function(e){
+    e.preventDefault();var f=e.target;
+    var body="Hi Smartway Epoxy, I'm "+f.n.value.trim()+" in "+f.c.value.trim()+". I want a quote for "+f.w.value+".";
+    location.href="sms:+16474044040?&body="+encodeURIComponent(body);
+  });
+})();
+</script>
+</body>
+</html>

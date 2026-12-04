@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>TipTop Detail Shop | Paint protection film, ceramic coating and tint in Jacksonville, FL</title>
+<meta name="description" content="TipTop Detail Shop, car detailing in Jacksonville, FL. Paint protection film, ceramic coating, ceramic tint. Call or text 904-339-2700.">
+<meta name="theme-color" content="#131416">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kdam+Thmor+Pro&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ direction: dark forged-carbon bay, one yellow accent. Film-peel corner is the recurring detail (their work is film going down on paint).
+ palette: carbon #131416 (forged carbon PPF, p2), bay graphite #24262a (shop wall, p1), bay floor #c9cbcd (shop floor, p3), paper #f1f1ee, Integra yellow #f6b901 (the Integra paint, p4). Caliper red only inside photos.
+ fonts: Kdam Thmor Pro (angular, cut like carbon facets) + Instrument Sans.
+ signature: "Pick the job" selector with glass chips and a peel-corner photo stage (PPF, color PPF, full hood, wheel-off ceramic, tint, detail).
+ order: hero video + glass rating card, job picker, hood-roof-trunk video band, Integra gallery, review wall, hours + fill-in quote.
+ motion: one load sequence (headline lines rise, glass card floats in), picker swaps on tap, 121 counts up once.
+*/
+:root{
+  --carbon:#131416; --graphite:#24262a; --floor:#c9cbcd; --paper:#f1f1ee; --yellow:#f6b901; --ink:#131416;
+  --display:'Kdam Thmor Pro','Impact',sans-serif; --body:'Instrument Sans',system-ui,sans-serif;
+  --peel:44px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--carbon);color:var(--paper);font:400 17px/1.55 var(--body);overflow-x:hidden;padding-bottom:96px}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:.98;letter-spacing:0;word-spacing:.08em}
+.wrap{width:min(1200px,100% - 40px);margin:0 auto}
+
+/* glass */
+.glass{background:rgba(24,26,29,.55);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 24px 60px -20px rgba(0,0,0,.55)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;border:0;font:600 16px/1 var(--body);text-decoration:none;cursor:pointer;transition:transform .17s,background .17s,box-shadow .17s}
+.btn:active{transform:scale(.97)}
+.btn.y{background:var(--yellow);color:var(--ink)}
+.btn.y:hover{background:#ffc928}
+.btn.g{background:rgba(255,255,255,.1);color:var(--paper);border:1px solid rgba(255,255,255,.28)}
+.btn.g:hover{background:rgba(255,255,255,.18)}
+
+/* nav */
+.nav{position:fixed;z-index:50;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;max-width:980px;margin:0 auto;height:58px;border-radius:999px;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 22px}
+.nav .logo{font:400 22px/1 var(--display);text-decoration:none;white-space:nowrap}
+.nav .logo b{font-weight:400;color:var(--yellow)}
+.nav .links{display:none;gap:26px;font-size:15px;font-weight:500}
+.nav .links a{text-decoration:none;opacity:.85}
+.nav .links a:hover{opacity:1}
+.nav .btn{min-height:44px;padding:0 20px}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:0 0 28px}
+.hero .vid{position:absolute;left:0;right:0;top:0;height:58%;overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent 98%);mask-image:linear-gradient(#000 55%,transparent 98%)}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .vid::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(19,20,22,.55),transparent 28%)}
+.hero .vid .wide{display:none}
+.hero h1{font-size:clamp(68px,22vw,128px);position:relative;z-index:2;margin-top:47svh}
+.hero h1 span{display:block;overflow:hidden;padding-bottom:.04em}
+.hero h1 span i{display:block;font-style:normal;transform:translateY(105%);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 span:nth-child(2) i{animation-delay:.12s}
+.hero h1 span:nth-child(3) i{animation-delay:.24s;color:var(--yellow)}
+@keyframes rise{to{transform:none}}
+.hero .sub{position:relative;z-index:2;max-width:34ch;margin:18px 0 22px;font-size:18px;color:rgba(241,241,238,.9)}
+.hero .cta{position:relative;z-index:2;display:flex;gap:10px;flex-wrap:wrap}
+.hcard{position:relative;z-index:2;margin-top:26px;border-radius:24px;padding:18px 20px;max-width:440px;opacity:0;transform:translateY(24px);animation:float .9s .7s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes float{to{opacity:1;transform:none}}
+.hcard .row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.hcard .big{font:400 44px/1 var(--display);color:var(--yellow)}
+.hcard .row span{font-size:15px;color:rgba(241,241,238,.9)}
+.hcard p{margin-top:10px;font-size:15px;line-height:1.45;color:rgba(241,241,238,.95)}
+.hcard cite{display:block;margin-top:6px;font-size:14px;font-style:normal;opacity:.8}
+
+/* sections */
+section{position:relative}
+.pad{padding:84px 0}
+h2{font-size:clamp(42px,11vw,92px);margin-bottom:22px}
+.lede{max-width:46ch;color:rgba(241,241,238,.82)}
+
+/* picker */
+.picker{background:var(--carbon)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 20px 14px;margin:26px -20px 0;scrollbar-width:none;scroll-snap-type:x proximity}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--paper);font:500 15px/1 var(--body);cursor:pointer;transition:transform .17s,background .17s,color .17s;scroll-snap-align:start;white-space:nowrap}
+.chip:active{transform:scale(.97)}
+.chip[aria-selected="true"]{background:var(--yellow);color:var(--ink);border-color:var(--yellow);font-weight:600}
+.stage{display:grid;gap:0;margin-top:8px;position:relative}
+.stage .ph{position:relative;aspect-ratio:4/5;background:var(--graphite);overflow:hidden;clip-path:polygon(0 0,calc(100% - var(--peel)) 0,100% var(--peel),100% 100%,0 100%)}
+.stage .ph img{width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.stage .ph.swap img{opacity:0}
+.stage .ph.quote{display:flex;flex-direction:column;justify-content:flex-end;padding:28px;background:
+  linear-gradient(135deg,rgba(255,255,255,.05) 25%,transparent 25% 50%,rgba(255,255,255,.05) 50% 75%,transparent 75%) 0 0/44px 44px,var(--graphite)}
+.stage .ph.quote q{font:400 clamp(26px,6.4vw,40px)/1.12 var(--display);quotes:"\201C" "\201D"}
+.stage .ph.quote cite{display:block;margin-top:14px;font-style:normal;font-size:15px;color:var(--yellow)}
+.peelfold{position:absolute;top:0;right:0;width:var(--peel);height:var(--peel);background:linear-gradient(225deg,transparent 50%,var(--yellow) 50%);pointer-events:none;filter:drop-shadow(-3px 3px 4px rgba(0,0,0,.4));z-index:2}
+.info{position:relative;margin:-56px 14px 0;border-radius:26px;padding:26px 24px 28px;z-index:3}
+.info h3{font-size:clamp(34px,8.5vw,52px);margin-bottom:14px}
+.info ul{list-style:none;display:grid;gap:10px}
+.info li{padding-left:22px;position:relative;font-size:16.5px}
+.info li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:var(--yellow)}
+.info .src{margin-top:16px;font-size:14px;opacity:.7}
+
+/* band */
+.band{height:74svh;min-height:460px;overflow:hidden}
+.band video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.band::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(19,20,22,.85),rgba(19,20,22,.1) 35%,rgba(19,20,22,.1) 55%,rgba(19,20,22,.92))}
+.band .t{position:absolute;z-index:2;left:0;right:0;bottom:0;padding-bottom:44px}
+.band h2{margin:0;font-size:clamp(40px,10.5vw,96px);max-width:12ch}
+.band p{margin-top:14px;max-width:44ch;color:rgba(241,241,238,.88)}
+
+/* gallery */
+.gal{background:var(--paper);color:var(--ink)}
+.gal .lede{color:rgba(19,20,22,.75)}
+.gal h2 em{font-style:normal;color:var(--ink);background:linear-gradient(transparent 62%,var(--yellow) 62% 92%,transparent 92%)}
+.rail{display:flex;gap:12px;overflow-x:auto;padding:0 20px 8px;margin:34px -20px 0;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail figure{flex:none;width:78%;scroll-snap-align:center;background:#d9dadc;overflow:hidden;border-radius:6px}
+.rail figure:first-child{clip-path:polygon(0 0,calc(100% - var(--peel)) 0,100% var(--peel),100% 100%,0 100%);border-radius:0}
+.rail img{width:100%;height:100%;aspect-ratio:3/4;object-fit:cover}
+.rail figure.land img{aspect-ratio:3/4}
+
+/* reviews */
+.rev{background:var(--carbon);overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;animation:drift 26s ease-in-out infinite alternate}
+.orb.a{width:420px;height:420px;background:rgba(246,185,1,.20);top:6%;right:-160px}
+.orb.b{width:380px;height:380px;background:rgba(150,160,175,.16);bottom:4%;left:-150px;animation-duration:32s}
+@keyframes drift{to{transform:translate(-50px,40px)}}
+.pull{position:relative;font:400 clamp(32px,8.4vw,64px)/1.05 var(--display);max-width:18ch;margin:8px 0 14px}
+.pull + .by{font-size:15px;color:var(--yellow);margin-bottom:10px}
+.score{display:flex;align-items:baseline;gap:14px;margin:6px 0 34px;flex-wrap:wrap}
+.score b{font:400 64px/1 var(--display);color:var(--yellow)}
+.score span{color:rgba(241,241,238,.85)}
+.wall{position:relative;display:grid;gap:14px}
+.rc{border-radius:22px;padding:24px 22px}
+.rc p{font-size:16px;line-height:1.55}
+.rc cite{display:block;margin-top:14px;font-style:normal;font-size:14.5px;color:var(--yellow)}
+.rc .st{color:var(--yellow);letter-spacing:2px;font-size:15px;margin-bottom:10px}
+
+/* contact */
+.contact{background:var(--graphite);overflow:hidden}
+.hours{margin-top:26px;border-top:1px solid rgba(255,255,255,.18)}
+.hours div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:16px}
+.hours div span:last-child{color:rgba(241,241,238,.85);text-align:right}
+.addr{margin-top:22px;color:rgba(241,241,238,.88)}
+.addr a{color:var(--yellow)}
+.qform{margin-top:44px;border-radius:28px;padding:26px 22px 28px;position:relative}
+.qform h3{font-size:clamp(32px,8vw,46px);margin-bottom:18px}
+.fill{font-size:19px;line-height:2.5}
+.fill input,.fill select{font:500 17px/1 var(--body);color:var(--paper);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:0 14px;min-height:46px;margin:0 4px;max-width:100%;transition:border-color .17s,box-shadow .17s}
+.fill input::placeholder{color:rgba(241,241,238,.55)}
+.fill select{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--yellow) 50%),linear-gradient(135deg,var(--yellow) 50%,transparent 50%);background-position:calc(100% - 18px) 20px,calc(100% - 13px) 20px;background-size:5px 5px;background-repeat:no-repeat}
+.fill select option{color:#111;background:#fff}
+.fill input:focus,.fill select:focus{outline:none;border-color:var(--yellow);box-shadow:0 0 0 3px rgba(246,185,1,.35)}
+.qform .btn{margin-top:20px;width:100%}
+.qform small{display:block;margin-top:12px;font-size:14px;opacity:.75}
+
+footer{padding:34px 0 40px;font-size:14px;color:rgba(241,241,238,.7);background:var(--carbon)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+
+/* dock */
+.dock{position:fixed;z-index:60;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));max-width:440px;margin:0 auto;border-radius:999px;padding:7px;display:flex;gap:7px}
+.dock .btn{flex:1;min-height:50px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+
+@media (min-width:760px){
+  body{padding-bottom:0}
+  .dock{display:none}
+  .nav .links{display:flex}
+  .wrap{width:min(1200px,100% - 80px)}
+  .hero{padding-bottom:56px}
+  .hero .vid{left:36%;right:0;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%)}
+  .hero .vid .tall{display:none}
+  .hero .vid .wide{display:block}
+  .hero .vid::after{background:linear-gradient(rgba(19,20,22,.6),transparent 30%,transparent 70%,rgba(19,20,22,.7))}
+  .hero h1{font-size:clamp(96px,10.5vw,170px);margin-top:0;margin-bottom:6px}
+  .hero .grid{display:grid;grid-template-columns:1fr auto;align-items:end;gap:40px}
+  .hcard{margin:0;width:400px}
+  .pad{padding:132px 0}
+  .chips{margin:34px 0 0;padding:4px 0 14px;flex-wrap:wrap;overflow:visible}
+  .stage{grid-template-columns:1.05fr 1fr;align-items:center;margin-top:18px}
+  .stage .ph{aspect-ratio:4/5;max-height:760px}
+  .info{margin:0 0 0 -90px;padding:40px 38px 42px}
+  .band{height:86svh}
+  .rail{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;overflow:visible;margin:48px 0 0;padding:0}
+  .rail figure{width:auto}
+  .rail figure:nth-child(1){grid-column:1/4;grid-row:1/3}
+  .rail figure:nth-child(2){grid-column:4/7}
+  .rail figure:nth-child(3){grid-column:4/7;grid-row:2}
+  .band .t{text-align:right}
+  .band h2{margin-left:auto;max-width:9ch}
+  .band p{margin-left:auto}
+  .rail figure:nth-child(n+4){grid-column:span 2}
+  .rail figure:nth-child(1) img{aspect-ratio:auto}
+  .rail figure:nth-child(2) img{aspect-ratio:16/10;object-position:center 60%}
+  .rail figure:nth-child(3) img{aspect-ratio:auto;height:100%}
+  .rail figure:nth-child(n+4) img{aspect-ratio:4/3}
+  .rev .cols{display:grid;grid-template-columns:1fr 1.15fr;gap:60px;align-items:start}
+  .wall{grid-template-columns:1fr 1fr}
+  .wall .rc:nth-child(even){transform:translateY(34px)}
+  .contact .cols{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:start}
+  .qform{margin-top:0;padding:40px 38px 42px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero h1 span i{animation:none;transform:none}
+  .hcard{animation:none;opacity:1;transform:none}
+  .orb{animation:none}
+  .rv{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav glass">
+  <a class="logo" href="#top" aria-label="TipTop Detail Shop, home">TipTop<b>.</b></a>
+  <nav class="links" aria-label="Main"><a href="#jobs">Services</a><a href="#cars">Cars</a><a href="#reviews">Reviews</a><a href="#quote">Hours</a></nav>
+  <a class="btn y" href="tel:+19043392700">Call 904-339-2700</a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="vid" aria-hidden="true">
+    <video class="tall" muted loop playsinline autoplay preload="auto" poster="video/hero-poster.jpg"><source src="video/hero.mp4" type="video/mp4"></video>
+    <video class="wide" muted loop playsinline preload="metadata" poster="video/band-poster.jpg"><source src="video/band.mp4" type="video/mp4"></video>
+  </div>
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <h1><span><i>Film.</i></span><span><i>Coat.</i></span><span><i>Tint.</i></span></h1>
+        <p class="sub">TipTop Detail Shop. Paint protection film, ceramic coating and ceramic tint in Jacksonville, FL.</p>
+        <div class="cta"><a class="btn y" href="tel:+19043392700">Call 904-339-2700</a><a class="btn g" href="#quote">Get a quote</a></div>
+      </div>
+      <aside class="hcard glass" aria-label="Google rating">
+        <div class="row"><span class="big">5.0</span><span>on Google from <strong><span class="count" data-to="121">121</span> reviews</strong></span></div>
+        <p>&ldquo;I think this was the best experience with any small business I have ever had.&rdquo;</p>
+        <cite>Mark P., Google</cite>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="picker pad" id="jobs">
+  <div class="wrap">
+    <h2>Pick the job.</h2>
+    <p class="lede">Real work from the shop, straight from their posts. Tap a job to see what they say about it.</p>
+    <div class="chips" role="tablist" aria-label="Services" id="chips"></div>
+    <div class="stage">
+      <div class="ph" id="ph"><span class="peelfold"></span><img id="phimg" alt="" width="788" height="1400"></div>
+      <div class="info glass" id="info" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-label="Film going down">
+  <video muted loop playsinline preload="metadata" poster="video/band-poster.jpg" id="bandv"><source src="video/band.mp4" type="video/mp4"></video>
+  <div class="t"><div class="wrap">
+    <h2>Hood, roof and trunk.</h2>
+    <p>&ldquo;We wrapped the hood, roof, and trunk in this forged carbon fiber paint protection film &mdash; aggressive look, real protection.&rdquo; From the shop&rsquo;s Instagram, Jan 22.</p>
+  </div></div>
+</section>
+
+<section class="gal pad" id="cars">
+  <div class="wrap">
+    <h2>Condition over <em>hype.</em></h2>
+    <p class="lede">A classic Integra in factory yellow, &ldquo;properly cared for.&rdquo; From the shop&rsquo;s Instagram, Jan 19: &ldquo;If it matters to you, it matters to us.&rdquo;</p>
+    <div class="rail">
+      <figure><img src="img/p4.jpg" alt="Yellow Acura Integra parked on a road, front three-quarter view" loading="lazy"></figure>
+      <figure class="land"><img src="img/p5.jpg" alt="Yellow Integra with the hood open showing the red engine cover" loading="lazy"></figure>
+      <figure><img src="img/p12.jpg" alt="Red classic muscle coupe on a lawn" loading="lazy"></figure>
+      <figure><img src="img/p8.jpg" alt="Yellow Integra rear three-quarter with rear wing" loading="lazy"></figure>
+      <figure><img src="img/p9.jpg" alt="Yellow Integra rear view in sunlight" loading="lazy"></figure>
+      <figure><img src="img/p6.jpg" alt="Integra gauge cluster and steering wheel" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="rev pad" id="reviews">
+  <div class="orb a"></div><div class="orb b"></div>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="score"><b>5.0</b><span>Google rating from 121 reviews</span></div>
+        <p class="pull">&ldquo;I wish I can give 10 stars for the exceptional quality service I received from TipTop Detail.&rdquo;</p>
+        <p class="by">Nita M., Google</p>
+      </div>
+      <div class="wall">
+        <article class="rc glass"><div class="st" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>Kyle came to my home and did the ceramic tint on my new car. Incredibly punctual (actually early) and very professional. This tint is amazing and worth every penny. (It&rsquo;s been over a month, I&rsquo;m late with my review) Will definitely use TipTop in the future.</p><cite>Stephanie H., Google</cite></article>
+        <article class="rc glass"><div class="st" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>I think this was the best experience with any small business I have ever had. Came in knowing absolutely nothing about window tenting. Received exceptional advise for my type of vehicle. Once I got to my appointment, I received a warm &hellip;</p><cite>Mark P., Google</cite></article>
+        <article class="rc glass"><div class="st" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>Kyle was great! Professional, friendly, and very knowledgeable. This is the 2nd car I&rsquo;ve had him come do, my Mazda Miata needed an old tint job redone and Kyle did such a good job I called him back when I got my new &lsquo;24 GTI golf a few weeks &hellip;</p><cite>Sean W., Google</cite></article>
+        <article class="rc glass"><div class="st" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>We are new to the area, back home I knew where to go, to get tint work done. Here well it was not that easy. We hopped on google, and took a shot in the dark with this one. I have to say, I am very pleased with the service that tip top &hellip;</p><cite>William T., Google</cite></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact pad" id="quote">
+  <div class="orb a" style="top:auto;bottom:0"></div>
+  <div class="wrap"><div class="cols">
+    <div>
+      <h2>Open every day.</h2>
+      <p class="addr">11130 V C Johnson Rd, Jacksonville, FL 32218<br><a href="tel:+19043392700">904-339-2700</a> &middot; DM, call or text to book</p>
+      <div class="hours" aria-label="Hours">
+        <div><span>Monday to Saturday</span><span>7 a.m. to 7:30 p.m.</span></div>
+        <div><span>Sunday</span><span>7 a.m. to 5:30 p.m.</span></div>
+      </div>
+    </div>
+    <form class="qform glass" id="qf" autocomplete="off">
+      <h3>Ask for a quote.</h3>
+      <p class="fill">Hi TipTop, I&rsquo;m <input id="qn" type="text" placeholder="your name" aria-label="Your name" size="12" required>. I drive a <input id="qc" type="text" placeholder="year, make, model" aria-label="Your vehicle" size="16" required>. I need
+        <select id="qs" aria-label="What you need"><option>paint protection film</option><option>ceramic coating</option><option>window tint</option><option>a detail</option><option>help choosing</option></select>.</p>
+      <button class="btn y" type="submit">Text this to TipTop</button>
+      <small>Opens a text message to 904-339-2700. Nothing is sent until you press send.</small>
+    </form>
+  </div></div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>TipTop Detail Shop &middot; Jacksonville, FL</span><span>Preview built by JPF. Not live yet.</span></div></footer>
+
+<div class="dock glass" role="group" aria-label="Call or text">
+  <a class="btn y" href="tel:+19043392700">Call</a>
+  <a class="btn g" href="sms:+19043392700">Text</a>
+</div>
+
+<script>
+(function(){
+  var jobs=[
+   {k:'Forged carbon PPF',img:'img/p2.jpg',alt:'Forged carbon fiber film on a black roof, edge of the film against gloss paint',h:'Forged carbon PPF',li:['Hood, roof and trunk wrapped in forged carbon fiber paint protection film.','10-year manufacturer warranty.','Protects against chips, scratches and road wear.','Completely reversible.'],src:'From the shop’s Instagram, Jan 22'},
+   {k:'Color PPF',img:'img/p3.jpg',alt:'Technician laying film on the hood of a black car in the bay',h:'Color PPF',li:['Hood, roof and trunk in color PPF.','Paint protection with a custom color change.','Fully reversible.','10-year manufacturer warranty.'],src:'From the shop’s Instagram, Jan 21'},
+   {k:'Full-hood PPF',img:'img/p10.jpg',alt:'Technician applying film to the hood of a dark red BMW M8 in the bay',h:'Full-hood PPF',li:['Full hood paint protection film on a brand new BMW M8.','Self-healing.','Impact protection.','Preserves factory paint.'],src:'From the shop’s Instagram, Jan 16'},
+   {k:'Wheel-off ceramic',img:'img/p11.jpg',alt:'Red brake caliper and drilled rotor with the wheel off',h:'Wheel-off ceramic',li:['Ceramic coating on the brake calipers, part of the Wheel-Off Ceramic Package.','No shortcuts. No half jobs.','“We take care of your car like it’s our own.”'],src:'From the shop’s Instagram, Jan 14'},
+   {k:'Ceramic tint',quote:'“Kyle came to my home and did the ceramic tint on my new car.”',who:'Stephanie H., Google',h:'Ceramic tint',li:['“My tint was done in minutes and Kyle was on time and ready to get started.” Nita M., Google','“Came in knowing absolutely nothing about window tenting. Received exceptional advise for my type of vehicle.” Mark P., Google'],src:'Quoted from Google reviews'},
+   {k:'Detail',img:'img/p4.jpg',alt:'Yellow Acura Integra on a road',h:'Detail',li:['Classic Integra, factory yellow, properly cared for.','“If it matters to you, it matters to us.”','Call, text or DM to book.'],src:'From the shop’s Instagram, Jan 19'}
+  ];
+  var chips=document.getElementById('chips'),ph=document.getElementById('ph'),img=document.getElementById('phimg'),info=document.getElementById('info');
+  function show(i){
+    var j=jobs[i];
+    [].forEach.call(chips.children,function(c,n){c.setAttribute('aria-selected',n===i)});
+    var old=ph.querySelector('.qwrap'); if(old) old.remove();
+    ph.classList.remove('quote');
+    if(j.quote){
+      ph.classList.add('quote'); img.style.display='none';
+      var d=document.createElement('div');d.className='qwrap';d.style.cssText='position:relative;z-index:1;margin-top:auto';
+      var q=document.createElement('q');q.style.cssText='font:400 clamp(26px,6.4vw,40px)/1.12 var(--display);quotes:none';q.textContent=j.quote;
+      var c=document.createElement('cite');c.style.cssText='display:block;margin-top:14px;font-style:normal;font-size:15px;color:var(--yellow)';c.textContent=j.who;
+      d.appendChild(q);d.appendChild(c);ph.appendChild(d);
+    }else{
+      img.style.display='';ph.classList.add('swap');
+      setTimeout(function(){img.src=j.img;img.alt=j.alt;img.onload=function(){ph.classList.remove('swap')};},120);
+    }
+    var h='<h3></h3><ul></ul><p class="src"></p>';info.innerHTML=h;
+    info.querySelector('h3').textContent=j.h;
+    var ul=info.querySelector('ul');j.li.forEach(function(t){var l=document.createElement('li');l.textContent=t;ul.appendChild(l)});
+    info.querySelector('.src').textContent=j.src;
+  }
+  jobs.forEach(function(j,i){var b=document.createElement('button');b.className='chip';b.type='button';b.setAttribute('role','tab');b.textContent=j.k;b.onclick=function(){show(i)};chips.appendChild(b)});
+  img.src=jobs[0].img;show(0);
+
+  // video play (desktop uses wide, phone uses tall)
+  var mq=window.matchMedia('(min-width:760px)'),tall=document.querySelector('.hero video.tall'),wide=document.querySelector('.hero video.wide'),bandv=document.getElementById('bandv');
+  var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function vids(){
+    if(reduce){[tall,wide,bandv].forEach(function(v){v.pause()});return}
+    if(mq.matches){tall.pause();var p=wide.play();p&&p.catch(function(){})}else{wide.pause();var p2=tall.play();p2&&p2.catch(function(){})}
+  }
+  vids();mq.addEventListener&&mq.addEventListener('change',vids);
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){es.forEach(function(e){if(reduce)return;if(e.isIntersecting){var p=bandv.play();p&&p.catch(function(){})}else bandv.pause()})},{threshold:.2}).observe(bandv);
+    var rv=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}})},{threshold:.15});
+    document.querySelectorAll('.rc,.qform,.pull').forEach(function(el){el.classList.add('rv');rv.observe(el)});
+  }
+  // count up once
+  var cnt=document.querySelector('.count');
+  if(cnt&&!reduce){var to=121,t0=null;function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/1400,1);cnt.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)}setTimeout(function(){requestAnimationFrame(step)},900)}
+
+  // quote -> sms
+  document.getElementById('qf').addEventListener('submit',function(e){
+    e.preventDefault();
+    var body='Hi TipTop, I’m '+document.getElementById('qn').value.trim()+'. I drive a '+document.getElementById('qc').value.trim()+'. I need '+document.getElementById('qs').value+'.';
+    location.href='sms:+19043392700?&body='+encodeURIComponent(body);
+  });
+})();
+</script>
+</body>
+</html>

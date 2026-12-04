@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dr Mobile Car Detailing | Mobile car detailing in Collingwood, ON</title>
+<meta name="description" content="Mobile car detailing in Collingwood, Ontario. Interior, exterior and ceramic coating. Call (705) 607-5422.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,400;0,800;0,900;1,900&family=Gantari:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+1 Direction: dark premium, video-led. Their own clips and crops carry it; glass is the accent.
+2 Palette: Bronco black #0c0e11 (black SUV photo) / graphite #171a1f / Subaru blue #2a62e6 (blue Subaru post, accent only) / chrome #c9cdd2 (cabin trim) / foam paper #eef0f2 (snow foam shot)
+3 Fonts: Chivo 900 display + Gantari body
+4 Signature: week strip from their real hours, today lights up
+5 Order: hero video, services ledger, photo set, interior video band, week strip, reviews, quote, footer
+6 Motion: one load entrance, gentle scroll reveal on photos, count-up numbers, reduced-motion respected */
+:root{--ink:#0c0e11;--gr:#171a1f;--gr2:#21252b;--blue:#2a62e6;--blue-t:#8fb0ff;--chrome:#c9cdd2;--paper:#eef0f2;--mut:#9aa1ab}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--paper);font-family:'Gantari',system-ui,sans-serif;font-size:17px;line-height:1.55;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--blue-t);outline-offset:3px}
+.disp{font-family:'Chivo',sans-serif;font-weight:900;letter-spacing:-.035em;word-spacing:.12em;line-height:.95}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+.lab{font-size:14px;color:var(--mut);letter-spacing:.02em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;font-weight:700;font-size:16px;border:1px solid transparent;transition:transform .18s,background .18s;cursor:pointer;font-family:inherit}
+.btn:active{transform:scale(.98)}
+.btn.main{background:var(--blue);color:#fff}
+.btn.main:hover{background:#3a72f6}
+.glassbtn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28);color:#fff;-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
+.glassbtn:hover{background:rgba(255,255,255,.18)}
+.glass{background:rgba(23,26,31,.55);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 24px 60px -24px rgba(0,0,0,.6)}
+/* nav */
+nav{position:fixed;z-index:50;top:12px;left:12px;right:12px;max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 20px;border-radius:999px;background:rgba(12,14,17,.55);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 18px 50px -20px rgba(0,0,0,.7)}
+nav .logo{font-family:'Chivo';font-weight:900;font-size:16px;letter-spacing:-.02em;white-space:nowrap}
+nav .logo b{color:var(--blue-t)}
+nav .links{display:none;gap:26px;font-size:15px;color:var(--chrome)}
+nav .links a:hover{color:#fff}
+nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--ink)}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,14,17,.55) 0%,rgba(12,14,17,.15) 28%,rgba(12,14,17,.55) 58%,rgba(12,14,17,.95) 100%)}
+.hero .in{position:relative;z-index:2;width:100%;padding:120px 22px 34px}
+.hero h1{font-size:clamp(56px,16.5vw,92px);max-width:9em}
+.hero h1 span{display:block}
+.hero h1 .b{color:var(--blue-t)}
+.hero p.sub{margin-top:20px;max-width:30em;color:#dfe3e8;font-size:18px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.rate{margin-top:30px;border-radius:24px;padding:18px 20px;max-width:400px;opacity:0;transform:translateY(16px);animation:up .9s .9s forwards cubic-bezier(.2,.7,.2,1)}
+.rate .top{display:flex;align-items:baseline;gap:10px}
+.rate .n{font-family:'Chivo';font-weight:900;font-size:40px;letter-spacing:-.03em;line-height:1}
+.rate .stars{color:var(--blue-t);letter-spacing:3px;font-size:16px}
+.rate .q{margin-top:8px;font-size:15px;color:#dfe3e8}
+.hero h1,.hero .sub,.hero .cta{opacity:0;transform:translateY(22px);animation:up .9s forwards cubic-bezier(.2,.7,.2,1)}
+.hero h1{animation-delay:.15s}.hero .sub{animation-delay:.45s}.hero .cta{animation-delay:.6s}
+@keyframes up{to{opacity:1;transform:none}}
+/* sections */
+section{padding:84px 0}
+h2{font-size:clamp(40px,10.5vw,84px)}
+.eyebrow{margin-bottom:14px}
+/* services */
+.svc{display:grid;gap:36px;margin-top:40px}
+.svc ol{list-style:none}
+.svc li{display:grid;grid-template-columns:44px 1fr;gap:6px 14px;padding:22px 0;border-top:1px solid rgba(255,255,255,.14)}
+.svc li:last-child{border-bottom:1px solid rgba(255,255,255,.14)}
+.svc .nn{font-family:'Chivo';font-weight:800;color:var(--blue-t);font-size:15px;padding-top:7px}
+.svc h3{font-family:'Chivo';font-weight:800;font-size:26px;letter-spacing:-.025em;line-height:1.1}
+.svc p{grid-column:2;color:var(--mut);font-size:16px}
+.svc .ph{border-radius:26px;overflow:hidden;aspect-ratio:4/5;position:relative}
+.svc .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.svc .ph span{position:absolute;left:14px;bottom:14px;padding:7px 14px;border-radius:999px;font-size:14px;background:rgba(12,14,17,.55);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.2)}
+/* photo set */
+.set{display:grid;gap:14px;margin-top:40px}
+.set figure{border-radius:24px;overflow:hidden;position:relative;background:var(--gr)}
+.set img{width:100%;height:100%;object-fit:cover}
+.set figcaption{position:absolute;left:14px;bottom:14px;padding:7px 14px;border-radius:999px;font-size:14px;background:rgba(12,14,17,.55);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.2)}
+.set .a{aspect-ratio:4/5}.set .b{aspect-ratio:4/3}.set .c{aspect-ratio:4/5}
+.reveal{opacity:0;transform:translateY(26px) scale(.985);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.on{opacity:1;transform:none}
+/* video band */
+.band{position:relative;min-height:70svh;display:flex;align-items:center;overflow:hidden}
+.band video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.band:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,14,17,.9),rgba(12,14,17,.35))}
+.band .in{position:relative;z-index:2;padding:80px 22px}
+.band h2{max-width:7em}
+.band p{margin-top:18px;max-width:26em;color:#dfe3e8}
+/* week */
+.week{position:relative;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.35;pointer-events:none;animation:drift 26s ease-in-out infinite alternate}
+.o1{width:420px;height:420px;background:#2a62e6;left:-140px;top:-60px}
+.o2{width:360px;height:360px;background:#3a4452;right:-120px;bottom:-40px;animation-delay:-9s}
+@keyframes drift{to{transform:translate(50px,40px)}}
+.week .wrap{position:relative;z-index:2}
+.days{display:grid;gap:8px;margin-top:40px}
+.day{border-radius:18px;padding:10px 16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);display:grid;grid-template-columns:34px 1fr 128px;align-items:center;gap:12px;min-height:56px}
+.day .d{font-family:'Chivo';font-weight:800;font-size:15px}
+.day .bar{height:12px;border-radius:999px;background:rgba(255,255,255,.08);position:relative;overflow:hidden}
+.day .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--blue);border-radius:999px;width:0;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.day.open .bar i{width:var(--h)}
+.day .t{font-size:14px;line-height:1.25;color:var(--mut);text-align:right}
+.day.open .t{color:var(--paper)}
+.day.today{background:rgba(42,98,230,.2);border-color:rgba(143,176,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.wk-note{margin-top:26px;max-width:36em;color:var(--chrome)}
+.wk-note a{color:var(--blue-t);text-decoration:underline}
+/* reviews */
+.lead{margin-top:40px}
+.lead blockquote{font-family:'Chivo';font-weight:800;font-size:clamp(28px,7.2vw,58px);letter-spacing:-.03em;line-height:1.08;word-spacing:.08em}
+.lead cite{display:block;margin-top:20px;font-style:normal;color:var(--mut);font-size:15px}
+.rev{display:grid;gap:14px;margin-top:46px}
+.rev figure{border-radius:24px;padding:24px;background:var(--gr);border:1px solid rgba(255,255,255,.1)}
+.rev blockquote{font-size:17px}
+.rev figcaption{margin-top:14px;color:var(--mut);font-size:14px}
+.rev .st{color:var(--blue-t);letter-spacing:3px;font-size:14px;margin-bottom:10px}
+.nums{display:flex;gap:34px;margin-top:40px;flex-wrap:wrap}
+.nums div b{display:block;font-family:'Chivo';font-weight:900;font-size:64px;letter-spacing:-.04em;line-height:1}
+.nums div span{color:var(--mut);font-size:14px}
+/* quote */
+.quote{position:relative;overflow:hidden;background:var(--gr)}
+.panel{margin-top:38px;border-radius:28px;padding:26px 22px;position:relative;z-index:2}
+.fill{font-size:20px;line-height:2.2;color:#dfe3e8}
+.fill input,.fill select{font:inherit;font-weight:700;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:6px 14px;min-height:44px;margin:2px 2px;max-width:100%;transition:border-color .18s,box-shadow .18s}
+.fill select option{color:#111}
+.fill input{width:11.5em}
+.fill input::placeholder{color:#8e96a2;font-weight:400}
+.fill input:focus,.fill select:focus{outline:none;border-color:var(--blue-t);box-shadow:0 0 0 3px rgba(42,98,230,.45)}
+.panel .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;align-items:center}
+.panel small{display:block;margin-top:14px;color:var(--mut);font-size:14px}
+.big-call{font-family:'Chivo';font-weight:900;font-size:clamp(34px,9.5vw,68px);letter-spacing:-.035em;display:inline-block;margin-top:34px;color:#fff}
+.big-call:hover{color:var(--blue-t)}
+footer{padding:46px 0 120px;border-top:1px solid rgba(255,255,255,.12);color:var(--mut);font-size:14px}
+footer .wrap{display:grid;gap:8px}
+/* dock */
+.dock{position:fixed;z-index:60;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:flex;gap:8px;padding:8px;border-radius:999px;background:rgba(12,14,17,.6);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 18px 50px -16px rgba(0,0,0,.8)}
+.dock .btn{flex:1;min-height:48px}
+@media(min-width:760px){
+ body{font-size:18px}
+ .wrap{padding:0 40px}
+ nav .links{display:flex}
+ nav{top:16px}
+ .hero .in{padding:140px 40px 56px;max-width:1240px;margin:0 auto}
+ .hero h1{font-size:clamp(92px,10.4vw,150px);max-width:none}
+ .hero .sub{font-size:20px}
+ .hero .rate{position:absolute;right:40px;bottom:56px;margin:0;width:330px}
+ section{padding:140px 0}
+ .svc{grid-template-columns:1.1fr .9fr;gap:70px;align-items:start}
+ .svc .ph{position:sticky;top:100px;aspect-ratio:4/5}
+ .set{grid-template-columns:1fr 1.35fr 1fr;align-items:end}
+ .set .b{aspect-ratio:1/1}
+ .set .a,.set .c{aspect-ratio:3/4}
+ .set .a{margin-bottom:60px}
+ .days{grid-template-columns:repeat(7,1fr);gap:14px}
+ .day{display:flex;flex-direction:column;align-items:center;text-align:center;min-height:280px;padding:18px 8px 20px;gap:12px}
+ .day .d{font-size:18px}.day .t{font-size:15px;text-align:center;min-height:40px}
+ .day .bar{width:16px;flex:1;height:auto}
+ .day .bar i{left:0;right:0;top:auto;bottom:0;width:auto;height:0;transition:height 1.2s cubic-bezier(.2,.7,.2,1)}
+ .day.open .bar i{height:var(--h);width:auto}
+ .rev{grid-template-columns:repeat(2,1fr)}
+ .panel{padding:48px 56px}
+ .fill{font-size:26px}
+ .dock{display:none}
+ footer{padding-bottom:50px}
+ footer .wrap{grid-template-columns:1fr auto}
+}
+@media(prefers-reduced-motion:reduce){
+ *{animation:none!important;transition:none!important}
+ .hero h1,.hero .sub,.hero .cta,.rate,.reveal{opacity:1;transform:none}
+ html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#top">Dr Mobile <b>Car Detailing</b></a>
+  <div class="links"><a href="#services">Services</a><a href="#work">Work</a><a href="#hours">Hours</a><a href="#reviews">Reviews</a><a href="#quote">Quote</a></div>
+  <a class="btn main" href="tel:+17056075422">Call now</a>
+</nav>
+
+<header class="hero" id="top">
+  <img class="poster" src="video/hero-poster.jpg" alt="">
+  <video autoplay muted loop playsinline preload="auto" poster="video/hero-poster.jpg"><source src="video/hero.mp4" type="video/mp4"></video>
+  <div class="in">
+    <h1 class="disp"><span>Detailed</span><span class="b">at your door.</span></h1>
+    <p class="sub">Mobile car detailing in Collingwood, Ontario. Interior, exterior and ceramic coating, done where your car is parked.</p>
+    <div class="cta">
+      <a class="btn main" href="tel:+17056075422">Call (705) 607-5422</a>
+      <a class="btn glassbtn" href="#quote">Text for a quote</a>
+    </div>
+    <div class="rate glass">
+      <div class="top"><span class="n">5.0</span><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+      <div class="lab" style="margin-top:2px">14 Google reviews</div>
+      <p class="q">&ldquo;Highly recommend giving Drew a call if you are in need of a detailer!&rdquo; Zackary H.</p>
+    </div>
+  </div>
+</header>
+
+<section id="services">
+  <div class="wrap">
+    <p class="lab eyebrow">What they do</p>
+    <h2 class="disp">Inside.<br>Outside.<br>Coated.</h2>
+    <div class="svc">
+      <ol>
+        <li class="reveal"><span class="nn">01</span><h3>Interior detail</h3><p>Seats, floor mats and cabin. Their posts show the before and the after.</p></li>
+        <li class="reveal"><span class="nn">02</span><h3>Exterior detail</h3><p>Exterior detailing at your home. Their photos show a snow foam layer going on in the driveway.</p></li>
+        <li class="reveal"><span class="nn">03</span><h3>Ceramic coating</h3><p>Exterior ceramic coating, done on trucks and cars. One customer had it done at home.</p></li>
+        <li class="reveal"><span class="nn">04</span><h3>Wheel and rim detail</h3><p>Wheels and rims cleaned up as their own job.</p></li>
+        <li class="reveal"><span class="nn">05</span><h3>Full detail, inside and out</h3><p>One visit for the whole vehicle. Customers have booked it for work vans and for three vehicles at once.</p></li>
+      </ol>
+      <div class="ph reveal"><img src="img/c1-wheel.jpg" alt="Steering wheel and dash of a detailed Mercedes interior"><span>Interior, detailed</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="work" style="padding-top:0">
+  <div class="wrap">
+    <p class="lab eyebrow">Their own work</p>
+    <h2 class="disp">Fresh off<br>the driveway.</h2>
+    <div class="set">
+      <figure class="a reveal"><img src="img/p6.jpg" alt="Blue Subaru parked in a driveway after a detail" loading="lazy" style="object-position:50% 62%"><figcaption>Blue Subaru</figcaption></figure>
+      <figure class="b reveal"><img src="img/c4-foam.jpg" alt="BMW covered in snow foam during an exterior detail" loading="lazy" style="object-position:50% 55%"><figcaption>BMW, snow foam stage</figcaption></figure>
+      <figure class="c reveal"><img src="img/p7.jpg" alt="Black SUV with a glossy hood" loading="lazy" style="object-position:40% 50%"><figcaption>Black SUV</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding:0">
+  <video autoplay muted loop playsinline preload="metadata" poster="video/band-poster.jpg"><source src="video/band.mp4" type="video/mp4"></video>
+  <div class="in wrap">
+    <h2 class="disp">The cabin<br>too.</h2>
+    <p>Floor mats, seats, vents and dash. Their clips show the inside of the car, not just the paint.</p>
+  </div>
+</section>
+
+<section class="week" id="hours">
+  <div class="orb o1"></div><div class="orb o2"></div>
+  <div class="wrap">
+    <p class="lab eyebrow">Hours</p>
+    <h2 class="disp">Three days<br>a week.</h2>
+    <div class="days" id="days">
+      <div class="day" data-d="1"><span class="d">M</span><div class="bar"><i></i></div><span class="t">Closed</span></div>
+      <div class="day open" data-d="2" style="--h:46%"><span class="d">T</span><div class="bar"><i></i></div><span class="t">5:30 to 8:30 p.m.</span></div>
+      <div class="day" data-d="3"><span class="d">W</span><div class="bar"><i></i></div><span class="t">Closed</span></div>
+      <div class="day open" data-d="4" style="--h:46%"><span class="d">T</span><div class="bar"><i></i></div><span class="t">5:30 to 8:30 p.m.</span></div>
+      <div class="day" data-d="5"><span class="d">F</span><div class="bar"><i></i></div><span class="t">Closed</span></div>
+      <div class="day" data-d="6"><span class="d">S</span><div class="bar"><i></i></div><span class="t">Closed</span></div>
+      <div class="day open" data-d="0" style="--h:100%"><span class="d">S</span><div class="bar"><i></i></div><span class="t">9 a.m. to 6 p.m.</span></div>
+    </div>
+    <p class="wk-note">Listed hours: Tuesday and Thursday 5:30 to 8:30 p.m., Sunday 9 a.m. to 6 p.m. Based in Collingwood, Ontario, and they come to you. <a href="tel:+17056075422">Call (705) 607-5422</a> to book.</p>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <p class="lab eyebrow">Google reviews</p>
+    <div class="nums">
+      <div><b data-n="5.0" data-dec="1">5.0</b><span>Google rating</span></div>
+      <div><b data-n="14">14</b><span>Google reviews</span></div>
+    </div>
+    <div class="lead reveal">
+      <blockquote>&ldquo;He detailed all three of our vehicles, and it was hands down the most impressive job I&rsquo;ve ever seen!&rdquo;</blockquote>
+      <cite>Stacey S., Google</cite>
+    </div>
+    <div class="rev">
+      <figure class="reveal"><div class="st" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;I had the exterior detailing with a ceramic coating done by Drew, and he did an amazing job. He was professional, efficient, and it&rsquo;s clear he takes a lot of pride in his work.&rdquo;</blockquote><figcaption>Alandra F., Google</figcaption></figure>
+      <figure class="reveal"><div class="st" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;Drew did a fantastic job detailing a work van of mine. He was punctual, efficient and fairly priced.&rdquo;</blockquote><figcaption>Zackary H., Google</figcaption></figure>
+      <figure class="reveal"><div class="st" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;The attention to detail was outstanding, and my car looked spotless inside and out&rdquo;</blockquote><figcaption>Hannah N., Google</figcaption></figure>
+      <figure class="reveal"><div class="st" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;They came right to our home, which made everything so convenient, and completely transformed both of our vehicles.&rdquo;</blockquote><figcaption>Ashley M., Google</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="quote" id="quote">
+  <div class="orb o1" style="opacity:.28"></div>
+  <div class="wrap" style="position:relative;z-index:2">
+    <p class="lab eyebrow">Get a quote</p>
+    <h2 class="disp">Tell Drew<br>what it needs.</h2>
+    <form class="panel glass" id="qf" autocomplete="on">
+      <p class="fill">Hi, my name is <input id="qn" name="name" placeholder="your name" required aria-label="Your name">.
+        I need a <select id="qs" aria-label="Service"><option>interior detail</option><option>exterior detail</option><option>ceramic coating</option><option>wheel and rim detail</option><option>full detail inside and out</option></select>
+        for my <input id="qv" name="vehicle" placeholder="car or truck" required aria-label="Your vehicle">
+        in <input id="qt" name="town" placeholder="your town" aria-label="Your town">.</p>
+      <div class="row"><button class="btn main" type="submit">Text this to Drew</button><a class="btn glassbtn" href="tel:+17056075422">Or call</a></div>
+      <small>This opens a text message to (705) 607-5422. Nothing is sent until you press send.</small>
+    </form>
+    <a class="big-call" href="tel:+17056075422">(705) 607-5422</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>Dr Mobile Car Detailing &middot; Mobile car detailing &middot; Collingwood, ON &middot; (705) 607-5422</div>
+    <div>Preview built by JPF. Not live yet.</div>
+  </div>
+</footer>
+
+<div class="dock">
+  <a class="btn main" href="tel:+17056075422">Call</a>
+  <a class="btn glassbtn" href="sms:+17056075422">Text</a>
+</div>
+
+<script>
+(function(){
+  var d=new Date().getDay();
+  var t=document.querySelector('.day[data-d="'+d+'"]'); if(t) t.classList.add('today');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+  // count up
+  var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var co=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return; co.unobserve(e.target);
+    var el=e.target,n=parseFloat(el.dataset.n),dec=+el.dataset.dec||0;
+    if(rm){el.textContent=n.toFixed(dec);return}
+    var s=performance.now();
+    (function f(now){var p=Math.min((now-s)/1100,1),v=n*(1-Math.pow(1-p,3));el.textContent=v.toFixed(dec);if(p<1)requestAnimationFrame(f)})(s);
+  })},{threshold:.6});
+  document.querySelectorAll('[data-n]').forEach(function(el){co.observe(el)});
+  // quote -> sms
+  document.getElementById('qf').addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var n=qn.value.trim(),s=qs.value,v=qv.value.trim(),tw=qt.value.trim();
+    var body='Hi, my name is '+n+'. I need a '+s+' for my '+v+(tw?' in '+tw:'')+'. Can I get a quote?';
+    location.href='sms:+17056075422?&body='+encodeURIComponent(body);
+  });
+  // keep hero video playing if autoplay stalls
+  document.querySelectorAll('video').forEach(function(v){var p=v.play();if(p&&p.catch)p.catch(function(){})});
+})();
+</script>
+</body>
+</html>

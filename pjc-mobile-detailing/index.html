@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PJC Mobile Detailing | Mobile car detailing in Charlotte, NC</title>
+<meta name="description" content="PJC Mobile Detailing comes to your driveway in Charlotte, NC and surrounding areas. 4.8 on Google from 44 reviews. Call (704) 235-7082.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#dfe2dd">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=Catamaran:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ direction: sage driveway poster. Mobile detailing that arrives at your driveway. Calm, expensive, unfussy.
+ palette: sage #dfe2dd (Range Rover paint, p3/p5) / espresso #241a14 (crew uniform, p8-p12) / cream #efe7d6 (leather, p4/p6) / paper #f6f6f2 / sky #2d74d6 (Defender sky, p7)
+ fonts: Alexandria 800 display + Catamaran body
+ signature: live open-hours dial (8a-8p, 7 days, needle at Charlotte time) + recent jobs ledger from their IG posts
+ order: hero, hours dial, recent jobs, services, crew + reviews, quote fill-in, footer
+ motion: one hero load sequence (headline wipe, photo reveal, glass card float); rating counts up once; needle slides once
+*/
+:root{
+  --sage:#dfe2dd; --sage2:#cdd2cb; --ink:#241a14; --ink2:#3a2d24; --cream:#efe7d6; --paper:#f6f6f2; --sky:#2d74d6; --skyd:#1b4f9e;
+  --r-pill:999px; --r-big:26px; --r-sm:14px;
+  --disp:'Alexandria',system-ui,sans-serif; --body:'Catamaran',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);font-size:18px;line-height:1.5;color:var(--ink);background:var(--paper);overflow-x:hidden;padding-bottom:96px}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--disp);font-weight:800;line-height:1.04;letter-spacing:-.01em;word-spacing:.06em}
+
+/* nav pill */
+.nav{position:sticky;top:12px;z-index:50;margin:12px 14px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 20px;border-radius:var(--r-pill);
+  background:rgba(246,246,242,.62);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
+  border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 18px 50px -22px rgba(36,26,20,.35)}
+.nav b{font-family:var(--disp);font-weight:800;font-size:17px;letter-spacing:.01em}
+.nav b span{font-weight:500;font-size:13px;display:block;line-height:1;margin-top:3px;color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:var(--r-pill);font-weight:700;font-size:17px;text-decoration:none;border:0;cursor:pointer;font-family:var(--body);transition:transform .18s,background .18s,box-shadow .18s}
+.btn:active{transform:scale(.97)}
+.btn-main{background:var(--sky);color:#fff;box-shadow:0 10px 26px -10px rgba(45,116,214,.7)}
+.btn-main:hover{background:var(--skyd)}
+.btn-ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:var(--paper)}
+.nav .btn{min-height:44px;padding:0 20px}
+
+/* hero */
+.hero{background:var(--sage);margin-top:-72px;padding:92px 0 48px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;gap:26px}
+.hero h1{font-size:clamp(41px,11.6vw,64px);max-width:11ch;margin-bottom:14px}
+.hero h1 span{display:block;overflow:hidden;padding-bottom:.08em}
+.hero h1 span i{display:block;font-style:normal;transform:translateY(105%);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 span:nth-child(2) i{animation-delay:.1s}.hero h1 span:nth-child(3) i{animation-delay:.2s}
+.hero p.lede{font-size:18px;max-width:30ch;margin-bottom:18px;color:var(--ink2)}
+.hero .cta{display:flex;gap:10px}.hero .cta .btn{padding:0 18px;font-size:16px;flex:1 1 auto}
+.hero .where{margin-top:22px;font-weight:600;font-size:16px;color:var(--ink2)}
+.shot{position:relative;border-radius:200px 200px var(--r-big) var(--r-big);overflow:hidden;aspect-ratio:4/5;background:var(--sage2);clip-path:inset(0 0 100% 0 round 200px);animation:unveil 1.1s .3s cubic-bezier(.2,.8,.2,1) forwards}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.glass{background:rgba(246,246,242,.58);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 22px 60px -24px rgba(36,26,20,.45)}
+.rate{position:absolute;left:14px;right:14px;bottom:14px;border-radius:22px;padding:16px 18px;opacity:0;transform:translateY(16px);animation:floatin .8s 1.1s cubic-bezier(.2,.8,.2,1) forwards}
+.rate .top{display:flex;align-items:baseline;gap:10px;font-family:var(--disp);font-weight:800}
+.rate .top strong{font-size:38px;line-height:1}
+.rate .top span{font-size:15px;font-weight:600;font-family:var(--body)}
+.stars{color:var(--skyd);letter-spacing:2px;font-size:16px}
+.rate q{display:block;margin-top:6px;font-size:17px;line-height:1.35;quotes:"\201C" "\201D"}
+.rate .top{flex-wrap:wrap}.rate q,.rate small{display:none}.rate .top span{line-height:1.3}
+.rate small{font-size:14px;color:var(--ink2);font-weight:600}
+@keyframes rise{to{transform:none}}
+@keyframes unveil{to{clip-path:inset(0 0 0 0 round 200px 200px 26px 26px)}}
+@keyframes floatin{to{opacity:1;transform:none}}
+
+/* hours dial */
+.dial{background:var(--ink);color:var(--cream);padding:72px 0 80px;position:relative;overflow:hidden}
+.dial::before{content:"";position:absolute;width:520px;height:520px;right:-180px;top:-160px;background:radial-gradient(closest-side,rgba(45,116,214,.38),transparent);pointer-events:none}
+.dial h2{font-size:clamp(34px,9.4vw,60px);max-width:13ch;margin-bottom:14px}
+.dial .sub{max-width:34ch;color:#d9cfbd;margin-bottom:28px}
+.status{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:var(--r-pill);font-weight:700;margin-bottom:30px;background:rgba(239,231,214,.1);border:1px solid rgba(239,231,214,.22);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.status em{width:11px;height:11px;border-radius:50%;background:#8a8f8a;display:inline-block;font-style:normal}
+.status.open em{background:#5fd08a;box-shadow:0 0 0 5px rgba(95,208,138,.2)}
+.week{display:grid;gap:10px;max-width:760px}
+.day{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:12px;min-height:44px}
+.day b{font-family:var(--disp);font-weight:700;font-size:15px;color:#d9cfbd}
+.track{position:relative;height:30px;border-radius:var(--r-pill);background:rgba(239,231,214,.09)}
+.track .win{position:absolute;left:12.5%;width:75%;top:0;bottom:0;border-radius:var(--r-pill);background:rgba(239,231,214,.34);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap}
+.day.today b{color:#fff}
+.day.today .win{background:var(--cream)}
+.needle{position:absolute;top:-6px;bottom:-6px;width:3px;border-radius:3px;background:var(--sky);box-shadow:0 0 0 3px rgba(45,116,214,.28);left:0;transition:left 1.4s cubic-bezier(.2,.8,.2,1);display:none}
+.today .needle{display:block}
+.scale{display:grid;grid-template-columns:52px 1fr;gap:12px;margin-top:6px}
+.scale div{position:relative;height:18px;font-size:13px;color:#b9ae9b}
+.scale span{position:absolute;transform:translateX(-50%)}
+.dial .note{margin-top:22px;font-size:15px;color:#b9ae9b}
+
+/* recent jobs */
+.jobs{padding:84px 0 72px;background:var(--paper)}
+.jobs h2,.menu h2,.proof h2,.quote h2{font-size:clamp(34px,9.4vw,58px);max-width:14ch;margin-bottom:16px}
+.jobs .sub{max-width:36ch;color:var(--ink2);margin-bottom:30px}
+.sheet{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.sheet figure{border-radius:var(--r-sm);overflow:hidden;background:var(--sage2);position:relative}
+.sheet figure.big{grid-column:1/-1;border-radius:var(--r-big);aspect-ratio:4/3}
+.sheet figure:not(.big){aspect-ratio:3/4}
+.sheet img{width:100%;height:100%;object-fit:cover}
+.sheet figure.big img{object-position:50% 70%}
+.cap{font-size:15px;color:var(--ink2);margin-bottom:40px;max-width:44ch}
+.ledger{list-style:none;border-top:2px solid var(--ink)}
+.ledger li{display:grid;grid-template-columns:70px 1fr;gap:4px 14px;padding:16px 0;border-bottom:1px solid rgba(36,26,20,.22);align-items:baseline}
+.ledger time{font-family:var(--disp);font-weight:700;font-size:15px;color:var(--skyd)}
+.ledger strong{font-family:var(--disp);font-weight:800;font-size:21px;line-height:1.15;display:block}
+.ledger span{font-size:16px;color:var(--ink2);grid-column:2}
+.ledger a{font-weight:700;color:var(--skyd)}
+
+/* services */
+.menu{background:var(--cream);padding:80px 0}
+.menu .sub{max-width:36ch;margin-bottom:34px;color:var(--ink2)}
+.svc{display:grid;gap:20px;padding:30px 0;border-top:2px solid var(--ink)}
+.svc:last-of-type{border-bottom:2px solid var(--ink)}
+.svc h3{font-size:clamp(26px,7.4vw,40px);margin-bottom:10px}
+.svc p{max-width:44ch;color:var(--ink2)}
+.svc .src{font-size:14px;margin-top:10px;font-weight:600}
+.svc .ph{border-radius:var(--r-big);overflow:hidden;aspect-ratio:16/10;background:var(--sage2)}
+.svc .ph img{width:100%;height:100%;object-fit:cover}
+.svc .ph.tall img{object-position:50% 45%}
+
+/* proof */
+.proof{background:var(--sage);padding:84px 0}
+.crew{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:30px 0 44px}
+.crew figure{border-radius:var(--r-sm);overflow:hidden;aspect-ratio:3/4;background:var(--sage2)}
+.crew figure:nth-child(1){border-radius:60px var(--r-sm) var(--r-sm) var(--r-sm)}
+.crew figure:nth-child(4){border-radius:var(--r-sm) var(--r-sm) 60px var(--r-sm)}
+.crew img{width:100%;height:100%;object-fit:cover}
+.lead{margin-bottom:36px}
+.lead blockquote{font-family:var(--disp);font-weight:700;font-size:clamp(22px,6vw,34px);line-height:1.22;max-width:26ch;quotes:"\201C" "\201D";word-spacing:.05em}
+.lead cite{display:block;margin-top:14px;font-style:normal;font-weight:700;font-size:16px}
+.qs{display:grid;gap:12px}
+.qs blockquote{background:var(--paper);border-radius:22px;padding:22px 22px 18px;font-size:17px;line-height:1.45;quotes:"\201C" "\201D"}
+.qs cite{display:block;margin-top:10px;font-style:normal;font-weight:700;font-size:15px;color:var(--skyd)}
+.tally{display:flex;align-items:baseline;gap:14px;margin-bottom:26px;flex-wrap:wrap}
+.tally strong{font-family:var(--disp);font-weight:800;font-size:clamp(56px,16vw,96px);line-height:1}
+.tally span{font-weight:600;font-size:17px;max-width:20ch}
+
+/* quote */
+.quote{position:relative;color:var(--cream);padding:84px 0 90px;background:var(--ink);overflow:hidden;isolation:isolate}
+.quote .bg{position:absolute;inset:0;z-index:-1}
+.quote .bg img{width:100%;height:100%;object-fit:cover;opacity:.5;filter:saturate(.85)}
+.quote .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(36,26,20,.7),rgba(36,26,20,.82))}
+.quote .sub{max-width:36ch;color:#e3d9c6;margin-bottom:30px}
+.panel{border-radius:28px;padding:26px 22px 24px;background:rgba(36,26,20,.5);-webkit-backdrop-filter:blur(24px) saturate(150%);backdrop-filter:blur(24px) saturate(150%);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 30px 70px -30px rgba(0,0,0,.6);max-width:760px}
+.sentence{font-family:var(--disp);font-weight:600;font-size:19px;line-height:2.5;word-spacing:.04em}
+.nw{white-space:nowrap}.sentence input,.sentence select{font:inherit;font-family:var(--body);font-weight:600;font-size:18px;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:12px;padding:0 12px;min-height:46px;vertical-align:middle;width:11.5ch;max-width:100%;line-height:1.2}
+.sentence input.w{width:15ch}.sentence select{width:auto;max-width:100%;padding-right:8px}
+.sentence select option{color:var(--ink)}
+.sentence input::placeholder{color:rgba(239,231,214,.62);font-weight:500}
+.sentence input:focus,.sentence select:focus{outline:none;border-color:#7fb1f5;box-shadow:0 0 0 3px rgba(45,116,214,.55);background:rgba(255,255,255,.16)}
+.panel .go{margin-top:20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.panel .go small{font-size:15px;color:#e3d9c6;max-width:30ch;line-height:1.35}
+
+/* footer */
+footer{background:var(--ink);color:var(--cream);padding:48px 0 40px;border-top:1px solid rgba(239,231,214,.16)}
+.fgrid{display:grid;gap:26px}
+footer h3{font-size:22px;margin-bottom:8px}
+footer p,footer li{color:#d9cfbd;font-size:17px}
+footer ul{list-style:none}
+footer a{font-weight:700}
+.fine{margin-top:34px;padding-top:20px;border-top:1px solid rgba(239,231,214,.16);font-size:15px;color:#b9ae9b}
+
+/* dock */
+.dock{position:fixed;z-index:60;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;padding:8px;border-radius:var(--r-pill);
+  background:rgba(246,246,242,.64);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);border:1px solid rgba(255,255,255,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 20px 50px -18px rgba(36,26,20,.5)}
+.dock a{flex:1;min-height:52px}
+.dock .t{background:rgba(36,26,20,.9);color:var(--cream)}
+
+@media (min-width:900px){
+  body{padding-bottom:0;font-size:19px}
+  .dock{display:none}
+  .nav{max-width:1000px;margin-inline:auto;top:16px}
+  .hero{padding:140px 0 90px}
+  .hero .wrap{grid-template-columns:1.15fr .85fr;align-items:center;gap:64px}
+  .hero h1{font-size:clamp(60px,6.6vw,96px);max-width:none}
+  .shot{aspect-ratio:4/5.2}.rate q{display:block}.rate small{display:block}.shot img{object-position:50% 60%}.hero .cta .btn{flex:0 0 auto;font-size:17px;padding:0 24px}
+  .week{gap:12px}
+  .sheet{grid-template-columns:2fr 1fr 1fr;grid-template-rows:auto auto}
+  .sheet figure.big{grid-column:1;grid-row:1/3;aspect-ratio:auto}
+  .sheet figure:not(.big){aspect-ratio:3/4}
+  .ledger li{grid-template-columns:120px 1.2fr 2fr;align-items:center}.ledger span{grid-column:auto}
+  .svc{grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:44px 0}
+  .svc:nth-of-type(even) .ph{order:-1}
+  .crew{grid-template-columns:repeat(4,1fr)}
+  .qs{grid-template-columns:repeat(2,1fr)}
+  .proof .cols{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .fgrid{grid-template-columns:1.2fr 1fr 1fr}
+  .sentence{font-size:24px}
+  .panel{padding:44px 44px 38px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .hero h1 span i{transform:none}.shot{clip-path:none}.rate{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <b>PJC Mobile Detailing<span>Charlotte, NC</span></b>
+  <a class="btn btn-main" href="tel:+17042357082">Call now</a>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1><span><i>Your driveway</i></span><span><i>is the detail</i></span><span><i>bay.</i></span></h1>
+      <p class="lede">PJC Mobile Detailing comes to you across Charlotte, NC and surrounding areas.</p>
+      <div class="cta">
+        <a class="btn btn-main" href="tel:+17042357082">Call (704) 235-7082</a>
+        <a class="btn btn-ghost" href="#quote">Get a quote</a>
+      </div>
+    </div>
+    <div class="shot">
+      <img src="img/p3.jpg" width="1050" height="1400" alt="A grey Range Rover parked in a Charlotte driveway after a PJC detail" fetchpriority="high">
+      <div class="rate glass">
+        <div class="top"><strong data-count="4.8" data-dec="1">4.8</strong><span><span class="stars" aria-hidden="true">★★★★★</span><br>44 Google reviews</span></div>
+        <q>My car looks brand new. Thank you so much!</q>
+        <small>Sam S., Google</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dial" id="hours">
+  <div class="wrap">
+    <h2>Open seven days, 8 to 8.</h2>
+    <p class="sub">Monday to Sunday, 8 a.m. to 8 p.m. Call or text and ask for a time at your driveway.</p>
+    <div class="status" id="status" role="status"><em></em><span id="statusText">Open 8 a.m. to 8 p.m., every day</span></div>
+    <div class="week" id="week">
+      <div class="day" data-d="Mon"><b>Mon</b><div class="track"><div class="win">8 a.m. to 8 p.m.</div><i class="needle"></i></div></div>
+      <div class="day" data-d="Tue"><b>Tue</b><div class="track"><div class="win">8 a.m. to 8 p.m.</div><i class="needle"></i></div></div>
+      <div class="day" data-d="Wed"><b>Wed</b><div class="track"><div class="win">8 a.m. to 8 p.m.</div><i class="needle"></i></div></div>
+      <div class="day" data-d="Thu"><b>Thu</b><div class="track"><div class="win">8 a.m. to 8 p.m.</div><i class="needle"></i></div></div>
+      <div class="day" data-d="Fri"><b>Fri</b><div class="track"><div class="win">8 a.m. to 8 p.m.</div><i class="needle"></i></div></div>
+      <div class="day" data-d="Sat"><b>Sat</b><div class="track"><div class="win">8 a.m. to 8 p.m.</div><i class="needle"></i></div></div>
+      <div class="day" data-d="Sun"><b>Sun</b><div class="track"><div class="win">8 a.m. to 8 p.m.</div><i class="needle"></i></div></div>
+      <div class="scale" aria-hidden="true"><div></div><div><span style="left:12.5%">8a</span><span style="left:37.5%">12p</span><span style="left:62.5%">4p</span><span style="left:87.5%">8p</span></div></div>
+    </div>
+    <p class="note">The bar shows today in Charlotte time. Hours from their Google listing.</p>
+  </div>
+</section>
+
+<section class="jobs" id="jobs">
+  <div class="wrap">
+    <h2>Fresh from the driveway.</h2>
+    <p class="sub">Real jobs from their Instagram, @pjcdetailingmobil. Newest first.</p>
+    <div class="sheet">
+      <figure class="big"><img src="img/p5.jpg" width="1050" height="1400" loading="lazy" alt="Range Rover with a clean exterior in a driveway"></figure>
+      <figure><img src="img/p4.jpg" width="1050" height="1400" loading="lazy" alt="Cream leather Range Rover interior after detailing"></figure>
+      <figure><img src="img/p6.jpg" width="1050" height="1400" loading="lazy" alt="Range Rover steering wheel and cream seats"></figure>
+    </div>
+    <p class="cap">Range Rover, posted Nov 12: “Another Range Rover looking spotless after a professional detailing service!”</p>
+    <ol class="ledger">
+      <li><time>Nov 12</time><strong>Range Rover</strong><span>Professional detailing service, shown above.</span></li>
+      <li><time>Nov 9</time><strong>Land Rover Defender</strong><span>“The premium detailing treatment it deserves.”</span></li>
+      <li><time>Oct 21</time><strong>Mercedes-Benz</strong><span>A complete detailing, interior and exterior.</span></li>
+      <li><time>Oct 15</time><strong>Porsche Cayenne, 2019</strong><span>Premium Full Detail.</span></li>
+      <li><time>Oct 2</time><strong>BMW M440i Coupe, 2026</strong><span>“Precision, care and attention to every detail.”</span></li>
+      <li><time>Sep 17</time><strong>Corvette</strong><span>A Full Detail, taking care of every corner.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="menu" id="services">
+  <div class="wrap">
+    <h2>What they do to your car.</h2>
+    <p class="sub">Package names and wording come from their own posts. Ask them for pricing.</p>
+
+    <article class="svc">
+      <div>
+        <h3>Deep Interior Package</h3>
+        <p>“A deep, detailed cleaning that goes beyond the surface. Every corner, every seat, every detail gets the attention it deserves.”</p>
+        <p class="src">Their post, Nov 17. A customer also reports a full interior shampoo: “Car looks and smell brand new.”</p>
+      </div>
+      <div class="ph tall"><img src="img/p2c.jpg" width="787" height="1000" loading="lazy" alt="A dirty car floor mat with debris, from the Deep Interior Package post"></div>
+    </article>
+
+    <article class="svc">
+      <div>
+        <h3>Premium Full Detail</h3>
+        <p>Seen on a 2019 Porsche Cayenne, and described as a full detail that gives “every corner” attention. Their Mercedes-Benz post adds “a complete detailing” of the interior and exterior.</p>
+        <p class="src">Their posts, Oct 15 and Oct 21.</p>
+      </div>
+      <div class="ph"><img src="img/p9.jpg" width="1050" height="1400" loading="lazy" alt="PJC detailer foaming a black Hyundai SUV in a driveway" style="object-position:50% 70%"></div>
+    </article>
+
+    <article class="svc">
+      <div>
+        <h3>We come to you</h3>
+        <p>“We bring quality, attention to detail, and professional care right to your driveway.” Charlotte, NC and surrounding areas.</p>
+        <p class="src">Their post, Nov 12.</p>
+      </div>
+      <div class="ph"><img src="img/p7.jpg" width="787" height="1400" loading="lazy" alt="White Land Rover Defender in a driveway under a blue sky" style="object-position:50% 55%"></div>
+    </article>
+  </div>
+</section>
+
+<section class="proof" id="reviews">
+  <div class="wrap">
+    <h2>Heard it from the driveway.</h2>
+    <div class="crew">
+      <figure><img src="img/p10.jpg" width="1050" height="1400" loading="lazy" alt="PJC detailer working inside a car"></figure>
+      <figure><img src="img/p11.jpg" width="1050" height="1400" loading="lazy" alt="PJC detailer rinsing a car in the driveway" style="object-position:30% 50%"></figure>
+      <figure><img src="img/p8.jpg" width="1050" height="1400" loading="lazy" alt="PJC detailer spraying a car interior"></figure>
+      <figure><img src="img/p12.jpg" width="1050" height="1400" loading="lazy" alt="PJC detailer working in the back of an SUV"></figure>
+    </div>
+    <div class="cols">
+      <div>
+        <div class="tally"><strong data-count="4.8" data-dec="1">4.8</strong><span>on Google, from 44 reviews</span></div>
+        <div class="lead">
+          <blockquote>He came straight to my driveway. He took his time and made sure my vehicle looked perfect before leaving.</blockquote>
+          <cite>William M., Google</cite>
+        </div>
+      </div>
+      <div class="qs">
+        <blockquote>My car was disgusting before my detail and I was shocked at how clean it was after! They were very transparent about the price and what they could accomplish and I will definitely come back to get my car detailed by them again!<cite>Jessie K., Google</cite></blockquote>
+        <blockquote>Great job! My car came out spotless. Great service, on time, and very professional. Definitely recommend!<cite>Anthony P., Google</cite></blockquote>
+        <blockquote>Car looks and smell brand new. They showed up and showed out.<cite>Beverly C., Google</cite></blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quote" id="quote">
+  <div class="bg"><img src="img/p11.jpg" width="1050" height="1400" loading="lazy" alt=""></div>
+  <div class="wrap">
+    <h2>Tell them about your car.</h2>
+    <p class="sub">Fill in the sentence. It opens a text to (704) 235-7082 on your phone, ready to send.</p>
+    <form class="panel" id="qform" autocomplete="on">
+      <p class="sentence">
+        Hi PJC, I'm
+        <span class="nw"><input id="qn" name="name" placeholder="your name" aria-label="Your name" required autocomplete="given-name">.</span>
+        I drive a
+        <input id="qv" class="w" name="vehicle" placeholder="year, make, model" aria-label="Your vehicle" required>
+        in
+        <span class="nw"><input id="qa" name="area" placeholder="area or zip" aria-label="Your area or zip" required autocomplete="postal-code">.</span>
+        I'm looking at the
+        <select id="qs" name="service" aria-label="Service">
+          <option>Deep Interior Package</option>
+          <option>Premium Full Detail</option>
+          <option>complete detail, inside and out</option>
+          <option>not sure yet, what do you recommend</option>
+        </select>.
+        Best time:
+        <span class="nw"><input id="qt" name="time" placeholder="day and time" aria-label="Best day and time">.</span>
+      </p>
+      <div class="go">
+        <button class="btn btn-main" type="submit">Text this to PJC</button>
+        <small>Or call (704) 235-7082. Open 8 a.m. to 8 p.m., every day.</small>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <h3>PJC Mobile Detailing</h3>
+        <p>Mobile car detailing in Charlotte, NC and surrounding areas. We come to you.</p>
+      </div>
+      <div>
+        <h3>Reach them</h3>
+        <ul>
+          <li><a href="tel:+17042357082">Call (704) 235-7082</a></li>
+          <li><a href="sms:+17042357082">Text (704) 235-7082</a></li>
+          <li><a href="https://www.instagram.com/pjcdetailingmobil/" rel="noopener">Instagram @pjcdetailingmobil</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Hours</h3>
+        <p>Monday to Sunday<br>8 a.m. to 8 p.m.</p>
+      </div>
+    </div>
+    <p class="fine">Preview built by JPF. Not live yet.</p>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Call or text">
+  <a class="btn btn-main" href="tel:+17042357082">Call</a>
+  <a class="btn t" href="sms:+17042357082">Text</a>
+</nav>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // hours dial: Charlotte time
+  try{
+    var f=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hour12:false});
+    var parts={};f.formatToParts(new Date()).forEach(function(p){parts[p.type]=p.value});
+    var day=parts.weekday, h=parseInt(parts.hour,10)%24, m=parseInt(parts.minute,10);
+    var row=document.querySelector('.day[data-d="'+day+'"]');
+    var t=h+m/60, pct=Math.max(0,Math.min(100,(t-6)/16*100));
+    var st=document.getElementById('status'), tx=document.getElementById('statusText');
+    if(row){
+      row.classList.add('today');
+      var n=row.querySelector('.needle');
+      n.style.left=reduce?pct+'%':'0%';
+      if(!reduce){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){requestAnimationFrame(function(){n.style.left=pct+'%'});io.disconnect()}},{threshold:.4});io.observe(row)}
+    }
+    if(t>=8&&t<20){st.classList.add('open');var left=Math.round((20-t)*60),hh=Math.floor(left/60),mm=left%60;
+      tx.textContent='Open now in Charlotte, closes at 8 p.m.'}
+    else{tx.textContent=(t<8?'Opens today at 8 a.m.':'Closed now, opens tomorrow at 8 a.m.')}
+  }catch(e){}
+  // count up rating once
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    var end=parseFloat(el.dataset.count),dec=+el.dataset.dec||0;
+    if(reduce)return;
+    var run=function(){var s=null;function st(ts){if(!s)s=ts;var p=Math.min((ts-s)/1100,1),e=1-Math.pow(1-p,3);el.textContent=(end*e).toFixed(dec);if(p<1)requestAnimationFrame(st);else el.textContent=end.toFixed(dec)}requestAnimationFrame(st)};
+    var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){setTimeout(run,el.closest('.rate')?1200:0);io.disconnect()}},{threshold:.5});io.observe(el);
+  });
+  // quote form -> sms
+  document.getElementById('qform').addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var v=function(id){return document.getElementById(id).value.trim()};
+    var body="Hi PJC, I'm "+v('qn')+". I drive a "+v('qv')+" in "+v('qa')+". I'm looking at the "+v('qs')+"."+(v('qt')?" Best time: "+v('qt')+".":"");
+    location.href='sms:+17042357082?&body='+encodeURIComponent(body);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>HAND Car Wash | Hand car wash and detailing, Dixie Hwy, Louisville KY</title>
+<meta name="description" content="HAND Car Wash, hand car wash and detailing at 1234 Dixie Hwy, Louisville KY. Call 502-618-0168.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Sigmar+One&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ direction: bold-type-led + video-led. Their flyer world: royal blue, sign yellow, foam. Suds-scallop edge is the motif.
+ palette: navy #060d2b (flyer deep blue), royal #1a47d6 (flyer blue / sign), sign yellow #ffd21f (logo yellow = the only accent),
+          foam #eef3ff (suds white), ink #0a1238.
+ fonts: Sigmar One (display) + Be Vietnam Pro (body)
+ signature: "Pick your ride" price board (size chooser -> price + prefilled text)
+ order: hero video, tagline strip with suds edge, price board, lot photos, ceramic/tint + video, reviews, visit + quote, footer
+ motion: one load sequence on hero, counters once, tagline strip drift (paused on reduced motion)
+*/
+:root{--navy:#060d2b;--royal:#1a47d6;--yellow:#ffd21f;--foam:#eef3ff;--ink:#0a1238;--r-pill:999px;--r-big:26px;--r-sm:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Be Vietnam Pro',system-ui,sans-serif;background:var(--navy);color:var(--foam);line-height:1.55;font-size:17px;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.d{font-family:'Sigmar One',sans-serif;font-weight:400;line-height:.98;letter-spacing:.005em;word-spacing:.12em}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:var(--r-pill);font-weight:700;text-decoration:none;border:0;cursor:pointer;font:700 16px 'Be Vietnam Pro',sans-serif;transition:transform .18s,background .18s}
+.btn:active{transform:scale(.97)}
+.btn.y{background:var(--yellow);color:var(--ink)}
+.btn.y:hover{background:#fff}
+.btn.g{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
+.glass{background:rgba(6,13,43,.52);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 24px 60px -24px rgba(0,0,0,.6)}
+
+/* nav */
+.nav{position:fixed;z-index:50;top:12px;left:12px;right:12px;max-width:1180px;margin-inline:auto;height:58px;border-radius:var(--r-pill);display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 22px}
+.nav b{white-space:nowrap;font-family:'Sigmar One';font-weight:400;font-size:17px;letter-spacing:.01em}
+.nav b i{font-style:normal;color:var(--yellow)}
+.nav .btn{min-height:44px;padding:0 18px;white-space:nowrap;font-size:15px}
+@media(max-width:519px){.nav .hide{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;z-index:-2;animation:kb 18s ease-out forwards}
+@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,13,43,.5) 0%,rgba(6,13,43,0) 25%,rgba(6,13,43,.35) 50%,rgba(6,13,43,.95) 100%)}
+.hero .in{padding:120px 0 64px;display:grid;gap:28px;width:min(1180px,100% - 40px);margin-inline:auto}
+.hero h1{font-size:clamp(54px,15.2vw,128px)}
+.hero h1 span{display:block}
+.hero h1 .l2{color:var(--yellow);font-size:.62em;margin-top:.12em}
+.hero .sub{max-width:34ch;font-size:19px;font-weight:500}
+.hero .row{display:flex;flex-wrap:wrap;gap:12px}
+.card{border-radius:var(--r-big);padding:20px 22px;max-width:360px}
+.card .big{display:flex;align-items:baseline;gap:10px}
+.card .big strong{font-family:'Sigmar One';font-weight:400;font-size:46px;line-height:1;color:var(--yellow)}
+.stars{display:inline-flex;gap:3px;vertical-align:middle}
+.stars svg{width:16px;height:16px;fill:var(--yellow)}
+.card p{font-size:15px;margin-top:6px;color:#dfe8ff}
+.rise{opacity:0;transform:translateY(26px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.hero .in>*:nth-child(1){animation-delay:.15s}
+.hero .in>*:nth-child(2){animation-delay:.35s}
+.hero .in>*:nth-child(3){animation-delay:.55s}
+.hero .in>*:nth-child(4){animation-delay:.8s}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* tagline strip + suds edge */
+.strip{background:var(--yellow);color:var(--ink);padding:20px 0 6px;position:relative;overflow:hidden;white-space:nowrap}
+.strip .t{display:inline-flex;gap:48px;animation:drift 38s linear infinite;font-family:'Sigmar One';font-size:clamp(26px,5vw,44px);padding-right:48px}
+@keyframes drift{to{transform:translateX(-50%)}}
+.suds{height:30px;background:radial-gradient(circle at 20px 0,var(--yellow) 19px,transparent 20px) 0 0/40px 30px repeat-x;margin-top:-1px}
+.suds.up{background:radial-gradient(circle at 20px 100%,var(--yellow) 19px,transparent 20px) 0 0/40px 30px repeat-x}
+
+section{padding:96px 0}
+h2{font-size:clamp(44px,9vw,104px);margin-bottom:20px}
+.lead{max-width:46ch;font-size:19px;color:#cfdbff}
+
+/* price board */
+.board{background:linear-gradient(160deg,#0d2a8f 0%,var(--royal) 55%,#0d2a8f 100%);position:relative;overflow:hidden}
+.board::before,.board::after{content:"";position:absolute;border-radius:50%;filter:blur(50px);pointer-events:none;animation:orb 26s ease-in-out infinite alternate}
+.board::before{width:420px;height:420px;left:-120px;top:-60px;background:rgba(255,210,31,.18)}
+.board::after{width:520px;height:520px;right:-160px;bottom:-120px;background:rgba(6,13,43,.5)}
+@keyframes orb{to{transform:translate(60px,40px)}}
+.board .wrap{position:relative;z-index:1}
+.pick{display:grid;gap:36px;margin-top:40px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-height:52px;padding:0 24px;border-radius:var(--r-pill);font:600 16px 'Be Vietnam Pro',sans-serif;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);cursor:pointer;transition:transform .18s,background .18s,color .18s}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed=true]{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+.panel{border-radius:var(--r-big);padding:32px 28px;background:rgba(6,13,43,.5)}
+.price{font-size:clamp(88px,22vw,190px);color:var(--yellow);line-height:.9;transition:transform .3s}
+.price.pop{transform:scale(1.05)}
+.panel h3{font-size:22px;font-weight:700;margin:10px 0 12px}
+.panel ul{list-style:none;display:grid;gap:8px;margin-bottom:24px}
+.panel li{padding-left:22px;position:relative}
+.panel li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:10px;border-radius:50%;background:var(--yellow)}
+.also{display:grid;gap:0;margin-top:44px;border-top:1px solid rgba(255,255,255,.3)}
+.also div{padding:20px 0;border-bottom:1px solid rgba(255,255,255,.3);display:flex;justify-content:space-between;gap:20px;align-items:baseline;flex-wrap:wrap}
+.also strong{font-size:18px}
+.also span{font-family:'Sigmar One';font-size:28px;color:var(--yellow)}
+.also small{display:block;font-size:14px;color:#cfdbff;font-weight:400;margin-top:2px;font-family:'Be Vietnam Pro'}
+.fine{font-size:14px;color:#cfdbff;margin-top:18px;max-width:60ch}
+
+/* lot photos */
+.lot{background:var(--foam);color:var(--ink)}
+.lot h2{color:var(--royal)}
+.lot .lead{color:#33406e}
+.mosaic{display:grid;gap:14px;margin-top:44px}
+.mosaic figure{overflow:hidden;border-radius:20px;background:#d9e2fb}
+.mosaic img{width:100%;height:100%;object-fit:cover}
+.mosaic .a{aspect-ratio:4/3}
+.mosaic .b{aspect-ratio:3/4}
+.mosaic .c,.mosaic .d2{aspect-ratio:1/1}
+.mosaic .e{aspect-ratio:4/3}
+.mosaic .c img{object-position:50% 55%}
+.mosaic figcaption{display:none}
+
+/* ceramic */
+.ceramic{background:var(--navy)}
+.ceramic .grid{display:grid;gap:36px;align-items:center}
+.vid{border-radius:var(--r-big);overflow:hidden;aspect-ratio:16/10;background:#000;box-shadow:0 40px 80px -30px rgba(26,71,214,.7)}
+.vid video{width:100%;height:100%;object-fit:cover}
+.svc{list-style:none;margin-top:28px;border-top:1px solid rgba(255,255,255,.25)}
+.svc li{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.25);display:grid;gap:2px}
+.svc b{font-size:19px}
+.svc span{color:#cfdbff;font-size:16px}
+
+/* reviews */
+.rev{background:var(--yellow);color:var(--ink);position:relative;overflow:hidden}
+.rev .score{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:28px}
+.rev .score strong{font-family:'Sigmar One';font-weight:400;font-size:64px;line-height:1}
+.rev .stars svg{fill:var(--ink)}
+blockquote.q{font-family:'Sigmar One';font-size:clamp(30px,6.4vw,76px);line-height:1.08;word-spacing:.1em;max-width:20ch}
+.who{margin-top:16px;font-weight:600;font-size:16px}
+.rev .two{margin-top:48px;max-width:560px;border-radius:var(--r-big);padding:26px;background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 #fff,0 24px 50px -24px rgba(10,18,56,.4)}
+.rev .two p{font-size:20px;font-weight:500}
+.rev .orb{position:absolute;width:480px;height:480px;right:-140px;top:-120px;border-radius:50%;background:rgba(26,71,214,.2);filter:blur(60px);animation:orb 24s ease-in-out infinite alternate}
+.rev .wrap{position:relative}
+
+/* visit */
+.visit .grid{display:grid;gap:44px}
+.hours{list-style:none;margin-top:20px;max-width:380px}
+.hours li{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+.addr{font-style:normal;font-size:20px;font-weight:600;margin-top:16px}
+.phone{display:inline-block;font-family:'Sigmar One';font-size:clamp(34px,8vw,64px);color:var(--yellow);text-decoration:none;margin-top:16px;line-height:1}
+.form{border-radius:var(--r-big);padding:30px 26px;background:rgba(26,71,214,.35)}
+.form h3{font-family:'Sigmar One';font-weight:400;font-size:32px;line-height:1.05;margin-bottom:18px}
+.sent{font-size:20px;line-height:2.3;font-weight:500}
+.sent input,.sent select{font:600 18px 'Be Vietnam Pro',sans-serif;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:8px 14px;min-height:46px;max-width:100%;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.sent input::placeholder{color:#b7c6f5;font-weight:500}
+.sent select option{color:#000}
+.sent input:focus,.sent select:focus{outline:3px solid var(--yellow);outline-offset:1px}
+.sent input{width:min(100%,260px)}
+.form .btn{margin-top:18px}
+
+footer{padding:36px 0 120px;text-align:center;font-size:14px;color:#9fb2ee;border-top:1px solid rgba(255,255,255,.12)}
+
+/* dock */
+.dock{position:fixed;z-index:60;left:50%;bottom:14px;transform:translateX(-50%);display:none;gap:8px;padding:8px;border-radius:var(--r-pill);width:min(360px,100% - 24px)}
+.dock .btn{flex:1;min-height:50px;padding:0 10px}
+.dock .btn.t{background:rgba(255,255,255,.14);color:#fff}
+
+[data-r]{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s}
+[data-r].on{opacity:1;transform:none}
+.noscript [data-r]{opacity:1;transform:none}
+
+@media(min-width:820px){
+ .pick{grid-template-columns:1fr 1.15fr;align-items:center}
+ .chips{flex-direction:column;align-self:center!important}
+ .chip{min-height:72px;font-size:20px;text-align:left;padding:0 30px}
+ .mosaic{grid-template-columns:repeat(12,1fr);grid-auto-rows:auto}
+ .mosaic .a{grid-column:span 7}.mosaic .b{grid-column:span 5;grid-row:span 2;aspect-ratio:auto}
+ .mosaic .c{grid-column:span 3}.mosaic .d2{grid-column:span 4}
+ .mosaic .e{grid-column:span 12;aspect-ratio:21/9}
+ .ceramic .grid{grid-template-columns:1.2fr 1fr}
+ .visit .grid{grid-template-columns:1fr 1.1fr}
+ .hero .in{grid-template-columns:1.5fr 1fr;grid-template-rows:auto auto;align-items:end;column-gap:40px}
+ .hero .in>h1{grid-column:1;grid-row:1}
+ .hero .in>.cta{grid-column:1;grid-row:2}
+ .hero .in>.card{grid-column:2;grid-row:1/3;justify-self:end}
+ .hero::after{background:linear-gradient(90deg,rgba(6,13,43,.82) 0%,rgba(6,13,43,.35) 55%,rgba(6,13,43,.1) 100%),linear-gradient(180deg,rgba(6,13,43,.4) 0%,rgba(6,13,43,0) 25%,rgba(6,13,43,.35) 60%,rgba(6,13,43,.92) 100%)}
+}
+@media(max-width:819px){
+ body{padding-bottom:84px}
+ .dock{display:flex}
+ section{padding:72px 0}
+ .hero .in{padding-bottom:104px}
+ .mosaic .b{grid-row:auto}
+}
+@media(prefers-reduced-motion:reduce){
+ *{animation:none!important;transition:none!important}
+ .rise,[data-r]{opacity:1;transform:none}
+ html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<noscript><style>.rise,[data-r]{opacity:1!important;transform:none!important}</style></noscript>
+
+<nav class="nav glass" aria-label="Main">
+  <b>HAND <i>Car Wash</i></b>
+  <a class="btn y" href="tel:+15026180168"><span class="hide">Call&nbsp;</span>502-618-0168</a>
+</nav>
+
+<header class="hero">
+  <img class="poster" src="img/p7.jpg" alt="Black Maserati in the HAND CAR WASH lot on Dixie Hwy">
+  <div class="in">
+    <h1 class="d rise"><span>Hand wash.</span><span class="l2">Quality shine.</span></h1>
+    <div class="rise cta">
+      <p class="sub">Hand car wash and detailing on Dixie Hwy in Louisville, KY.</p>
+      <div class="row" style="margin-top:20px">
+        <a class="btn y" href="tel:+15026180168">Call now</a>
+        <a class="btn g" href="#ride">See prices</a>
+      </div>
+    </div>
+    <div class="card glass rise" aria-label="Google rating">
+      <div class="big"><strong data-count="4.5" data-dec="1">4.5</strong>
+        <span class="stars" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 4.9 1.7 7.3L12 17.8 5.5 21.8l1.7-7.3L1.5 9.6 9 8.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 4.9 1.7 7.3L12 17.8 5.5 21.8l1.7-7.3L1.5 9.6 9 8.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 4.9 1.7 7.3L12 17.8 5.5 21.8l1.7-7.3L1.5 9.6 9 8.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 4.9 1.7 7.3L12 17.8 5.5 21.8l1.7-7.3L1.5 9.6 9 8.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 4.9 1.7 7.3L12 17.8 5.5 21.8l1.7-7.3L1.5 9.6 9 8.9z"/></svg></span>
+      </div>
+      <p><b data-count="79">79</b> Google reviews. Open Mon to Sat 10 a.m. to 7 p.m., Sun 12 to 5 p.m.</p>
+    </div>
+  </div>
+</header>
+
+<div class="strip" aria-hidden="true"><div class="t"><span>Hand Wash.</span><span>Quality Shine.</span><span>Satisfaction!</span><span>Hand Wash.</span><span>Quality Shine.</span><span>Satisfaction!</span><span>Hand Wash.</span><span>Quality Shine.</span><span>Satisfaction!</span><span>Hand Wash.</span><span>Quality Shine.</span><span>Satisfaction!</span></div></div>
+<div class="suds" style="background-color:transparent"></div>
+
+<section class="board" id="ride" style="margin-top:-30px;padding-top:126px">
+  <div class="wrap">
+    <h2 class="d" data-r>Pick your ride.</h2>
+    <p class="lead" data-r>Full detail holiday deal, from their own flyer. Choose the size that fits your vehicle.</p>
+    <div class="pick">
+      <div class="chips" role="group" aria-label="Vehicle size" data-r style="align-self:start">
+        <button class="chip" type="button" aria-pressed="true" data-size="car">Car or small SUV</button>
+        <button class="chip" type="button" aria-pressed="false" data-size="suv">SUV or small pickup truck</button>
+      </div>
+      <div class="panel glass" data-r>
+        <div class="price d" id="price" aria-live="polite">$150</div>
+        <h3>Full detail</h3>
+        <ul>
+          <li>Carpet and seat cleaning</li>
+          <li>Interior wipe down</li>
+          <li>Exterior wash and wax, plus wheel shine</li>
+        </ul>
+        <a class="btn y" id="askSize" href="sms:+15026180168?&body=Hi%2C%20I%20want%20the%20full%20detail%20for%20my%20car%20or%20small%20SUV.">Text for this detail</a>
+      </div>
+    </div>
+    <div class="also" data-r>
+      <div><strong>Premium wash<small>Full service. Price depends on vehicle size.</small></strong><span>$65 to $125</span></div>
+      <div><strong>Ceramic wash<small>Their post: "Ask about our Ceramic wash starting at $60"</small></strong><span>from $60</span></div>
+      <div><strong>Buy one premium wash<small>Get a basic wash and vacuum half off. Offer ends 12/31. Flyer must be shown at time of purchase.</small></strong><span>Half off</span></div>
+    </div>
+    <p class="fine" data-r>Prices and offers are as posted on their flyers and Instagram. Call to confirm for your vehicle.</p>
+  </div>
+</section>
+
+<section class="lot">
+  <div class="wrap">
+    <h2 class="d" data-r>On the lot.</h2>
+    <p class="lead" data-r>Real cars from their lot at 1234 Dixie Hwy.</p>
+    <div class="mosaic">
+      <figure class="a" data-r><img src="img/p11-wash.jpg" alt="Crew hand washing a white SUV covered in foam" loading="lazy"></figure>
+      <figure class="b" data-r><img src="img/p10.jpg" alt="Silver Range Rover Sport in front of the HAND CAR WASH sign" loading="lazy"></figure>
+      <figure class="c" data-r><img src="img/p6.jpg" alt="Clean BMW wheel" loading="lazy"></figure>
+      <figure class="d2" data-r><img src="img/p4.jpg" alt="Black Ram pickup front end" loading="lazy"></figure>
+      <figure class="e" data-r><img src="img/p7-lot.jpg" alt="Black Maserati in the HAND CAR WASH lot with the detailing bay behind it" loading="lazy" style="object-position:50% 55%"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="ceramic">
+  <div class="wrap grid">
+    <div class="vid" data-r><video muted loop playsinline autoplay preload="metadata" poster="video/band-poster.jpg"><source src="video/band.mp4" type="video/mp4"></video></div>
+    <div data-r>
+      <h2 class="d" style="font-size:clamp(40px,7vw,80px)">What we do.</h2>
+      <ul class="svc">
+        <li><b>Basic wash and vacuum</b><span>Done by hand.</span></li>
+        <li><b>Premium wash</b><span>Full service, $65 to $125 by vehicle size.</span></li>
+        <li><b>Full detail</b><span>Seats, carpets, interior wipe down, wash and wax, wheel shine.</span></li>
+        <li><b>Ceramic wash</b><span>Starting at $60.</span></li>
+        <li><b>Window tint</b><span>Book with them for all of your tint needs.</span></li>
+        <li><b>Senior Citizens Day</b><span>Their flyer says each and every Wednesday.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="rev">
+  <div class="orb" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="score" data-r>
+      <strong>4.5</strong>
+      <span class="stars" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 4.9 1.7 7.3L12 17.8 5.5 21.8l1.7-7.3L1.5 9.6 9 8.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 4.9 1.7 7.3L12 17.8 5.5 21.8l1.7-7.3L1.5 9.6 9 8.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 4.9 1.7 7.3L12 17.8 5.5 21.8l1.7-7.3L1.5 9.6 9 8.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 4.9 1.7 7.3L12 17.8 5.5 21.8l1.7-7.3L1.5 9.6 9 8.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 4.9 1.7 7.3L12 17.8 5.5 21.8l1.7-7.3L1.5 9.6 9 8.9z"/></svg></span>
+      <span>on 79 Google reviews</span>
+    </div>
+    <blockquote class="q" data-r>"Wow. Super honest guy. It is just like getting a car wash done by my own hand at home. Very impressed."</blockquote>
+    <p class="who" data-r>John S., Google, 5 stars</p>
+    <div class="two" data-r>
+      <p>"Great job! They took care of me nicely!"</p>
+      <p class="who">Elton W., Google, 5 stars</p>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="quote">
+  <div class="wrap grid">
+    <div data-r>
+      <h2 class="d" style="font-size:clamp(44px,8vw,92px)">Pull up.</h2>
+      <address class="addr">1234 Dixie Hwy<br>Louisville, KY 40210</address>
+      <ul class="hours">
+        <li><span>Monday to Saturday</span><b>10 a.m. to 7 p.m.</b></li>
+        <li><span>Sunday</span><b>12 to 5 p.m.</b></li>
+      </ul>
+      <a class="phone" href="tel:+15026180168">502-618-0168</a>
+      <p style="margin-top:18px"><a href="https://www.google.com/maps/place/HAND+Car+Wash/data=!4m7!3m6!1s0x886913bddc0858a5:0xdcb436b6f2ab7e96!8m2!3d38.2361187!4d-85.7877636!16s%2Fg%2F11tmkbcvzq!19sChIJpVgI3L0TaYgRln6r8rY2tNw" rel="noopener" style="color:var(--yellow);font-weight:600">Open in Google Maps</a></p>
+    </div>
+    <form class="form glass" id="qf" data-r>
+      <h3>Ask for a quote by text.</h3>
+      <p class="sent">Hi, I'm <input id="qn" placeholder="your name" aria-label="Your name" autocomplete="given-name">. I have a <input id="qv" placeholder="car, SUV or truck" aria-label="Your vehicle"> and I want a <select id="qs" aria-label="Service"><option>full detail</option><option>premium wash</option><option>basic wash and vacuum</option><option>ceramic wash</option><option>window tint</option></select>.</p>
+      <button class="btn y" type="submit">Open text to 502-618-0168</button>
+    </form>
+  </div>
+</section>
+
+<footer><div class="wrap">Preview built by JPF. Not live yet.</div></footer>
+
+<div class="dock glass" role="group" aria-label="Call or text">
+  <a class="btn y" href="tel:+15026180168">Call</a>
+  <a class="btn t" href="sms:+15026180168">Text</a>
+</div>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // reveal
+  var els=[].slice.call(document.querySelectorAll('[data-r]'));
+  if('IntersectionObserver' in window&&!rm){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
+    els.forEach(function(e){io.observe(e)});
+  } else els.forEach(function(e){e.classList.add('on')});
+  // count up once
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    var to=parseFloat(el.dataset.count),dec=+el.dataset.dec||0;
+    if(rm)return;
+    var started=false;
+    var o=new IntersectionObserver(function(es){if(es[0].isIntersecting&&!started){started=true;var t0=performance.now();(function f(t){var p=Math.min((t-t0)/1200,1);el.textContent=(to*(1-Math.pow(1-p,3))).toFixed(dec);if(p<1)requestAnimationFrame(f);else el.textContent=to.toFixed(dec)})(t0)}},{threshold:.5});
+    o.observe(el);
+  });
+  // price board
+  var price=document.getElementById('price'),ask=document.getElementById('askSize');
+  var data={car:{p:'$150',b:'Hi, I want the full detail for my car or small SUV.'},suv:{p:'$275',b:'Hi, I want the full detail for my SUV or small pickup truck.'}};
+  document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){
+    document.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===c)});
+    var d=data[c.dataset.size];price.textContent=d.p;ask.href='sms:+15026180168?&body='+encodeURIComponent(d.b);
+    price.classList.add('pop');setTimeout(function(){price.classList.remove('pop')},220);
+  })});
+  // quote form
+  document.getElementById('qf').addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('qn').value.trim()||'a customer',v=document.getElementById('qv').value.trim()||'vehicle',s=document.getElementById('qs').value;
+    location.href='sms:+15026180168?&body='+encodeURIComponent("Hi, I'm "+n+". I have a "+v+" and I want a "+s+".");
+  });
+})();
+</script>
+</body>
+</html>

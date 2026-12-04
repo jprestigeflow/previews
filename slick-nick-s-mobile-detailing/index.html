@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Slick Nick’s Mobile Detailing | Las Vegas</title>
+<meta name="description" content="Mobile car detailing in Las Vegas. 5.0 on Google from 170 reviews. Call 702-969-6227.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aboreto&family=Sarabun:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ direction: vehicle-roster-led. A big-type list of the exact cars from their feed drives a photo viewer; light bone page, ink sections, one red.
+ palette: paper #f1efeb (white Urus + pavers) / ink #111215 (black 930 Turbo) / Guards red #c8141c (red GT3 clip) / matte #6c7075 (matte Ferrari 488) / sky #9cc3e6 (sky in 930 photo)
+ fonts: Aboreto (display) + Sarabun (body)
+ signature: "The Garage" roster, each car name swaps the photo
+ order: hero (Ferrari clip) / garage roster / services ledger / inside-out mosaic + lead review / GT3 band + review wall / quote + hours / footer
+ motion: load rise on hero, counters, translate reveals, clip-slide on roster photo; all off for reduced motion
+*/
+:root{--paper:#f1efeb;--ink:#111215;--red:#c8141c;--matte:#6c7075;--sky:#9cc3e6;--line:rgba(17,18,21,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Sarabun',system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:17px;line-height:1.55;overflow-x:hidden;padding-bottom:96px}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+.d{font-family:'Aboreto',serif;font-weight:400;letter-spacing:.01em;word-spacing:.12em;line-height:1.02;text-transform:uppercase}
+.wrap{width:min(1240px,100% - 36px);margin:0 auto}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer;transition:transform .18s,background .18s,box-shadow .18s;font-family:inherit}
+.btn:active{transform:scale(.97)}
+.btn.red{background:var(--red);color:#fff;box-shadow:0 10px 28px -10px rgba(200,20,28,.7)}
+.btn.red:hover{background:#a90f16}
+.btn.ghost{background:transparent;border:1.5px solid currentColor}
+.rv{transform:translateY(26px);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{transform:none}
+
+/* NAV */
+.nav{position:fixed;z-index:50;top:12px;left:12px;right:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 20px;border-radius:999px;background:rgba(241,239,235,.62);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.55);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 18px 50px -22px rgba(17,18,21,.4);max-width:1240px;margin:0 auto}
+.nav b{font-family:'Aboreto',serif;font-weight:400;font-size:17px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.nav .links{display:none;gap:26px;font-size:15px;font-weight:500}
+.nav .links a{text-decoration:none}
+.nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+
+/* HERO */
+.hero{padding:76px 0 56px}
+.hero .grid{display:grid;gap:26px}
+.vid{position:relative;border-radius:28px;overflow:hidden;background:#222;aspect-ratio:4/5;box-shadow:0 30px 70px -30px rgba(17,18,21,.55)}
+.vid video,.vid img{width:100%;height:100%;object-fit:cover}
+.glass-card{position:absolute;left:14px;right:14px;bottom:14px;display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:22px;background:rgba(17,18,21,.5);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.28);box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 20px 50px -20px rgba(0,0,0,.5);color:#fff;animation:rise 1s .5s both cubic-bezier(.2,.7,.2,1)}
+.glass-card .n{font-family:'Aboreto',serif;font-size:46px;line-height:1}
+.glass-card small{display:block;font-size:14px;line-height:1.35;opacity:.92}
+.stars{color:#ffd66b;letter-spacing:2px;font-size:15px}
+.hero h1{font-size:clamp(40px,11.4vw,64px);margin-bottom:16px}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p.lead{font-size:18px;max-width:34ch;margin-bottom:22px;color:#33353a}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.tagline{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tagline span{padding:7px 14px;border-radius:14px;border:1px solid var(--line);font-size:14px;font-weight:500;background:rgba(255,255,255,.5)}
+@keyframes rise{from{transform:translateY(22px);opacity:0}to{transform:none;opacity:1}}
+.hero h1,.hero .lead,.hero .cta,.hero .tagline{animation:rise .9s both cubic-bezier(.2,.7,.2,1)}
+.hero .lead{animation-delay:.12s}.hero .cta{animation-delay:.22s}.hero .tagline{animation-delay:.3s}
+
+/* GARAGE */
+.garage{background:var(--ink);color:#f1efeb;padding:70px 0 76px;position:relative;overflow:hidden}
+.garage .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.35;pointer-events:none}
+.garage .o1{width:420px;height:420px;background:var(--red);right:-140px;top:-120px;opacity:.28}
+.garage .o2{width:380px;height:380px;background:var(--matte);left:-160px;bottom:-120px}
+.sec-h{font-size:clamp(34px,9.4vw,76px);margin-bottom:12px}
+.sec-sub{max-width:44ch;opacity:.78;margin-bottom:30px}
+.roster{display:grid;gap:24px;position:relative}
+.viewer{position:relative;aspect-ratio:1/1;border-radius:28px;overflow:hidden;background:#000;box-shadow:0 30px 70px -30px #000}
+.viewer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 0 0 100%);transition:clip-path .8s cubic-bezier(.7,0,.2,1)}
+.viewer img.on{clip-path:inset(0 0 0 0);z-index:2}
+.viewer img.prev{clip-path:inset(0);z-index:1}
+.viewer .tag{position:absolute;z-index:5;left:14px;bottom:14px;padding:10px 16px;border-radius:999px;background:rgba(17,18,21,.52);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(255,255,255,.25);font-size:14px;font-weight:500}
+.list{list-style:none;border-top:1px solid rgba(241,239,235,.2)}
+.list li{border-bottom:1px solid rgba(241,239,235,.2)}
+.list button{width:100%;display:grid;grid-template-columns:40px 1fr;align-items:baseline;gap:6px;text-align:left;background:none;border:0;color:inherit;padding:18px 4px;cursor:pointer;font-family:inherit;min-height:64px;transition:padding .25s,color .25s}
+.list .i{font-size:14px;opacity:.55;font-weight:500}
+.list .nm{font-family:'Aboreto',serif;text-transform:uppercase;font-size:clamp(22px,6vw,34px);line-height:1.1;word-spacing:.1em;transition:color .25s}
+.list .ds{grid-column:2;font-size:15px;opacity:.7;max-height:0;overflow:hidden;transition:max-height .35s,margin .35s}
+.list button[aria-selected=true]{padding-left:14px}
+.list button[aria-selected=true] .nm{color:#ff4b52}
+.list button[aria-selected=true] .ds{max-height:60px;margin-top:4px}
+.list button:hover .nm{color:#ff4b52}
+.more{margin-top:20px;font-size:15px;opacity:.7}
+
+/* SERVICES */
+.services{padding:76px 0 40px}
+.svc{margin-top:30px;border-top:1.5px solid var(--ink)}
+.svc .row{display:grid;grid-template-columns:48px 1fr;gap:4px 8px;padding:22px 0;border-bottom:1px solid var(--line)}
+.svc .row span{font-family:'Aboreto',serif;color:var(--red);font-size:20px}
+.svc h3{font-family:'Aboreto',serif;font-weight:400;text-transform:uppercase;font-size:clamp(22px,6vw,30px);line-height:1.1;word-spacing:.1em}
+.svc p{grid-column:2;color:#3b3d42;max-width:52ch}
+.how{margin-top:34px;display:grid;gap:12px}
+.how div{padding:20px 22px;border-radius:22px;background:#fff;box-shadow:0 20px 50px -30px rgba(17,18,21,.35)}
+.how b{display:block;font-family:'Aboreto',serif;font-weight:400;text-transform:uppercase;font-size:20px;margin-bottom:4px}
+
+/* INSIDE OUT */
+.inside{padding:50px 0 76px}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:28px 0 34px}
+.mosaic img{width:100%;height:100%;object-fit:cover;border-radius:22px;aspect-ratio:1/1}
+.mosaic .big{grid-column:1/-1}
+.mosaic .big img{aspect-ratio:16/10}
+.lead-q{font-family:'Aboreto',serif;text-transform:uppercase;font-size:clamp(24px,6.6vw,48px);line-height:1.12;word-spacing:.1em;max-width:22em}
+.lead-q::before{content:"“";color:var(--red)}
+.lead-q::after{content:"”";color:var(--red)}
+.who{margin-top:16px;font-weight:500}
+.who span{opacity:.6;font-weight:400}
+
+/* BAND + REVIEWS */
+.band{position:relative;height:56svh;min-height:340px;overflow:hidden;background:#000}
+.band video{width:100%;height:100%;object-fit:cover}
+.band .cap{position:absolute;left:14px;bottom:14px;right:14px;max-width:520px;padding:14px 20px;border-radius:22px;background:rgba(17,18,21,.5);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.26);color:#fff;font-size:16px;box-shadow:0 1px 0 rgba(255,255,255,.3) inset}
+.band .cap b{font-family:'Aboreto',serif;font-weight:400;text-transform:uppercase;font-size:20px;display:block}
+.reviews{padding:70px 0 20px}
+.rgrid{display:grid;gap:14px;margin-top:26px}
+.rc{padding:24px;border-radius:26px;background:#fff;border:1px solid var(--line);box-shadow:0 20px 50px -34px rgba(17,18,21,.45)}
+.rc p{margin:10px 0 14px}
+.rc .nm{font-weight:700}
+.rc .nm span{font-weight:400;opacity:.6}
+.rc.hi{background:var(--ink);color:#f1efeb}
+.rc.hi .stars{color:#ffd66b}
+
+/* QUOTE */
+.quote{background:var(--ink);color:#f1efeb;position:relative;overflow:hidden;padding:76px 0 80px;margin-top:70px}
+.quote .o1{position:absolute;width:480px;height:480px;border-radius:50%;background:var(--red);filter:blur(100px);opacity:.3;left:-180px;top:-100px}
+.quote .o2{position:absolute;width:420px;height:420px;border-radius:50%;background:var(--sky);filter:blur(110px);opacity:.14;right:-160px;bottom:-120px}
+.qgrid{position:relative;display:grid;gap:30px}
+.panel{padding:26px 22px;border-radius:28px;background:rgba(241,239,235,.09);-webkit-backdrop-filter:blur(26px) saturate(160%);backdrop-filter:blur(26px) saturate(160%);border:1px solid rgba(255,255,255,.22);box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 30px 70px -30px #000}
+.fill{font-size:19px;line-height:2.3}
+.fill input,.fill select{font:inherit;font-size:17px;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:6px 12px;min-height:44px;max-width:100%;transition:border-color .18s,box-shadow .18s}
+.fill select option{color:#111}
+.fill input::placeholder{color:rgba(255,255,255,.55)}
+.fill input:focus,.fill select:focus{outline:0;border-color:#ff6a70;box-shadow:0 0 0 3px rgba(200,20,28,.45)}
+.fill input{width:11.5em}
+.panel .btn{margin-top:18px;width:100%}
+.panel small{display:block;margin-top:12px;opacity:.7;font-size:14px}
+.hours{list-style:none;margin:18px 0 22px;max-width:360px}
+.hours li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(241,239,235,.2);font-size:16px}
+.big-tel{font-family:'Aboreto',serif;font-size:clamp(30px,8.4vw,52px);text-decoration:none;display:block;margin:6px 0 10px;word-spacing:.05em}
+footer{padding:26px 0;font-size:14px;color:#55575c;text-align:center;background:var(--paper)}
+
+/* DOCK */
+.dock{position:fixed;z-index:60;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:8px;padding:8px;border-radius:999px;background:rgba(241,239,235,.62);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.55);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 20px 50px -18px rgba(17,18,21,.55);width:calc(100% - 28px);max-width:420px}
+.dock a{flex:1;min-height:48px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:700;text-decoration:none;font-size:16px;transition:transform .18s}
+.dock a:active{transform:scale(.97)}
+.dock .c{background:var(--red);color:#fff;flex:1.3}
+.dock .t{background:rgba(17,18,21,.9);color:#f1efeb}
+
+@media(min-width:900px){
+ body{padding-bottom:0}
+ .dock{display:none}
+ .nav .links{display:flex}
+ .nav{padding-left:26px}
+ .hero{padding:110px 0 90px}
+ .hero .grid{grid-template-columns:1.08fr .92fr;gap:60px;align-items:center}
+ .hero .txt{order:1}.hero .vid{order:2;aspect-ratio:4/5;max-height:82vh}
+ .hero h1{font-size:clamp(64px,6.6vw,104px)}
+ .roster{grid-template-columns:.95fr 1.05fr;gap:60px;align-items:start}
+ .viewer{position:sticky;top:96px;aspect-ratio:4/5}
+ .svc .row{grid-template-columns:70px 1fr 1.2fr;align-items:baseline;padding:30px 0}
+ .svc p{grid-column:3}
+ .how{grid-template-columns:repeat(3,1fr)}
+ .mosaic{grid-template-columns:repeat(4,1fr);grid-template-rows:auto auto}
+ .mosaic .big{grid-column:1/3;grid-row:1/3}
+ .mosaic .big img{aspect-ratio:auto;height:100%}
+ .rgrid{grid-template-columns:repeat(3,1fr)}
+ .rc.hi{grid-column:span 1}
+ .qgrid{grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+ .band{height:70vh}
+}
+@media(prefers-reduced-motion:reduce){
+ *{animation:none!important;transition:none!important}
+ .rv{transform:none}
+ html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <b>Slick Nick’s</b>
+  <div class="links"><a href="#garage">The garage</a><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#quote">Hours</a></div>
+  <a class="btn red" href="tel:+17029696227">Call 702-969-6227</a>
+</nav>
+
+<header class="hero">
+  <div class="wrap grid">
+    <div class="vid">
+      <video src="video/hero2.mp4" poster="video/hero2-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Matte Ferrari 488 Spider being detailed"></video>
+      <div class="glass-card">
+        <div class="n" data-count="5.0">5.0</div>
+        <div><div class="stars" aria-hidden="true">★★★★★</div><small><span data-count="170">170</span> Google reviews</small></div>
+      </div>
+    </div>
+    <div class="txt">
+      <h1 class="d">Detailing that comes to <em>your door.</em></h1>
+      <p class="lead">Slick Nick’s Mobile Detailing comes to you, home or office. Veteran owned and operated, with a 5.0 on Google.</p>
+      <div class="cta">
+        <a class="btn red" href="tel:+17029696227">Call 702-969-6227</a>
+        <a class="btn ghost" href="#quote">Get a quote</a>
+      </div>
+      <div class="tagline"><span>Mobile car detailing</span><span>Las Vegas, NV</span><span>Veteran owned</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="garage" id="garage">
+  <div class="orb o1"></div><div class="orb o2"></div>
+  <div class="wrap">
+    <h2 class="d sec-h">The garage</h2>
+    <p class="sec-sub">A few of the cars from their feed. Tap a name.</p>
+    <div class="roster">
+      <div class="viewer" id="viewer">
+        <img class="on" src="img/p1.jpg" alt="Matte Ferrari 488 Spider after a routine maintenance detail" data-i="0">
+        <img src="img/p2.jpg" alt="Black Porsche 911 930 Turbo detailed in a Las Vegas driveway" data-i="1" loading="lazy">
+        <img src="img/p6.jpg" alt="Red Porsche GT3 detailed at the curb" data-i="2" loading="lazy">
+        <img src="img/p9.jpg" alt="White Lamborghini Urus after the full Slick and Quick" data-i="3" loading="lazy">
+        <img src="img/p8.jpg" alt="Nissan GT-R at SEMA 2025" data-i="4" loading="lazy">
+        <div class="tag" id="vtag">Ferrari 488 Spider</div>
+      </div>
+      <ul class="list" role="tablist">
+        <li><button role="tab" aria-selected="true" data-i="0"><span class="i">01</span><span class="nm">Ferrari 488 Spider</span><span class="ds">Routine maintenance detail for a longtime client.</span></button></li>
+        <li><button role="tab" aria-selected="false" data-i="1"><span class="i">02</span><span class="nm">Porsche 911 930 Turbo</span><span class="ds">“The iconic and timeless 930 Turbo.”</span></button></li>
+        <li><button role="tab" aria-selected="false" data-i="2"><span class="i">03</span><span class="nm">Porsche GT3</span><span class="ds">From road warrior to runway ready, detailed at home.</span></button></li>
+        <li><button role="tab" aria-selected="false" data-i="3"><span class="i">04</span><span class="nm">Lamborghini Urus</span><span class="ds">Their full Slick &amp; Quick.</span></button></li>
+        <li><button role="tab" aria-selected="false" data-i="4"><span class="i">05</span><span class="nm">Nissan GT-R</span><span class="ds">SEMA 2025, clients rolling into town with their builds.</span></button></li>
+      </ul>
+    </div>
+    <p class="more">Also on their feed: Brabus, C8 Corvette, C8 Z06 Corvette, trophy cars and daily drivers.</p>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <h2 class="d sec-h">What Nick does</h2>
+    <div class="svc">
+      <div class="row rv"><span>01</span><h3>Full detail</h3><p>Inside and out, at your driveway. Reviewers say their cars look brand new.</p></div>
+      <div class="row rv"><span>02</span><h3>Slick &amp; Quick</h3><p>The maintenance detail that keeps a clean car showroom clean.</p></div>
+      <div class="row rv"><span>03</span><h3>Paint correction</h3><p>One customer had paint correction on his daily driver and said it brought the car back to life.</p></div>
+      <div class="row rv"><span>04</span><h3>Ceramic coating</h3><p>A glossy, protected surface, done after a paint enhancement on a C8 Corvette.</p></div>
+      <div class="row rv"><span>05</span><h3>Headlight restoration</h3><p>Part of the same daily driver job, in a customer’s own words on Google.</p></div>
+    </div>
+    <div class="how">
+      <div class="rv"><b>He comes to you</b>Mobile service in Las Vegas. Call or text to book your session.</div>
+      <div class="rv"><b>Everything, any car</b>Trophy vehicles to daily drivers and everything in between.</div>
+      <div class="rv"><b>Veteran owned</b>Veteran owned and operated, with a 5.0 on Google.</div>
+    </div>
+  </div>
+</section>
+
+<section class="inside">
+  <div class="wrap">
+    <h2 class="d sec-h">Inside and out</h2>
+    <div class="mosaic">
+      <div class="big rv"><img src="img/p10.jpg" alt="Lamborghini Urus interior, detailed" loading="lazy"></div>
+      <img class="rv" src="img/p3.jpg" alt="Polished wheel on a black Porsche 930 Turbo" loading="lazy">
+      <img class="rv" src="img/p4.jpg" alt="Leather seats inside the 930 Turbo" loading="lazy">
+      <img class="rv" src="img/p12.jpg" alt="Lamborghini Urus hood and badge, white" loading="lazy">
+      <img class="rv" src="img/p11.jpg" alt="Lamborghini Urus cabin, wiped and clean" loading="lazy">
+    </div>
+    <blockquote class="lead-q rv">Nick did an amazing job on my 2023 Tahoe. It honestly looks brand new, inside and out.</blockquote>
+    <p class="who">Jay <span>· Google review, 5 stars</span></p>
+  </div>
+</section>
+
+<section class="band" aria-label="Red Porsche GT3 clip">
+  <video src="video/band.mp4" poster="video/band-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+  <div class="cap"><b>Porsche GT3</b>Detailed at home. From road warrior to runway ready.</div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <h2 class="d sec-h">5.0 on Google. <span style="color:var(--red)">170</span> reviews.</h2>
+    <div class="rgrid">
+      <div class="rc hi rv"><div class="stars">★★★★★</div><p>“I can’t recommend Slick Nick’s Detailing enough! Nick did an incredible job on my daily driver, including a paint correction and headlight restoration that completely brought the car back to life.”</p><div class="nm">Anthony C. <span>· Google</span></div></div>
+      <div class="rc rv"><div class="stars">★★★★★</div><p>“Great work and incredible attention to detail! Our car was in really rough shape before we called Nick, and the transformation was amazing.”</p><div class="nm">Allie O. <span>· Google</span></div></div>
+      <div class="rc rv"><div class="stars">★★★★★</div><p>“Slick Nick did an absolutely amazing job detailing my car! From start to finish, he was super communicative, making sure I knew what to expect.”</p><div class="nm">Gabe G. <span>· Google</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="quote" id="quote">
+  <div class="o1"></div><div class="o2"></div>
+  <div class="wrap qgrid">
+    <div>
+      <h2 class="d sec-h">Book Nick</h2>
+      <a class="big-tel" href="tel:+17029696227">702-969-6227</a>
+      <p style="opacity:.8;max-width:34ch">Las Vegas, mobile. He comes to you.</p>
+      <ul class="hours">
+        <li><span>Monday to Friday</span><span>7 a.m. to 7 p.m.</span></li>
+        <li><span>Saturday</span><span>8 a.m. to 5 p.m.</span></li>
+        <li><span>Sunday</span><span>Closed</span></li>
+      </ul>
+    </div>
+    <form class="panel" id="qf">
+      <div class="fill">Hi Nick, it’s
+        <input id="qn" placeholder="your name" aria-label="Your name" autocomplete="given-name">.
+        I drive a <input id="qc" placeholder="your car" aria-label="Your car"> and I need a
+        <select id="qs" aria-label="Service"><option>full detail</option><option>Slick &amp; Quick</option><option>paint correction</option><option>ceramic coating</option><option>headlight restoration</option><option>quote</option></select>
+        in <input id="qa" placeholder="your area" aria-label="Your area" style="width:9em">.</div>
+      <button class="btn red" type="submit">Text this to Nick</button>
+      <small>Opens a text to 702-969-6227 with your message ready to send.</small>
+    </form>
+  </div>
+</section>
+
+<footer>Preview built by JPF. Not live yet.</footer>
+
+<div class="dock" role="navigation" aria-label="Call or text">
+  <a class="c" href="tel:+17029696227">Call Nick</a>
+  <a class="t" href="sms:+17029696227">Text</a>
+</div>
+
+<script>
+(function(){
+  // roster
+  var imgs=[].slice.call(document.querySelectorAll('#viewer img')),btns=[].slice.call(document.querySelectorAll('.list button')),tag=document.getElementById('vtag'),cur=0;
+  function show(i){
+    if(i===cur)return;
+    imgs.forEach(function(m){m.classList.remove('prev')});
+    imgs[cur].classList.remove('on');imgs[cur].classList.add('prev');
+    imgs[i].classList.add('on');
+    btns.forEach(function(b,k){b.setAttribute('aria-selected',k===i)});
+    tag.textContent=btns[i].querySelector('.nm').textContent;
+    cur=i;
+  }
+  btns.forEach(function(b,k){b.addEventListener('click',function(){show(k)});b.addEventListener('mouseenter',function(){if(matchMedia('(hover:hover)').matches)show(k)})});
+  // reveals
+  var rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    rv.forEach(function(el){io.observe(el)});
+  }else rv.forEach(function(el){el.classList.add('in')});
+  // counters
+  var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    var t=parseFloat(el.getAttribute('data-count')),dec=(el.getAttribute('data-count').split('.')[1]||'').length;
+    if(rm)return;var s=null;
+    function f(ts){if(!s)s=ts;var p=Math.min((ts-s)/1400,1),v=t*(1-Math.pow(1-p,3));el.textContent=v.toFixed(dec);if(p<1)requestAnimationFrame(f);else el.textContent=t.toFixed(dec)}
+    requestAnimationFrame(f);
+  });
+  // quote -> sms
+  document.getElementById('qf').addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('qn').value.trim(),c=document.getElementById('qc').value.trim(),s=document.getElementById('qs').value,a=document.getElementById('qa').value.trim();
+    var body='Hi Nick, it’s '+(n||'a customer')+'. I drive '+(c?'a '+c:'a car')+' and I need a '+s+(a?' in '+a:'')+'.';
+    location.href='sms:+17029696227?&body='+encodeURIComponent(body);
+  });
+})();
+</script>
+</body>
+</html>

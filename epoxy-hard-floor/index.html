@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Epoxy Hard Floor LLC | Epoxy flake floors, Kissimmee FL</title>
+<meta name="description" content="Epoxy Hard Floor LLC, flooring contractor in Kissimmee, FL. Garage, patio and concrete floor coatings across Central Florida. Call 407-824-8142.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ultra&family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ Direction: "slab to flake". Light mist page like the pale walls in their finished rooms, charcoal flake-floor bands, one wipe that turns raw slab into flake floor.
+ Palette: flake ink #1b1f22 (charcoal speckle in c8-c11), mist #e3eaea (pale blue-grey walls in c8/c9), slab tan #b8a48b (bare concrete in c3-c6), paper #f3f6f5, survey orange #e4572e (spray marks on the slab in c3/c6) used on 5% only.
+ Fonts: Ultra (fat slab display) + Lexend (body).
+ Signature: slab-to-flake wipe on their 1,400 sq ft job, 4 before/after pairs, glass chips.
+ Order: hero, wipe, work rows, photo band + quote, reviews, jobs ledger, quote sentence form, footer.
+ Motion: one hero load sequence (headline lines + glass card), orbs drift, count-ups once. Reduced motion respected. */
+:root{
+  --ink:#1b1f22; --ink2:#262c30; --mist:#e3eaea; --paper:#f3f6f5; --slab:#b8a48b;
+  --or:#e4572e; --ordeep:#b43d18; --line:rgba(27,31,34,.18);
+  --disp:'Ultra',Georgia,serif; --body:'Lexend',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);font-weight:400;color:var(--ink);background:var(--paper);font-size:16px;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.02;word-spacing:.1em;letter-spacing:0}
+h2{font-size:clamp(34px,8.6vw,76px)}
+p{max-width:58ch}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:52px;padding:0 28px;border-radius:999px;font:600 16px var(--body);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .18s,background .18s,box-shadow .18s}
+.btn:active{transform:scale(.98)}
+.btn-or{background:var(--or);color:var(--ink);box-shadow:0 10px 30px -12px rgba(228,87,46,.7)}
+.btn-or:hover{background:#ef6a41}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.4);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
+.btn-ghost:hover{background:rgba(255,255,255,.24)}
+
+/* glass nav */
+.nav{position:fixed;z-index:50;top:12px;left:12px;right:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 20px;border-radius:999px;
+  background:rgba(27,31,34,.5);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);
+  border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 20px 50px -20px rgba(0,0,0,.5);color:#fff;max-width:900px;margin-inline:auto}
+.nav b{font-family:var(--disp);font-weight:400;font-size:17px;word-spacing:.08em}
+.nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+.nav-links{display:none;gap:26px;font-size:15px}
+.nav-links a{text-decoration:none;opacity:.88}
+.nav-links a:hover{opacity:1}
+@media(min-width:820px){.nav-links{display:flex}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;background:var(--ink);overflow:hidden;isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 72%;z-index:-2;transform:scale(1.08);animation:settle 1.6s cubic-bezier(.2,.7,.2,1) forwards}
+@media(min-width:900px){.hero>img{object-position:50% 38%}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,24,27,.62) 0%,rgba(20,24,27,.1) 28%,rgba(20,24,27,.35) 55%,rgba(20,24,27,.92) 100%)}
+@keyframes settle{to{transform:scale(1)}}
+.hero-in{width:min(1180px,100% - 40px);margin-inline:auto;padding:120px 0 118px}
+.hero h1{font-size:clamp(54px,15.5vw,150px);text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.hero h1 span{display:block;overflow:hidden}
+.hero h1 span i{display:block;font-style:normal;transform:translateY(105%);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 span:nth-child(2) i{animation-delay:.18s;color:var(--mist)}
+@keyframes rise{to{transform:none}}
+.hero-sub{margin-top:22px;font-size:clamp(17px,2.4vw,21px);font-weight:300;max-width:34ch;opacity:0;animation:fade .8s .6s forwards}
+.hero-cta{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px;opacity:0;animation:fade .8s .8s forwards}
+@keyframes fade{to{opacity:1}}
+.glass-card{position:absolute;right:20px;bottom:104px;width:min(300px,calc(100% - 40px));padding:18px 20px;border-radius:24px;color:#fff;
+  background:rgba(27,31,34,.5);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);
+  border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 24px 60px -20px rgba(0,0,0,.55);
+  opacity:0;transform:translateY(24px);animation:floatin .9s 1.1s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes floatin{to{opacity:1;transform:none}}
+.glass-card .big{font-family:var(--disp);font-size:40px;line-height:1}
+.glass-card .big small{font-family:var(--body);font-size:14px;font-weight:400;opacity:.85;margin-left:8px}
+.glass-card p{font-size:14px;line-height:1.5;margin-top:8px;font-weight:300}
+.glass-card cite{display:block;font-style:normal;font-size:13px;margin-top:6px;opacity:.85}
+@media(max-width:699px){
+  .glass-card{position:relative;right:auto;bottom:auto;width:100%;margin-top:26px}
+  .hero-in{padding:110px 0 110px}
+}
+@media(min-width:700px){.hero-in{padding-bottom:130px}}
+
+/* wipe */
+.wipe-sec{padding:84px 0 96px;background:var(--paper);position:relative;overflow:hidden}
+.wipe-grid{display:grid;gap:34px}
+.wipe-copy h2{margin-bottom:18px}
+.wipe-copy p{font-weight:300;font-size:17px}
+.wipe-copy .src{font-size:14px;margin-top:14px;color:#4a5358}
+.stage{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:var(--ink);box-shadow:0 30px 70px -30px rgba(27,31,34,.55);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage .after{clip-path:inset(0 0 0 var(--x,50%))}
+.stage .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:#fff;transform:translateX(-1px);box-shadow:0 0 0 1px rgba(27,31,34,.25)}
+.knob{position:absolute;top:50%;left:var(--x,50%);width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:20px;
+  background:rgba(27,31,34,.45);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 30px -8px rgba(0,0,0,.5);pointer-events:none}
+.tag{position:absolute;top:14px;padding:6px 14px;border-radius:999px;font-size:14px;font-weight:500;color:#fff;background:rgba(27,31,34,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.28);pointer-events:none}
+.tag.b{left:14px}.tag.a{right:14px}
+.stage input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.stage input[type=range]:focus-visible+.knob{outline:3px solid var(--or)}
+.chips{display:flex;gap:10px;margin-top:16px;flex-wrap:nowrap}
+.chip{min-height:46px;min-width:46px;padding:0 20px;border-radius:16px;font:500 15px var(--body);color:var(--ink);cursor:pointer;
+  background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(27,31,34,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.8);transition:transform .15s,background .15s}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media(min-width:900px){
+  .wipe-grid{grid-template-columns:.9fr 1.1fr;align-items:center;gap:70px}
+  .stage{aspect-ratio:1/1.05}
+}
+
+/* work rows */
+.work{padding:90px 0 96px;background:var(--mist)}
+.work h2{margin-bottom:38px}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;gap:6px;padding:26px 0;border-bottom:1px solid var(--line)}
+.row h3{font-size:clamp(26px,6.4vw,46px)}
+.row p{font-size:16px;font-weight:300}
+@media(min-width:800px){.row{grid-template-columns:1fr 1fr;gap:40px;align-items:baseline;padding:34px 0}.row p{font-size:18px}}
+.flake{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:15px}
+.flake span.t{font-weight:500;margin-right:6px}
+.flake .pill{padding:7px 16px;border-radius:999px;background:var(--ink);color:#fff;font-weight:400}
+
+/* photo band */
+.band{position:relative;min-height:72svh;display:flex;align-items:flex-end;color:#fff;isolation:isolate;overflow:hidden;background:var(--ink)}
+.band>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 80%;z-index:-2}
+.band::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,24,27,.1),rgba(20,24,27,.55) 55%,rgba(20,24,27,.9))}
+.band-in{padding:90px 0 64px}
+.band blockquote{font-family:var(--disp);font-size:clamp(28px,7.2vw,68px);line-height:1.08;word-spacing:.1em;max-width:20ch}
+.band cite{display:block;margin-top:20px;font-style:normal;font-size:16px;font-weight:300}
+@media(min-width:900px){.band img{object-position:50% 78%}}
+
+/* reviews */
+.rev{position:relative;background:var(--ink);color:#fff;padding:90px 0 100px;overflow:hidden;isolation:isolate}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;z-index:-1;animation:drift 26s ease-in-out infinite alternate}
+.o1{width:420px;height:420px;background:radial-gradient(circle,#8a8f8b,transparent 70%);top:-120px;left:-120px}
+.o2{width:380px;height:380px;background:radial-gradient(circle,#7a5a3f,transparent 70%);bottom:-100px;right:-80px;animation-duration:32s}
+@keyframes drift{to{transform:translate(60px,40px)}}
+.rev h2{margin-bottom:14px}
+.rev .meta{font-weight:300;margin-bottom:40px}
+.rgrid{display:grid;gap:16px}
+.rc{padding:24px;border-radius:24px;background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.rc.lead{border-radius:28px;padding:28px}
+.rc.lead q{font-weight:500;font-size:clamp(22px,5.4vw,36px);line-height:1.3;quotes:"\201C" "\201D"}
+.rc q{display:block;font-weight:300;font-size:16.5px;line-height:1.6;quotes:"\201C" "\201D"}
+.rc cite{display:block;margin-top:14px;font-style:normal;font-size:14px;opacity:.8}
+.stars{letter-spacing:3px;color:var(--or);font-size:15px;margin-bottom:10px}
+@media(min-width:900px){.rgrid{grid-template-columns:repeat(6,1fr)}.rc.lead{grid-column:span 6}.rc{grid-column:span 2}}
+
+/* jobs ledger */
+.jobs{padding:90px 0 96px;background:var(--paper)}
+.jobs h2{margin-bottom:12px}
+.jobs .lede{font-weight:300;margin-bottom:34px}
+.ledger{border-top:2px solid var(--ink)}
+.ld{display:grid;grid-template-columns:78px 1fr;gap:4px 16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.ld time{font-size:14px;font-weight:500;color:var(--ordeep);padding-top:4px}
+.ld b{font-family:var(--disp);font-weight:400;font-size:clamp(22px,5.2vw,32px);line-height:1.1;word-spacing:.08em}
+.ld span{grid-column:2;font-size:15px;font-weight:300}
+.where{margin-top:36px;display:grid;gap:14px;font-size:16px}
+.where div{padding:18px 20px;border-radius:20px;background:var(--mist)}
+.where strong{display:block;font-weight:600}
+@media(min-width:800px){.ld{grid-template-columns:130px 1fr 1.1fr;align-items:baseline}.ld span{grid-column:auto}.where{grid-template-columns:1fr 1fr}}
+
+/* quote */
+.quote{position:relative;padding:90px 0 130px;background:var(--slab);isolation:isolate;overflow:hidden}
+.quote .o3{width:460px;height:460px;background:radial-gradient(circle,#f3f6f5,transparent 70%);top:-140px;right:-120px;opacity:.5}
+.quote .o4{width:360px;height:360px;background:radial-gradient(circle,#e4572e,transparent 70%);bottom:-140px;left:-100px;opacity:.28;animation-duration:30s}
+.qpanel{padding:28px 22px;border-radius:28px;background:rgba(243,246,245,.58);-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 30px 70px -30px rgba(27,31,34,.45);max-width:860px}
+.qpanel h2{margin-bottom:22px;font-size:clamp(30px,7.4vw,60px)}
+.sentence{font-size:clamp(19px,4.6vw,26px);line-height:2.15;font-weight:300}
+.sentence input,.sentence select{font:500 inherit var(--body);font-size:max(16px,.85em);color:var(--ink);background:rgba(255,255,255,.7);border:1px solid rgba(27,31,34,.25);border-radius:14px;padding:6px 14px;min-height:46px;margin:0 2px;max-width:100%;width:auto;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;appearance:none}
+.sentence select{padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 13px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+.sentence input:focus,.sentence select:focus{outline:none;border-color:var(--or);box-shadow:0 0 0 3px rgba(228,87,46,.35)}
+#qn{width:12ch}#qc{width:11ch}#qs{width:8ch}
+.qgo{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.qgo small{font-size:14px;font-weight:300;max-width:34ch}
+.qgo .btn-or{min-height:56px}
+
+/* footer */
+footer{background:var(--ink);color:#fff;padding:60px 0 150px}
+footer .big{font-family:var(--disp);font-size:clamp(30px,8vw,64px);line-height:1.05;word-spacing:.1em}
+footer a.tel{display:inline-block;margin:18px 0 26px;font-family:var(--disp);font-size:clamp(28px,8.6vw,56px);text-decoration:none;color:var(--or)}
+footer p{font-weight:300;font-size:15px;opacity:.85;margin-top:4px}
+footer .pv{margin-top:30px;font-size:14px;opacity:.7}
+
+/* dock */
+.dock{position:fixed;z-index:60;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;padding:8px;border-radius:999px;max-width:520px;margin-inline:auto;
+  background:rgba(27,31,34,.58);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 20px 50px -18px rgba(0,0,0,.6)}
+.dock .btn{flex:1;min-height:52px;padding:0 12px}
+.dock .btn-t{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.3)}
+@media(min-width:900px){.dock{display:none}footer{padding-bottom:60px}}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .hero h1 span i,.hero-sub,.hero-cta,.glass-card{opacity:1!important;transform:none!important}
+  .hero>img{transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <b>Epoxy Hard Floor</b>
+  <div class="nav-links"><a href="#before-after">Before and after</a><a href="#work">Work</a><a href="#reviews">Reviews</a><a href="#quote">Quote</a></div>
+  <a class="btn btn-or" href="tel:+14078248142">Call now</a>
+</nav>
+
+<header class="hero">
+  <img src="img/c8.jpg" alt="Finished grey and white flake epoxy floor in a room by Epoxy Hard Floor" fetchpriority="high">
+  <div class="hero-in">
+    <h1><span><i>Bare slab.</i></span><span><i>Flake floor.</i></span></h1>
+    <p class="hero-sub">Epoxy Hard Floor LLC. Garage, patio and concrete floor coatings across Central Florida.</p>
+    <div class="hero-cta">
+      <a class="btn btn-or" href="tel:+14078248142">Call 407-824-8142</a>
+      <a class="btn btn-ghost" href="#quote">Get a quote by text</a>
+    </div>
+    <aside class="glass-card" aria-label="Google rating">
+      <div class="big"><span data-count="5" data-dec="1">5.0</span><small>on Google, <span data-count="26">26</span> reviews</small></div>
+      <p>We are so grateful to have come across Epoxy Floor!</p>
+      <cite>Alexis M., Google</cite>
+    </aside>
+  </div>
+</header>
+
+<section class="wipe-sec" id="before-after" aria-labelledby="wipe-h">
+  <div class="wrap wipe-grid">
+    <div class="wipe-copy">
+      <h2 id="wipe-h">Drag the slab into a floor.</h2>
+      <p>One job, 1,400 sq ft of flake flooring. Four spots from the same space, bare concrete on the left, finished floor on the right.</p>
+      <p class="src">Photos from their Instagram post, “The area before and after the flake flooring is 1.400 sq ft.”</p>
+
+    </div>
+    <div class="stagewrap"><div class="stage" id="stage" style="--x:50%">
+      <img class="before" id="imgB" src="img/c3.jpg" alt="Bare concrete slab before the flake floor">
+      <img class="after" id="imgA" src="img/c7.jpg" alt="Finished flake floor after Epoxy Hard Floor">
+      <div class="bar"></div>
+      <input type="range" id="rng" min="0" max="100" value="50" aria-label="Slide between before and after">
+      <div class="knob" aria-hidden="true">&#8596;</div>
+      <span class="tag b">Before</span><span class="tag a">After</span>
+    </div>
+    <div class="chips" role="group" aria-label="Choose a spot">
+        <button class="chip" data-i="0" aria-pressed="true">Spot 1</button>
+        <button class="chip" data-i="1" aria-pressed="false">Spot 2</button>
+        <button class="chip" data-i="2" aria-pressed="false">Spot 3</button>
+        <button class="chip" data-i="3" aria-pressed="false">Spot 4</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="wrap">
+    <h2>What they coat.</h2>
+    <div class="rows">
+      <div class="row"><h3>Garage floors</h3><p>Flake floor coatings for the garage. Most of the reviews below are garage jobs.</p></div>
+      <div class="row"><h3>Patios</h3><p>They have posted flake patios, like a 286 sq ft patio in Orlando.</p></div>
+      <div class="row"><h3>Other concrete surfaces</h3><p>Their own words: floor coating systems for garages, patios and other concrete surfaces throughout Central Florida.</p></div>
+      <div class="row"><h3>Grinding and prep</h3><p>Every job starts with professional surface grinding and preparation, per their Instagram.</p></div>
+    </div>
+    <div class="flake"><span class="t">Flake they have posted:</span><span class="pill">Keystone</span><span class="pill">Tidal Wave</span><span class="pill">Keydomini</span></div>
+  </div>
+</section>
+
+<section class="band" aria-label="Customer quote over a finished floor">
+  <img src="img/c11.jpg" alt="Finished flake floor with glossy highlights" loading="lazy">
+  <div class="wrap band-in">
+    <blockquote>Excellent work, clean, fast and careful. Definitely worth the price.</blockquote>
+    <cite>Lucas R., Google, 5 stars</cite>
+  </div>
+</section>
+
+<section class="rev" id="reviews">
+  <div class="orb o1"></div><div class="orb o2"></div>
+  <div class="wrap">
+    <h2>5.0 from <span data-count="26">26</span> Google reviews.</h2>
+    <p class="meta">Five of them, word for word.</p>
+    <div class="rgrid">
+      <div class="rc lead"><div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><q>Wow wow wow! I’m in love with our new garage floors. Epoxy Hard Floor did an amazing job.</q><cite>Marga M., Google</cite></div>
+      <div class="rc"><div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><q>Very good company, I arranged a date and time with them and I had no problem with it, they were fast and delivered me more than I expected in my garage</q><cite>Bruno O., Google</cite></div>
+      <div class="rc"><div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><q>We are so grateful to have come across Epoxy Floor! Cristina was extremely communicative and quick to get our job scheduled and completed.</q><cite>Alexis M., Google</cite></div>
+      <div class="rc"><div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><q>I decided to improve this space here at home to bring more practicality in everyday life... and the result was amazing!</q><cite>Simoni S., Google</cite></div>
+    </div>
+  </div>
+</section>
+
+<section class="jobs" id="jobs">
+  <div class="wrap">
+    <h2>Jobs they posted lately.</h2>
+    <p class="lede">From their Instagram, @epoxyhardfloor. Dates are the post dates.</p>
+    <div class="ledger">
+      <div class="ld"><time>Nov 12</time><b>Flake floor, 1,400 sq ft</b><span>Before and after, the job in the slider above.</span></div>
+      <div class="ld"><time>Oct 29</time><b>Celebration, FL</b><span>Video post.</span></div>
+      <div class="ld"><time>Aug 30</time><b>Davenport, FL</b><span>Project #1539, color Keydomini.</span></div>
+      <div class="ld"><time>Jul 22</time><b>Orlando, FL</b><span>Project 2946, Keystone flake, patio, 286 sq ft.</span></div>
+      <div class="ld"><time>Jul 19</time><b>Miami, FL</b><span>650 sq ft garage, Tidal Wave colored flake.</span></div>
+    </div>
+    <div class="where">
+      <div><strong>Shop</strong>3240 Calhoun St, Kissimmee, FL 34747</div>
+      <div><strong>Hours</strong>Google lists them open 24 hours, every day.</div>
+    </div>
+  </div>
+</section>
+
+<section class="quote" id="quote">
+  <div class="orb o3"></div><div class="orb o4"></div>
+  <div class="wrap">
+    <form class="qpanel" id="qf" autocomplete="on">
+      <h2>Fill in the blanks. Send it as a text.</h2>
+      <p class="sentence">
+        Hi, I’m <input id="qn" name="name" type="text" placeholder="your name" aria-label="Your name" autocomplete="given-name">.
+        I need a <select id="qt" aria-label="What you need"><option>garage floor</option><option>patio floor</option><option>concrete floor</option></select>
+        in <input id="qc" name="city" type="text" placeholder="city" aria-label="City" autocomplete="address-level2">,
+        about <input id="qs" name="sqft" type="text" inputmode="numeric" placeholder="sq ft" aria-label="Square feet, if you know">
+        sq ft. Can I get a quote?
+      </p>
+      <div class="qgo">
+        <button class="btn btn-or" type="submit">Text this to Epoxy Hard Floor</button>
+        <small>Opens your messages to 407-824-8142. Nothing is sent until you press send.</small>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="big">Epoxy Hard Floor LLC</div>
+    <a class="tel" href="tel:+14078248142">407-824-8142</a>
+    <p>Flooring contractor, 3240 Calhoun St, Kissimmee, FL 34747</p>
+    <p>Serving Central Florida. Open 24 hours per Google.</p>
+    <p class="pv">Preview built by JPF. Not live yet.</p>
+  </div>
+</footer>
+
+<div class="dock" role="group" aria-label="Call or text">
+  <a class="btn btn-or" href="tel:+14078248142">Call</a>
+  <a class="btn btn-t" href="sms:+14078248142">Text</a>
+</div>
+
+<script>
+(function(){
+  var pairs=[['img/c3.jpg','img/c7.jpg'],['img/c4.jpg','img/c8.jpg'],['img/c5.jpg','img/c9.jpg'],['img/c6.jpg','img/c10.jpg']];
+  var st=document.getElementById('stage'),rng=document.getElementById('rng'),b=document.getElementById('imgB'),a=document.getElementById('imgA');
+  rng.addEventListener('input',function(){st.style.setProperty('--x',rng.value+'%')});
+  document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){
+    var p=pairs[+c.dataset.i];b.src=p[0];a.src=p[1];
+    document.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===c)});
+  })});
+  /* intro nudge: slab -> flake once when scrolled into view */
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce&&'IntersectionObserver' in window){
+    var done=false;new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting&&!done){done=true;o.disconnect();
+      var t0=null,from=92,to=50;function step(t){if(!t0)t0=t;var k=Math.min((t-t0)/1300,1),v=from+(to-from)*(1-Math.pow(1-k,3));rng.value=v;st.style.setProperty('--x',v+'%');if(k<1)requestAnimationFrame(step)}
+      rng.value=from;st.style.setProperty('--x',from+'%');requestAnimationFrame(step);}})},{threshold:.5}).observe(st);
+  }
+  /* count up once */
+  var cs=document.querySelectorAll('[data-count]');
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);
+      var el=e.target,to=+el.dataset.count,d=+el.dataset.dec||0,t0=null;
+      (function s(t){if(!t0)t0=t;var k=Math.min((t-t0)/1100,1);el.textContent=(to*(1-Math.pow(1-k,3))).toFixed(d);if(k<1)requestAnimationFrame(s)})(performance.now());
+    })},{threshold:.6});cs.forEach(function(c){io.observe(c)});
+  }
+  /* quote -> sms */
+  document.getElementById('qf').addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('qn').value.trim(),c=document.getElementById('qc').value.trim(),s=document.getElementById('qs').value.trim(),t=document.getElementById('qt').value;
+    var m='Hi, I'+'’'+'m '+(n||'a customer')+'. I need a '+t+(c?' in '+c:'')+(s?', about '+s+' sq ft':'')+'. Can I get a quote?';
+    location.href='sms:+14078248142?&body='+encodeURIComponent(m);
+  });
+})();
+</script>
+</body>
+</html>

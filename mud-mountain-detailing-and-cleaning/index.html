@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mud Mountain Detailing &amp; Cleaning | Interior detailing in Penticton, BC</title>
+<meta name="description" content="Interior detailing and cleaning in Penticton, BC. Family SUVs, work trucks, pet hair and muddy boots. Call or text 250-439-8299.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Radio+Canada:wght@400;500;700&family=Rubik+Dirt&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ direction: before-after-led. Black flyer-style page, hot pink from their own flyer, mud brown from the name. Real jobs, real price guide.
+ palette: asphalt #0e0b0c (flyer black) / mud #3b2a20 (name + flyer dirt splatter) / pink #ec1c5f (flyer headings, accent only) / bone #f2ece4 / dust #b8a58f
+ fonts: Rubik Dirt (the name, dirt-eaten letters) + Radio Canada (everything else)
+ signature: before/after wipe on their own cargo and front-seat photos, controls in glass chips
+ order: hero > rating strip > before/after > price guide > who it is for + photos > reviews > quote + hours
+ motion: one hero entrance, count-up on rating, wipe handle. Reduced motion respected.
+*/
+:root{--ink:#0e0b0c;--mud:#3b2a20;--pink:#ec1c5f;--pinkd:#c10f4a;--bone:#f2ece4;--dust:#b8a58f;--r-pill:999px;--r-big:26px;--r-sm:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"Radio Canada",system-ui,sans-serif;background:var(--ink);color:var(--bone);line-height:1.55;font-size:17px;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.glass{background:rgba(24,18,16,.5);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 20px 60px -20px rgba(0,0,0,.6)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:var(--r-pill);font-weight:700;font-size:17px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .17s,background .17s}
+.btn:active{transform:scale(.97)}
+.btn.pink{background:var(--pink);color:#fff}
+.btn.pink:hover{background:var(--pinkd)}
+.btn.ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.btn.ghost:hover{background:rgba(255,255,255,.2)}
+
+/* nav */
+nav{position:fixed;z-index:30;top:12px;left:12px;right:12px;max-width:1180px;margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 8px 7px 20px;border-radius:var(--r-pill)}
+nav b{font-weight:700;font-size:16px;letter-spacing:.01em}
+nav .links{display:none;gap:26px;font-size:15px}
+nav .links a{text-decoration:none;opacity:.85}
+nav .links a:hover{opacity:1;color:var(--pink)}
+nav .short{display:inline}nav .long{display:none}@media(min-width:520px){nav .short{display:none}nav .long{display:inline}}
+nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+@media(min-width:860px){nav .links{display:flex}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:110px 0 54px;background:#000;isolation:isolate;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;z-index:-2;transform:scale(1.12);animation:settle 2s cubic-bezier(.2,.7,.2,1) forwards}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,11,12,.6) 0%,rgba(14,11,12,.35) 25%,rgba(14,11,12,.82) 55%,rgba(14,11,12,.95) 75%,var(--ink) 100%)}
+@keyframes settle{to{transform:scale(1)}}
+.hero h1{font-family:"Rubik Dirt",sans-serif;font-weight:400;font-size:clamp(60px,16vw,124px);line-height:.86;letter-spacing:.01em;word-spacing:.15em;color:var(--bone);text-shadow:0 4px 40px rgba(0,0,0,.5)}
+.hero h1 span{display:block}
+.hero .sub{margin-top:22px;font-size:clamp(20px,2.6vw,30px);font-weight:700;line-height:1.2;max-width:22ch}
+.hero .sub em{font-style:normal;color:#ff4f86}
+.hero .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero-grid{display:grid;gap:28px;align-items:end;grid-template-columns:minmax(0,1fr)}
+.hero-grid>*{min-width:0}
+@media(min-width:900px){.hero-grid{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}}
+.rate{border-radius:var(--r-big);padding:22px 24px}
+.rate .big{display:flex;align-items:baseline;gap:14px}
+.rate .num{font-family:"Rubik Dirt";font-size:74px;line-height:1;color:var(--bone)}
+.rate .meta{font-size:15px;line-height:1.3;opacity:.9}
+.stars{color:var(--pink);letter-spacing:3px;font-size:18px}
+.rate blockquote{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.18);font-size:16px;line-height:1.45}
+.rate cite{display:block;margin-top:8px;font-style:normal;font-size:14px;opacity:.75}
+.enter{opacity:0;transform:translateY(24px);animation:in .9s cubic-bezier(.2,.7,.2,1) forwards}
+.enter.d1{animation-delay:.25s}.enter.d2{animation-delay:.45s}.enter.d3{animation-delay:.7s}
+@keyframes in{to{opacity:1;transform:none}}
+
+section{position:relative;overflow:hidden;padding:clamp(72px,10vw,140px) 0}
+h2{font-size:clamp(36px,6.4vw,76px);line-height:1;font-weight:700;letter-spacing:-.02em;word-spacing:.08em;max-width:16ch}
+.lede{margin-top:18px;max-width:52ch;font-size:18px;opacity:.82}
+
+/* before after */
+.ba{background:var(--ink)}
+.ba .head{display:grid;gap:18px;margin-bottom:34px}
+@media(min-width:900px){.ba .head{grid-template-columns:1fr 1fr;align-items:end}}
+.stage{position:relative;border-radius:var(--r-big);overflow:hidden;background:var(--mud);aspect-ratio:1/1;max-height:82vh;width:100%;touch-action:pan-y}
+@media(min-width:900px){.stage{aspect-ratio:16/10}}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage .after{clip-path:inset(0 0 0 var(--pos,50%))}
+.handle{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:3px;background:var(--pink);transform:translateX(-1.5px);pointer-events:none}
+.handle i{position:absolute;top:50%;left:50%;width:54px;height:54px;border-radius:50%;transform:translate(-50%,-50%);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:15px;color:#fff;letter-spacing:-1px}
+.stage input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.stage input:focus-visible+.handle i{outline:3px solid var(--pink);outline-offset:3px}
+.tag{position:absolute;bottom:16px;padding:8px 16px;border-radius:var(--r-sm);font-size:14px;font-weight:700;pointer-events:none}
+.tag.b{left:16px}.tag.a{right:16px}
+.chips{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.chip{min-height:46px;padding:0 22px;border-radius:var(--r-pill);font:700 15px "Radio Canada";color:var(--bone);cursor:pointer;transition:transform .17s,background .17s}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+.cap{margin-top:14px;font-size:15px;opacity:.7;max-width:60ch}
+
+/* price guide */
+.guide{background:var(--bone);color:var(--ink)}
+.guide h2{color:var(--ink)}
+.guide .lede{opacity:.75}
+.ledger{margin-top:48px;border-top:3px solid var(--ink)}
+.item{display:grid;gap:14px;padding:30px 0;border-bottom:1px solid rgba(14,11,12,.22)}
+@media(min-width:900px){.item{grid-template-columns:1.1fr 1.5fr .8fr;gap:40px;align-items:start}}
+.item h3{font-size:clamp(26px,3.6vw,40px);line-height:1.05;letter-spacing:-.01em}
+.item p{font-size:16px;max-width:46ch}
+.item ul{list-style:none;columns:1;font-size:15px;line-height:1.4}
+@media(min-width:520px){.item ul{columns:2;column-gap:24px}}
+.item li{padding:3px 0 3px 18px;position:relative;break-inside:avoid}
+.item li::before{content:"";position:absolute;left:0;top:.8em;width:8px;height:3px;background:var(--pink)}
+.price{font-family:"Rubik Dirt";font-size:clamp(40px,5vw,60px);line-height:1;color:var(--pink)}
+.price small{display:block;font-family:"Radio Canada";font-size:14px;color:var(--ink);opacity:.7;margin-bottom:4px;font-weight:500}
+.price.txt{font-family:"Radio Canada";font-size:20px;font-weight:700;line-height:1.2;color:var(--ink)}
+.note{margin-top:26px;font-size:15px;opacity:.7;max-width:62ch}
+
+/* who */
+.who{background:var(--mud);background-image:radial-gradient(70% 60% at 100% 0%,rgba(236,28,95,.16),transparent 70%),radial-gradient(60% 50% at 0% 100%,rgba(0,0,0,.4),transparent 70%)}
+.who .grid{display:grid;gap:44px}
+@media(min-width:900px){.who .grid{grid-template-columns:1fr 1.1fr;align-items:center;gap:70px}}
+.list{margin-top:26px;list-style:none;font-size:clamp(22px,3vw,32px);font-weight:700;line-height:1.25}
+.list li{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.photos img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--r-sm)}
+.photos img:first-child{grid-column:1/-1;aspect-ratio:16/10;border-radius:var(--r-big)}
+
+/* reviews */
+.rev{background:var(--ink)}
+.lead{margin-top:40px;font-size:clamp(28px,4.6vw,56px);line-height:1.1;font-weight:700;letter-spacing:-.02em;max-width:22ch;word-spacing:.05em}
+.lead+cite,.who-c{display:block;margin-top:18px;font-style:normal;font-size:16px;color:var(--dust)}
+.cards{display:grid;gap:16px;margin-top:56px}
+@media(min-width:900px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{padding:26px;border-radius:var(--r-big);font-size:16px;line-height:1.5}
+.card cite{display:block;margin-top:14px;font-style:normal;font-size:14px;color:var(--dust)}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0}
+.rev .wrap{position:relative;z-index:1}
+
+/* quote */
+.quote{background:var(--bone);color:var(--ink);overflow:hidden}
+.quote h2{color:var(--ink)}
+.qgrid{display:grid;gap:40px}
+@media(min-width:960px){.qgrid{grid-template-columns:1.25fr .75fr;gap:70px}}
+.panel{margin-top:30px;border-radius:var(--r-big);padding:clamp(22px,4vw,40px);background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 #fff,0 24px 60px -24px rgba(59,42,32,.45)}
+.sentence{font-size:clamp(20px,2.6vw,27px);line-height:2.1;font-weight:500}
+.sentence input,.sentence select{font:inherit;font-weight:700;color:var(--ink);background:rgba(255,255,255,.7);border:1px solid rgba(14,11,12,.25);border-radius:12px;padding:3px 12px;min-height:44px;max-width:100%}
+.sentence input{width:min(100%,13ch)}
+.sentence input.wide{width:min(100%,22ch)}
+.sentence input:focus,.sentence select:focus{outline:3px solid var(--pink);outline-offset:1px;border-color:var(--pink)}
+.panel .btn{margin-top:22px}
+.small{margin-top:14px;font-size:14px;opacity:.7}
+.send{margin-top:30px;list-style:none;font-size:16px}
+.send li{padding:6px 0 6px 20px;position:relative}
+.send li::before{content:"";position:absolute;left:0;top:1em;width:9px;height:3px;background:var(--pink)}
+.hours{border-radius:var(--r-big);background:var(--ink);color:var(--bone);padding:30px}
+.hours h3{font-size:24px;margin-bottom:6px}
+.hours table{width:100%;border-collapse:collapse;margin-top:12px;font-size:16px}
+.hours td{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.hours td:last-child{text-align:right;font-weight:700}
+.hours .closed td:last-child{opacity:.55;font-weight:500}
+.hours p{margin-top:16px;font-size:15px;opacity:.8}
+.hours a.tel{display:block;margin-top:18px;font-family:"Rubik Dirt";font-size:38px;line-height:1;text-decoration:none;color:var(--pink)}
+
+footer{background:var(--ink);padding:40px 0 120px;font-size:14px;color:var(--dust);text-align:left}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between}
+
+/* dock */
+.dock{position:fixed;z-index:40;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:flex;gap:8px;padding:8px;border-radius:var(--r-pill);max-width:480px;margin-inline:auto}
+.dock .btn{flex:1;min-height:48px;padding:0 10px}
+@media(min-width:900px){.dock{display:none}footer{padding-bottom:40px}}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero>img{animation:none;transform:none}.enter{animation:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav class="glass" aria-label="Main">
+  <b>Mud Mountain</b>
+  <div class="links"><a href="#jobs">Before and after</a><a href="#prices">Prices</a><a href="#reviews">Reviews</a><a href="#quote">Get a quote</a></div>
+  <a class="btn pink" href="tel:+12504398299"><span class="long">Call 250-439-8299</span><span class="short">Call</span></a>
+</nav>
+
+<header class="hero">
+  <img src="img/p10.jpg" alt="Front seat and floor of an SUV after an interior reset by Mud Mountain" width="1400" height="1400" fetchpriority="high">
+  <div class="wrap hero-grid">
+    <div>
+      <h1 class="enter"><span>Mud</span><span>Mountain</span></h1>
+      <p class="sub enter d1">Interior detailing &amp; cleaning in Penticton. <em>We clean where you work.</em></p>
+      <div class="row enter d2">
+        <a class="btn pink" href="tel:+12504398299">Call 250-439-8299</a>
+        <a class="btn ghost" href="#quote">Get a quote</a>
+      </div>
+    </div>
+    <aside class="rate glass enter d3" aria-label="Google rating">
+      <div class="big"><span class="num" data-count="5" data-dec="1">5.0</span>
+        <div class="meta"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><br><b data-count="15">15</b> Google reviews</div></div>
+      <blockquote>&ldquo;Fantastic job! My car was a disaster after my road trip with my lab out to BC, Looked brand new when I got it back!&rdquo;<cite>Keira M., Google</cite></blockquote>
+    </aside>
+  </div>
+</header>
+
+<section class="ba" id="jobs">
+  <div class="wrap">
+    <div class="head">
+      <h2>Drag to see the reset.</h2>
+      <p class="lede">Real jobs from Mud Mountain's own posts. Pick a job, then drag across the photo.</p>
+    </div>
+    <div class="stage" id="stage">
+      <img id="imgB" src="img/p7.jpg" alt="Cargo area before cleaning" width="1400" height="1400">
+      <img id="imgA" class="after" src="img/p8.jpg" alt="Cargo area after cleaning" width="1400" height="1400">
+      <input id="range" type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after">
+      <div class="handle" aria-hidden="true"><i class="glass">&lt;&gt;</i></div>
+      <span class="tag b glass">Before</span><span class="tag a glass">After</span>
+    </div>
+    <div class="chips" role="group" aria-label="Choose a job">
+      <button class="chip glass" type="button" data-b="img/p7.jpg" data-a="img/p8.jpg" data-cap="Cargo area, from the &ldquo;This SUV was ROUGH&rdquo; post." aria-pressed="true">Cargo area</button>
+      <button class="chip glass" type="button" data-b="img/p9.jpg" data-a="img/p10.jpg" data-cap="Front seat and floor, from the same post." aria-pressed="false">Front seat and floor</button>
+    </div>
+    <p class="cap" id="cap">Cargo area, from the &ldquo;This SUV was ROUGH&rdquo; post.</p>
+  </div>
+</section>
+
+<section class="guide" id="prices">
+  <div class="wrap">
+    <h2>What it costs, up front.</h2>
+    <p class="lede">Mud Mountain's own service guide and starting prices. Not sure which one fits? Send photos and get a custom quote.</p>
+    <div class="ledger">
+      <article class="item">
+        <div><h3>Maintenance Reset</h3><p>For daily drivers, family vehicles, moderate dirt and buildup, upkeep deep cleans and seasonal refreshes.</p></div>
+        <ul><li>Deep vacuuming</li><li>Wipe down of interior surfaces</li><li>Cracks and crevices cleaned</li><li>Floor mats cleaned</li><li>Cup holders and compartments detailed</li><li>Interior reset and refresh</li></ul>
+        <div class="price"><small>Starting at</small>$180</div>
+      </article>
+      <article class="item">
+        <div><h3>Full Interior Reset</h3><p>Built for heavier-use vehicles and deeper transformations.</p></div>
+        <ul><li>Full deep interior cleaning</li><li>Steam cleaning where needed</li><li>Carpet and seat treatment</li><li>Detailed interior wipe down</li><li>Deep crevice cleaning</li><li>Odor and buildup removal</li></ul>
+        <div class="price"><small>Typically</small>$220&ndash;$350+</div>
+      </article>
+      <article class="item">
+        <div><h3>Pet Hair Reset</h3><p>Pet hair removal is one of Mud Mountain's specialties.</p></div>
+        <ul><li>Deep pet hair removal</li><li>Vacuuming and extraction</li><li>Seat and carpet reset</li><li>Interior refresh</li></ul>
+        <div class="price txt">Pricing varies by severity</div>
+      </article>
+      <article class="item">
+        <div><h3>Work Truck Reset</h3><p>Built for hardworking vehicles. No judgment. We get it.</p></div>
+        <div></div>
+        <div class="price txt">Custom quotes available</div>
+      </article>
+      <article class="item">
+        <div><h3>Interior Recovery</h3><p>Extreme-level restoration for severe neglect and heavy recovery situations. Message photos for a custom quote.</p></div>
+        <ul><li>Smoker vehicles</li><li>Severe dirt buildup</li><li>Extreme messes</li><li>Bio-level interiors</li></ul>
+        <div class="price txt">Custom quote</div>
+      </article>
+    </div>
+    <p class="note">Mobile service is available. Reviewers also mention cleaning at a home and a rental unit.</p>
+  </div>
+</section>
+
+<section class="who">
+  <div class="wrap grid">
+    <div>
+      <h2>Built for vehicles people actually use.</h2>
+      <ul class="list"><li>Family SUVs</li><li>Daily drivers</li><li>Work trucks</li><li>Contractor vehicles</li><li>Pet hair and muddy boots</li></ul>
+      <p class="lede">No judgment. No lectures. Real results, not quick wipe-downs.</p>
+    </div>
+    <div class="photos">
+      <img src="img/p4.jpg" alt="Dirty floor mat and carpet in a car interior" loading="lazy">
+      <img src="img/p5.jpg" alt="Clean dark carpet and seat in a car interior" loading="lazy">
+      <img src="img/p12.jpg" alt="Clean dashboard and centre console" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="rev" id="reviews">
+  <div class="orb" style="width:420px;height:420px;background:rgba(236,28,95,.22);right:-120px;top:40px"></div>
+  <div class="orb" style="width:480px;height:480px;background:rgba(92,64,46,.5);left:-160px;bottom:60px"></div>
+  <div class="wrap">
+    <h2>5.0 on Google, 15 reviews.</h2>
+    <p class="lead">&ldquo;Jacki does absolutely fantastic jobs. She pays attention to the little details that make a big difference.&rdquo;</p>
+    <cite class="who-c">Leanne S., Google</cite>
+    <div class="cards">
+      <figure class="card glass"><blockquote>&ldquo;Jackie just detailed my car that I bought from a dealership about 6months back. She got stains out that the dealership did not when they detailed it upon purchase.&rdquo;</blockquote><cite>T. J., Google</cite></figure>
+      <figure class="card glass"><blockquote>&ldquo;We highly recommend Jackie's cleaning services(s). She's completed work at a (business) rental unit and at our personal residence. She's professional and thorough.&rdquo;</blockquote><cite>Melody W., Google</cite></figure>
+      <figure class="card glass"><blockquote>&ldquo;Jackie always does such a great job! She's very reliable and trustworthy, the house always looks and smells very clean when she is done&rdquo;</blockquote><cite>DarkRisika, Google</cite></figure>
+    </div>
+  </div>
+</section>
+
+<section class="quote" id="quote">
+  <div class="wrap qgrid">
+    <div>
+      <h2>Send photos. Get a quote.</h2>
+      <div class="panel">
+        <form id="qf" class="sentence">
+          Hi, I'm <input id="n" class="" placeholder="your name" aria-label="Your name" autocomplete="given-name">.
+          I drive a <input id="v" class="wide" placeholder="vehicle" aria-label="Your vehicle">
+          and need a <select id="s" aria-label="Service"><option>Maintenance Reset</option><option>Full Interior Reset</option><option>Pet Hair Reset</option><option>Work Truck Reset</option><option>Interior Recovery</option><option>not sure yet</option></select>.
+          <br><button class="btn pink" type="submit">Text my request</button>
+        </form>
+        <p class="small">This opens a text to 250-439-8299. Attach your photos there.</p>
+      </div>
+      <ul class="send"><li>Front seats</li><li>Back seats</li><li>Floors and mats</li><li>Cargo area</li><li>Any heavy problem areas</li></ul>
+      <p class="small">Photos of these help Mud Mountain give the most accurate quote possible.</p>
+    </div>
+    <aside class="hours">
+      <h3>Penticton, BC</h3>
+      <p>Mobile service available.</p>
+      <table>
+        <tr><td>Monday</td><td>9 am &ndash; 5 pm</td></tr>
+        <tr><td>Tuesday</td><td>9 am &ndash; 2:30 pm</td></tr>
+        <tr><td>Wednesday</td><td>9 am &ndash; 2:30 pm</td></tr>
+        <tr><td>Thursday</td><td>9 am &ndash; 5 pm</td></tr>
+        <tr><td>Friday</td><td>9 am &ndash; 2 pm</td></tr>
+        <tr class="closed"><td>Saturday</td><td>Closed</td></tr>
+        <tr class="closed"><td>Sunday</td><td>Closed</td></tr>
+      </table>
+      <a class="tel" href="tel:+12504398299">250-439-8299</a>
+      <p>Call or text.</p>
+    </aside>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>Mud Mountain Detailing &amp; Cleaning &middot; Penticton, BC</span><span>Preview built by JPF. Not live yet.</span></div></footer>
+
+<div class="dock glass" aria-label="Call or text">
+  <a class="btn pink" href="tel:+12504398299">Call</a>
+  <a class="btn ghost" href="sms:+12504398299">Text</a>
+</div>
+
+<script>
+(function(){
+  var stage=document.getElementById('stage'),range=document.getElementById('range');
+  function setPos(v){stage.style.setProperty('--pos',v+'%')}
+  range.addEventListener('input',function(){setPos(range.value)});
+  document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){
+    document.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed','false')});
+    c.setAttribute('aria-pressed','true');
+    document.getElementById('imgB').src=c.dataset.b;document.getElementById('imgA').src=c.dataset.a;
+    document.getElementById('cap').innerHTML=c.dataset.cap;
+    var alt=c.textContent.toLowerCase();
+    document.getElementById('imgB').alt=alt+' before cleaning';document.getElementById('imgA').alt=alt+' after cleaning';
+    range.value=50;setPos(50);
+  })});
+  document.getElementById('qf').addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('n').value.trim(),v=document.getElementById('v').value.trim(),s=document.getElementById('s').value;
+    var b="Hi Mud Mountain, I'm "+(n||'(name)')+". I drive a "+(v||'(vehicle)')+" and need a "+s+". Photos coming.";
+    location.href='sms:+12504398299?&body='+encodeURIComponent(b);
+  });
+  var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!rm&&'IntersectionObserver' in window){
+    var els=document.querySelectorAll('[data-count]');
+    els.forEach(function(el){el.dataset.final=el.textContent;el.textContent=el.dataset.dec?'0.0':'0'});
+    setTimeout(function(){els.forEach(function(el){
+      var end=parseFloat(el.dataset.count),dec=el.dataset.dec?1:0,t0=null;
+      function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/1300,1),e=1-Math.pow(1-p,3);el.textContent=(end*e).toFixed(dec);if(p<1)requestAnimationFrame(f);else el.textContent=el.dataset.final}
+      requestAnimationFrame(f)})},900);
+  }
+})();
+</script>
+</body>
+</html>

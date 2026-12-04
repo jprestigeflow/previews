@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>MR. SUDZ Mobile Detail and Car Wash | Henderson, NV</title>
+<meta name="description" content="MR. SUDZ mobile detail and car wash in Henderson, NV. 5.0 on Google from 87 reviews. Call (702) 807-0169.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ direction: sunlit driveway, white-car foam. Dark ink hero over their Maybach close-up, light foam sections, glass dock/nav/cards.
+ palette: ink #0d1b24 (shadow tones of the black-paint + asphalt photos), foam #f3f7f6 (white cars + suds), logo orange #f28c1e (accent, buttons only),
+          logo teal #18b4c8 (bubble cluster from their logo, tiny details), paver #d9cbb8 (brick driveway in their photos), deep orange #a84f00 (text on light).
+ fonts: Lalezar (display) + Gothic A1 (body)
+ signature: "Recent jobs" reel, glass chips switch between their real posted jobs (G-Wagon, Ferrari, Super Duty 350, Maybach S 680, ceramic coating).
+ order: hero, phone-number foam band (video), job reel, services/ceramic, reviews wall, hours + fill-in quote, footer.
+ motion: one hero load sequence (headline lines rise, glass card floats in), count-up on rating, reel crossfade. Reduced motion respected. */
+:root{
+  --ink:#0d1b24;--ink2:#15293a;--foam:#f3f7f6;--orange:#f28c1e;--orange-d:#a84f00;--teal:#18b4c8;--paver:#d9cbb8;
+  --r-pill:999px;--r-big:26px;--r-sm:15px;
+  --display:'Lalezar',system-ui,sans-serif;--body:'Gothic A1',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--foam);color:var(--ink);font-size:17px;line-height:1.55;overflow-x:hidden;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:.98;word-spacing:.12em;letter-spacing:.005em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:52px;padding:0 26px;border-radius:var(--r-pill);font:700 17px var(--body);text-decoration:none;border:0;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s}
+.btn:active{transform:scale(.97)}
+.btn-o{background:var(--orange);color:var(--ink);box-shadow:0 14px 30px -12px rgba(242,140,30,.7)}
+.btn-o:hover{background:#ffa13d}
+.btn-g{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%)}
+.glass{background:rgba(13,27,36,.52);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 24px 60px -24px rgba(13,27,36,.6);color:#fff}
+.glass-l{background:rgba(255,255,255,.62);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 24px 60px -26px rgba(13,27,36,.35)}
+
+/* NAV */
+.nav{position:fixed;z-index:50;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 7px 7px 20px;border-radius:var(--r-pill);max-width:1180px;margin-inline:auto}
+.nav b{font:400 24px/1 var(--display);word-spacing:.1em}
+.nav .links{display:none;gap:26px;font-weight:500;font-size:15px}
+.nav .links a{text-decoration:none;opacity:.9}.nav .links a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+
+/* HERO */
+.hero{position:relative;min-height:max(100svh,660px);color:#fff;display:flex;align-items:flex-end;overflow:hidden;background:var(--ink)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;transform:scale(1.12);animation:settle 2.2s cubic-bezier(.2,.7,.2,1) forwards}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,27,36,.55) 0%,rgba(13,27,36,.1) 28%,rgba(13,27,36,.55) 58%,rgba(13,27,36,.95) 100%)}
+.hero .wrap{position:relative;z-index:2;padding:120px 0 40px;display:grid;gap:26px}
+.hero h1{font-size:clamp(58px,17.5vw,76px)}
+.hero h1 span{display:block;opacity:0;transform:translateY(28px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.hero h1 span:nth-child(2){animation-delay:.14s}.hero h1 span:nth-child(3){animation-delay:.28s;color:var(--orange)}
+.hero .sub{font-size:18px;max-width:30ch;opacity:0;animation:rise .9s .45s forwards}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;opacity:0;animation:rise .9s .55s forwards}
+.rate{border-radius:var(--r-big);padding:18px 20px;max-width:380px;opacity:0;transform:translateY(20px);animation:float 1.1s .8s cubic-bezier(.2,.7,.2,1) forwards}
+.rate .big{display:flex;align-items:baseline;gap:10px;font-family:var(--display);font-size:46px;line-height:1}
+.rate .big small{font:500 15px var(--body);opacity:.85}
+.rate p{font-size:15px;line-height:1.45;margin-top:8px}
+.rate cite{display:block;font-style:normal;font-size:14px;opacity:.8;margin-top:4px}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes float{to{opacity:1;transform:none}}
+@keyframes settle{to{transform:scale(1)}}
+
+/* NUMBER BAND (video) */
+.band{position:relative;overflow:hidden;background:var(--ink);color:#fff;padding:90px 0}
+.band video,.band .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,27,36,.88),rgba(13,27,36,.35))}
+.band .wrap{position:relative;z-index:2}
+.band p.k{font-size:18px;max-width:32ch}
+.band .num{display:flex;align-items:center;gap:14px;font-family:var(--display);font-size:clamp(40px,11vw,150px);line-height:1;text-decoration:none;margin:14px 0 22px;word-spacing:0;white-space:nowrap}
+.bub{width:.6em;height:.6em;flex:none}
+.band .meta{font-size:16px;opacity:.9}
+
+/* REEL */
+.reel{background:var(--ink);color:#fff;padding:84px 0 90px}
+.reel h2{font-size:clamp(46px,11vw,92px);max-width:11ch}
+.reel .lead{margin:16px 0 28px;max-width:44ch;opacity:.82}
+.stage{display:grid;gap:18px}
+.view{position:relative;border-radius:var(--r-big);overflow:hidden;aspect-ratio:4/3.3;background:var(--ink2)}
+.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.view img.on{opacity:1}
+.cap{position:absolute;left:12px;right:12px;bottom:12px;border-radius:20px;padding:14px 18px}
+.cap h3{font-size:30px}
+.cap p{font-size:15px;line-height:1.45;margin-top:4px}
+.cap small{opacity:.8;font-size:13.5px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{min-height:46px;padding:0 18px;border-radius:var(--r-pill);font:500 15.5px var(--body);color:#fff;cursor:pointer;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);transition:transform .15s,background .2s,color .2s}
+.chip:active{transform:scale(.97)}
+.chip[aria-selected=true]{background:var(--orange);color:var(--ink);border-color:var(--orange);font-weight:700}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:34px}
+.more img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-sm)}
+.more img:nth-child(5){grid-column:1/-1;aspect-ratio:16/8}
+.more-t{margin-top:44px;font-size:15px;opacity:.7}
+
+/* SERVICES */
+.svc{padding:90px 0;background:var(--foam)}
+.svc h2{font-size:clamp(42px,10.5vw,80px);max-width:12ch}
+.svc .two{display:grid;gap:32px;margin-top:36px}
+.svc ul{list-style:none;padding:0;display:grid;gap:0}
+.svc li{padding:18px 0;border-top:1px solid rgba(13,27,36,.18);display:grid;gap:3px}
+.svc li:last-child{border-bottom:1px solid rgba(13,27,36,.18)}
+.svc li b{font:400 29px/1.05 var(--display);word-spacing:.1em}
+.svc li span{font-size:16px;color:#3b4a53;max-width:46ch}
+.svc figure{display:grid;gap:10px}
+.svc figure img{width:100%;border-radius:var(--r-big);aspect-ratio:4/3.2;object-fit:cover}
+.svc figcaption{font-size:14.5px;color:#3b4a53}
+.coat{margin-top:56px;background:var(--ink);color:#fff;border-radius:var(--r-big);padding:34px 24px;display:grid;gap:18px;overflow:hidden;position:relative}
+.coat h3{font-size:clamp(34px,9vw,60px);max-width:14ch}
+.coat p{max-width:50ch;opacity:.86}
+.coat cite{font-style:normal;font-size:14px;opacity:.65}
+
+/* REVIEWS */
+.rev{position:relative;padding:96px 0;background:var(--foam);overflow:hidden;isolation:isolate}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);z-index:-1;animation:drift 26s ease-in-out infinite alternate}
+.o1{width:420px;height:420px;background:rgba(24,180,200,.28);top:-80px;right:-120px}
+.o2{width:380px;height:380px;background:rgba(242,140,30,.22);bottom:-100px;left:-120px;animation-duration:32s}
+.o3{width:340px;height:340px;background:rgba(24,180,200,.22);top:40%;left:-160px}
+@keyframes drift{to{transform:translate(40px,-30px)}}
+.rev .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:26px}
+.rev .head h2{font-size:clamp(40px,10vw,72px)}
+.rev .head span{font-size:16px;color:#3b4a53}
+.lq{font-family:var(--display);font-size:clamp(30px,7.6vw,68px);line-height:1.04;max-width:20ch;word-spacing:.1em}
+.lq+cite{display:block;font-style:normal;margin-top:16px;font-size:16px;color:#3b4a53}
+.rgrid{display:grid;gap:14px;margin-top:44px}
+.rc{border-radius:var(--r-big);padding:22px}
+.rc p{font-size:16.5px}
+.rc cite{display:block;margin-top:12px;font-style:normal;font-size:14.5px;color:#3b4a53}
+
+/* HOURS + QUOTE */
+.go{position:relative;background:var(--ink);color:#fff;padding:90px 0;overflow:hidden;isolation:isolate}
+.go .o1{background:rgba(24,180,200,.22)}.go .o2{background:rgba(242,140,30,.2)}
+.go h2{font-size:clamp(44px,11vw,86px);max-width:12ch}
+.go .grid{display:grid;gap:34px;margin-top:34px}
+.hours{list-style:none;padding:0;display:grid}
+.hours li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.18);font-size:17px}
+.hours li.today{color:var(--orange);font-weight:700}
+.hours li:last-child{border-bottom:1px solid rgba(255,255,255,.18)}
+.addr{margin-top:18px;font-size:16px;opacity:.9}
+.addr a{color:var(--orange)}
+form.q{border-radius:var(--r-big);padding:26px 22px 24px;font-size:19px;line-height:2.3}
+form.q label{display:inline}
+form.q input,form.q select{font:500 17px var(--body);color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:14px;min-height:46px;padding:0 14px;margin:2px 0;max-width:100%;transition:border-color .2s,box-shadow .2s}
+form.q select option{color:#0d1b24}
+form.q input::placeholder{color:rgba(255,255,255,.6)}
+form.q input:focus,form.q select:focus{outline:0;border-color:var(--orange);box-shadow:0 0 0 3px rgba(242,140,30,.4)}
+form.q input.nm{width:9.5em}form.q input.car{width:100%}
+form.q .btn{width:100%;margin-top:14px}
+form.q .note{font-size:14px;line-height:1.4;opacity:.7;margin-top:10px}
+
+/* FOOTER */
+footer{background:#08121a;color:#c6d0d5;padding:34px 0 40px;font-size:14.5px}
+footer .wrap{display:grid;gap:6px}
+footer b{color:#fff;font-weight:700}
+
+/* DOCK */
+.dock{position:fixed;z-index:60;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:grid;grid-template-columns:1.2fr 1fr;gap:8px;padding:7px;border-radius:var(--r-pill)}
+.dock .btn{min-height:50px;padding:0 10px}
+
+@media(max-width:759px){
+  .hero>img{top:-30%;height:130%;object-position:30% 50%}
+  .hero .wrap{padding-top:100px}
+}
+@media(min-width:760px){
+  body{padding-bottom:0}
+  .dock{display:none}
+  .nav .links{display:flex}
+  .nav{padding-left:26px}
+  .hero .wrap{grid-template-columns:1.25fr 1fr;align-items:end;padding-bottom:64px}
+  .hero h1{font-size:clamp(100px,10.5vw,150px)}
+  .hero .copy{display:grid;gap:26px}
+  .rate{justify-self:end;margin-bottom:6px}
+  .band{padding:130px 0}
+  .stage{grid-template-columns:1.7fr 1fr;align-items:stretch}
+  .stage .chips{flex-direction:column;flex-wrap:nowrap;align-self:end}
+  .chip{text-align:left;justify-content:flex-start}
+  .view{aspect-ratio:16/10.5}
+  .more{grid-template-columns:repeat(5,1fr)}
+  .more img:nth-child(5){grid-column:auto;aspect-ratio:4/3}
+  .svc .two{grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+  .coat{grid-template-columns:1.1fr 1fr;padding:56px;align-items:center;gap:40px}
+  .rgrid{grid-template-columns:repeat(3,1fr)}
+  .go .grid{grid-template-columns:1fr 1.2fr;gap:70px;align-items:start}
+  form.q{font-size:22px}
+  form.q .btn{width:auto}
+  form.q input.car{width:12em}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .hero>img{transform:none}
+  .hero h1 span,.hero .sub,.hero .cta,.rate{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav glass" aria-label="Main">
+  <b>MR. SUDZ</b>
+  <div class="links"><a href="#jobs">Recent jobs</a><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#hours">Hours</a></div>
+  <a class="btn btn-o" href="tel:+17028070169">Call (702) 807-0169</a>
+</nav>
+
+<header class="hero">
+  <img src="img/p1.jpg" alt="Mr. Sudz detailing a white Mercedes-Maybach S 680, close-up of the hood ornament and grille" fetchpriority="high">
+  <div class="wrap">
+    <div class="copy">
+      <h1><span>We bring</span><span>the wash</span><span>to you.</span></h1>
+      <p class="sub">Mobile detail and car wash in Henderson, NV.</p>
+      <div class="cta">
+        <a class="btn btn-o" href="tel:+17028070169">Call (702) 807-0169</a>
+        <a class="btn btn-g" href="#quote">Get a text quote</a>
+      </div>
+    </div>
+    <aside class="rate glass" aria-label="Google rating">
+      <div class="big"><span id="rt" data-to="5.0">5.0</span><small>on Google, <span id="rc" data-to="87">87</span> reviews</small></div>
+      <p>&ldquo;Super clean and was able to remove the mold from my car without damaging it!&rdquo;</p>
+      <cite>Daliah J., Google</cite>
+    </aside>
+  </div>
+</header>
+
+<section class="band" aria-label="Phone number">
+  <video src="video/band-clean.mp4" poster="video/band-clean-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+  <div class="wrap">
+    <p class="k">Mobile detail and car wash. Call or text to book.</p>
+    <a class="num" href="tel:+17028070169" aria-label="Call (702) 807-0169">
+      <svg class="bub" viewBox="0 0 60 60" aria-hidden="true"><circle cx="16" cy="40" r="12" fill="#18b4c8"/><circle cx="38" cy="22" r="9" fill="#18b4c8" opacity=".8"/><circle cx="46" cy="46" r="6" fill="#18b4c8" opacity=".6"/><circle cx="22" cy="12" r="4" fill="#18b4c8" opacity=".6"/></svg>
+      (702) 807-0169</a>
+    <p class="meta">Henderson, NV 89014. Monday to Saturday, 8 a.m. to 4 p.m.</p>
+  </div>
+</section>
+
+<section class="reel" id="jobs" aria-labelledby="jobs-h">
+  <div class="wrap">
+    <h2 id="jobs-h">Fresh off the driveway.</h2>
+    <p class="lead">Real jobs from their Instagram. Tap a vehicle.</p>
+    <div class="stage">
+      <div class="view" id="view">
+        <img class="on" src="img/c2.jpg" alt="White Mercedes G-Wagon covered in foam during a wash" data-i="0">
+        <img src="img/c6.jpg" alt="Black Ferrari covered in foam" data-i="1" loading="lazy">
+        <img src="img/c4.jpg" alt="Gray Ford Super Duty 350 parked after a detail" data-i="2" loading="lazy">
+        <img src="img/p1.jpg" alt="Mercedes-Maybach S 680 hood and grille" data-i="3" loading="lazy">
+        <img src="img/c5.jpg" alt="Gloved hand applying coating to the back of a black Mercedes" data-i="4" loading="lazy">
+        <div class="cap glass" aria-live="polite"><h3 id="ct">G-Wagon</h3><p id="cp">&ldquo;Premium Detail on this Gorgeous G-Wagon. Help us do this final walk around before we turn over the key.&rdquo;</p><small id="cd">Instagram, Nov 8, 2026</small></div>
+      </div>
+      <div class="chips" role="tablist" aria-label="Recent jobs">
+        <button class="chip" role="tab" aria-selected="true" data-i="0">G-Wagon</button>
+        <button class="chip" role="tab" aria-selected="false" data-i="1">Black Ferrari</button>
+        <button class="chip" role="tab" aria-selected="false" data-i="2">Super Duty 350</button>
+        <button class="chip" role="tab" aria-selected="false" data-i="3">Maybach S 680</button>
+        <button class="chip" role="tab" aria-selected="false" data-i="4">Ceramic coating</button>
+      </div>
+    </div>
+    <p class="more-t">More from the driveway</p>
+    <div class="more">
+      <img src="img/p7.jpg" alt="White sedan being foamed in a home driveway" loading="lazy">
+      <img src="img/p8.jpg" alt="White Mercedes coupe SUV foamed on a paver driveway" loading="lazy">
+      <img src="img/p10.jpg" alt="White Mercedes sedan on a paver driveway" loading="lazy">
+      <img src="img/p12.jpg" alt="Black BMW sedan with black wheels on a Henderson street" loading="lazy">
+      <img src="img/p11.jpg" alt="Clean black leather rear seats in a white car" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="svc" id="services" aria-labelledby="svc-h">
+  <div class="wrap">
+    <h2 id="svc-h">What they do.</h2>
+    <div class="two">
+      <ul>
+        <li><b>Mobile car wash</b><span>They come to your home. One customer used a local park instead.</span></li>
+        <li><b>Premium detailing</b><span>Cars, trucks and SUVs, including high-end vehicles.</span></li>
+        <li><b>Ceramic coating</b><span>Posted jobs include a ceramic coated Ford Raptor and a black Ferrari.</span></li>
+        <li><b>Interior clean</b><span>Interior detail, including mold removal, per a Tesla owner's review.</span></li>
+        <li><b>Up-front pricing</b><span>A customer called for a quote and got detail information and pricing first.</span></li>
+      </ul>
+      <figure>
+        <img src="img/p9.jpg" alt="Clean carpet and leather seat inside a Mercedes" loading="lazy">
+        <figcaption>Interior from a recent detail.</figcaption>
+      </figure>
+    </div>
+    <div class="coat">
+      <h3>Long-term protection. Deeper gloss. Easier maintenance.</h3>
+      <div>
+        <p>Their own words on ceramic coating: a durable, hydrophobic layer that helps protect your vehicle's finish from UV exposure, environmental contaminants, chemicals and everyday grime.</p>
+        <cite>Mr. Sudz on Instagram, Sep 29, 2026</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rev" id="reviews" aria-labelledby="rev-h">
+  <i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
+  <div class="wrap">
+    <div class="head"><h2 id="rev-h">5.0 on Google.</h2><span>87 reviews</span></div>
+    <blockquote class="lq">&ldquo;They did an amazing work on my Tesla! Super clean and was able to remove the mold from my car without damaging it! And it&rsquo;s been over a month and no signs of mold coming back! They&rsquo;re super sweet and love their work, so humble people! Hiring them again for sure!&rdquo;</blockquote>
+    <cite style="display:block;font-style:normal;margin-top:16px;color:#3b4a53">Daliah J., Google, 2 months ago</cite>
+    <div class="rgrid">
+      <figure class="rc glass-l"><p>&ldquo;The absolute best in the business! The comfort and convenience of home service, affordability, outstanding results every time, make Mr. Sudz a decision you can&rsquo;t let pass. I have recommended them to all my neighbors and enjoy a weekly &hellip;&rdquo;</p><cite>David K., Google</cite></figure>
+      <figure class="rc glass-l"><p>&ldquo;This is truly the best family team auto detailing company I have ever had the pleasure of working with. The best experience of a &lsquo;come to your home&rsquo; auto detailing service. Awesome work and price, OH MY GOODNESS, the price was right on. Be &hellip;&rdquo;</p><cite>Cliff J., Google</cite></figure>
+      <figure class="rc glass-l"><p>&ldquo;From the moment I reached out, I was impressed. They are always on time, which is such a breath of fresh air.&rdquo;</p><cite>Robzilla8233, Google</cite></figure>
+    </div>
+  </div>
+</section>
+
+<section class="go" id="hours" aria-labelledby="go-h">
+  <i class="orb o1"></i><i class="orb o2"></i>
+  <div class="wrap">
+    <h2 id="go-h">Book your wash.</h2>
+    <div class="grid">
+      <div>
+        <ul class="hours" id="hrs">
+          <li><span>Monday</span><span>8 a.m. to 4 p.m.</span></li>
+          <li><span>Tuesday</span><span>8 a.m. to 4 p.m.</span></li>
+          <li><span>Wednesday</span><span>8 a.m. to 4 p.m.</span></li>
+          <li><span>Thursday</span><span>8 a.m. to 4 p.m.</span></li>
+          <li><span>Friday</span><span>8 a.m. to 4 p.m.</span></li>
+          <li><span>Saturday</span><span>8 a.m. to 4 p.m.</span></li>
+          <li><span>Sunday</span><span>Closed</span></li>
+        </ul>
+        <p class="addr">Henderson, NV 89014. <a href="https://www.google.com/maps/place/MR.+SUDZ+mobile+detail+and+car+wash/data=!4m7!3m6!1s0x80c8d11f847ce6cb:0xdbb90f3aa1b43861!8m2!3d36.0539144!4d-115.0515245!16s%2Fg%2F11m_t4s2z8!19sChIJy-Z8hB_RyIARYTi0oToPuds" target="_blank" rel="noopener">See them on Google Maps</a></p>
+      </div>
+      <form class="q glass" id="quote" onsubmit="return sendQ(event)">
+        <label for="qn">Hi Mr. Sudz, it&rsquo;s</label> <input class="nm" id="qn" placeholder="your name" required autocomplete="given-name">.
+        <label for="qc">I have a</label> <input class="car" id="qc" placeholder="vehicle" required>
+        <label for="qs">and need</label> <select id="qs"><option>a mobile wash</option><option>a full detail</option><option>ceramic coating</option><option>an interior clean</option><option>help choosing</option></select>.
+        <span style="white-space:nowrap">Can I get a quote?</span>
+        <button class="btn btn-o" type="submit">Text Mr. Sudz</button>
+        <p class="note">Opens a text to (702) 807-0169 on your phone. Nothing is sent until you press send.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>MR. SUDZ mobile detail and car wash</b>
+    <span>Henderson, NV 89014. (702) 807-0169</span>
+    <span>Preview built by JPF. Not live yet.</span>
+  </div>
+</footer>
+
+<div class="dock glass" role="group" aria-label="Call or text">
+  <a class="btn btn-o" href="tel:+17028070169">Call now</a>
+  <a class="btn btn-g" href="#quote">Text a quote</a>
+</div>
+
+<script>
+(function(){
+  // reel
+  var jobs=[
+    {t:"G-Wagon",p:"“Premium Detail on this Gorgeous G-Wagon. Help us do this final walk around before we turn over the key.”",d:"Instagram, Nov 8, 2026"},
+    {t:"Black Ferrari",p:"“Ceramic Coated Beautiful Black Ferrari. You can clearly see the quality of the protection.”",d:"Instagram, Sep 24, 2026"},
+    {t:"Super Duty 350",p:"“Just finished the Big Beautiful SuperDuty 350. Let’s take a walk around for this final inspection.”",d:"Instagram, Oct 22, 2026"},
+    {t:"Maybach S 680",p:"“Experienced premium detailing maintenance for high-end vehicles.”",d:"Instagram, Nov 24, 2026"},
+    {t:"Ceramic coating",p:"“Long-term protection. Deeper gloss. Easier maintenance.”",d:"Instagram, Sep 29, 2026"}
+  ];
+  var imgs=document.querySelectorAll('#view img'),chips=document.querySelectorAll('.chip');
+  function show(i){
+    imgs.forEach(function(m){m.classList.toggle('on',+m.dataset.i===i)});
+    chips.forEach(function(c){c.setAttribute('aria-selected',+c.dataset.i===i)});
+    document.getElementById('ct').textContent=jobs[i].t;
+    document.getElementById('cp').textContent=jobs[i].p;
+    document.getElementById('cd').textContent=jobs[i].d;
+  }
+  chips.forEach(function(c){c.addEventListener('click',function(){show(+c.dataset.i)})});
+  // hours: mark today
+  var day=(new Date().getDay()+6)%7, li=document.querySelectorAll('#hrs li');
+  if(li[day])li[day].classList.add('today');
+  // count up once
+  var rc=document.getElementById('rc'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(!rm&&'IntersectionObserver' in window){
+    var n=87;rc.textContent='0';
+    setTimeout(function(){var s=null;(function f(t){if(!s)s=t;var k=Math.min((t-s)/1400,1);rc.textContent=Math.round(87*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(performance.now())},900);
+  }
+  // quote sms
+  window.sendQ=function(e){
+    e.preventDefault();
+    var b="Hi Mr. Sudz, it's "+document.getElementById('qn').value.trim()+". I have a "+document.getElementById('qc').value.trim()+" and need "+document.getElementById('qs').value+". Can I get a quote?";
+    location.href="sms:+17028070169?&body="+encodeURIComponent(b);
+    return false;
+  };
+})();
+</script>
+</body>
+</html>

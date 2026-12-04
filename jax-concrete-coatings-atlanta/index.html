@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Jax Concrete Coatings Atlanta | Pool Deck and Garage Floor Coatings, Cartersville GA</title>
+<meta name="description" content="Penntek concrete coatings for pool decks, garage floors, patios and driveways. Cartersville, GA. 4.8 stars from 45 Google reviews.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gupter:wght@400;500;700&family=Spline+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ direction: poolside. Full-bleed pool-deck photo owns the top, a lane-rope divider (their pool work) runs between sections.
+ palette: pool aqua #12aebd (pool water, p6), sun-flake sand #d8c29e (deck aggregate, p6/p10), brick #9a4a33 (pavilion posts, p4), rail ink #14181b (fence, p10), sky mist #eaf4f5 (sky, p6)
+ fonts: Gupter (display) + Spline Sans (body)
+ signature: "Walk the deck", a snap-scroll tour of their pool deck job with a lane-rope progress line
+ order: hero, trades list, walk the deck, garage flake band, reviews, hours+quote, footer
+ motion: one load entrance, count-up rating, gentle reveals, reduced-motion respected
+*/
+:root{
+  --aqua:#12aebd; --aqua-d:#0b7f8c; --sand:#d8c29e; --brick:#9a4a33; --ink:#14181b; --mist:#eaf4f5; --paper:#fbfaf6;
+  --line:rgba(20,24,27,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Spline Sans',system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:17px;line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--aqua);outline-offset:3px;border-radius:6px}
+.disp{font-family:'Gupter',Georgia,serif;font-weight:700;letter-spacing:-.01em;word-spacing:.12em;line-height:.98}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+section{position:relative}
+
+/* nav pill */
+.nav{position:fixed;z-index:50;top:12px;left:12px;right:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 20px;border-radius:999px;
+  background:rgba(251,250,246,.62);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
+  border:1px solid rgba(255,255,255,.5);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 20px 50px -22px rgba(20,24,27,.35);max-width:1100px;margin-inline:auto}
+.nav b{font-family:'Gupter',serif;font-size:19px;letter-spacing:-.01em;white-space:nowrap}
+.nav b i{font-style:normal;color:var(--aqua-d)}
+.nav .links{display:none;gap:26px;font-size:15px;font-weight:500}
+.nav .links a{text-decoration:none;opacity:.8}
+.nav .links a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:0;font:600 16px 'Spline Sans',sans-serif;text-decoration:none;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--aqua);color:#031a1d;box-shadow:0 10px 24px -10px rgba(18,174,189,.9)}
+.btn.pri:hover{background:#17c0d0}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.ghost{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#0c2a2f}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%;transform:scale(1.08);animation:settle 2.2s cubic-bezier(.2,.7,.2,1) forwards}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,22,25,.45) 0,rgba(6,22,25,0) 28%,rgba(6,22,25,.12) 48%,rgba(6,22,25,.86) 100%)}
+.hero .in{position:relative;z-index:2;padding:130px 0 110px}
+.hero h1{font-size:clamp(54px,15.2vw,138px);text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.hero h1 span{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.hero h1 span em{display:block;font-style:normal;transform:translateY(105%);animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 span:nth-child(2) em{animation-delay:.12s}
+.hero h1 span:nth-child(3) em{animation-delay:.24s;color:#8fe6ef}
+.hero p.sub{max-width:520px;margin:22px 0 26px;font-size:18px;color:rgba(255,255,255,.92)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.gcard{position:absolute;z-index:3;right:20px;top:auto;bottom:120px;display:none;width:290px;padding:20px 22px;border-radius:26px;
+  background:rgba(251,250,246,.62);color:var(--ink);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);
+  border:1px solid rgba(255,255,255,.55);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 30px 60px -24px rgba(6,22,25,.5);opacity:0;animation:fadein .9s .9s forwards}
+.gcard .big{font-family:'Gupter',serif;font-size:56px;line-height:1;font-weight:700}
+.gcard .stars{color:var(--brick);letter-spacing:3px;font-size:16px}
+.gcard small{display:block;font-size:14px;margin-top:6px}
+.gcard q{display:block;margin-top:12px;font-size:15px;line-height:1.45;quotes:"\201C" "\201D"}
+.mobrate{display:flex;align-items:center;gap:12px;margin-top:22px;font-size:15px;color:rgba(255,255,255,.92)}
+.mobrate b{font-family:'Gupter',serif;font-size:30px;color:#fff}
+@keyframes rise{to{transform:none}}
+@keyframes settle{to{transform:scale(1)}}
+@keyframes fadein{to{opacity:1}}
+
+/* lane rope */
+.rope{height:22px;background:
+  radial-gradient(circle at 11px 11px,var(--aqua) 0 8px,transparent 8.5px) 0 0/44px 22px repeat-x,
+  radial-gradient(circle at 33px 11px,#fff 0 8px,transparent 8.5px) 0 0/44px 22px repeat-x;position:relative}
+.rope::before{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:var(--ink);opacity:.25}
+.rope.dark{background:
+  radial-gradient(circle at 11px 11px,var(--aqua) 0 8px,transparent 8.5px) 0 0/44px 22px repeat-x,
+  radial-gradient(circle at 33px 11px,#e9f3f4 0 8px,transparent 8.5px) 0 0/44px 22px repeat-x}
+
+/* trades */
+.trades{padding:90px 0 80px;background:var(--paper)}
+.trades .head{display:grid;gap:18px;margin-bottom:40px}
+.trades h2{font-size:clamp(40px,9vw,92px);max-width:900px}
+.trades h2 u{text-decoration:none;color:var(--aqua-d)}
+.trades .lede{max-width:560px;color:#3b4348}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:48px 1fr;gap:6px 12px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
+.row .n{font-family:'Gupter',serif;color:var(--aqua-d);font-size:20px}
+.row h3{font-family:'Gupter',serif;font-size:clamp(28px,6vw,48px);font-weight:700;line-height:1.05}
+.row p{grid-column:2;color:#4a5358;font-size:16px;max-width:520px}
+
+/* walk */
+.walk{background:var(--ink);color:#fff;padding:90px 0 70px;overflow:hidden}
+.walk .tag{font-size:14px;color:#8fe6ef;font-weight:600;margin-bottom:12px}
+.walk h2{font-size:clamp(40px,9vw,100px);margin-bottom:14px}
+.walk .lede{max-width:520px;color:rgba(255,255,255,.76);margin-bottom:34px}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 24px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.track::-webkit-scrollbar{display:none}
+.stop{flex:0 0 86%;max-width:760px;scroll-snap-align:center;border-radius:26px;overflow:hidden;position:relative;background:#222;aspect-ratio:4/3}
+.stop img{width:100%;height:100%;object-fit:cover}
+.stop .cap{position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:10px;padding:9px 16px 9px 10px;border-radius:999px;font-size:15px;font-weight:600;color:var(--ink);
+  background:rgba(251,250,246,.7);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.55);box-shadow:0 1px 0 rgba(255,255,255,.7) inset}
+.stop .cap i{font-style:normal;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--aqua);color:#031a1d;font-size:14px}
+.lane{margin:8px 20px 0;display:flex;align-items:center;gap:14px;max-width:1160px}
+.lane .bar{flex:1;height:22px;position:relative}
+.lane .bar::before{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:rgba(255,255,255,.25)}
+.lane .dots{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center}
+.lane .dots button{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:var(--ink);cursor:pointer;padding:0;transition:.2s;position:relative}
+.lane .dots button::after{content:"";position:absolute;inset:-14px}
+.lane .dots button.on{background:var(--aqua);border-color:var(--aqua);transform:scale(1.35)}
+.lane .ct{font-size:15px;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.7);min-width:48px;text-align:right}
+@media (min-width:900px){.track{padding-inline:max(20px,calc((100vw - 1200px)/2))}.stop{flex-basis:640px}.lane{margin-inline:auto;width:min(1200px,100% - 40px)}}
+
+/* garage */
+.garage{padding:90px 0;background:var(--mist)}
+.garage .grid{display:grid;gap:34px}
+.garage h2{font-size:clamp(38px,8vw,84px)}
+.garage p{max-width:500px;margin-top:16px;color:#3b4348}
+.lens{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:1/1;background:#ccc;box-shadow:0 40px 70px -40px rgba(20,24,27,.5)}
+.lens img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.lens .sw{position:absolute;left:14px;top:14px;display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(251,250,246,.7);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.55)}
+.lens .sw button{min-height:40px;padding:0 16px;border-radius:999px;border:0;background:transparent;font:600 15px 'Spline Sans',sans-serif;cursor:pointer;color:var(--ink)}
+.lens .sw button.on{background:var(--ink);color:#fff}
+.lens figcaption{position:absolute;left:14px;right:14px;bottom:12px;font-size:14px;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:30px;border-top:1px solid var(--line)}
+.facts div{padding:16px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts b{display:block;font-family:'Gupter',serif;font-size:21px;font-weight:700}
+
+/* reviews */
+.rev{padding:100px 0 90px;position:relative;overflow:hidden;background:var(--paper)}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none;animation:drift 26s ease-in-out infinite alternate}
+.orb.a{width:420px;height:420px;background:#7fdce6;right:-120px;top:60px}
+.orb.b{width:360px;height:360px;background:var(--sand);left:-120px;bottom:20px;animation-delay:-9s}
+@keyframes drift{to{transform:translate(-40px,30px)}}
+.rev .wrap{position:relative;z-index:1}
+.lead{font-family:'Gupter',serif;font-weight:500;font-size:clamp(28px,5.4vw,60px);line-height:1.12;letter-spacing:-.01em;word-spacing:.1em;max-width:980px;margin:18px 0 22px}
+.lead::before{content:"\201C";color:var(--aqua-d)}
+.lead::after{content:"\201D";color:var(--aqua-d)}
+.who{font-size:15px;color:#4a5358;margin-bottom:50px}
+.rev .score{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.rev .score b{font-family:'Gupter',serif;font-size:clamp(70px,16vw,150px);line-height:.9}
+.cards{display:grid;gap:14px}
+.card{padding:24px;border-radius:24px;background:rgba(251,250,246,.6);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
+  border:1px solid rgba(255,255,255,.7);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 24px 50px -28px rgba(20,24,27,.35)}
+.card q{display:block;font-size:17px;quotes:"\201C" "\201D"}
+.card span{display:block;margin-top:14px;font-size:14px;color:#4a5358}
+
+/* contact */
+.contact{padding:90px 0 130px;background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.contact .grid{display:grid;gap:40px}
+.contact h2{font-size:clamp(40px,9vw,92px)}
+.hours{margin-top:26px;font-size:16px;max-width:380px}
+.hours div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.hours div.today{color:#8fe6ef;font-weight:600}
+.addr{margin-top:18px;color:rgba(255,255,255,.78);font-size:15px}
+.panel{padding:28px 24px;border-radius:28px;background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);
+  border:1px solid rgba(255,255,255,.25);box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 30px 70px -30px rgba(0,0,0,.6);position:relative;z-index:2}
+.panel .sent{font-family:'Gupter',serif;font-size:clamp(24px,4.2vw,32px);line-height:1.5;font-weight:500}
+.panel .sent .f{display:inline-block;margin:2px 2px;min-width:140px;max-width:100%;border:0;border-bottom:2px solid #8fe6ef;background:rgba(255,255,255,.08);color:#fff;font:600 17px 'Spline Sans',sans-serif;padding:8px 12px;border-radius:12px 12px 0 0;min-height:44px}
+.panel .sent select.f{appearance:none;-webkit-appearance:none;padding-right:12px}
+.panel .sent select.f option{color:#111}
+.panel .sent .f::placeholder{color:rgba(255,255,255,.55)}
+.panel .sent .f:focus{outline:none;background:rgba(255,255,255,.16);box-shadow:0 0 0 3px rgba(18,174,189,.55)}
+.panel .row2{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;align-items:center}
+.panel .note{font-size:14px;color:rgba(255,255,255,.7);margin-top:14px}
+footer{padding:22px 20px 110px;text-align:center;font-size:14px;color:#5a6469;background:var(--paper)}
+
+/* dock */
+.dock{position:fixed;z-index:60;left:12px;right:12px;bottom:12px;display:flex;gap:8px;padding:8px;border-radius:999px;max-width:520px;margin-inline:auto;
+  background:rgba(251,250,246,.66);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);
+  border:1px solid rgba(255,255,255,.55);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 22px 50px -18px rgba(20,24,27,.55)}
+.dock a{flex:1;min-height:48px}
+.dock .btn.txt{background:rgba(20,24,27,.9);color:#fff}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+
+@media (min-width:900px){
+  body{font-size:18px}
+  .nav .links{display:flex}
+  .gcard{display:block}
+  .mobrate{display:none}
+  .hero .in{padding-bottom:90px}
+  .row{grid-template-columns:70px 1fr 1fr;align-items:center;padding:30px 0}
+  .row p{grid-column:3}
+  .garage .grid{grid-template-columns:1fr 1fr;align-items:center;gap:80px}
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .contact .grid{grid-template-columns:1fr 1.1fr;gap:80px;align-items:start}
+  .dock{left:auto;right:24px;bottom:24px;width:360px}
+  footer{padding-bottom:110px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .hero .bg{transform:none}.hero h1 span em{transform:none}.gcard{opacity:1}.rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <b>Jax Concrete <i>Coatings</i></b>
+  <div class="links"><a href="#work">The work</a><a href="#garage">Garage floors</a><a href="#reviews">Reviews</a><a href="#quote">Hours</a></div>
+  <a class="btn pri" href="tel:+16789166000">Call now</a>
+</nav>
+
+<header class="hero">
+  <img class="bg" src="img/p6.jpg" alt="Finished pool deck coating beside a pool with brick pavilion">
+  <div class="gcard" aria-label="Google rating">
+    <div class="big" data-count="4.8">4.8</div>
+    <div class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+    <small>45 Google reviews</small>
+    <q>Eric and his crew did an outstanding job on our 2 car garage.</q>
+    <small style="margin-top:8px">James M., Google</small>
+  </div>
+  <div class="in wrap">
+    <h1 class="disp"><span><em>Pool decks.</em></span><span><em>Garage floors.</em></span><span><em>Coated right.</em></span></h1>
+    <p class="sub">Jax Concrete Coatings Atlanta installs Penntek coatings on garage floors, pool decks, patios, driveways and walkways. Cartersville, GA.</p>
+    <div class="cta">
+      <a class="btn pri" href="tel:+16789166000">Call 678-916-6000</a>
+      <a class="btn ghost" href="#quote">Ask for a quote</a>
+    </div>
+    <div class="mobrate"><b>4.8</b><span>from 45 Google reviews</span></div>
+  </div>
+</header>
+
+<div class="rope" aria-hidden="true"></div>
+
+<section class="trades" id="trades">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="disp rv">If it is concrete, we can <u>coat it.</u></h2>
+      <p class="lede rv">Their own words: "We do just about anything, as long as it means coating concrete the right way." Every system is Penntek, and they say it is backed by a lifetime warranty.</p>
+    </div>
+    <div class="rows">
+      <div class="row rv"><span class="n">01</span><h3>Garage floors</h3><p>Peeling epoxy and bare concrete replaced with a coating that bonds to the slab.</p></div>
+      <div class="row rv"><span class="n">02</span><h3>Pool decks</h3><p>Penntek pure solid polyurea systems, slip-resistant, built for sun, water and foot traffic.</p></div>
+      <div class="row rv"><span class="n">03</span><h3>Patios and walkways</h3><p>Cracked, stained outdoor concrete made clean again.</p></div>
+      <div class="row rv"><span class="n">04</span><h3>Driveways</h3><p>Coated the same way, so the surface stays protected.</p></div>
+      <div class="row rv"><span class="n">05</span><h3>Commercial spaces</h3><p>They list commercial spaces too. Ask about yours.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="walk" id="work">
+  <div class="wrap">
+    <div class="tag">One of their pool deck jobs</div>
+    <h2 class="disp rv">Walk the deck.</h2>
+    <p class="lede rv">Eight stops around one finished pool deck, straight from their Instagram. Swipe along the lane.</p>
+  </div>
+  <div class="track" id="track" tabindex="0" aria-label="Pool deck photos">
+    <figure class="stop"><img src="img/p5.jpg" alt="Covered pavilion floor, coated" loading="lazy"><figcaption class="cap"><i>1</i>Under the pavilion</figcaption></figure>
+    <figure class="stop"><img src="img/p6.jpg" alt="Pool edge and curved deck" loading="lazy"><figcaption class="cap"><i>2</i>Pool edge</figcaption></figure>
+    <figure class="stop"><img src="img/p7.jpg" alt="Pavilion with brick posts and coated slab" loading="lazy"><figcaption class="cap"><i>3</i>Brick posts, clean lines</figcaption></figure>
+    <figure class="stop"><img src="img/p8.jpg" alt="Gazebo and deck beside the pool" loading="lazy"><figcaption class="cap"><i>4</i>Gazebo corner</figcaption></figure>
+    <figure class="stop"><img src="img/p9.jpg" alt="Deck by the fence and spa" loading="lazy"><figcaption class="cap"><i>5</i>Fence line</figcaption></figure>
+    <figure class="stop"><img src="img/p10.jpg" alt="Wide view of the deck and pool" loading="lazy"><figcaption class="cap"><i>6</i>The wide view</figcaption></figure>
+    <figure class="stop"><img src="img/p11.jpg" alt="Deck curving around a planter bed" loading="lazy"><figcaption class="cap"><i>7</i>Around the planter</figcaption></figure>
+    <figure class="stop"><img src="img/p12.jpg" alt="Far side of the pool deck" loading="lazy"><figcaption class="cap"><i>8</i>Far side of the pool</figcaption></figure>
+  </div>
+  <div class="lane">
+    <div class="bar"><div class="dots" id="dots"></div></div>
+    <div class="ct" id="ct">1 / 8</div>
+  </div>
+</section>
+
+<div class="rope dark" aria-hidden="true" style="background-color:var(--ink)"></div>
+
+<section class="garage" id="garage">
+  <div class="wrap grid">
+    <div>
+      <h2 class="disp rv">Stop repainting. Stop patching.</h2>
+      <p class="rv">From their posts: "Paint wears down. Epoxy peels. Our Penntek coating bonds to the surface for a stronger, cleaner garage floor." Flip the switch to see the finish up close.</p>
+      <div class="facts rv">
+        <div><b>Penntek</b>the coating they install</div>
+        <div><b>Lifetime warranty</b>as stated on their posts</div>
+        <div><b>Cartersville, GA</b>239 N Erwin St</div>
+        <div><b>Open 7 days</b>hours below</div>
+      </div>
+    </div>
+    <figure class="lens rv" id="lens">
+      <img id="lensA" src="img/p3.jpg" alt="Finished flake garage floor" style="opacity:1">
+      <img id="lensB" src="img/p2.jpg" alt="Close-up of the coated flake surface" style="opacity:0">
+      <div class="sw" role="group" aria-label="View">
+        <button class="on" data-v="a">Whole floor</button><button data-v="b">Up close</button>
+      </div>
+      <figcaption id="lensCap">Finished garage floor</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="rev" id="reviews">
+  <div class="orb a"></div><div class="orb b"></div>
+  <div class="wrap">
+    <div class="score"><b class="disp" data-count="4.8">4.8</b><span>on Google from 45 reviews</span></div>
+    <p class="lead rv">Our garage floor was atrocious before, and these guys completely transformed it.</p>
+    <p class="who">Dylan H., Google</p>
+    <div class="cards">
+      <div class="card rv"><q>Eric and his crew did an outstanding job on our 2 car garage. They were punctual and professional throughout the entire process and we could not be more pleased with the results.</q><span>James M., Google</span></div>
+      <div class="card rv"><q>Eric did a great job explaining why Jax Concrete Coatings was the right solution for our patio and MJ and his team were professional and executed the job to perfection.</q><span>Grace &amp; Tucker M., Google</span></div>
+      <div class="card rv"><q>Eric guided us through everything about the products used and the process from beginning to the end.</q><span>Christine O., Google</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="quote">
+  <div class="wrap grid">
+    <div>
+      <h2 class="disp rv">Tell Eric what needs coating.</h2>
+      <div class="hours" id="hours">
+        <div data-d="1"><span>Monday</span><span>9 a.m. to 6 p.m.</span></div>
+        <div data-d="2"><span>Tuesday</span><span>9 a.m. to 6 p.m.</span></div>
+        <div data-d="3"><span>Wednesday</span><span>9 a.m. to 6 p.m.</span></div>
+        <div data-d="4"><span>Thursday</span><span>9 a.m. to 6 p.m.</span></div>
+        <div data-d="5"><span>Friday</span><span>9 a.m. to 6 p.m.</span></div>
+        <div data-d="6"><span>Saturday</span><span>11 a.m. to 5 p.m.</span></div>
+        <div data-d="0"><span>Sunday</span><span>12 to 5 p.m.</span></div>
+      </div>
+      <p class="addr">239 N Erwin St, Cartersville, GA 30120<br>Serving Atlanta and the Cartersville area</p>
+    </div>
+    <form class="panel rv" id="qf" autocomplete="on">
+      <div class="sent">
+        Hi, I'm <input class="f" id="qn" placeholder="your name" aria-label="Your name" required>
+        and I'd like a quote on my <select class="f" id="qw" aria-label="What needs coating"><option>garage floor</option><option>pool deck</option><option>patio</option><option>driveway</option><option>walkway</option><option>commercial space</option></select>
+        in <input class="f" id="qc" placeholder="your town" aria-label="Your town">.
+      </div>
+      <div class="row2">
+        <button class="btn pri" type="submit">Text my quote request</button>
+        <a class="btn ghost" href="tel:+16789166000">or call 678-916-6000</a>
+      </div>
+      <p class="note">This opens a text to Jax Concrete Coatings Atlanta on your phone.</p>
+    </form>
+  </div>
+</section>
+
+<footer>Preview built by JPF. Not live yet.</footer>
+
+<div class="dock" role="group" aria-label="Contact">
+  <a class="btn pri" href="tel:+16789166000">Call</a>
+  <a class="btn txt" href="sms:+16789166000">Text</a>
+</div>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // reveal
+  var els=[].slice.call(document.querySelectorAll('.rv'));
+  if('IntersectionObserver' in window && !reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    els.forEach(function(e){io.observe(e)});
+  } else els.forEach(function(e){e.classList.add('in')});
+  // today in hours
+  var d=new Date().getDay(), t=document.querySelector('#hours [data-d="'+d+'"]'); if(t) t.classList.add('today');
+  // count up
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    if(reduce) return; var end=parseFloat(el.dataset.count), s=null;
+    function step(ts){ if(!s) s=ts; var p=Math.min((ts-s)/1300,1); el.textContent=(end*(1-Math.pow(1-p,3))).toFixed(1); if(p<1) requestAnimationFrame(step); }
+    el.textContent='0.0'; setTimeout(function(){requestAnimationFrame(step)},300);
+  });
+  // walk the deck
+  var track=document.getElementById('track'), stops=[].slice.call(track.children), dots=document.getElementById('dots'), ct=document.getElementById('ct'), btns=[];
+  stops.forEach(function(s,i){var b=document.createElement('button');b.setAttribute('aria-label','Stop '+(i+1));b.onclick=function(){track.scrollTo({left:s.offsetLeft-(track.clientWidth-s.clientWidth)/2,behavior:reduce?'auto':'smooth'})};dots.appendChild(b);btns.push(b)});
+  function upd(){var c=track.scrollLeft+track.clientWidth/2,best=0,bd=1e9;stops.forEach(function(s,i){var m=s.offsetLeft+s.clientWidth/2,dd=Math.abs(m-c);if(dd<bd){bd=dd;best=i}});btns.forEach(function(b,i){b.classList.toggle('on',i===best)});ct.textContent=(best+1)+' / '+stops.length}
+  track.addEventListener('scroll',function(){requestAnimationFrame(upd)},{passive:true}); upd();
+  track.addEventListener('keydown',function(e){if(e.key==='ArrowRight')track.scrollBy({left:300,behavior:'smooth'});if(e.key==='ArrowLeft')track.scrollBy({left:-300,behavior:'smooth'})});
+  // lens
+  var A=document.getElementById('lensA'),B=document.getElementById('lensB'),cap=document.getElementById('lensCap');
+  document.querySelectorAll('#lens .sw button').forEach(function(b){b.onclick=function(){
+    document.querySelectorAll('#lens .sw button').forEach(function(x){x.classList.toggle('on',x===b)});
+    var a=b.dataset.v==='a';A.style.opacity=a?1:0;B.style.opacity=a?0:1;cap.textContent=a?'Finished garage floor':'Coated flake surface, up close';
+  }});
+  // quote sms
+  document.getElementById('qf').addEventListener('submit',function(e){e.preventDefault();
+    var n=document.getElementById('qn').value.trim(),w=document.getElementById('qw').value,c=document.getElementById('qc').value.trim();
+    var body="Hi, I'm "+n+" and I'd like a quote on my "+w+(c?" in "+c:"")+".";
+    location.href='sms:+16789166000?&body='+encodeURIComponent(body);
+  });
+})();
+</script>
+</body>
+</html>

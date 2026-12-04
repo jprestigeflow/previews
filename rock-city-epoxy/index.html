@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rock City Epoxy | Epoxy Floors in Little Rock, AR</title>
+<meta name="description" content="Rock City Epoxy: flake, metallic and garage epoxy floors in Little Rock, Arkansas. Call or text for a quote.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hubballi&family=Stick+No+Bills:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ direction: granite-flake-toss finish sample board. Black quarry hero over their steel-building flake floor, a hex-chip sample board as the signature, flake-fall on load.
+ palette: quarry black #0d0d0e (logo ground) / logo ember #d9301a (hex logo art) / dried blood #480902 (logo art edge) / flake grey #8d9298 (their flake floors) / shop white #eceef0 (steel-building walls)
+ fonts: Stick No Bills (display) + Hubballi (body)
+ signature: Finish board - 4 hex chips swap one big photo + caption, glass chip controls
+ order: hero, proof strip, finish board, flake-toss triptych, reviews, area+hours, quote sentence, footer
+ motion: one load stagger, falling flake canvas, count-up, reduced-motion off */
+:root{
+  --black:#0d0d0e;--ink2:#17171a;--ember:#d9301a;--ember2:#ff5a3d;--blood:#480902;
+  --flake:#8d9298;--white:#eceef0;--paper:#f6f7f8;--line:rgba(255,255,255,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--black);color:var(--white);font-family:"Hubballi",system-ui,sans-serif;font-size:18px;line-height:1.45;overflow-x:hidden;padding-bottom:96px}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,.disp{font-family:"Stick No Bills",Impact,sans-serif;font-weight:800;line-height:.9;letter-spacing:.005em;text-transform:uppercase}
+:focus-visible{outline:3px solid var(--ember2);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* NAV pill */
+.nav{position:fixed;z-index:50;top:12px;left:12px;right:12px;max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 16px;border-radius:999px;
+  background:rgba(13,13,14,.5);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 20px 50px -20px rgba(0,0,0,.6)}
+.nav b{font-family:"Stick No Bills";font-size:22px;letter-spacing:.04em;text-transform:uppercase;font-weight:800}
+.nav b i{font-style:normal;color:var(--ember2)}
+.nav .links{display:none;gap:26px;font-size:17px}
+.nav .links a{text-decoration:none;opacity:.85}
+.nav .links a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;background:var(--ember);color:#fff;text-decoration:none;font-family:"Hubballi";font-size:18px;border:0;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{background:var(--ember2)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28)}
+.btn.ghost:hover{background:rgba(255,255,255,.2)}
+@media(min-width:900px){.nav .links{display:flex}}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;z-index:-3;transform:scale(1.08);animation:settle 2.4s cubic-bezier(.2,.7,.2,1) forwards}
+.hero:after{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(13,13,14,.55) 0%,rgba(13,13,14,.1) 28%,rgba(13,13,14,.78) 66%,#0d0d0e 100%)}
+#flakes{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+.hero .wrap{width:100%;padding-bottom:40px;padding-top:120px}
+.kick{font-size:19px;color:#ffd2c8;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.kick:before{content:"";width:34px;height:3px;background:var(--ember)}
+h1{font-size:clamp(72px,21vw,168px);letter-spacing:.01em;word-spacing:.12em}
+h1 span{display:block;white-space:nowrap}
+h1 .em{color:var(--ember2)}
+.hero p.lede{max-width:520px;margin:20px 0 26px;font-size:20px;color:#e6e8ea}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.glass-card{margin-top:30px;max-width:380px;padding:18px 20px;border-radius:26px;background:rgba(13,13,14,.5);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 24px 60px -24px rgba(0,0,0,.7)}
+.glass-card .big{font-family:"Stick No Bills";font-size:60px;line-height:1;font-weight:800}
+.glass-card .big small{font-size:24px;color:var(--flake);font-weight:600}
+.glass-card q{display:block;font-size:17px;margin-top:6px;quotes:none;color:#e9ebed}
+.glass-card cite{display:block;font-style:normal;font-size:15px;color:var(--flake);margin-top:6px}
+@media(min-width:900px){
+  .hero .wrap{display:grid;grid-template-columns:2fr 1fr;gap:40px;align-items:end;padding-bottom:64px}
+  .glass-card{justify-self:end;margin:0}
+}
+.rise{opacity:0;transform:translateY(22px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}.d4{animation-delay:.65s}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes settle{to{transform:scale(1)}}
+
+/* STRIP */
+.strip{background:var(--ember);color:#fff;overflow:hidden;white-space:nowrap}
+.strip div{display:inline-block;padding:14px 0;animation:tick 30s linear infinite;font-family:"Stick No Bills";font-weight:800;font-size:26px;text-transform:uppercase;letter-spacing:.05em}
+.strip span{padding:0 22px}.strip span:after{content:"/";padding-left:44px;opacity:.5}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* BOARD */
+.board{background:var(--white);color:var(--black);padding:84px 0 90px;position:relative}
+.sec-h{font-size:clamp(50px,11vw,120px);margin-bottom:12px}
+.sec-sub{max-width:520px;color:#3a3d42;font-size:19px;margin-bottom:34px}
+.board-grid{display:grid;gap:22px}
+.stage{position:relative;border-radius:28px;overflow:hidden;background:#111;aspect-ratio:4/5;box-shadow:0 30px 70px -30px rgba(13,13,14,.6)}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.stage img.on{opacity:1}
+.stage .cap{position:absolute;left:14px;right:14px;bottom:14px;padding:14px 18px;border-radius:22px;background:rgba(13,13,14,.55);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.25);color:#fff}
+.cap h3{font-size:34px;margin-bottom:4px}
+.cap p{font-size:17px;color:#e6e8ea}
+.chips{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;align-content:start}
+.chip{position:relative;border:0;background:none;cursor:pointer;text-align:left;font-family:inherit;color:inherit;padding:0;border-radius:22px;overflow:hidden;min-height:112px;transition:transform .15s,box-shadow .2s;box-shadow:0 0 0 1px rgba(13,13,14,.16)}
+.chip:active{transform:scale(.98)}
+.chip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.chip:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,13,14,.05),rgba(13,13,14,.78))}
+.chip span{position:absolute;left:14px;bottom:10px;z-index:2;color:#fff;font-family:"Stick No Bills";font-weight:800;font-size:26px;text-transform:uppercase;letter-spacing:.03em}
+.chip[aria-pressed="true"]{box-shadow:0 0 0 3px var(--ember),0 16px 34px -16px rgba(217,48,26,.7)}
+.chip .hexdot{position:absolute;top:10px;right:10px;z-index:2;width:22px;height:25px;background:rgba(255,255,255,.85);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.chip[aria-pressed="true"] .hexdot{background:var(--ember)}
+.board .note{margin-top:20px;font-size:16px;color:#50545a}
+@media(min-width:900px){
+  .board-grid{grid-template-columns:1.15fr 1fr;gap:34px;align-items:stretch}
+  .stage{aspect-ratio:auto;min-height:620px}
+  .chips{grid-template-columns:1fr 1fr;grid-auto-rows:1fr}
+}
+
+/* TRIPTYCH */
+.tri{padding:90px 0 80px;background:var(--black)}
+.tri-grid{display:grid;gap:14px;margin-top:30px}
+.tri-grid figure{position:relative;border-radius:24px;overflow:hidden;background:#111}
+.tri-grid img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+.tri-grid figcaption{position:absolute;left:12px;bottom:12px;right:12px;font-size:17px;padding:10px 14px;border-radius:16px;background:rgba(13,13,14,.55);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border:1px solid rgba(255,255,255,.18)}
+.tri-grid figure:nth-child(2){margin-top:0}
+@media(min-width:780px){
+  .tri-grid{grid-template-columns:1fr 1fr 1fr;align-items:start}
+  .tri-grid figure:nth-child(2){margin-top:56px}
+  .tri-grid figure:nth-child(3){margin-top:18px}
+}
+
+/* REVIEWS */
+.rev{background:var(--ink2);padding:90px 0;position:relative;overflow:hidden}
+.rev:before{content:"";position:absolute;width:520px;height:520px;right:-180px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(217,48,26,.28),transparent 65%);animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-80px,120px)}}
+.rev .lead{font-family:"Stick No Bills";font-weight:600;text-transform:none;font-size:clamp(34px,7vw,66px);line-height:1.02;letter-spacing:0;margin:20px 0 12px;position:relative}
+.rev .lead:before{content:"\201C";color:var(--ember2);margin-right:6px}
+.rev .by{color:var(--flake);font-size:18px;position:relative}
+.rev-cards{display:grid;gap:14px;margin-top:34px;position:relative}
+.rc{padding:22px;border-radius:24px;background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.rc p{font-size:18px}
+.rc cite{display:block;margin-top:10px;color:var(--flake);font-style:normal;font-size:16px}
+.stars{color:var(--ember2);letter-spacing:3px;margin-bottom:8px;font-size:18px}
+@media(min-width:800px){.rev-cards{grid-template-columns:1fr 1fr}}
+
+/* AREA */
+.area{background:var(--white);color:var(--black);padding:84px 0}
+.area-grid{display:grid;gap:30px;margin-top:26px}
+.facts{display:grid;gap:0}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid rgba(13,13,14,.18);font-size:20px}
+.facts div b{font-family:"Stick No Bills";font-size:26px;text-transform:uppercase;letter-spacing:.03em;font-weight:800}
+.facts div span{text-align:right}
+.logo-tile{border-radius:28px;overflow:hidden;aspect-ratio:1/1;max-width:420px;box-shadow:0 30px 60px -28px rgba(72,9,2,.7)}
+.logo-tile img{width:100%;height:100%;object-fit:cover}
+@media(min-width:800px){.area-grid{grid-template-columns:1.2fr 1fr;align-items:center}}
+
+/* QUOTE */
+.quote{padding:90px 0 80px;position:relative;background:radial-gradient(900px 500px at 85% 0%,rgba(217,48,26,.22),transparent 60%),var(--black)}
+.panel{margin-top:26px;padding:26px 22px;border-radius:28px;background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 30px 70px -30px rgba(0,0,0,.8)}
+.sentence{font-family:"Stick No Bills";font-size:clamp(28px,5.6vw,52px);line-height:1.5;font-weight:600;text-transform:none}
+.sentence input,.sentence select{font:inherit;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.26);border-radius:14px;padding:2px 14px;min-height:48px;max-width:100%;width:auto;vertical-align:middle;margin:3px 2px}
+.sentence input::placeholder{color:rgba(255,255,255,.45)}
+.sentence input:focus,.sentence select:focus{outline:0;border-color:var(--ember2);box-shadow:0 0 0 3px rgba(255,90,61,.35)}
+.sentence select option{color:#000;font-family:Hubballi}
+.sentence input.w1{width:min(100%,230px)}
+.sentence input.w2{width:min(100%,300px)}
+.sub{margin-top:22px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.sub small{color:var(--flake);font-size:16px;max-width:380px}
+.ok{display:none;color:#ffd2c8;font-size:17px}
+
+footer{padding:36px 0 120px;background:#080809;color:var(--flake);font-size:16px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+/* DOCK */
+.dock{position:fixed;z-index:60;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));max-width:520px;margin:0 auto;display:flex;gap:8px;padding:8px;border-radius:999px;background:rgba(13,13,14,.55);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 20px 50px -18px rgba(0,0,0,.8)}
+.dock .btn{flex:1;min-height:48px}
+.show-s{display:none}
+@media(max-width:520px){.hide-s{display:none}.show-s{display:inline}}
+@media(min-width:900px){.dock{display:none}body{padding-bottom:0}footer{padding-bottom:36px}}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rise,.reveal{opacity:1;transform:none}
+  #flakes{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <b>Rock City <i>Epoxy</i></b>
+  <nav class="links"><a href="#finishes">Finishes</a><a href="#work">On the job</a><a href="#reviews">Reviews</a><a href="#quote">Quote</a></nav>
+  <a class="btn" href="tel:+15014086160" style="white-space:nowrap"><span class="hide-s">Call 501-408-6160</span><span class="show-s">Call now</span></a>
+</header>
+
+<section class="hero">
+  <img src="img/p3.jpg" alt="Finished grey flake epoxy floor in a steel building by Rock City Epoxy">
+  <canvas id="flakes" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <div class="kick rise d1">Epoxy floors / Little Rock, AR</div>
+      <h1 class="rise d2"><span>Rock City</span><span class="em">Epoxy</span></h1>
+      <p class="lede rise d3">Flake, metallic and garage floors, put down by hand. Call or text TJ for a quote.</p>
+      <div class="ctas rise d4">
+        <a class="btn" href="tel:+15014086160">Call now</a>
+        <a class="btn ghost" href="#quote">Get a quote</a>
+      </div>
+    </div>
+    <aside class="glass-card rise d4" aria-label="Google rating">
+      <div class="big"><span data-count="4.1" data-dec="1">4.1</span> <small>/ 5 on Google</small></div>
+      <q>Rock City Epoxy knows their stuff! They were a pleasure to work with, had tons of options and the fit and finish of the install was perfect!</q>
+      <cite>BDF Credentialing, Google (<span data-count="17">17</span> reviews)</cite>
+    </aside>
+  </div>
+</section>
+
+<div class="strip" aria-hidden="true"><div>
+  <span>Flake floors</span><span>Metallic epoxy</span><span>Garage floors</span><span>Patio concrete</span><span>Little Rock, AR</span><span>Open 24 hours on Google</span>
+  <span>Flake floors</span><span>Metallic epoxy</span><span>Garage floors</span><span>Patio concrete</span><span>Little Rock, AR</span><span>Open 24 hours on Google</span>
+</div></div>
+
+<section class="board" id="finishes">
+  <div class="wrap">
+    <h2 class="sec-h reveal">Pick a finish</h2>
+    <p class="sec-sub reveal">Four of their real jobs. Tap a sample to see the floor.</p>
+    <div class="board-grid">
+      <div class="stage" id="stage">
+        <img class="on" src="img/p3.jpg" alt="Flake epoxy floor in a steel building" data-i="0">
+        <img src="img/p7.jpg" alt="Metallic epoxy floor beside kitchen cabinets" data-i="1" loading="lazy">
+        <img src="img/p10.jpg" alt="Blue metallic epoxy floor in a bathroom" data-i="2" loading="lazy">
+        <img src="img/p11.jpg" alt="Flake floor on a screened-in patio" data-i="3" loading="lazy">
+        <div class="cap" aria-live="polite"><h3 id="capH">Flake floor</h3><p id="capP">A big steel building, floor done in grey flake with a gloss finish.</p></div>
+      </div>
+      <div class="chips" role="group" aria-label="Floor finishes">
+        <button class="chip" aria-pressed="true" data-i="0"><img src="img/p3.jpg" alt=""><i class="hexdot"></i><span>Flake</span></button>
+        <button class="chip" aria-pressed="false" data-i="1"><img src="img/p7.jpg" alt=""><i class="hexdot"></i><span>Metallic</span></button>
+        <button class="chip" aria-pressed="false" data-i="2"><img src="img/p10.jpg" alt=""><i class="hexdot"></i><span>Blue metallic</span></button>
+        <button class="chip" aria-pressed="false" data-i="3"><img src="img/p11.jpg" alt=""><i class="hexdot"></i><span>Patio</span></button>
+      </div>
+    </div>
+    <p class="note">Photos from Rock City Epoxy's Instagram and Google listing.</p>
+  </div>
+</section>
+
+<section class="tri" id="work">
+  <div class="wrap">
+    <h2 class="sec-h reveal">On the job</h2>
+    <div class="tri-grid">
+      <figure class="reveal"><img src="img/p2.jpg" alt="Hand throwing flake into the air over a fresh epoxy floor" loading="lazy"><figcaption>Flake goes in by hand.</figcaption></figure>
+      <figure class="reveal"><img src="img/p5.jpg" alt="Worker scattering flake on a wet epoxy base coat" loading="lazy"><figcaption>Thrown onto the wet base coat.</figcaption></figure>
+      <figure class="reveal"><img src="img/p4c.jpg" alt="TJ from Rock City Epoxy in a respirator on a finished flake floor" loading="lazy"><figcaption>TJ, mask on, floor done.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="rev" id="reviews">
+  <div class="wrap">
+    <h2 class="sec-h reveal">What customers say</h2>
+    <p class="lead reveal">TJ from Rock City Epoxy did an amazing job on my garage floor, him and his helper were very professional, friendly, attention to detail, and very hard workers... highly recommend</p>
+    <div class="by reveal">Duane M., Google</div>
+    <div class="rev-cards">
+      <div class="rc reveal"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>Rock City Epoxy knows their stuff! They were a pleasure to work with, had tons of options and the fit and finish of the install was perfect!</p><cite>BDF Credentialing, Google</cite></div>
+      <div class="rc reveal"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>After we had windows installed on our screened in patio, it was obvious we now had an additional living space and needed to cover our concrete which had imperfections and stains from the construction process. We also did not want to deal &hellip;</p><cite>Andrew P., Google</cite></div>
+    </div>
+  </div>
+</section>
+
+<section class="area" id="area">
+  <div class="wrap">
+    <h2 class="sec-h reveal">Little Rock, Arkansas</h2>
+    <div class="area-grid">
+      <div class="facts reveal">
+        <div><b>Based in</b><span>Little Rock, AR</span></div>
+        <div><b>Hours</b><span>Open 24 hours (Google)</span></div>
+        <div><b>Google</b><span>4.1 stars, 17 reviews</span></div>
+        <div><b>Phone</b><span><a href="tel:+15014086160">501-408-6160</a></span></div>
+      </div>
+      <div class="logo-tile reveal"><img src="img/p9.jpg" alt="Rock City Epoxy logo on red and black epoxy swirl" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="quote" id="quote">
+  <div class="wrap">
+    <h2 class="sec-h reveal">Get a quote</h2>
+    <div class="panel reveal">
+      <form id="qf" class="sentence" autocomplete="off">
+        Hi Rock City, I'm
+        <input class="w1" id="qn" required placeholder="your name" aria-label="Your name">
+        and I need a floor done in my
+        <select id="qt" aria-label="Where">
+          <option>garage</option><option>shop</option><option>patio</option><option>kitchen</option><option>bathroom</option><option>other space</option>
+        </select>.
+        You can reach me at
+        <input class="w2" id="qp" inputmode="tel" placeholder="your phone" aria-label="Your phone">
+        <div class="sub">
+          <button class="btn" type="submit">Text this to TJ</button>
+          <small>Opens a text on your phone to 501-408-6160.</small>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>Rock City Epoxy, Little Rock, AR</span><span>Preview built by JPF. Not live yet.</span></div>
+</footer>
+
+<div class="dock"><a class="btn" href="tel:+15014086160">Call</a><a class="btn ghost" href="sms:+15014086160">Text</a></div>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // finish board
+  var data=[
+    ["Flake floor","A big steel building, floor done in grey flake with a gloss finish."],
+    ["Metallic floor","Metallic epoxy running up to the kitchen cabinets."],
+    ["Blue metallic floor","Blue metallic swirl in a small bathroom, right up to the vanity."],
+    ["Patio floor","A screened-in patio floor in grey flake."]
+  ];
+  var chips=[].slice.call(document.querySelectorAll('.chip')),imgs=[].slice.call(document.querySelectorAll('#stage img'));
+  function pick(i){
+    chips.forEach(function(c){c.setAttribute('aria-pressed',c.dataset.i==i)});
+    imgs.forEach(function(m){m.classList.toggle('on',m.dataset.i==i)});
+    document.getElementById('capH').textContent=data[i][0];
+    document.getElementById('capP').textContent=data[i][1];
+  }
+  chips.forEach(function(c){c.addEventListener('click',function(){pick(+c.dataset.i)})});
+  // reveal
+  var els=[].slice.call(document.querySelectorAll('.reveal'));
+  if('IntersectionObserver' in window&&!reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    els.forEach(function(e){io.observe(e)});
+  } else els.forEach(function(e){e.classList.add('in')});
+  // count
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    var to=parseFloat(el.dataset.count),dec=+(el.dataset.dec||0);
+    if(reduce)return;
+    var t0=null;function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/1400,1);el.textContent=(to*(1-Math.pow(1-p,3))).toFixed(dec);if(p<1)requestAnimationFrame(f)}
+    requestAnimationFrame(f);
+  });
+  // flakes
+  var cv=document.getElementById('flakes');
+  if(cv&&!reduce){
+    var cx=cv.getContext('2d'),W,H,fl=[],cols=['#ffffff','#c9ced3','#8d9298','#2a2c30','#d9301a'];
+    function size(){var r=cv.getBoundingClientRect();W=cv.width=r.width;H=cv.height=r.height}
+    size();addEventListener('resize',size);
+    for(var i=0;i<70;i++)fl.push({x:Math.random()*1,y:-Math.random()*1.2,s:2+Math.random()*4,v:.0008+Math.random()*.0016,c:cols[Math.floor(Math.random()*cols.length)],r:Math.random()*6,w:Math.random()*2});
+    var start=performance.now();
+    (function loop(t){
+      var el=t-start;
+      if(el>7000){cx.clearRect(0,0,W,H);return}
+      cx.clearRect(0,0,W,H);
+      var fade=el>5500?1-(el-5500)/1500:1;
+      fl.forEach(function(f){
+        f.y+=f.v*16;f.r+=.04;
+        var x=f.x*W+Math.sin(f.r)*10,y=f.y*H*.8;
+        if(y<0)return;
+        cx.globalAlpha=.85*fade;cx.fillStyle=f.c;cx.save();cx.translate(x,y);cx.rotate(f.r);cx.fillRect(-f.s/2,-f.s/3,f.s,f.s*.66);cx.restore();
+      });
+      requestAnimationFrame(loop);
+    })(start);
+  }
+  // quote form -> sms
+  document.getElementById('qf').addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('qn').value.trim(),t=document.getElementById('qt').value,p=document.getElementById('qp').value.trim();
+    var body="Hi Rock City Epoxy, I'm "+n+" and I need a floor done in my "+t+"."+(p?" You can reach me at "+p+".":"")+" Can I get a quote?";
+    location.href="sms:+15014086160?&body="+encodeURIComponent(body);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Minit Maids | House cleaning in Charlotte, NC</title>
+<meta name="description" content="Minit Maids, house cleaning in Charlotte, NC. Call 704-367-9931 for a free estimate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hepta+Slab:wght@500;700;800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ direction: crew-car hero, room-by-room quote picker as the signature. Light counter-white page, uniform blue, brass tap accents.
+ palette: counter white #f5f6f3 (kitchen walls/counters, p5) / crew ink #12263a (shadow of uniform blue) / uniform blue #2f6aa3 (crew shirts p3,p5) / brass #b48a3c (faucets p4,p5) / porch stone #dfe3dc (p6)
+ fonts: Hepta Slab (display, 800) + Be Vietnam Pro (body)
+ signature: "Where should we start?" room picker; chips swap their own photo and write the text message to Minit Maids.
+ order: hero photo+name, room picker/quote, big house band, services list, reviews (dark), hours+address, footer.
+ motion: one load sequence in the hero; picker photo cross-fades; rating counts up once. Reduced motion respected.
+*/
+:root{
+  --white:#f5f6f3; --ink:#12263a; --blue:#2f6aa3; --blue-d:#245483; --brass:#b48a3c; --stone:#dfe3dc;
+  --ink-70:rgba(18,38,58,.72);
+  --r-pill:999px; --r-xl:28px; --r-m:18px; --r-s:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Be Vietnam Pro',system-ui,sans-serif;background:var(--white);color:var(--ink);font-size:16px;line-height:1.6;overflow-x:hidden;padding-bottom:96px}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:'Hepta Slab',Georgia,serif;font-weight:800;line-height:1.02;letter-spacing:-.01em;word-spacing:.08em}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1180px,100%);margin:0 auto;padding:0 22px}
+
+/* glass primitives */
+.glass{background:rgba(245,246,243,.58);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 20px 60px -22px rgba(18,38,58,.35)}
+.glass-dark{background:rgba(18,38,58,.52);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 20px 60px -20px rgba(0,0,0,.5);color:#fff}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:var(--r-pill);font-weight:600;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .16s ease,background .16s ease,box-shadow .16s ease}
+.btn:active{transform:scale(.98)}
+.btn-blue{background:var(--blue);color:#fff;box-shadow:0 12px 28px -12px rgba(47,106,163,.8)}
+.btn-blue:hover{background:var(--blue-d)}
+.btn-line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn-line:hover{background:rgba(18,38,58,.07)}
+
+/* nav */
+.nav{position:fixed;z-index:50;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;margin:0 auto;max-width:1140px;height:58px;padding:0 8px 0 20px;border-radius:var(--r-pill);display:flex;align-items:center;justify-content:space-between}
+.nav b{font-family:'Hepta Slab',serif;font-weight:800;font-size:20px;letter-spacing:-.01em}
+.nav .status{font-size:14px;display:none;color:var(--ink-70)}
+.nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+
+/* hero */
+.hero{position:relative;padding-top:0}
+.hero-photo{position:relative;height:52svh;min-height:380px;max-height:640px;overflow:hidden;border-radius:0 0 34px 34px;background:var(--stone)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;transform:scale(1.12);animation:settle 1.6s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes settle{to{transform:scale(1)}}
+.hero-card{position:absolute;left:14px;right:14px;bottom:14px;border-radius:var(--r-xl);padding:16px 18px;display:flex;gap:16px;align-items:center;animation:rise .9s .7s both cubic-bezier(.2,.7,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.score{font-family:'Hepta Slab',serif;font-weight:800;font-size:46px;line-height:1;color:var(--blue)}
+.hero-card .stars{color:var(--brass);font-size:15px;letter-spacing:2px;line-height:1.2}
+.hero-card small{display:block;font-size:14px;line-height:1.35;color:var(--ink)}
+.hero-copy{padding:30px 22px 8px}
+.hero h1{font-size:clamp(76px,22vw,128px);line-height:.88;letter-spacing:-.02em;animation:rise .9s .25s both cubic-bezier(.2,.7,.2,1)}
+.hero h1 span{display:block}
+.hero h1 span+span{color:var(--blue);margin-left:.4em}
+.hero .sub{margin-top:20px;font-size:19px;line-height:1.45;max-width:30ch;animation:rise .9s .45s both cubic-bezier(.2,.7,.2,1)}
+.hero .sub strong{display:block;text-wrap:balance;font-family:'Hepta Slab',serif;font-size:21px;font-weight:700;margin-bottom:4px}
+.hero .ctas{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;animation:rise .9s .55s both cubic-bezier(.2,.7,.2,1)}
+.brass-rule{width:64px;height:4px;background:var(--brass);border-radius:4px;margin-top:22px}
+
+/* picker */
+.pick{position:relative;margin-top:72px;padding:72px 0 80px;background:var(--ink);color:#fff;overflow:hidden;isolation:isolate}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);z-index:-1;opacity:.55;animation:drift 26s ease-in-out infinite alternate}
+.orb.a{width:420px;height:420px;background:var(--blue);left:-140px;top:-80px}
+.orb.b{width:320px;height:320px;background:#6b5420;right:-100px;bottom:-60px;animation-duration:32s}
+@keyframes drift{to{transform:translate(50px,40px)}}
+.pick h2{font-size:clamp(40px,10.5vw,76px);margin-bottom:12px}
+.pick .lead{color:rgba(255,255,255,.78);max-width:46ch;margin-bottom:30px}
+.pick-grid{display:grid;gap:0}
+.pick-photo{position:relative;aspect-ratio:4/3.4;border-radius:var(--r-xl);overflow:hidden;background:#0c1a29}
+.pick-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease}
+.pick-photo img.on{opacity:1}
+.cap{position:absolute;left:14px;top:14px;padding:8px 16px;border-radius:var(--r-pill);font-size:14px}
+.panel{position:relative;margin:-34px 12px 0;border-radius:var(--r-xl);padding:24px 20px 22px}
+.panel .say{font-family:'Hepta Slab',serif;font-weight:500;font-size:20px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 20px}
+.chip{min-height:44px;padding:0 18px;border-radius:var(--r-s);border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font:500 15px 'Be Vietnam Pro',sans-serif;cursor:pointer;transition:transform .16s,background .16s,border-color .16s}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed=true]{background:var(--brass);border-color:var(--brass);color:#1a1405}
+.field{display:block;margin-bottom:12px}
+.field span{display:block;font-size:14px;color:rgba(255,255,255,.8);margin-bottom:6px}
+.field input{width:100%;min-height:48px;padding:0 16px;border-radius:var(--r-s);border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;font:400 16px 'Be Vietnam Pro',sans-serif;transition:border-color .16s,box-shadow .16s}
+.field input::placeholder{color:rgba(255,255,255,.5)}
+.field input:focus{outline:none;border-color:var(--brass);box-shadow:0 0 0 3px rgba(180,138,60,.45)}
+.panel .btn{width:100%;margin-top:6px}
+.panel .alt{margin-top:14px;font-size:14px;color:rgba(255,255,255,.78);text-align:center}
+.panel .alt a{color:#fff;font-weight:600}
+
+/* band */
+.band{height:52svh;min-height:300px;max-height:560px;position:relative;overflow:hidden}
+.band img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+
+/* services */
+.svc{padding:84px 0 40px}
+.svc-grid{display:grid;gap:34px}
+.svc h2{font-size:clamp(38px,10vw,70px);margin-bottom:16px}
+.svc .intro{max-width:40ch;color:var(--ink-70)}
+.svc-photo{border-radius:var(--r-xl);overflow:hidden;aspect-ratio:4/3.4;margin-top:26px}
+.svc-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.rows{list-style:none}
+.rows li{padding:24px 0;border-top:1.5px solid rgba(18,38,58,.16)}
+.rows li:last-child{border-bottom:1.5px solid rgba(18,38,58,.16)}
+.rows h3{font-size:26px;line-height:1.1;margin-bottom:8px}
+.rows p{color:var(--ink-70);max-width:48ch}
+.rows .src{display:block;margin-top:8px;font-size:14px;color:var(--blue-d)}
+
+/* reviews */
+.rev{position:relative;padding:84px 0;background:var(--ink);color:#fff;overflow:hidden;isolation:isolate}
+.rev .orb.a{left:auto;right:-160px;top:-100px;background:#2f6aa3}
+.rev .orb.b{left:-120px;right:auto;bottom:-80px;background:#6b5420}
+.rev-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.rev-head .score{font-size:72px;color:#fff}
+.rev-head .stars{color:var(--brass);letter-spacing:3px}
+.rev-head p{font-size:16px;color:rgba(255,255,255,.8)}
+.lead-q{font-family:'Hepta Slab',serif;font-weight:500;font-size:clamp(21px,5.4vw,36px);line-height:1.3;max-width:30ch;margin-bottom:12px}
+.who{color:rgba(255,255,255,.82);font-size:15px;margin-bottom:38px}
+.cards{display:grid;gap:14px}
+.card{border-radius:var(--r-m);padding:22px 22px 20px}
+.card p{font-size:16px;margin-bottom:12px}
+.card .who{margin:0}
+
+/* visit */
+.visit{padding:84px 0 70px}
+.visit h2{font-size:clamp(38px,10vw,70px);margin-bottom:28px}
+.visit-grid{display:grid;gap:34px}
+.hours{list-style:none;max-width:420px}
+.hours li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1.5px solid rgba(18,38,58,.14);font-size:16px}
+.hours li.closed{color:var(--ink-70)}
+.hours li.today{font-weight:600}
+.open-pill{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 16px;border-radius:var(--r-pill);background:var(--stone);font-size:14px;font-weight:600;margin-bottom:18px}
+.open-pill i{width:9px;height:9px;border-radius:50%;background:#8a8f96}
+.open-pill.open i{background:#2f8f5b}
+.addr{font-style:normal;font-size:19px;line-height:1.5;margin-bottom:16px}
+.big-phone{display:inline-block;font-family:'Hepta Slab',serif;font-weight:800;font-size:clamp(34px,9vw,52px);text-decoration:none;color:var(--blue);margin:8px 0 16px;line-height:1}
+.visit .em{color:var(--ink-70);max-width:38ch;margin-bottom:18px}
+
+footer{padding:26px 22px 36px;text-align:center;font-size:14px;color:var(--ink-70);border-top:1.5px solid rgba(18,38,58,.12)}
+
+/* dock */
+.dock{position:fixed;z-index:60;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));max-width:520px;margin:0 auto;padding:7px;border-radius:var(--r-pill);display:flex;gap:8px}
+.dock a{flex:1;min-height:52px;border-radius:var(--r-pill);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:16px;text-decoration:none;transition:transform .16s}
+.dock a:active{transform:scale(.98)}
+.dock .call{background:var(--blue);color:#fff}
+.dock .text{color:var(--ink);background:rgba(255,255,255,.55)}
+
+@media(min-width:860px){
+  body{padding-bottom:0}
+  .dock{display:none}
+  .nav .status{display:block}
+  .hero{display:grid;grid-template-columns:1fr 1fr;min-height:100svh;align-items:stretch}
+  .hero-copy{padding:140px 24px 60px max(24px,calc((100vw - 1180px)/2 + 22px));display:flex;flex-direction:column;justify-content:center;order:1}
+  .hero-photo{order:2;height:auto;max-height:none;min-height:0;border-radius:44px 0 0 44px;margin:14px 0 14px}
+  .hero h1{font-size:clamp(110px,12.5vw,176px)}
+  .hero-card{left:24px;right:auto;bottom:24px;width:min(420px,calc(100% - 48px))}
+  .pick{padding:110px 0 120px}
+  .pick-grid{grid-template-columns:1.05fr .95fr;align-items:center}
+  .pick-photo{aspect-ratio:auto;height:640px}
+  .panel{margin:0 0 0 -70px;padding:34px 32px 30px}
+  .panel .say{font-size:23px}
+  .svc{padding:130px 0 80px}
+  .svc-grid{grid-template-columns:.9fr 1.1fr;gap:80px;align-items:start}
+  .svc-left{position:sticky;top:110px}
+  .rev{padding:130px 0}
+  .cards{grid-template-columns:repeat(2,1fr);gap:18px}
+  .visit{padding:130px 0 110px}
+  .visit-grid{grid-template-columns:1fr 1fr;gap:80px}
+  .rows h3{font-size:30px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .hero-photo img{transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav glass" aria-label="Main">
+  <b>Minit Maids</b>
+  <span class="status" id="navStatus">Charlotte, NC</span>
+  <a class="btn btn-blue" href="#quote">Free estimate</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-photo">
+    <img src="img/p3.jpg" alt="Two Minit Maids cleaners loading supplies from a white car outside a Charlotte home" width="1050" height="1400">
+    <div class="hero-card glass">
+      <div class="score" id="score">4.8</div>
+      <div>
+        <div class="stars" aria-hidden="true">★★★★★</div>
+        <small>69 Google reviews. "Rick customizes your plan on the first visit." Maggie S.</small>
+      </div>
+    </div>
+  </div>
+  <div class="hero-copy">
+    <h1><span>Minit</span><span>Maids</span></h1>
+    <div class="brass-rule"></div>
+    <p class="sub"><strong>House cleaning in Charlotte, NC.</strong>Clean spaces make a difference.</p>
+    <div class="ctas">
+      <a class="btn btn-blue" href="tel:+17043679931">Call 704-367-9931</a>
+      <a class="btn btn-line" href="#quote">Free estimate</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="pick" id="quote" aria-labelledby="pickH">
+  <div class="orb a"></div><div class="orb b"></div>
+  <div class="wrap">
+    <h2 id="pickH">Where should we start?</h2>
+    <p class="lead">Tap the rooms you want cleaned. We write the text for you. Send it to Minit Maids and ask for your free estimate.</p>
+    <div class="pick-grid">
+      <div class="pick-photo" id="pickPhoto">
+        <img data-room="Kitchen" class="on" src="img/p5.jpg" alt="A cleaner wiping a kitchen counter beside a gas range and brass faucet" style="object-position:50% 55%">
+        <img data-room="Living rooms" src="img/p1.jpg" alt="A cleaner fluffing pillows on a sofa in a bright living room" style="object-position:50% 40%">
+        <img data-room="Dining room" src="img/p2.jpg" alt="A kitchen and dining area with a wood floor" style="object-position:50% 50%">
+        <img data-room="Guest room" src="img/p9.jpg" alt="A made bed with a grey cover in a white room" style="object-position:50% 60%">
+        <img data-room="Bathrooms" src="img/p8.jpg" alt="A cleaner taking supplies from a team supply cart" style="object-position:50% 40%">
+        <img data-room="Front door" src="img/p10.jpg" alt="The front of a white house with a covered porch" style="object-position:50% 55%">
+        <img data-room="Porches" src="img/p6.jpg" alt="A covered porch with outdoor chairs and a brick wall" style="object-position:50% 50%">
+        <span class="cap glass-dark" id="cap">Kitchen</span>
+      </div>
+      <form class="panel glass-dark" id="qform" novalidate>
+        <p class="say">Hi Minit Maids, I'd like a free estimate for my <span id="sayRooms">kitchen</span>.</p>
+        <div class="chips" role="group" aria-label="Rooms">
+          <button type="button" class="chip" aria-pressed="true">Kitchen</button>
+          <button type="button" class="chip" aria-pressed="false">Living rooms</button>
+          <button type="button" class="chip" aria-pressed="false">Dining room</button>
+          <button type="button" class="chip" aria-pressed="false">Guest room</button>
+          <button type="button" class="chip" aria-pressed="false">Bathrooms</button>
+          <button type="button" class="chip" aria-pressed="false">Front door</button>
+          <button type="button" class="chip" aria-pressed="false">Porches</button>
+        </div>
+        <label class="field"><span>Your name</span><input id="fName" name="name" autocomplete="given-name" placeholder="First name"></label>
+        <label class="field"><span>Anything else we should know</span><input id="fNote" name="note" placeholder="Optional"></label>
+        <button class="btn btn-blue" type="submit">Text this to Minit Maids</button>
+        <p class="alt">Rather talk? <a href="tel:+17043679931">Call 704-367-9931</a></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div class="band"><img src="img/p10.jpg" alt="The front of a white house with a covered porch and mature trees" width="1400" height="1050" loading="lazy"></div>
+
+<section class="svc" aria-labelledby="svcH">
+  <div class="wrap svc-grid">
+    <div class="svc-left">
+      <h2 id="svcH">Cleaning that fits your week</h2>
+      <p class="intro">House cleaning for homes and apartments in Charlotte, built around when you need it.</p>
+      <div class="svc-photo"><img src="img/p7.jpg" alt="A gloved hand dusting white window blinds with a feather duster" loading="lazy"></div>
+    </div>
+    <ul class="rows">
+      <li><h3>A plan set on your first visit</h3><p>Main areas in one cleaning, the whole house the alternating week. Customers say the plan is built around them.</p><span class="src">From Maggie S.'s Google review</span></li>
+      <li><h3>Before company comes</h3><p>Guest room, bathrooms, kitchen, dining room, front door, porches and living rooms, ready before guests arrive.</p><span class="src">From Minit Maids on Instagram, Nov 9</span></li>
+      <li><h3>After the holidays</h3><p>Candy wrappers, sticky floors and fingerprints after Halloween. The Thanksgiving kitchen after the cooking is done.</p><span class="src">From Minit Maids on Instagram, Nov 2 and Nov 17</span></li>
+      <li><h3>Apartments too</h3><p>Prompt, courteous cleaners with an eye for detail, says a customer who hired them for an apartment.</p><span class="src">From Sebastian C.'s Google review</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="rev" aria-labelledby="revH">
+  <div class="orb a"></div><div class="orb b"></div>
+  <div class="wrap">
+    <div class="rev-head" id="revH">
+      <span class="score">4.8</span>
+      <div><div class="stars" aria-hidden="true">★★★★★</div><p>69 reviews on Google</p></div>
+    </div>
+    <blockquote>
+      <p class="lead-q">&ldquo;I have used Minit Maids for 3 years. Rick customizes your plan on the first visit. They have made it easy for me to break up my main areas in one cleaning and whole house the alternating week. I have had nothing but amazing customer service from the staff (Catherine, Anne) and the owner, Rick. The cleanings are also great!&rdquo;</p>
+      <p class="who">Maggie S., Google, a year ago</p>
+    </blockquote>
+    <div class="cards">
+      <figure class="card glass-dark"><p>&ldquo;We have used Minit Maids as our cleaning service for 20 years or so. We absolutely love them and have never had a complaint.&rdquo;</p><figcaption class="who">Lyndi T., Google, a year ago</figcaption></figure>
+      <figure class="card glass-dark"><p>&ldquo;I recently hired Minit Maids to clean my apartment, and I couldn't be happier with the service they provided.&rdquo;</p><figcaption class="who">Sebastian C., Google, 3 years ago</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="visit" aria-labelledby="visitH">
+  <div class="wrap">
+    <h2 id="visitH">Call before 4:30</h2>
+    <div class="visit-grid">
+      <div>
+        <span class="open-pill" id="openPill"><i></i><span id="openTxt">Mon to Fri, 7:30 a.m. to 4:30 p.m.</span></span>
+        <ul class="hours" id="hours">
+          <li data-d="1"><span>Monday</span><span>7:30 a.m. to 4:30 p.m.</span></li>
+          <li data-d="2"><span>Tuesday</span><span>7:30 a.m. to 4:30 p.m.</span></li>
+          <li data-d="3"><span>Wednesday</span><span>7:30 a.m. to 4:30 p.m.</span></li>
+          <li data-d="4"><span>Thursday</span><span>7:30 a.m. to 4:30 p.m.</span></li>
+          <li data-d="5"><span>Friday</span><span>7:30 a.m. to 4:30 p.m.</span></li>
+          <li class="closed" data-d="6"><span>Saturday</span><span>Closed</span></li>
+          <li class="closed" data-d="0"><span>Sunday</span><span>Closed</span></li>
+        </ul>
+      </div>
+      <div>
+        <a class="big-phone" href="tel:+17043679931">704-367-9931</a>
+        <p class="em">Call or text for your free estimate and your next cleaning.</p>
+        <address class="addr">Minit Maids<br>3717 Latrobe Dr Ste 730<br>Charlotte, NC 28211</address>
+        <a class="btn btn-line" href="https://www.google.com/maps/place/Minit+Maids/data=!4m7!3m6!1s0x885420130f21996d:0xb9683648bc1ec676!8m2!3d35.195667!4d-80.795381!16s%2Fg%2F1tdcbh_n!19sChIJbZkhDxMgVIgRdsYevEg2aLk" rel="noopener">Open in Google Maps</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>Preview built by JPF. Not live yet.</footer>
+
+<div class="dock glass" role="group" aria-label="Contact Minit Maids">
+  <a class="call" href="tel:+17043679931">Call</a>
+  <a class="text" href="#quote">Free estimate</a>
+</div>
+
+<script>
+(function(){
+  var PHONE='+17043679931';
+  var chips=[].slice.call(document.querySelectorAll('.chip'));
+  var imgs=[].slice.call(document.querySelectorAll('#pickPhoto img'));
+  var cap=document.getElementById('cap'), say=document.getElementById('sayRooms');
+  function sel(){return chips.filter(function(c){return c.getAttribute('aria-pressed')==='true'}).map(function(c){return c.textContent.toLowerCase()})}
+  function list(a){if(!a.length)return 'home';if(a.length===1)return a[0];return a.slice(0,-1).join(', ')+' and '+a[a.length-1]}
+  function show(name){imgs.forEach(function(i){i.classList.toggle('on',i.dataset.room===name)});cap.textContent=name}
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    var on=c.getAttribute('aria-pressed')==='true';
+    c.setAttribute('aria-pressed',on?'false':'true');
+    say.textContent=list(sel());
+    if(!on)show(c.textContent);
+  })});
+  document.getElementById('qform').addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('fName').value.trim(), note=document.getElementById('fNote').value.trim();
+    var body='Hi Minit Maids, '+(n?'this is '+n+'. ':'')+"I'd like a free estimate for my "+list(sel())+'.'+(note?' '+note:'');
+    location.href='sms:'+PHONE+'?&body='+encodeURIComponent(body);
+  });
+  /* open now */
+  try{
+    var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()),o={};
+    p.forEach(function(x){o[x.type]=x.value});
+    var day={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[o.weekday], mins=(+o.hour%24)*60+(+o.minute);
+    var open=day>=1&&day<=5&&mins>=450&&mins<990;
+    var li=document.querySelector('#hours li[data-d="'+day+'"]'); if(li)li.classList.add('today');
+    var pill=document.getElementById('openPill'); pill.classList.toggle('open',open);
+    document.getElementById('openTxt').textContent=open?'Open now until 4:30 p.m.':'Closed now. Open Mon to Fri, 7:30 a.m.';
+    var ns=document.getElementById('navStatus'); ns.textContent=open?'Open now, Charlotte NC':'Charlotte, NC';
+  }catch(e){}
+  /* rating count-up once */
+  var sc=document.getElementById('score');
+  if(sc&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var t0=null;function f(t){t0=t0||t;var k=Math.min((t-t0)/1100,1);sc.textContent=(4.8*(1-Math.pow(1-k,3))).toFixed(1);if(k<1)requestAnimationFrame(f);else sc.textContent='4.8'}
+    setTimeout(function(){requestAnimationFrame(f)},700);
+  }
+})();
+</script>
+</body>
+</html>

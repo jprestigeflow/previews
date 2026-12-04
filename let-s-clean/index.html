@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Let's Clean | House cleaning in Richmond, VA</title>
+<meta name="description" content="Let's Clean, house and office cleaning in Richmond, VA. 4.9 stars from 88 Google reviews. Call or text 804-277-9262.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bellota:wght@400;700&family=Merriweather+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ direction: lemon-spray-label, bright quartz counter, their tagline "we clean, you enjoy" as the hero, a green wipe stroke as the one detail
+ palette: counter #f6f7f2 (their white counters), uniform navy #1b2840 (their aprons), leaf #8cc664 (logo green), lemon #f2d048 (cleaner bottle photo), logo grey #4b4d4f
+ fonts: Bellota (display) + Merriweather Sans (body)
+ signature: Spring checklist (their March post list) that ticks into a text to their phone
+ order: hero > numbers > checklist > crew photos > product > reviews > area/hours > quote
+ motion: hero settle + wipe stroke, count-up, reveal on photos only
+*/
+:root{
+ --counter:#f6f7f2; --white:#fff; --navy:#1b2840; --navy2:#0f1829; --leaf:#8cc664; --leaf-d:#4f8a2c; --lemon:#f2d048; --grey:#4b4d4f; --line:rgba(27,40,64,.14);
+ --r-pill:999px; --r-big:26px; --r-sm:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--counter);color:var(--navy);font:400 16px/1.6 "Merriweather Sans",system-ui,sans-serif;overflow-x:hidden;padding-bottom:92px}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Bellota,Georgia,serif;font-weight:700;line-height:1;letter-spacing:-.01em;word-spacing:.08em}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--leaf-d);outline-offset:3px;border-radius:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:var(--r-pill);font:700 15px "Merriweather Sans";text-decoration:none;border:0;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s}
+.btn:active{transform:scale(.98)}
+.btn-main{background:var(--navy);color:#fff;box-shadow:0 12px 30px -12px rgba(27,40,64,.6)}
+.btn-main:hover{background:var(--navy2)}
+.btn-leaf{background:var(--leaf);color:var(--navy2)}
+.btn-leaf:hover{background:#9bd374}
+.btn-line{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+
+/* nav pill */
+.nav{position:fixed;z-index:50;top:12px;left:50%;transform:translateX(-50%);width:min(1180px,100% - 24px);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 12px;border-radius:var(--r-pill);background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 18px 50px -22px rgba(27,40,64,.4)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 19px Bellota}
+.brand img{width:36px;height:36px;border-radius:50%}
+.nav-links{display:none;gap:26px;font-size:14px;font-weight:500}
+.nav-links a{text-decoration:none;opacity:.8}
+.nav-links a:hover{opacity:1}
+.nav .btn{min-height:44px;padding:0 18px}
+
+/* hero */
+.hero{padding:96px 0 28px;position:relative}
+.hero h1{font-size:clamp(54px,15vw,76px);margin-bottom:30px}
+.hero h1 em{font-style:normal;color:var(--leaf-d);position:relative;display:inline-block}
+.wipe{position:absolute;left:-2%;bottom:-.08em;width:104%;height:.22em;overflow:visible}
+.wipe path{stroke:var(--leaf);stroke-width:9;stroke-linecap:round;fill:none;stroke-dasharray:420;stroke-dashoffset:420;animation:wipe 1s .5s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes wipe{to{stroke-dashoffset:0}}
+.hero .lede{font-size:17px;max-width:30em;color:#33405a;margin-bottom:24px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.hero-photo{position:relative;border-radius:var(--r-big);overflow:hidden;aspect-ratio:5/4.4;box-shadow:0 40px 80px -40px rgba(27,40,64,.55)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;animation:settle 1.4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes settle{from{transform:scale(1.12)}to{transform:scale(1)}}
+.glass-card{position:absolute;left:12px;right:12px;bottom:12px;padding:16px 18px;border-radius:22px;background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 20px 50px -20px rgba(15,24,41,.45);animation:rise .9s .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.glass-card .stars{color:#c99a00;letter-spacing:2px;font-size:15px}
+.glass-card b{font:700 15px "Merriweather Sans"}
+.glass-card p{font-size:14px;line-height:1.5;margin-top:4px;color:#2a3652}
+
+/* stats */
+.stats{padding:44px 0 20px}
+.stats ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:20px 14px}
+.stats li:last-child{grid-column:1/-1}
+.stats strong{display:block;font:700 clamp(44px,12vw,64px)/1 Bellota;color:var(--navy)}
+.stats strong sup{font-size:.45em;color:var(--leaf-d);vertical-align:.7em;margin-left:2px}
+.stats li>span{font-size:14px;color:#47516a}
+
+/* sections */
+section{padding:72px 0}
+.kicker{font-size:14px;font-weight:700;color:var(--leaf-d);margin-bottom:12px}
+h2{font-size:clamp(38px,10vw,64px);margin-bottom:16px}
+.sub{max-width:34em;color:#33405a;margin-bottom:32px}
+
+/* checklist */
+.list-sec{background:var(--white);border-radius:36px 36px 0 0}
+.board{display:grid;gap:22px}
+.clip{position:relative;background:var(--counter);border-radius:var(--r-big);padding:30px 20px 22px;box-shadow:0 30px 60px -34px rgba(27,40,64,.4),inset 0 0 0 1px var(--line)}
+.clip::before{content:"";position:absolute;top:-12px;left:50%;width:96px;height:26px;transform:translateX(-50%);background:var(--lemon);border-radius:8px;box-shadow:0 6px 12px -6px rgba(0,0,0,.35)}
+.clip h3{font-size:26px;margin-bottom:4px}
+.clip .note{font-size:14px;color:#47516a;margin-bottom:14px}
+.checks{list-style:none;display:grid;gap:8px}
+.checks label{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 14px;border-radius:var(--r-sm);background:#fff;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;font-weight:500;font-size:15px;transition:background .18s,box-shadow .18s}
+.checks input{position:absolute;opacity:0;pointer-events:none}
+.checks .box{width:24px;height:24px;border-radius:8px;box-shadow:inset 0 0 0 2px var(--grey);flex:none;display:grid;place-items:center;transition:.18s}
+.checks .box svg{width:14px;height:14px;stroke:#fff;stroke-width:3.2;fill:none;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .25s}
+.checks input:checked + .box{background:var(--leaf-d);box-shadow:none}
+.checks input:checked + .box svg{stroke-dashoffset:0}
+.checks label:has(input:checked){background:#eaf5e0;box-shadow:inset 0 0 0 2px var(--leaf)}
+.checks input:focus-visible + .box{outline:3px solid var(--navy);outline-offset:2px}
+.tally{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px}
+.tally b{font:700 30px Bellota}
+.pic-stack{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.pic{border-radius:var(--r-big);overflow:hidden;aspect-ratio:4/5}
+.pic img{width:100%;height:100%;object-fit:cover}
+.pic.wide{grid-column:1/-1;aspect-ratio:16/10}
+
+/* crew */
+.crew-photos{display:grid;gap:14px}
+.crew-photos .pic{aspect-ratio:5/4}
+.quote-big{margin-top:30px;font:700 clamp(26px,7vw,40px)/1.2 Bellota;max-width:24em}
+.quote-big cite{display:block;margin-top:12px;font:500 14px "Merriweather Sans";font-style:normal;color:#47516a}
+
+/* services */
+.svc{display:grid;gap:0;margin-top:8px}
+.svc div{display:grid;gap:4px;padding:20px 0;border-top:1px solid var(--line)}
+.svc div:last-child{border-bottom:1px solid var(--line)}
+.svc h3{font-size:28px}
+.svc p{font-size:15px;color:#33405a;max-width:32em}
+
+/* product */
+.prod{background:var(--navy);color:#fff;border-radius:36px;margin:0 8px;position:relative;overflow:hidden}
+.prod .grid{display:grid;gap:30px;align-items:center}
+.prod .pic{aspect-ratio:1/1;max-width:420px}
+.prod .pic img{object-position:50% 40%}
+.prod .kicker{color:var(--lemon)}
+.prod .sub{color:#c9d2e4}
+.prod ul{list-style:none;display:grid;gap:10px}
+.prod li{padding-left:22px;position:relative;font-size:15px}
+.prod li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--lemon)}
+.prod .orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.28;pointer-events:none}
+.o1{width:320px;height:320px;background:var(--leaf);right:-80px;top:-80px;animation:drift 26s ease-in-out infinite alternate}
+.o2{width:260px;height:260px;background:var(--lemon);left:-60px;bottom:-90px;animation:drift 22s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(40px,30px)}}
+
+/* reviews */
+.rev-grid{display:grid;gap:14px;margin-top:30px}
+.rev{background:#fff;border-radius:22px;padding:22px 20px;box-shadow:inset 0 0 0 1px var(--line)}
+.rev .stars{color:#c99a00;letter-spacing:2px;font-size:14px;margin-bottom:8px}
+.rev p{font-size:15px;line-height:1.65}
+.rev footer{margin-top:12px;font-size:13px;color:#47516a;font-weight:500}
+
+/* area */
+.area-grid{display:grid;gap:30px}
+.hours{list-style:none;max-width:420px}
+.hours li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.hours li.off{color:#76809a}
+.hours li.today{font-weight:700;color:var(--leaf-d)}
+.addr{font-size:17px;margin:10px 0 18px}
+
+/* quote */
+.quote{position:relative;overflow:hidden}
+.quote .orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;pointer-events:none}
+.q1{width:360px;height:360px;background:var(--leaf);left:-120px;top:20px;animation:drift 28s ease-in-out infinite alternate}
+.q2{width:300px;height:300px;background:var(--lemon);right:-100px;bottom:0;animation:drift 24s ease-in-out infinite alternate-reverse}
+.panel{position:relative;padding:26px 20px;border-radius:var(--r-big);background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 30px 70px -30px rgba(27,40,64,.45)}
+.sentence{font:700 clamp(22px,5.6vw,30px)/1.75 Bellota}
+.sentence input,.sentence select{font:700 1em Bellota;color:var(--navy);background:rgba(255,255,255,.7);border:0;border-bottom:3px solid var(--leaf);border-radius:10px 10px 0 0;padding:2px 10px;max-width:100%;min-height:44px;outline:none}
+.sentence input{width:min(100%,11em)}
+.sentence input:focus,.sentence select:focus{background:#fff;border-bottom-color:var(--navy)}
+.picked{margin:16px 0 22px;font-size:14px;color:#33405a;min-height:1.6em}
+.panel .btn{width:100%}
+.fine{margin-top:12px;font-size:13px;color:#47516a}
+.callrow{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+
+footer.site{padding:36px 0 30px;font-size:13px;color:#47516a;border-top:1px solid var(--line)}
+footer.site .wrap{display:grid;gap:6px}
+
+/* dock */
+.dock{position:fixed;z-index:60;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(440px,100% - 24px);display:flex;gap:8px;padding:8px;border-radius:var(--r-pill);background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 20px 50px -18px rgba(27,40,64,.5)}
+.dock a{flex:1;min-height:48px}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}.wipe path{stroke-dashoffset:0}}
+
+@media (min-width:860px){
+ body{padding-bottom:0;font-size:17px}
+ .nav-links{display:flex}
+ .dock{display:none}
+ .hero{padding:130px 0 40px}
+ .hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+ .hero h1{font-size:clamp(96px,9.4vw,132px)}
+ .hero-photo{aspect-ratio:4/4.6}
+ .glass-card{left:auto;right:18px;bottom:18px;width:330px}
+ .stats ul{grid-template-columns:repeat(3,1fr);gap:40px}
+ .stats li:last-child{grid-column:auto}
+ section{padding:130px 0}
+ .board{grid-template-columns:1.05fr 1fr;gap:60px;align-items:start}
+ .clip{padding:40px 36px 30px}
+ .checks{grid-template-columns:1fr 1fr}
+ .pic-stack .pic{aspect-ratio:3/4}
+ .pic-stack .pic.wide{aspect-ratio:16/9}
+ .crew-photos{grid-template-columns:1fr 1fr;gap:20px}
+ .svc{grid-template-columns:repeat(2,1fr);column-gap:60px}
+ .svc div:nth-last-child(2){border-bottom:1px solid var(--line)}
+ .prod{margin:0 24px;padding:20px 0}
+ .prod .grid{grid-template-columns:.8fr 1.2fr;gap:70px}
+ .rev-grid{grid-template-columns:1fr 1fr;gap:18px}
+ .area-grid{grid-template-columns:1fr 1fr;gap:80px}
+ .panel{padding:56px 60px}
+ .sentence{font-size:36px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+ <a class="brand" href="#top"><img src="img/logo-mark.jpg" alt="" width="36" height="36"><span>Let's Clean</span></a>
+ <nav class="nav-links" aria-label="Main"><a href="#checklist">Checklist</a><a href="#reviews">Reviews</a><a href="#area">Hours</a><a href="#quote">Get a quote</a></nav>
+ <a class="btn btn-main" href="tel:+18042779262">Call 804-277-9262</a>
+</header>
+
+<main id="top">
+<div class="hero">
+ <div class="wrap">
+  <div>
+   <h1>We clean, <em>you enjoy.<svg class="wipe" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12 C60 4,120 18,180 9 S270 8,296 11"/></svg></em></h1>
+   <p class="lede">House cleaning in Richmond, VA, from a female owned and run crew. Monthly, biweekly, deep cleans, move-in cleans and offices.</p>
+   <div class="hero-cta">
+    <a class="btn btn-main" href="#quote">Get a quote</a>
+    <a class="btn btn-line" href="tel:+18042779262">Call 804-277-9262</a>
+   </div>
+  </div>
+  <div class="hero-photo">
+   <img src="img/k-team1.jpg" alt="The Let's Clean team in their navy aprons around a white kitchen counter" width="1200" height="1040">
+   <div class="glass-card">
+    <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <b>4.9 on Google, 88 reviews</b>
+    <p>"She is always in a good mood and has a pleasant personality." Kelly, Google</p>
+   </div>
+  </div>
+ </div>
+</div>
+
+<div class="stats">
+ <div class="wrap">
+  <ul>
+   <li><strong><span data-count="4.9" data-dec="1">4.9</span><sup>stars</sup></strong><span>Google rating</span></li>
+   <li><strong><span data-count="88">88</span></strong><span>Google reviews</span></li>
+   <li><strong>Mon-Fri</strong><span>8 a.m. to 6 p.m., Richmond</span></li>
+  </ul>
+ </div>
+</div>
+
+<section class="list-sec" id="checklist">
+ <div class="wrap board">
+  <div>
+   <p class="kicker">Their spring cleaning checklist</p>
+   <h2>Tick what you want done.</h2>
+   <p class="sub">This is the list Let's Clean posted for spring cleaning. Tick the jobs, and they go into your text to the crew.</p>
+   <div class="clip">
+    <h3>Spring cleaning</h3>
+    <p class="note">Tap to tick</p>
+    <ul class="checks" id="checks"></ul>
+    <div class="tally"><span><b id="tallyN">0</b> ticked</span><a class="btn btn-leaf" href="#quote">Send my list</a></div>
+   </div>
+  </div>
+  <div class="pic-stack">
+   <div class="pic wide rv"><img src="img/k-kitchen.jpg" alt="A Let's Clean cleaner wiping a stainless steel fridge" loading="lazy"></div>
+   <div class="pic rv"><img src="img/k-counter.jpg" alt="A cleaner wiping a white kitchen counter" loading="lazy" style="object-position:50% 70%"></div>
+   <div class="pic rv"><img src="img/k-trio.jpg" alt="Three members of the Let's Clean family in a bright kitchen" loading="lazy"></div>
+  </div>
+ </div>
+</section>
+
+<section id="crew">
+ <div class="wrap">
+  <p class="kicker">Who shows up</p>
+  <h2>A crew you get to know.</h2>
+  <div class="svc">
+   <div><h3>Home cleaning</h3><p>Monthly or biweekly cleans, with deep cleans when you want them.</p></div>
+   <div><h3>Move-in cleaning</h3><p>A clean new apartment before you carry the boxes in.</p></div>
+   <div><h3>Deep cleaning</h3><p>Bathrooms, appliances, baseboards, blinds, cabinets and under the furniture.</p></div>
+   <div><h3>Office cleaning</h3><p>Commercial cleaning, as well as in-home.</p></div>
+  </div>
+  <div class="crew-photos" style="margin-top:44px">
+   <div class="pic rv"><img src="img/k-team2.jpg" alt="The full Let's Clean crew in their navy aprons in a living room" loading="lazy"></div>
+   <blockquote class="quote-big rv" style="margin-top:0;align-self:center">"Let's Clean is a female owned and run business I have been working with for 5+ years."<cite>Emily T., Google</cite></blockquote>
+  </div>
+ </div>
+</section>
+
+<section class="prod">
+ <span class="orb o1"></span><span class="orb o2"></span>
+ <div class="wrap grid" style="position:relative">
+  <div class="pic rv"><img src="img/p3.jpg" alt="Let's Clean All-Purpose Cleaner spray bottle with lemons" loading="lazy"></div>
+  <div>
+   <p class="kicker">Their go-to cleaner</p>
+   <h2>The All-Purpose Cleaner they use.</h2>
+   <p class="sub">From their own post about the product the crew likes best.</p>
+   <ul>
+    <li>Fragrance-free</li>
+    <li>No toxic chemicals</li>
+    <li>Safe for pets, your home and cleaners</li>
+    <li>Safe for all surfaces</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section id="reviews">
+ <div class="wrap">
+  <p class="kicker">What clients say on Google</p>
+  <h2>4.9 stars, 88 reviews.</h2>
+  <div class="rev-grid">
+   <div class="rev"><div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Patricia cleans our home biweekly. Each time she takes care and special attention to details and addresses our wishes and needs. We have had several people over the past few years but she clearly is the best. She is always in a good mood and has a pleasant personality and a wonder demeanor. Highly recommend her to all."</p><footer>Kelly, Google</footer></div>
+   <div class="rev"><div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Maria has cleaned my house for several months. She does a monthly clean with sporadic deep cleans, and I am very pleased with the service and the price. She has great attention to detail, and the company always works with me to ask what …"</p><footer>Elizabeth S., Google</footer></div>
+   <div class="rev"><div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"We hired Let's Clean for a move-in cleaning on a new apartment. Not only did they fit us in on short notice, our cleaner Janelis did a wonderful job! It's such a comfort to be moving in knowing that our new home is thoroughly clean. …"</p><footer>Elena D., Google</footer></div>
+   <div class="rev"><div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Let's Clean is a female owned and run business I have been working with for 5+ years. They do commercial and in-home cleaning well and they are GREAT to work with. …"</p><footer>Emily T., Google</footer></div>
+  </div>
+ </div>
+</section>
+
+<section id="area">
+ <div class="wrap area-grid">
+  <div>
+   <p class="kicker">Where and when</p>
+   <h2>Richmond, Virginia.</h2>
+   <p class="addr">5420 Libbie Mill W Blvd<br>Richmond, VA 23230</p>
+   <div class="callrow"><a class="btn btn-main" href="tel:+18042779262">Call 804-277-9262</a><a class="btn btn-line" href="https://www.google.com/maps/place/Let%27s+Clean/data=!4m7!3m6!1s0x89b115e1a4f10843:0xa2abdd2bba3fb2de!8m2!3d37.5912027!4d-77.5007607!16s%2Fg%2F11j5bxnhs9!19sChIJQwjxpOEVsYkR3rI_uivdq6I" rel="noopener">Open in Maps</a></div>
+  </div>
+  <ul class="hours" id="hours" aria-label="Opening hours">
+   <li data-d="1"><span>Monday</span><span>8 a.m. to 6 p.m.</span></li>
+   <li data-d="2"><span>Tuesday</span><span>8 a.m. to 6 p.m.</span></li>
+   <li data-d="3"><span>Wednesday</span><span>8 a.m. to 6 p.m.</span></li>
+   <li data-d="4"><span>Thursday</span><span>8 a.m. to 6 p.m.</span></li>
+   <li data-d="5"><span>Friday</span><span>8 a.m. to 6 p.m.</span></li>
+   <li class="off" data-d="6"><span>Saturday</span><span>Closed</span></li>
+   <li class="off" data-d="0"><span>Sunday</span><span>Closed</span></li>
+  </ul>
+ </div>
+</section>
+
+<section class="quote" id="quote">
+ <span class="orb q1"></span><span class="orb q2"></span>
+ <div class="wrap" style="position:relative">
+  <p class="kicker">Get a quote</p>
+  <h2>Tell them what you need.</h2>
+  <form class="panel" id="qform" autocomplete="on">
+   <p class="sentence">
+    Hi Let's Clean, I'm
+    <input id="qName" name="name" placeholder="your name" aria-label="Your name" autocomplete="given-name">
+    and I need
+    <select id="qJob" aria-label="Type of cleaning">
+     <option>a home cleaning</option>
+     <option>a deep clean</option>
+     <option>a move-in clean</option>
+     <option>an office cleaning</option>
+    </select>
+    near
+    <input id="qArea" name="area" placeholder="your zip" aria-label="Your zip or area" autocomplete="postal-code" inputmode="numeric">.
+   </p>
+   <p class="picked" id="picked" aria-live="polite">Tip: tick jobs in the checklist above and they are added here.</p>
+   <button class="btn btn-main" type="submit">Text this to Let's Clean</button>
+   <p class="fine">Opens a text message to 804-277-9262. Or call, Monday to Friday, 8 a.m. to 6 p.m.</p>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer class="site">
+ <div class="wrap">
+  <span>Let's Clean, 5420 Libbie Mill W Blvd, Richmond, VA 23230. 804-277-9262.</span>
+  <span>Preview built by JPF. Not live yet.</span>
+ </div>
+</footer>
+
+<nav class="dock" aria-label="Call or text">
+ <a class="btn btn-main" href="tel:+18042779262">Call</a>
+ <a class="btn btn-leaf" href="#quote">Get a quote</a>
+</nav>
+
+<script>
+(function(){
+ var items=["Baseboards","Windows","Blinds","Ceiling fans","Light fixtures","Doors and door frames","Air vents","Cobweb removal","Kitchen cabinets","Under furniture","Deep cleaning of bathrooms","Deep cleaning of appliances"];
+ var ul=document.getElementById('checks'),tally=document.getElementById('tallyN'),picked=document.getElementById('picked');
+ items.forEach(function(t,i){
+  var li=document.createElement('li');
+  li.innerHTML='<label><input type="checkbox" value="'+t+'"><span class="box"><svg viewBox="0 0 16 16"><path d="M2 8.5l4 4 8-9"/></svg></span><span>'+t+'</span></label>';
+  ul.appendChild(li);
+ });
+ function chosen(){return [].map.call(ul.querySelectorAll('input:checked'),function(i){return i.value.toLowerCase()});}
+ function upd(){var c=chosen();tally.textContent=c.length;picked.textContent=c.length?('Added to your text: '+c.join(', ')+'.'):'Tip: tick jobs in the checklist above and they are added here.';}
+ ul.addEventListener('change',upd);
+ document.getElementById('qform').addEventListener('submit',function(e){
+  e.preventDefault();
+  var n=document.getElementById('qName').value.trim()||'a new client',
+      j=document.getElementById('qJob').value,
+      a=document.getElementById('qArea').value.trim(),c=chosen();
+  var body="Hi Let's Clean, I'm "+n+" and I need "+j+(a?" near "+a:"")+"."+(c.length?" Please include: "+c.join(', ')+".":"")+" Can I get a quote?";
+  location.href='sms:+18042779262?&body='+encodeURIComponent(body);
+ });
+ // today in hours
+ var d=new Date().getDay(),row=document.querySelector('#hours li[data-d="'+d+'"]');if(row)row.classList.add('today');
+ // count up
+ var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ function count(el){var to=parseFloat(el.dataset.count),dec=+el.dataset.dec||0,t0=null;if(rm)return;
+  function s(t){if(!t0)t0=t;var p=Math.min((t-t0)/1100,1),v=to*(1-Math.pow(1-p,3));el.textContent=v.toFixed(dec);if(p<1)requestAnimationFrame(s);}requestAnimationFrame(s);}
+ var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');if(en.target.dataset.count)count(en.target);io.unobserve(en.target)}})},{threshold:.15}):null;
+ document.querySelectorAll('.rv,[data-count]').forEach(function(el){if(io)io.observe(el);else el.classList.add('in')});
+})();
+</script>
+</body>
+</html>

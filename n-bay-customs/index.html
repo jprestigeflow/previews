@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>N-BAY CUSTOMS | Window tint, dash cams and 5D floor mats in North Bay</title>
+<meta name="description" content="N-BAY CUSTOMS, 54 Exeter St Unit 3, North Bay. Window tint, dash cam installs, 5D floor mats and CarPlay. Call (647) 904-0234.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Mulish:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ direction: hex-light shop bay. Their own hexagon ceiling lights are the motif. Dark bay, white hex light, one gold accent.
+ palette: ink #0d0f12 (bay wall in their shop photo) / graphite #181b20 / hex white #eef3f8 (ceiling LEDs, shop photo) / bone #e8e3d8 (flyer background) / gold #c9a227 (flyer "Black Friday" + price bar)
+ fonts: Audiowide (display) + Mulish (body)
+ signature: "Pick the job" switcher: tint / dash cams / 5D mats / CarPlay, each with their real facts and a text-this-job button
+ order: hero > job switcher > numbers (bone) > recent work > reviews > text-a-quote > footer
+ motion: hero load stagger, hex lines draw once, counters, gentle reveals on 2 blocks only
+*/
+:root{--ink:#0d0f12;--graph:#181b20;--hex:#eef3f8;--bone:#e8e3d8;--gold:#c9a227;--gold2:#e0bb45;--mut:#a9b0ba;--r-pill:999px;--r-big:26px;--r-sm:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Mulish',system-ui,sans-serif;background:var(--ink);color:var(--hex);font-size:16px;line-height:1.55;overflow-x:hidden;padding-bottom:96px}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.disp{font-family:'Audiowide',sans-serif;font-weight:400;letter-spacing:0;word-spacing:.12em;line-height:1}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+button,input,select{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:var(--r-pill);font-weight:800;text-decoration:none;border:0;cursor:pointer;transition:transform .18s,background .18s,box-shadow .18s}
+.btn:active{transform:scale(.98)}
+.btn.gold{background:var(--gold);color:#16120a}
+.btn.gold:hover{background:var(--gold2)}
+.btn.line{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.28);color:var(--hex)}
+.btn.line:hover{background:rgba(255,255,255,.14)}
+.glass{background:rgba(24,27,32,.55);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 20px 60px -20px rgba(0,0,0,.6)}
+
+/* nav */
+.nav{position:fixed;z-index:50;top:12px;left:12px;right:12px;max-width:1180px;margin-inline:auto;display:flex;align-items:center;justify-content:space-between;padding:6px 6px 6px 20px;border-radius:var(--r-pill)}
+.nav b{font-family:'Audiowide';font-weight:400;font-size:16px;letter-spacing:.02em}
+.nav b i{font-style:normal;color:var(--gold2)}
+.nav .btn{min-height:44px;padding:0 20px}
+.nav .links{display:none}.nav .d{display:none}.kicker{display:none}.hero .cta .btn{flex:1 1 100%}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--ink)}
+.hero .ph{position:absolute;inset:0}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero .scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,15,18,.96) 0%,rgba(13,15,18,.9) 52%,rgba(13,15,18,.25) 78%,rgba(13,15,18,.45) 100%)}
+.hero .in{position:relative;width:100%;padding:0 20px 40px}
+.hero h1{font-size:clamp(52px,16vw,68px);animation:rise .9s .1s both cubic-bezier(.2,.7,.2,1)}
+.hero h1 span{display:block}
+.hero h1 span:nth-child(2){color:var(--gold2)}
+.hero .sub{margin-top:18px;max-width:34ch;font-size:17px;color:#d6dce3;animation:rise .9s .3s both cubic-bezier(.2,.7,.2,1)}
+.hero .cta{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap;animation:rise .9s .45s both cubic-bezier(.2,.7,.2,1)}
+.hero .cta .btn{flex:1 1 100%}
+.kicker{font-size:14px;font-weight:700;color:var(--gold2);margin-bottom:14px;animation:rise .9s both}
+.hcard{margin-top:26px;border-radius:var(--r-big);padding:16px 18px;max-width:420px;animation:float 1.1s .7s both cubic-bezier(.2,.7,.2,1)}
+.hcard .top{display:flex;align-items:baseline;gap:10px}
+.hcard .big{font-family:'Audiowide';font-size:34px;color:var(--gold2);line-height:1}
+.hcard .top span{font-size:14px;color:var(--mut)}
+.hcard p{margin-top:8px;font-size:15px;line-height:1.45}
+.hcard small{display:block;margin-top:6px;font-size:14px;color:var(--mut)}
+.hex-line{position:absolute;inset:0;pointer-events:none;opacity:.3}
+.hex-line path{stroke:var(--hex);fill:none;stroke-width:1.2;stroke-dasharray:240;stroke-dashoffset:240;animation:draw 2.2s .5s forwards ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes float{from{opacity:0;transform:translateY(34px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* switcher */
+.sec{padding:84px 0}
+.eyebrow{font-size:14px;font-weight:700;color:var(--gold2);margin-bottom:12px}
+h2.disp{font-size:clamp(34px,9.4vw,60px)}
+.pick{position:relative;background:var(--graph);overflow:hidden}
+.pick .orb{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,39,.2),transparent 65%);right:-180px;top:-120px;animation:drift 26s ease-in-out infinite alternate;pointer-events:none}
+@keyframes drift{to{transform:translate(-90px,120px)}}
+.chips{display:flex;gap:8px;margin:28px -20px 0;padding:6px 20px 10px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;min-height:46px;padding:0 20px;border-radius:var(--r-pill);cursor:pointer;font-weight:800;font-size:15px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25);transition:background .18s,transform .18s,color .18s;scroll-snap-align:start}
+.chip:active{transform:scale(.98)}
+.chip[aria-selected=true]{background:var(--gold);color:#16120a;border-color:var(--gold)}
+.panel{display:none;margin-top:18px;grid-template-columns:1fr;gap:22px}
+.panel.on{display:grid;animation:rise .5s both}
+.panel .pic{border-radius:var(--r-big);overflow:hidden;background:#000;aspect-ratio:4/3}
+.panel .pic img{width:100%;height:100%;object-fit:cover}
+.panel .pic.mat{background:var(--bone)}
+.panel .pic.mat img{object-fit:contain;padding:14px}
+.panel h3{font-family:'Audiowide';font-weight:400;font-size:clamp(26px,7vw,38px);line-height:1.05;word-spacing:.1em}
+.panel ul{list-style:none;margin:16px 0 20px;display:grid;gap:10px}
+.panel li{padding-left:22px;position:relative;font-size:17px}
+.panel li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;background:var(--gold);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.panel .deal{display:inline-block;margin-bottom:6px;padding:8px 14px;border-radius:var(--r-sm);background:rgba(201,162,39,.16);border:1px solid rgba(201,162,39,.5);color:var(--gold2);font-weight:800;font-size:15px}
+.panel .src{margin-top:14px;font-size:14px;color:var(--mut)}
+
+/* numbers */
+.nums{background:var(--bone);color:#15130e;position:relative;overflow:hidden}
+.nums .eyebrow{color:#6e5810}
+.ngrid{display:grid;grid-template-columns:1fr 1fr;gap:34px 20px;margin-top:30px}
+.n b{display:block;font-family:'Audiowide';font-weight:400;font-size:clamp(46px,13vw,84px);line-height:1;color:#15130e}
+.n b em{font-style:normal;color:#9c7c12}
+.n span{display:block;margin-top:8px;font-size:15px;font-weight:700;color:#4b463a}
+.addr{margin-top:42px;display:grid;gap:8px;font-size:17px}
+.addr a{font-weight:800}
+.nums .hexbg{position:absolute;right:-60px;bottom:-40px;width:340px;opacity:.12}
+
+/* work */
+.work .grid{display:grid;gap:12px;margin-top:30px;grid-template-columns:1fr 1fr}
+.work figure{border-radius:var(--r-big);overflow:hidden;background:#000}
+.work img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.work figure:hover img{transform:scale(1.04)}
+.work .a{grid-column:1/-1;aspect-ratio:4/3}
+.work .b{aspect-ratio:3/4}
+.work .c{aspect-ratio:3/4}
+.work .d{grid-column:1/-1;aspect-ratio:16/8}
+.work .a img{object-position:50% 60%}
+
+/* reviews */
+.rev{position:relative;background:var(--graph);overflow:hidden}
+.rev .orb{position:absolute;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,39,.16),transparent 65%);left:-200px;bottom:-100px;animation:drift 30s ease-in-out infinite alternate-reverse;pointer-events:none}
+.lead q{display:block;quotes:none;font-family:'Audiowide';font-size:clamp(24px,6.4vw,46px);line-height:1.22;word-spacing:.1em;margin-top:26px}
+.lead cite{display:block;margin-top:18px;font-style:normal;font-weight:700;color:var(--gold2);font-size:15px}
+.rcards{display:grid;gap:14px;margin-top:40px;position:relative}
+.rc{padding:22px;border-radius:var(--r-big)}
+.rc p{font-size:16px}
+.rc cite{display:block;margin-top:12px;font-style:normal;font-weight:700;font-size:14px;color:var(--mut)}
+.stars{color:var(--gold2);letter-spacing:2px;font-size:15px;margin-bottom:8px}
+
+/* quote */
+.quote{position:relative;background:var(--ink);overflow:hidden}
+.quote .ph{position:absolute;inset:0;opacity:.28}
+.quote .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.quote .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--ink),rgba(13,15,18,.55) 40%,var(--ink))}
+.qpanel{position:relative;margin-top:30px;border-radius:30px;padding:26px 22px;max-width:760px}
+.sentence{font-size:clamp(19px,5vw,26px);line-height:2.1;font-weight:700}
+.sentence input,.sentence select{display:inline-block;min-height:46px;margin:2px 4px;padding:0 14px;border-radius:var(--r-sm);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);font-size:17px;font-weight:600;max-width:100%;transition:border-color .18s,box-shadow .18s;-webkit-appearance:none;appearance:none}
+.sentence select{padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--gold2) 50%),linear-gradient(135deg,var(--gold2) 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 13px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+.sentence select option{color:#111;background:#fff}
+.sentence input{width:11ch;min-width:130px}
+.sentence input::placeholder{color:rgba(238,243,248,.55)}
+.sentence input:focus,.sentence select:focus{outline:none;border-color:var(--gold2);box-shadow:0 0 0 3px rgba(224,187,69,.3)}
+.qpanel .row{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.qpanel .row .btn{flex:1 1 200px}
+.qpanel small{display:block;margin-top:14px;font-size:14px;color:var(--mut)}
+
+footer{padding:36px 0 50px;border-top:1px solid rgba(255,255,255,.1);font-size:14px;color:var(--mut)}
+footer .wrap{display:grid;gap:8px}
+footer b{color:var(--hex)}
+
+/* dock */
+.dock{position:fixed;z-index:60;left:12px;right:12px;bottom:12px;display:flex;gap:6px;padding:6px;border-radius:var(--r-pill);max-width:460px;margin-inline:auto}
+.dock .btn{flex:1;min-height:52px}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+
+@media(min-width:900px){
+ body{padding-bottom:0}
+ .dock{display:none}
+ .wrap{width:min(1180px,100% - 80px)}
+ .nav{top:18px;left:40px;right:40px;padding:8px 8px 8px 28px}
+ .nav b{font-size:19px}
+ .nav .links{display:flex;gap:28px;font-weight:700;font-size:15px}
+ .nav .links a{text-decoration:none;opacity:.85}
+ .nav .links a:hover{opacity:1}
+ .hero{min-height:max(100svh,760px);align-items:center;background:radial-gradient(90% 70% at 20% 30%,#161a21,var(--ink))}
+ .hero .ph{left:auto;width:44%;right:0}
+ .hero .ph img{object-position:50% 38%}
+ .hero .scrim{background:linear-gradient(to right,var(--ink) 0%,rgba(13,15,18,0) 30%)}
+ .hero .in{padding:120px 40px 60px;max-width:1360px;margin-inline:auto}
+ .hero .txt{max-width:56%}
+ .hero h1{font-size:clamp(100px,11.2vw,152px)}
+ .hero .sub{font-size:20px;max-width:36ch}
+ .hero .cta .btn{min-width:190px}
+ .hcard{position:absolute;right:40px;bottom:50px;margin:0;width:320px}
+ .hex-line{width:56%;opacity:.22}
+ .nav .m{display:none}.nav .d{display:inline}.kicker{display:block}.hero .cta .btn{flex:0 0 auto}
+ .sec{padding:140px 0}
+ .panel.on{grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+ .panel .pic{aspect-ratio:5/4}
+ .chips{margin:36px 0 0;padding-left:0;padding-right:0}
+ .ngrid{grid-template-columns:repeat(4,1fr);gap:20px}
+ .addr{grid-template-columns:repeat(3,1fr);gap:30px}
+ .work .grid{grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:auto auto;gap:16px}
+ .work .a{grid-column:1;grid-row:1/3;aspect-ratio:auto;min-height:620px}
+ .work .b,.work .c{aspect-ratio:3/4}
+ .work .d{grid-column:2/4;aspect-ratio:auto;min-height:260px}
+ .rcards{grid-template-columns:repeat(3,1fr);gap:18px}
+ .qpanel{padding:44px 46px}
+ footer .wrap{grid-template-columns:1fr auto}
+}
+@media(prefers-reduced-motion:reduce){
+ *{animation:none!important;transition:none!important}
+ .rv{opacity:1;transform:none}
+ .hex-line path{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav glass" aria-label="Main">
+ <b>N-BAY <i>CUSTOMS</i></b>
+ <div class="links"><a href="#jobs">Jobs</a><a href="#work">Work</a><a href="#reviews">Reviews</a><a href="#quote">Get a quote</a></div>
+ <a class="btn gold" href="tel:+16479040234"><span class="m">Call</span><span class="d">Call (647) 904-0234</span></a>
+</nav>
+
+<header class="hero">
+ <div class="ph"><img src="img/p7.jpg" alt="Inside the N-BAY CUSTOMS shop bay with hexagon ceiling lights" fetchpriority="high"></div>
+ <div class="scrim"></div>
+ <svg class="hex-line" viewBox="0 0 400 300" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M60 30l25-14 25 14v28l-25 14-25-14zM110 58l25-14 25 14v28l-25 14-25-14zM160 30l25-14 25 14v28l-25 14-25-14zM110 114l25-14 25 14v28l-25 14-25-14z"/></svg>
+ <div class="in">
+  <div class="txt">
+   <p class="kicker">N-BAY CUSTOMS &middot; North Bay, ON</p>
+   <h1 class="disp"><span>Tint.</span><span>Cams.</span><span>Mats.</span></h1>
+   <p class="sub">Window tint, dash cam installs and 5D floor mats at 54 Exeter St. Open 9 to 9, every day.</p>
+   <div class="cta">
+    <a class="btn gold" href="tel:+16479040234">Call (647) 904-0234</a>
+    <a class="btn line" href="#quote">Text a quote request</a>
+   </div>
+  </div>
+  <div class="hcard glass">
+   <div class="top"><span class="big">4.9</span><span>Google, 34 reviews</span></div>
+   <p>&ldquo;Great work and very professional.&rdquo;</p>
+   <small>Chris D., Google</small>
+  </div>
+ </div>
+</header>
+
+<section class="sec pick" id="jobs">
+ <div class="orb"></div>
+ <div class="wrap" style="position:relative">
+  <p class="eyebrow">What they do</p>
+  <h2 class="disp">Pick the job.</h2>
+  <div class="chips" role="tablist" aria-label="Jobs">
+   <button class="chip" role="tab" aria-selected="true" data-p="tint">Window tint</button>
+   <button class="chip" role="tab" aria-selected="false" data-p="cam">Dash cams</button>
+   <button class="chip" role="tab" aria-selected="false" data-p="mat">5D floor mats</button>
+   <button class="chip" role="tab" aria-selected="false" data-p="play">CarPlay screens</button>
+  </div>
+
+  <div class="panel on" id="p-tint" role="tabpanel">
+   <div class="pic"><img src="img/p11.jpg" alt="Tinted side windows on a dark sedan at N-BAY CUSTOMS" loading="lazy"></div>
+   <div>
+    <h3>Nano Ceramic window tint</h3>
+    <ul>
+     <li>Up to 95% heat rejection</li>
+     <li>Up to 99% UV protection</li>
+     <li>Clean, precise finish, posted on their Instagram jobs</li>
+    </ul>
+    <a class="btn gold" href="#quote" data-job="Window tint">Ask about tint</a>
+    <p class="src">&ldquo;Can't believe what a difference at good tint will do!&rdquo; Peter H., Google</p>
+   </div>
+  </div>
+
+  <div class="panel" id="p-cam" role="tabpanel">
+   <div class="pic"><img src="img/p7.jpg" alt="The N-BAY CUSTOMS shop where dash cams are shown in person" loading="lazy" style="object-position:50% 60%"></div>
+   <div>
+    <h3>Dash cams, wired in</h3>
+    <ul>
+     <li>Front and rear wired installs</li>
+     <li>More models and more options in stock</li>
+     <li>Look at them in person and talk it through</li>
+    </ul>
+    <span class="deal">Black Friday: 10% off all dashcam models</span><br>
+    <a class="btn gold" href="#quote" data-job="Dash cam">Ask about dash cams</a>
+    <p class="src">&ldquo;Great communication very quick installation of a wired front and Rear dash camera.&rdquo; Chaylene H., Google</p>
+   </div>
+  </div>
+
+  <div class="panel" id="p-mat" role="tabpanel">
+   <div class="pic mat"><img src="img/mat-crop.jpg" alt="A black N-BAY 5D custom-fit floor mat" loading="lazy"></div>
+   <div>
+    <h3>5D custom-fit floor mats</h3>
+    <ul>
+     <li>Custom fit for your vehicle, full front and rear coverage</li>
+     <li>100% waterproof and scratch-resistant</li>
+     <li>2-year warranty</li>
+    </ul>
+    <span class="deal">Starting at $160. $15 off, ends Dec 1</span><br>
+    <a class="btn gold" href="#quote" data-job="5D floor mats">Ask about mats</a>
+    <p class="src">Posted Nov 28 on their Instagram for Black Friday.</p>
+   </div>
+  </div>
+
+  <div class="panel" id="p-play" role="tabpanel">
+   <div class="pic"><img src="img/hummer-crop.jpg" alt="Hummer H2 in the N-BAY CUSTOMS bay under hexagon lights" loading="lazy"></div>
+   <div>
+    <h3>Apple CarPlay screens</h3>
+    <ul>
+     <li>Modern touchscreen with Apple CarPlay</li>
+     <li>Professional installation</li>
+     <li>Done on this Hummer H2, old school SUV, modern tech</li>
+    </ul>
+    <a class="btn gold" href="#quote" data-job="CarPlay screen">Ask about CarPlay</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec nums">
+ <svg class="hexbg" viewBox="0 0 200 200" aria-hidden="true"><path fill="none" stroke="#15130e" stroke-width="3" d="M40 40l30-17 30 17v34l-30 17-30-17zM100 74l30-17 30 17v34l-30 17-30-17zM100 6l30-17 30 17v34l-30 17-30-17zM40 108l30-17 30 17v34l-30 17-30-17z"/></svg>
+ <div class="wrap" style="position:relative">
+  <p class="eyebrow">On Google</p>
+  <h2 class="disp">North Bay checked.</h2>
+  <div class="ngrid">
+   <div class="n rv"><b data-count="4.9" data-dec="1">4.9</b><span>Google rating</span></div>
+   <div class="n rv"><b data-count="34">34</b><span>Google reviews</span></div>
+   <div class="n rv"><b>9<em>&ndash;</em>9</b><span>Open daily, 9 a.m. to 9 p.m.</span></div>
+   <div class="n rv"><b data-count="7">7</b><span>Days a week</span></div>
+  </div>
+  <div class="addr">
+   <div><b>Find the bay</b><br>54 Exeter St, Unit 3<br>North Bay, ON P1B 4V7</div>
+   <div><b>Call</b><br><a href="tel:+16479040234">(647) 904-0234</a></div>
+   <div><b>Instagram</b><br><a href="https://www.instagram.com/nbaycustoms_99/" rel="noopener">@nbaycustoms_99</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec work" id="work">
+ <div class="wrap">
+  <p class="eyebrow">Their photos</p>
+  <h2 class="disp">Recent rides.</h2>
+  <div class="grid">
+   <figure class="a rv"><img src="img/p10.jpg" alt="Black Nissan sports car in the shop" loading="lazy"></figure>
+   <figure class="b rv"><img src="img/p9.jpg" alt="White pickup outside the shop at dusk" loading="lazy"></figure>
+   <figure class="c rv"><img src="img/p11.jpg" alt="Dark sedan with tinted windows" loading="lazy"></figure>
+   <figure class="d rv"><img src="img/p12.jpg" alt="Grey MINI Countryman with dark tinted windows" loading="lazy"></figure>
+  </div>
+ </div>
+</section>
+
+<section class="sec rev" id="reviews">
+ <div class="orb"></div>
+ <div class="wrap" style="position:relative">
+  <p class="eyebrow">Google reviews &middot; 4.9 from 34</p>
+  <div class="lead">
+   <q>Great job ill be back with my other MINI.</q>
+   <cite>Peter H., Google</cite>
+  </div>
+  <div class="rcards">
+   <div class="rc glass"><div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Go here believe me he is the best! Great work and very professional.&rdquo;</p><cite>Chris D., Google</cite></div>
+   <div class="rc glass"><div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;He did a great job, done fast. Best price in town !&rdquo;</p><cite>Jamey C., Google</cite></div>
+   <div class="rc glass"><div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;It was nice that he had some options. We could look at in person and someone to talk to about the difference between them..&rdquo;</p><cite>Chaylene H., Google</cite></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec quote" id="quote">
+ <div class="ph"><img src="img/p7.jpg" alt="" loading="lazy"></div>
+ <div class="wrap" style="position:relative">
+  <p class="eyebrow">Get a quote</p>
+  <h2 class="disp">Text the shop.</h2>
+  <form class="qpanel glass" id="qf" autocomplete="off">
+   <p class="sentence">
+    Hi, it's <input id="qn" placeholder="your name" aria-label="Your name" required>
+    I drive a <input id="qv" placeholder="your vehicle" aria-label="Your vehicle" required>
+    and I want <select id="qj" aria-label="What you need"><option>Window tint</option><option>Dash cam</option><option>5D floor mats</option><option>CarPlay screen</option><option>Something else</option></select>.
+   </p>
+   <div class="row">
+    <button class="btn gold" type="submit">Open my text</button>
+    <a class="btn line" href="tel:+16479040234">Call instead</a>
+   </div>
+   <small>This opens a text to (647) 904-0234 on your phone. Nothing is sent until you press send.</small>
+  </form>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <div><b>N-BAY CUSTOMS</b> &middot; 54 Exeter St, Unit 3, North Bay, ON P1B 4V7 &middot; (647) 904-0234</div>
+  <div>Preview built by JPF. Not live yet.</div>
+ </div>
+</footer>
+
+<div class="dock glass" role="navigation" aria-label="Call or text">
+ <a class="btn gold" href="tel:+16479040234">Call</a>
+ <a class="btn line" href="#quote">Text a quote</a>
+</div>
+
+<script>
+(function(){
+ var chips=document.querySelectorAll('.chip'),panels=document.querySelectorAll('.panel');
+ function show(k){chips.forEach(function(c){c.setAttribute('aria-selected',c.dataset.p===k)});panels.forEach(function(p){p.classList.toggle('on',p.id==='p-'+k)})}
+ chips.forEach(function(c){c.addEventListener('click',function(){show(c.dataset.p)})});
+ document.querySelectorAll('[data-job]').forEach(function(a){a.addEventListener('click',function(){var s=document.getElementById('qj');for(var i=0;i<s.options.length;i++){if(s.options[i].text===a.dataset.job)s.selectedIndex=i}})});
+ document.getElementById('qf').addEventListener('submit',function(e){
+  e.preventDefault();
+  var n=document.getElementById('qn').value.trim(),v=document.getElementById('qv').value.trim(),j=document.getElementById('qj').value;
+  var body='Hi, it\'s '+n+'. I drive a '+v+' and I want '+j+'.';
+  location.href='sms:+16479040234?&body='+encodeURIComponent(body);
+ });
+ var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('in');var b=e.target.querySelector('[data-count]');if(b&&!rm){var t=parseFloat(b.dataset.count),d=+b.dataset.dec||0,s=performance.now();(function f(n){var p=Math.min((n-s)/1100,1);b.textContent=(t*(1-Math.pow(1-p,3))).toFixed(d);if(p<1)requestAnimationFrame(f)})(s)}io.unobserve(e.target)})},{threshold:.2});
+ document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+ setTimeout(function(){document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')})},4000);
+})();
+</script>
+</body>
+</html>

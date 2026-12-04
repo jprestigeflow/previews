@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Vertigo Epoxy Calgary | Metallic and flake epoxy floors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0c1110;      /* green-black from the shadows in their emerald floor */
+  --panel:#121a18;
+  --line:rgba(236,230,218,.12);
+  --bone:#ece6da;
+  --mute:#9aa39f;
+  --gold:#d6a446;     /* the gold in their logo */
+  --emerald:#17a08f;  /* the teal-green in their metallic floor */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--bone);font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.d{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:-.005em;line-height:.9}
+.gold{color:var(--gold)}
+.wrap{width:min(1240px,100% - 32px);margin-inline:auto}
+
+/* ---------- top ---------- */
+.stage{padding:16px 0 0}
+.panel{position:relative;background:radial-gradient(120% 90% at 50% 45%,#16221f 0%,#0f1614 55%,#0b100f 100%);border:1px solid var(--line);border-radius:28px;overflow:hidden;min-height:calc(100svh - 32px);padding:22px 20px 28px}
+nav.top{display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;z-index:5}
+.logo{display:flex;align-items:center;gap:10px}
+.logo img{height:44px;width:auto;margin:-6px -8px -6px -10px}
+.logo span{font-weight:600;font-size:15px;letter-spacing:.02em}
+.pills{display:none;gap:6px}
+.pills a{font-size:13px;padding:8px 16px;border-radius:99px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:#cfd4d1}
+.btn{display:inline-flex;align-items:center;gap:14px;background:var(--gold);color:#16120a;font-weight:600;font-size:15px;padding:8px 8px 8px 20px;border-radius:12px}
+.btn i{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:#16120a;color:var(--gold);font-style:normal;font-size:18px}
+.btn.sm{padding:9px 16px;border-radius:99px;font-size:14px}
+
+.hero{position:relative;display:grid;grid-template-columns:1fr;justify-items:center;padding-top:26px}
+.h-top,.h-bot{width:100%;font-size:clamp(64px,17vw,190px);position:relative;z-index:3}
+.h-top{text-align:left}
+.h-bot{text-align:right;margin-top:-6px}
+.h-bot .fade{background:linear-gradient(90deg,#8f9693 0%,var(--bone) 55%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.capsule{position:relative;z-index:2;width:min(52vw,260px);aspect-ratio:10/15;margin:-34px 0 -40px;border-radius:999px;overflow:hidden;box-shadow:0 0 0 1px rgba(214,164,70,.35),0 30px 90px -20px rgba(23,160,143,.55),0 0 140px -30px rgba(214,164,70,.5)}
+.capsule img{width:100%;height:100%;object-fit:cover}
+.capsule::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 30%,transparent 70%,rgba(0,0,0,.35));pointer-events:none}
+.h-copy{position:relative;z-index:3;width:100%;margin-top:22px}
+.h-copy p{max-width:30ch;color:#c9ccc8;font-size:17px}
+.h-copy .btn{margin-top:20px}
+.badge{display:flex;align-items:center;gap:14px;margin-top:26px}
+.badge b{font-family:Anton,sans-serif;font-size:40px;font-weight:400;color:var(--gold);line-height:1}
+.badge span{font-size:13px;color:var(--mute);line-height:1.35}
+.finishes{display:none}
+
+/* ---------- finishes ---------- */
+section{padding:80px 0}
+.kicker{font-size:14px;color:var(--mute);margin-bottom:14px}
+h2.d{font-size:clamp(52px,11vw,120px)}
+.strips{display:flex;gap:10px;margin-top:40px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.strip{position:relative;flex:0 0 78%;scroll-snap-align:start;height:440px;border-radius:22px;overflow:hidden;border:1px solid var(--line)}
+.strip img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.strip figcaption{position:absolute;left:18px;right:18px;bottom:16px;display:flex;justify-content:space-between;align-items:end;gap:10px}
+.strip figcaption b{font-family:Anton,sans-serif;font-weight:400;font-size:30px;text-transform:uppercase;line-height:.95}
+.strip figcaption span{font-size:13px;color:#d9dcd8;text-align:right}
+.strip::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.65));pointer-events:none}
+.strip figcaption{z-index:2}
+
+/* ---------- mirror (signature) ---------- */
+.mirror{height:220vh;padding:0;position:relative}
+.mirror .pin{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden}
+.mirror .win{position:absolute;inset:0;margin:auto;width:var(--w,30%);height:var(--h,46%);border-radius:var(--r,999px);overflow:hidden;box-shadow:0 0 120px -20px rgba(214,164,70,.45)}
+.mirror video{width:100%;height:100%;object-fit:cover}
+.mirror .win::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,11,.15) 0%,rgba(8,12,11,.1) 40%,rgba(8,12,11,.85) 100%);opacity:var(--k,0)}
+.mirror .say{position:absolute;z-index:2;left:20px;right:20px;bottom:84px;text-align:left;font-size:clamp(50px,13vw,140px);color:var(--bone);pointer-events:none;opacity:var(--k,0);transform:translateY(calc((1 - var(--k,0)) * 40px))}
+.mirror .say .gold{display:block}
+.mirror .note{position:absolute;bottom:28px;left:20px;right:20px;text-align:left;opacity:var(--k,0);font-size:13px;color:#c8ccc9;z-index:2}
+
+/* ---------- numbers ---------- */
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:34px 20px;border-top:2px solid var(--gold);padding-top:34px}
+.nums div:first-child b{color:var(--gold)}
+.nums div b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:clamp(48px,10vw,92px);line-height:.95;color:var(--bone)}
+.nums div span{display:block;margin-top:8px;color:var(--mute);font-size:14px;max-width:20ch}
+.nums small{display:block;grid-column:1/-1;font-size:12px;color:#6f7774}
+
+/* ---------- prep ---------- */
+.prep{display:grid;gap:28px}
+.prep .vid{border-radius:22px;overflow:hidden;aspect-ratio:3/4;max-height:620px;border:1px solid var(--line)}
+.prep .vid video{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.prep ul{list-style:none;margin-top:28px;border-top:1px solid var(--line)}
+.prep li{display:flex;gap:16px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line);font-size:19px}
+.prep li::before{content:"";flex:0 0 10px;height:10px;border-radius:2px;background:var(--gold);transform:translateY(-2px)}
+.prep .src{font-size:12px;color:#6f7774;margin-top:14px}
+
+/* ---------- reviews ---------- */
+.revs{display:grid;gap:34px;margin-top:44px}
+.rev{border-top:1px solid var(--line);padding-top:24px}
+.rev.lead{border-top:2px solid var(--gold)}
+.rev.lead q{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:clamp(30px,6.4vw,58px);line-height:1.02;letter-spacing:-.003em}
+.rev q{display:block;font-size:19px;line-height:1.5;quotes:none}
+.rev .who{margin-top:18px;font-size:14px;color:var(--mute)}
+.rev .st{color:var(--gold);letter-spacing:3px;font-size:14px;margin-bottom:12px}
+
+/* ---------- call ---------- */
+.call{text-align:center;padding:72px 0 96px}
+.call .num{display:block;font-size:clamp(56px,13vw,170px);color:var(--gold);margin:18px 0 22px}
+.call p{color:var(--mute);max-width:44ch;margin:0 auto}
+.call .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.qf{display:grid;gap:10px;max-width:520px;margin:44px auto 0;text-align:left}
+.qf label{font-size:13px;color:var(--mute)}
+.qf input{background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--bone);font:inherit;font-size:18px;padding:10px 0 12px;margin-bottom:8px}
+.qf input:focus{outline:none;border-bottom-color:var(--gold)}
+.qf .btn{justify-self:start;margin-top:8px;border:0;cursor:pointer;font-family:inherit}
+.ghost{display:inline-flex;padding:12px 20px;border-radius:12px;border:1px solid var(--line);font-weight:600;font-size:15px}
+
+footer{border-top:1px solid var(--line);padding:28px 0 110px;font-size:13px;color:#77807c;display:flex;flex-direction:column;gap:6px}
+
+.dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:flex;gap:8px;padding:8px;border-radius:16px;background:rgba(14,20,18,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line)}
+.dock a{flex:1;text-align:center;padding:13px;border-radius:10px;font-weight:600;font-size:15px}
+.dock a:first-child{background:var(--gold);color:#16120a}
+.dock a:last-child{border:1px solid var(--line)}
+
+/* entrance */
+.js .capsule{transform:scale(1.18);filter:blur(10px);opacity:0}
+.js .h-top,.js .h-bot{clip-path:inset(0 0 100% 0);transform:translateY(30px)}
+.js .h-copy,.js .badge{opacity:0}
+.ready .capsule{transform:none;filter:none;opacity:1;transition:transform 1.3s cubic-bezier(.16,.84,.24,1),filter 1s,opacity .8s}
+.ready .h-top,.ready .h-bot{clip-path:inset(0 0 0 0);transform:none;transition:clip-path .9s cubic-bezier(.7,0,.2,1) .45s,transform .9s cubic-bezier(.2,.8,.2,1) .45s}
+.ready .h-bot{transition-delay:.6s}
+.ready .h-copy,.ready .badge{opacity:1;transition:opacity .8s .95s}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- glass layer (Nov 24 polish) ---------- */
+.glass{background:rgba(16,24,22,.55);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 20px 60px -20px rgba(4,8,7,.6)}
+nav.top.glass{position:fixed;top:26px;left:26px;right:26px;z-index:60;border-radius:999px;padding:6px 6px 6px 16px}
+.panel{padding-top:80px}
+.logo span{white-space:nowrap;font-size:14px}
+nav.top.glass .logo img{height:38px}
+.pills a{background:transparent;border-color:transparent;transition:background .18s,color .18s}
+.pills a:hover{background:rgba(255,255,255,.07);color:var(--bone)}
+.btn{border-radius:999px;transition:transform .16s ease,filter .18s;min-height:48px}
+.btn i{border-radius:50%}
+.btn.sm{min-height:44px;padding:0 20px}
+.btn:hover{filter:brightness(1.06)}
+.btn:active,.ghost:active,.dock a:active,.gcard:active{transform:scale(.98)}
+.ghost{border-radius:999px;min-height:48px;align-items:center;transition:transform .16s,background .18s}
+.ghost:hover{background:rgba(255,255,255,.05)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.cap{position:relative;z-index:2;margin:-34px 0 -40px}
+.cap .capsule{margin:0}
+.gcard{position:absolute;left:-84px;bottom:44px;z-index:4;width:172px;display:grid;gap:2px;padding:14px 16px 15px;border-radius:22px;background:rgba(12,18,16,.58);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 20px 60px -20px rgba(4,8,7,.75);transition:transform .16s}
+.gc-top{display:flex;align-items:baseline;gap:10px}
+.gc-top b{font-family:Anton,sans-serif;font-weight:400;font-size:32px;line-height:1;color:var(--gold)}
+.gc-st{color:var(--gold);letter-spacing:2px;font-size:14px}
+.gc-n{font-size:14px;color:#c9ccc8}
+.gcard q{quotes:none;display:block;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.14);font-size:16px;color:var(--bone)}
+.gc-who{font-size:14px;color:#a9b0ad}
+.qzone{position:relative;max-width:560px;margin:48px auto 0}
+.orb{position:absolute;border-radius:50%;pointer-events:none;z-index:0;animation:drift 26s ease-in-out infinite alternate}
+.o1{width:300px;height:300px;left:-70px;top:-50px;background:radial-gradient(circle,rgba(214,164,70,.34),rgba(214,164,70,0) 68%)}
+.o2{width:340px;height:340px;right:-90px;bottom:-80px;background:radial-gradient(circle,rgba(23,160,143,.34),rgba(23,160,143,0) 68%);animation-duration:31s;animation-direction:alternate-reverse}
+@keyframes drift{to{transform:translate(40px,30px) scale(1.08)}}
+.qf.glass{position:relative;z-index:1;margin:0;padding:26px 20px 22px;border-radius:26px;gap:8px;background:rgba(16,24,22,.5)}
+.call .qf-h{font-weight:600;font-size:15px;color:var(--bone);margin:0 0 6px;max-width:none}
+.qf label{font-size:14px;color:#aab2ae}
+.qf input{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06);padding:13px 16px;min-height:50px;margin-bottom:8px;transition:border-color .18s,box-shadow .18s}
+.qf input::placeholder{color:#7d8683}
+.qf input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(214,164,70,.25)}
+.qf .btn{margin-top:10px}
+.dock.glass{border-radius:999px;padding:6px;background:rgba(14,20,18,.6)}
+.dock a{border-radius:999px;min-height:48px;display:flex;align-items:center;justify-content:center;transition:transform .16s}
+.dock a:last-child{border-color:rgba(255,255,255,.18)}
+.js .gcard{opacity:0;transform:translateY(18px) scale(.96)}
+.ready .gcard{opacity:1;transform:none;transition:opacity .8s 1.15s,transform 1s cubic-bezier(.2,.8,.2,1) 1.15s}
+.ready .gcard:active{transform:scale(.98);transition:transform .16s}
+.call{overflow:clip}
+
+@media (min-width:900px){
+  .stage{padding:20px}
+  .panel{padding:26px 40px 36px;min-height:calc(100vh - 40px)}
+  .pills{display:flex}
+  .hero{grid-template-columns:1fr auto 1fr;grid-template-rows:auto auto;align-items:start;padding-top:30px;min-height:calc(100vh - 140px)}
+  .h-top{grid-column:1/3;grid-row:1;font-size:clamp(110px,12.5vw,190px);z-index:3}
+  .cap{grid-column:2;grid-row:1/3;margin:0;align-self:center}
+  .capsule{width:clamp(280px,25vw,360px)}
+  nav.top.glass{top:34px;left:36px;right:36px}
+  .panel{padding-top:88px}
+  .hero{padding-top:14px}
+  .logo span{font-size:15px}
+  nav.top.glass .logo img{height:44px}
+  .gcard{left:-110px;bottom:70px;width:210px}
+  .qf.glass{padding:34px 34px 30px}
+  .h-bot{grid-column:2/4;grid-row:2;align-self:end;font-size:clamp(110px,12.5vw,190px);margin:0}
+  .h-copy{grid-column:1;grid-row:2;align-self:center;margin:0}
+  .badge{position:absolute;left:0;bottom:0}
+  .finishes{display:flex;gap:10px;position:absolute;right:0;top:20px;z-index:4}
+  .finishes a{width:132px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:8px;backdrop-filter:blur(8px)}
+  .finishes img{width:100%;height:120px;object-fit:cover;border-radius:9px}
+  .finishes span{display:block;font-size:12px;margin-top:8px;color:#cfd4d1;line-height:1.3}
+  section{padding:150px 0}
+  .strips{overflow:visible;height:560px}
+  .strip{flex:1;height:100%;transition:flex .8s cubic-bezier(.2,.8,.2,1)}
+  .strip:hover{flex:2.2}
+  .strip:hover img{transform:scale(1.04)}
+  .nums{grid-template-columns:repeat(4,1fr)}
+  .prep{grid-template-columns:1fr 1.1fr;gap:80px;align-items:center}
+  .revs{grid-template-columns:1.6fr 1fr 1fr;align-items:start}
+  .call{padding:150px 0 170px}
+  .mirror .say{left:calc(21% + 44px);right:calc(21% + 44px);bottom:110px;font-size:clamp(64px,7vw,104px)}
+  .mirror .note{left:calc(21% + 44px)}
+  .dock{display:none}
+  footer{flex-direction:row;justify-content:space-between;padding-bottom:40px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  .js .gcard,.orb,.js .capsule,.js .h-top,.js .h-bot,.js .h-copy,.js .badge,.rv{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<div class="stage">
+  <div class="panel">
+    <nav class="top glass">
+      <a class="logo" href="#"><img src="v/logo.png" alt="Vertigo Epoxy logo"><span>Vertigo Epoxy Calgary</span></a>
+      <div class="pills"><a href="#finishes">Finishes</a><a href="#prep">Prep</a><a href="#reviews">Reviews</a><a href="#call">Contact</a></div>
+      <a class="btn sm" href="tel:+14034781115">Call</a>
+    </nav>
+
+    <div class="hero">
+      <h1 class="d h-top"><span class="gold">Not just</span><br>a floor.</h1>
+      <div class="cap"><div class="capsule"><img src="v/emerald-s.jpg" alt="Emerald and gold metallic epoxy floor by Vertigo Epoxy"></div>
+        <a class="gcard" href="#reviews"><span class="gc-top"><b>5.0</b><span class="gc-st" aria-label="5 stars">★★★★★</span></span><span class="gc-n">17 Google reviews</span><q>Looks fantastic.</q><span class="gc-who">Lakha K., Google</span></a></div>
+      <div class="d h-bot" aria-hidden="true"><span class="gold">It's a</span><br><span class="fade">statement.</span></div>
+      <div class="h-copy">
+        <p>Metallic and flake epoxy floors for garages, homes and commercial spaces in Calgary and surroundings.</p>
+        <a class="btn" href="tel:+14034781115">Get a free quote <i>+</i></a>
+      </div>
+      <div class="finishes">
+        <a href="#finishes"><img src="v/emerald.jpg" alt=""><span>Emerald and gold metallic</span></a>
+        <a href="#finishes"><img src="v/graphite.jpg" alt=""><span>Graphite metallic</span></a>
+        <a href="#finishes"><img src="v/garage-flake.jpg" alt=""><span>Flake, 15+ colours</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="finishes">
+  <div class="wrap">
+    <p class="kicker rv">Their recent floors</p>
+    <h2 class="d rv">Pick the finish</h2>
+    <div class="strips">
+      <figure class="strip rv"><img src="v/emerald.jpg" alt="Emerald and gold metallic epoxy" loading="lazy"><figcaption><b>Emerald<br>and gold</b><span>Metallic</span></figcaption></figure>
+      <figure class="strip rv"><img src="v/graphite.jpg" alt="Graphite metallic epoxy with gold veins" loading="lazy"><figcaption><b>Graphite</b><span>Metallic</span></figcaption></figure>
+      <figure class="strip rv"><img src="v/beige.jpg" alt="Beige and white metallic epoxy" loading="lazy"><figcaption><b>Beige<br>and white</b><span>Metallic</span></figcaption></figure>
+      <figure class="strip rv"><img src="v/garage-flake.jpg" alt="Flake epoxy garage floor" loading="lazy"><figcaption><b>Flake</b><span>15+ colours</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="mirror" id="mirror">
+  <div class="pin">
+    <div class="win"><img src="v/graphite-s.jpg" alt="Graphite metallic epoxy floor by Vertigo" style="width:100%;height:100%;object-fit:cover;object-position:50% 75%"></div>
+    <p class="d say">Built to last.<span class="gold">Designed to impress.</span></p>
+    <p class="note">Their words. Graphite metallic floor.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="nums">
+      <div class="rv"><b data-n="500" data-s="+">500+</b><span>garage owners</span></div>
+      <div class="rv"><b data-n="15" data-s="+">15+</b><span>flake colours to choose from</span></div>
+      <div class="rv"><b data-n="5500">5,500</b><span>sq ft community hall floor</span></div>
+      <div class="rv"><b>5.0</b><span>from 17 Google reviews</span></div>
+      <small>Numbers from Vertigo's own Instagram posts and their Google listing.</small>
+    </div>
+  </div>
+</section>
+
+<section id="prep">
+  <div class="wrap prep">
+    <div class="vid rv"><video src="v/prep.mp4" poster="v/prep-poster.jpg" muted loop playsinline autoplay></video></div>
+    <div>
+      <p class="kicker rv">Before the shine</p>
+      <h2 class="d rv">Strong floors<br>aren't made.<br><span class="gold">They're prepared.</span></h2>
+      <ul class="rv">
+        <li>Professional surface preparation</li>
+        <li>Premium-grade coating system</li>
+        <li>Durable, seamless finish</li>
+        <li>Built for real garage use</li>
+      </ul>
+      <p class="src">From Vertigo's own post on what separates a quick coating from a floor system.</p>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <p class="kicker rv">5.0 from 17 Google reviews</p>
+    <h2 class="d rv">What Calgary says</h2>
+    <div class="revs">
+      <figure class="rev lead rv"><div class="st">★★★★★</div><q>Got the flakes finish for my garage and it came out beautifully. The texture and color look even better in person.</q><p style="margin-top:16px;color:#c9ccc8;max-width:52ch">"Gurmeet and Gurkirat were easy to work with and gave solid advice based on my space. No pressure, just honest recommendations."</p><figcaption class="who">Sky B., Google</figcaption></figure>
+      <figure class="rev rv"><div class="st">★★★★★</div><q>Vertigo epoxy did an amazing job in my garage. They are punctual and have a knowledge of what they are doing. I highly recommend this team for any epoxy work.</q><figcaption class="who">Tang H., Google</figcaption></figure>
+      <figure class="rev rv"><div class="st">★★★★★</div><q>I love the work they done on my garage floor. Looks fantastic.</q><figcaption class="who">Lakha K., Google</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="call" id="call">
+  <div class="wrap">
+    <p class="kicker rv">Calgary, Chestermere and surroundings</p>
+    <h2 class="d rv">Your garage deserves<br>more than concrete.</h2>
+    <a class="d num rv" href="tel:+14034781115">403 478 1115</a>
+    <p class="rv">Call or text for a free quote. Send a photo of the floor and the size of the space.</p>
+    <div class="row rv"><a class="btn" href="tel:+14034781115">Call now <i>+</i></a><a class="ghost" href="sms:+14034781115">Text a photo</a></div>
+    <div class="qzone rv"><span class="orb o1" aria-hidden="true"></span><span class="orb o2" aria-hidden="true"></span><form class="qf glass" id="qf"><p class="qf-h">Quote by text</p><label for="qn">Your name</label><input id="qn" name="n" autocomplete="name" placeholder="First name"><label for="qs">The floor</label><input id="qs" name="s" placeholder="Garage, about 400 sq ft, flake"><button class="btn" type="submit">Text this to Vertigo <i>+</i></button></form></div>
+  </div>
+</section>
+
+<footer class="wrap"><span>Vertigo Epoxy Calgary · Chestermere, AB · (403) 478-1115</span><span>Preview built by JPF. Not live yet.</span></footer>
+
+<div class="dock glass"><a href="tel:+14034781115">Call 403 478 1115</a><a href="sms:+14034781115">Text</a></div>
+
+<script>
+addEventListener('load',()=>requestAnimationFrame(()=>document.documentElement.classList.add('ready')));
+setTimeout(()=>document.documentElement.classList.add('ready'),1500);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// mirror: the window opens from a capsule to the full screen as you scroll
+const m=document.getElementById('mirror'),w=m.querySelector('.win');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tick(){const r=m.getBoundingClientRect(),t=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));const k=still?1:Math.min(1,t*1.4);
+  w.style.setProperty('--w',(innerWidth<900?44+56*k:20+38*k)+'%');w.style.setProperty('--h',(62+38*k)+'%');w.style.setProperty('--r',(k>.98?0:(1-k)*400+24)+'px');m.style.setProperty('--k',Math.max(0,(k-.55)/.45).toFixed(3))}
+addEventListener('scroll',tick,{passive:true});tick();
+document.getElementById('qf').addEventListener('submit',e=>{e.preventDefault();const f=e.target;const b='Hi Vertigo, this is '+(f.n.value||'')+'. Quote request: '+(f.s.value||'');location.href='sms:+14034781115?&body='+encodeURIComponent(b)});
+// numbers count up once
+const fmt=n=>n.toLocaleString('en-CA');
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);const b=e.target,n=+b.dataset.n,s=b.dataset.s||'';if(still){return}const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1100),v=Math.round(n*(1-Math.pow(1-p,3)));b.textContent=fmt(v)+s;if(p<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});
+document.querySelectorAll('[data-n]').forEach(b=>co.observe(b));
+</script>
+</body>
+</html>

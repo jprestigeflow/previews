@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mo's Mobile Detail | Mobile Car Detailing in Jacksonville, FL</title>
+<meta name="description" content="Mobile car detailing in Jacksonville, FL. Exterior wash, interior detail and protection at your front door. 5.0 on Google, 64 reviews.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,800;1,6..12,400&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ direction: pinned job board. Trailer-black top, sand lower half, one ember accent. The line "at your front door" is theirs (their own caption).
+ palette: trailer black #121110 + logo ember #e8661a (both from the orange-on-black trailer logo in their Google photo), driveway sand #e7e1d4 (their concrete drives), paper #f7f4ee, Florida sky #2f7fd0 (sky in the Cybertruck and M340i shots, tiny use only)
+ fonts: Titan One (display) + Nunito Sans (body)
+ signature: THE JOB BOARD - tap a car (Cybertruck, M340i, M4, Porsche RSR, Huracan, SQ5), the photo swaps and their own post words show beside it
+ order: nav pill, hero, job board, what he does, reviews, driveway mosaic, hours + quote sentence, footer
+ motion: one load rise on the hero, number count-up, board photo cross-fade; all off for reduced motion */
+:root{--ink:#121110;--ink2:#1c1a18;--ember:#e8661a;--ember-d:#b4480a;--sand:#e7e1d4;--paper:#f7f4ee;--sky:#2f7fd0;--mute:#6b665d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Nunito Sans',system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:17px;line-height:1.55;overflow-x:hidden;padding-bottom:96px}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ember);outline-offset:3px;border-radius:6px}
+.d{font-family:'Titan One',sans-serif;font-weight:400;letter-spacing:-.01em;line-height:.95;word-spacing:.08em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:800;font-size:17px;text-decoration:none;border:0;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s;font-family:inherit}
+.btn:active{transform:scale(.97)}
+.btn-e{background:var(--ember);color:var(--ink);box-shadow:0 14px 34px -14px rgba(232,102,26,.9)}
+.btn-e:hover{background:#f27a30}
+.btn-g{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
+
+/* NAV pill */
+nav{position:fixed;top:12px;left:12px;right:12px;z-index:50;max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 20px;border-radius:999px;background:rgba(18,17,16,.5);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 20px 50px -20px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);color:#fff}
+nav .logo{font-family:'Titan One';font-size:19px;white-space:nowrap}
+nav .logo b{color:var(--ember);font-weight:400}
+nav .links{display:none;gap:26px;font-weight:700;font-size:15px}
+nav .links a{text-decoration:none;opacity:.85}
+nav .links a:hover{opacity:1}
+nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+@media(min-width:900px){nav .links{display:flex}}
+
+/* HERO */
+.hero{position:relative;background:var(--ink);color:#fff;min-height:auto;display:flex;align-items:flex-end;overflow:hidden}
+.hero-ph{position:absolute;left:0;right:0;top:0;height:62%}
+.hero-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.hero-ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,17,16,.5) 0%,rgba(18,17,16,0) 22%,rgba(18,17,16,0) 60%,rgba(18,17,16,1) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:40px;padding-top:min(62vh,520px)}
+.hero h1{font-size:clamp(58px,17vw,84px);text-shadow:0 2px 30px rgba(0,0,0,.45)}
+.hero h1 em{font-style:normal;color:var(--ember)}
+.hero p.lede{margin-top:18px;max-width:460px;font-size:18px;opacity:.92}
+.hero .cta{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px}
+.rate{margin-top:26px;display:inline-flex;align-items:center;gap:14px;padding:14px 20px;border-radius:24px;background:rgba(18,17,16,.55);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 24px 60px -24px rgba(0,0,0,.7);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);max-width:100%}
+.rate .n{font-family:'Titan One';font-size:44px;line-height:1;color:var(--ember)}
+.rate .t{font-size:15px;line-height:1.35}
+.rate .t b{display:block;font-size:16px}
+.rise{opacity:0;transform:translateY(24px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.r2{animation-delay:.12s}.r3{animation-delay:.24s}.r4{animation-delay:.38s}
+@keyframes rise{to{opacity:1;transform:none}}
+@media(min-width:900px){
+ .hero{align-items:center;min-height:100svh}
+ .hero-ph{left:auto;right:0;width:52%;height:auto;bottom:0}
+ .hero-ph:after{background:linear-gradient(90deg,var(--ink) 0%,rgba(18,17,16,0) 35%),linear-gradient(180deg,rgba(18,17,16,.35),rgba(18,17,16,0) 25%)}
+ .hero .wrap{padding-top:130px;padding-bottom:70px}
+ .hero h1{font-size:clamp(100px,10.5vw,148px);max-width:700px}
+ .hero .rate{position:absolute;right:48px;bottom:56px;margin:0}
+ .hero .lede{font-size:20px}
+}
+
+/* sections */
+section{padding:84px 0}
+.eyebrow{font-weight:800;font-size:14px;color:var(--ember-d);letter-spacing:.02em;margin-bottom:12px}
+h2.d{font-size:clamp(46px,11vw,92px)}
+
+/* JOB BOARD */
+.board{background:var(--ink);color:#fff;padding:84px 0 96px}
+.board .eyebrow{color:var(--ember)}
+.bgrid{margin-top:36px;display:grid;gap:22px}
+.chips{display:flex;gap:10px;overflow-x:auto;padding:4px 20px 8px;margin:0 -20px;scroll-snap-type:x proximity;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;scroll-snap-align:start;min-height:48px;padding:0 20px;border-radius:999px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);transition:transform .18s,background .18s,color .18s;white-space:nowrap}
+.chip:active{transform:scale(.97)}
+.chip[aria-selected=true]{background:var(--ember);color:var(--ink);border-color:var(--ember)}
+.stage{position:relative;border-radius:26px;overflow:hidden;background:var(--ink2);aspect-ratio:4/5;max-height:70svh;width:100%}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.stage img.on{opacity:1}
+.stage .tag{position:absolute;left:14px;bottom:14px;z-index:2;font-size:13px;font-weight:800;padding:8px 14px;border-radius:999px;background:rgba(18,17,16,.55);border:1px solid rgba(255,255,255,.25);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.say .num{font-family:'Titan One';font-size:70px;color:var(--ember);line-height:1}
+.say h3{font-size:clamp(36px,8vw,56px);margin:6px 0 14px}
+.say q{display:block;font-size:19px;line-height:1.5;quotes:none;color:#ece7dc}
+.say .src{margin-top:16px;font-size:14px;color:#a8a296}
+.say .src a{color:var(--ember)}
+@media(min-width:900px){
+ .bgrid{grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+ .chips{flex-wrap:wrap;overflow:visible;margin:0;padding:0;grid-column:1/-1;order:-1}
+ .stage{aspect-ratio:4/5;max-height:none;max-width:520px}
+ .say{order:0}
+}
+
+/* DOES */
+.does{background:var(--paper)}
+.doesg{display:grid;gap:40px;margin-top:34px}
+.row{display:grid;grid-template-columns:56px 1fr;gap:6px 16px;padding:22px 0;border-top:2px solid var(--ink)}
+.row:last-child{border-bottom:2px solid var(--ink)}
+.row .i{font-family:'Titan One';font-size:30px;color:var(--ember-d);line-height:1}
+.row h3{font-family:'Titan One';font-weight:400;font-size:28px;line-height:1.05}
+.row p{grid-column:2;color:var(--mute);font-size:17px}
+.dph{border-radius:26px;overflow:hidden;aspect-ratio:4/5}
+.dph img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+@media(min-width:900px){.doesg{grid-template-columns:1fr 1fr;gap:70px;align-items:center}.dph{aspect-ratio:3/4}}
+
+/* REVIEWS */
+.rev{background:var(--sand)}
+.big{margin-top:30px;font-family:'Titan One';font-size:clamp(30px,6.8vw,64px);line-height:1.08;letter-spacing:-.01em;max-width:1000px}
+.big small{display:block;margin-top:18px;font-family:'Nunito Sans';font-weight:800;font-size:16px;letter-spacing:0;color:var(--ember-d)}
+.rgrid{margin-top:48px;display:grid;gap:14px}
+.card{padding:24px;border-radius:24px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 20px 50px -26px rgba(18,17,16,.35);-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%)}
+.card p{font-size:17px}
+.card .w{margin-top:14px;font-weight:800;font-size:15px}
+.card .w span{color:var(--mute);font-weight:600}
+@media(min-width:900px){.rgrid{grid-template-columns:repeat(3,1fr)}}
+.orb{position:relative;overflow:hidden}
+.orb:before,.orb:after{content:"";position:absolute;border-radius:50%;pointer-events:none;filter:blur(40px)}
+.orb:before{width:420px;height:420px;right:-120px;top:30%;background:radial-gradient(circle,rgba(232,102,26,.28),transparent 70%);animation:dr 26s ease-in-out infinite alternate}
+.orb:after{width:360px;height:360px;left:-120px;bottom:-60px;background:radial-gradient(circle,rgba(47,127,208,.22),transparent 70%);animation:dr 30s ease-in-out infinite alternate-reverse}
+@keyframes dr{to{transform:translate(60px,-40px)}}
+.orb>*{position:relative;z-index:1}
+
+/* MOSAIC */
+.mos{background:var(--ink);color:#fff;padding:84px 0}
+.mos .eyebrow{color:var(--ember)}
+.mg{margin-top:32px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.mg figure{border-radius:20px;overflow:hidden;position:relative;aspect-ratio:3/4}
+.mg figure:nth-child(1),.mg figure:nth-child(4){aspect-ratio:3/4.6}
+.mg img{width:100%;height:100%;object-fit:cover}
+.mg figcaption{position:absolute;left:10px;bottom:10px;font-size:13px;font-weight:800;padding:6px 12px;border-radius:999px;background:rgba(18,17,16,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.22)}
+@media(min-width:900px){.mg{grid-template-columns:repeat(6,1fr)}}
+
+/* VISIT + QUOTE */
+.visit{background:var(--paper)}
+.vg{display:grid;gap:44px}
+.hrs{margin-top:22px;border-top:2px solid var(--ink)}
+.hrs div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #d6d0c3;font-weight:700}
+.hrs div span:last-child{font-weight:600;color:var(--mute)}
+.hrs .today{color:var(--ember-d)}
+.hrs .today span:last-child{color:var(--ember-d);font-weight:800}
+.addr{margin-top:20px;color:var(--mute);font-size:16px}
+.addr b{color:var(--ink)}
+.qp{padding:28px 22px;border-radius:28px;background:var(--ink);color:#fff;position:relative;overflow:hidden;box-shadow:0 30px 70px -30px rgba(18,17,16,.7)}
+.qp:before{content:"";position:absolute;width:340px;height:340px;right:-120px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(232,102,26,.4),transparent 70%)}
+.qp>*{position:relative}
+.qp h3{font-size:clamp(34px,8vw,48px);margin-bottom:18px}
+.sent{font-size:19px;line-height:2.5}
+.sent input,.sent select{font:inherit;font-weight:700;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:6px 14px;min-height:46px;width:100%;max-width:100%;margin:2px 0;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.sent select option{color:#111}
+.sent input::placeholder{color:#b9b3a6;font-weight:600}
+.sent input:focus,.sent select:focus{outline:none;border-color:var(--ember);box-shadow:0 0 0 3px rgba(232,102,26,.4)}
+.qp .btn{margin-top:14px;width:100%}
+.qp .fine{margin-top:12px;font-size:14px;color:#b9b3a6}
+@media(min-width:900px){.vg{grid-template-columns:1fr 1fr;gap:80px;align-items:start}.sent input,.sent select{width:auto;min-width:180px}.qp{padding:40px}}
+
+footer{background:var(--ink);color:#a8a296;padding:36px 0 44px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+/* DOCK */
+.dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;max-width:480px;margin:0 auto;display:flex;gap:8px;padding:8px;border-radius:999px;background:rgba(18,17,16,.55);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 24px 60px -20px rgba(0,0,0,.7);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%)}
+.dock a{flex:1;min-height:50px}
+@media(min-width:900px){body{padding-bottom:0}.dock{display:none}}
+@media(prefers-reduced-motion:reduce){.rise{animation:none;opacity:1;transform:none}.orb:before,.orb:after{animation:none}html{scroll-behavior:auto}.stage img{transition:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="logo">Mo's <b>Mobile</b> Detail</span>
+  <div class="links"><a href="#board">Recent jobs</a><a href="#does">What he does</a><a href="#reviews">Reviews</a><a href="#quote">Quote</a></div>
+  <a class="btn btn-e" href="tel:+19047131550">Call</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-ph"><img src="img/p3.jpg" alt="Red BMW M340i detailed in a Jacksonville driveway" fetchpriority="high"></div>
+  <div class="wrap">
+    <h1 class="d rise">Detailed<br>at your<br><em>front door.</em></h1>
+    <p class="lede rise r2">Mobile car detailing in Jacksonville, FL. Mo pulls up, washes, cleans the inside and protects the paint, right where you park.</p>
+    <div class="cta rise r3">
+      <a class="btn btn-e" href="tel:+19047131550">Call (904) 713-1550</a>
+      <a class="btn btn-g" href="#quote">Ask for a quote</a>
+    </div>
+    <div class="rate rise r4"><span class="n" data-count="5.0" data-dec="1">5.0</span><span class="t"><b>64 reviews on Google</b>Mon to Sat, 7 a.m. to 6 p.m.</span></div>
+  </div>
+</header>
+
+<section class="board" id="board">
+  <div class="wrap">
+    <div class="eyebrow">Recent jobs from their Instagram</div>
+    <h2 class="d">The job board.</h2>
+    <div class="bgrid">
+      <div class="chips" role="tablist" aria-label="Pick a job">
+        <button class="chip" role="tab" aria-selected="true" data-i="0">BMW M4</button>
+        <button class="chip" role="tab" aria-selected="false" data-i="1">Cybertruck</button>
+        <button class="chip" role="tab" aria-selected="false" data-i="2">BMW M340i</button>
+        <button class="chip" role="tab" aria-selected="false" data-i="3">Porsche RSR</button>
+        <button class="chip" role="tab" aria-selected="false" data-i="4">Lamborghini Huracan</button>
+        <button class="chip" role="tab" aria-selected="false" data-i="5">Audi SQ5</button>
+      </div>
+      <div class="stage" id="stage">
+        <img class="on" src="img/p1.jpg" alt="Black BMW M4 on wet pavement after a wash" style="object-position:20% 50%">
+        <img src="img/p2.jpg" alt="Tesla Cybertruck in a driveway" loading="lazy">
+        <img src="img/p3.jpg" alt="Red BMW M340i on a driveway" loading="lazy">
+        <img src="img/p4c.jpg" alt="Porsche RSR with carbon wing" loading="lazy" style="object-position:50% 70%">
+        <img src="img/p5.jpg" alt="Lamborghini Huracan interior" loading="lazy">
+        <img src="img/p6.jpg" alt="Audi SQ5 parked after detailing" loading="lazy">
+        <span class="tag" id="tag">Post, Nov 5 2026</span>
+      </div>
+      <div class="say" aria-live="polite">
+        <div class="num" id="num">01</div>
+        <h3 class="d" id="jt">BMW M4</h3>
+        <q id="jq">"M4 to Lambo combo"</q>
+        <div class="src" id="js">From their Instagram, <a id="jl" href="https://www.instagram.com/p/DfX0tYVB5b6/" target="_blank" rel="noopener">see the post</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="does" id="does">
+  <div class="wrap">
+    <div class="eyebrow">What Mo does</div>
+    <h2 class="d">Outside,<br>inside, done.</h2>
+    <div class="doesg">
+      <div>
+        <div class="row"><span class="i">01</span><h3>Deep exterior wash</h3><p>Their words on the Audi SQ5 job: "a deep exterior wash."</p></div>
+        <div class="row"><span class="i">02</span><h3>Spotless interior</h3><p>"A spotless interior." Customers write about how the car smells after.</p></div>
+        <div class="row"><span class="i">03</span><h3>Protected finish</h3><p>"Every inch was cleaned and protected to bring back that showroom finish."</p></div>
+        <div class="row"><span class="i">04</span><h3>Platinum Package</h3><p>Done on a Lamborghini Huracan to get it ready for the client's photo shoot.</p></div>
+        <div class="row"><span class="i">05</span><h3>At your home</h3><p>"Quality at the comfort of your home." Mobile, so the car never leaves your driveway.</p></div>
+      </div>
+      <div class="dph"><img src="img/p7.jpg" alt="Green sedan after a wash next to Mo's trailer with the orange logo" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="rev orb" id="reviews">
+  <div class="wrap">
+    <div class="eyebrow">64 reviews on Google, 5.0</div>
+    <h2 class="d">Straight from<br>their customers.</h2>
+    <p class="big">"My car looks absolutely amazing and smells SO good! He did an amazing job and was so kind throughout the whole experience."<small>Miranda M., Google</small></p>
+    <div class="rgrid">
+      <div class="card"><p>"This was the BEST detailing I’ve ever had! He showed up early did an amazing job and had my car smelling and looking brand new! I would recommend him to everyone I know!! If I could put 6 stars I would."</p><div class="w">Djani B. <span>Google</span></div></div>
+      <div class="card"><p>"He did an amazing job. Super detailed and respectful. He took his time to ensure that our vehicles were spotless. We have never seen or cars THIS LEVEL or clean before. Thank you."</p><div class="w">Zanin B. <span>Google</span></div></div>
+      <div class="card"><p>"Took my car here and I’ve never had a detail like this. I opened the car door and I no longer sense the bad smell. The car smells great and looks great! Looks straight out of the dealership …"</p><div class="w">Rozh A. <span>Google</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="mos">
+  <div class="wrap">
+    <div class="eyebrow">From the driveway</div>
+    <h2 class="d">More of<br>the work.</h2>
+    <div class="mg">
+      <figure><img src="img/p10.jpg" alt="Grey sports car parked on a front lawn" loading="lazy"><figcaption>Front lawn</figcaption></figure>
+      <figure><img src="img/p11.jpg" alt="Two jet skis on a trailer" loading="lazy"><figcaption>Jet skis</figcaption></figure>
+      <figure><img src="img/p9.jpg" alt="White SUV in a parking lot" loading="lazy"><figcaption>White SUV</figcaption></figure>
+      <figure><img src="img/p12.jpg" alt="Black leather car interior" loading="lazy"><figcaption>Interior</figcaption></figure>
+      <figure><img src="img/p8.jpg" alt="Red truck interior with Ram wheel" loading="lazy"><figcaption>Truck cab</figcaption></figure>
+      <figure><img src="img/p2.jpg" alt="Tesla Cybertruck in a driveway" loading="lazy"><figcaption>Cybertruck</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="quote">
+  <div class="wrap vg">
+    <div>
+      <div class="eyebrow">Hours and area</div>
+      <h2 class="d">Book a<br>time.</h2>
+      <div class="hrs" id="hrs">
+        <div data-d="1"><span>Monday</span><span>7 a.m. to 6 p.m.</span></div>
+        <div data-d="2"><span>Tuesday</span><span>7 a.m. to 6 p.m.</span></div>
+        <div data-d="3"><span>Wednesday</span><span>7 a.m. to 6 p.m.</span></div>
+        <div data-d="4"><span>Thursday</span><span>7 a.m. to 6 p.m.</span></div>
+        <div data-d="5"><span>Friday</span><span>7 a.m. to 6 p.m.</span></div>
+        <div data-d="6"><span>Saturday</span><span>7 a.m. to 6 p.m.</span></div>
+        <div data-d="0"><span>Sunday</span><span>Closed</span></div>
+      </div>
+      <p class="addr">Serving <b>Jacksonville, FL</b>. Studio address on their Instagram: 2990 Philips Hwy, Jacksonville, FL 32207.</p>
+    </div>
+    <form class="qp" id="qf">
+      <h3 class="d">Get a quote.</h3>
+      <div class="sent">Hi Mo, I have a <input id="car" placeholder="year, make, model" aria-label="Vehicle" required> in <input id="area" placeholder="your area" aria-label="Area">. I need <select id="need" aria-label="What you need"><option>an exterior wash</option><option>an interior detail</option><option>the full treatment</option><option>something else</option></select>. I'm <input id="nm" placeholder="your name" aria-label="Your name" required>.</div>
+      <button class="btn btn-e" type="submit">Text this to Mo</button>
+      <p class="fine">Opens your messages with this note ready to send to (904) 713-1550.</p>
+    </form>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>Preview built by JPF. Not live yet.</span><span>Mo's Mobile Detail, Jacksonville, FL</span></div></footer>
+
+<div class="dock"><a class="btn btn-e" href="tel:+19047131550">Call</a><a class="btn btn-g" href="sms:+19047131550">Text</a></div>
+
+<script>
+(function(){
+var jobs=[
+ {t:"BMW M4",q:"“M4 to Lambo combo”",l:"https://www.instagram.com/p/DfX0tYVB5b6/",d:"Post, Nov 5 2026"},
+ {t:"Tesla Cybertruck",q:"“Cyber Truck. Quality at the comfort of your home.”",l:"https://www.instagram.com/p/DezpUaNB9bp/",d:"Post, Oct 22 2026"},
+ {t:"BMW M340i",q:"“M340i. Quality at your front door.”",l:"https://www.instagram.com/p/Der9FgOBWgi/",d:"Post, Oct 19 2026"},
+ {t:"Porsche RSR",q:"“Throwback to detailing this beautiful Porsche RSR.”",l:"https://www.instagram.com/p/DcTkkuRRgXX/",d:"Post, Aug 21 2026"},
+ {t:"Lamborghini Huracan",q:"“Platinum Package was performed on this beautiful car. Had got it ready for a photo shoot the client had scheduled.”",l:"https://www.instagram.com/p/DbtdU8WhfhT/",d:"Post, Aug 6 2026"},
+ {t:"Audi SQ5",q:"“From a deep exterior wash to a spotless interior, every inch was cleaned and protected to bring back that showroom finish.”",l:"https://www.instagram.com/p/DbQ-GSsRxRl/",d:"Post, Jul 26 2026"}
+];
+var chips=[].slice.call(document.querySelectorAll('.chip')),imgs=[].slice.call(document.querySelectorAll('#stage img'));
+function pick(i){
+ chips.forEach(function(c,k){c.setAttribute('aria-selected',k===i)});
+ imgs.forEach(function(m,k){m.classList.toggle('on',k===i)});
+ var j=jobs[i];
+ document.getElementById('num').textContent='0'+(i+1);
+ document.getElementById('jt').textContent=j.t;
+ document.getElementById('jq').textContent=j.q;
+ document.getElementById('jl').href=j.l;
+ document.getElementById('tag').textContent=j.d;
+}
+chips.forEach(function(c,k){c.addEventListener('click',function(){pick(k)})});
+// quote -> sms
+document.getElementById('qf').addEventListener('submit',function(e){
+ e.preventDefault();
+ var a=document.getElementById('area').value.trim();
+ var m="Hi Mo, I have a "+document.getElementById('car').value.trim()+(a?" in "+a:"")+". I need "+document.getElementById('need').value+". I'm "+document.getElementById('nm').value.trim()+".";
+ location.href="sms:+19047131550?&body="+encodeURIComponent(m);
+});
+// today's hours
+var dd=new Date().getDay(),el=document.querySelector('#hrs [data-d="'+dd+'"]');if(el)el.classList.add('today');
+// count-up
+var n=document.querySelector('[data-count]');
+if(n&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver' in window){
+ var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){io.disconnect();var s=performance.now();(function f(t){var p=Math.min((t-s)/1200,1);n.textContent=(5*p).toFixed(1);if(p<1)requestAnimationFrame(f)})(s)}})});io.observe(n);
+}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emanka Mobile Detailing | Mobile car detailing in Atlanta, GA</title>
+<meta name="description" content="Mobile car detailing in Atlanta, GA. 5.0 on Google from 25 reviews. Call or text (678) 677-3127.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ direction: video-led, light "sunlit driveway" page. Foam-on-wheel video owns the top, then big real photos on pale sky-haze.
+ palette: ink #0b1217 (Range Rover paint, photo 7) / haze #e8eef3 (sky haze, photos 7+9) / sky #2c7be0 (Corvette sky, photo 9) / concrete #cdbfa5 (driveway, photo 7) / foam #ffffff (wheel foam, hero video)
+ fonts: Reem Kufi (display, wide geometric) + Lora (body)
+ signature: fill-in-the-blank quote sentence that texts Eman, plus a sideways job rail built from their real posts
+ order: video hero > photo band > services list > job rail > reviews on orbs > interior pair > quote + area/hours > footer
+ motion: one hero load sequence, count-up once, gentle photo scale on scroll; reduced-motion respected */
+:root{--ink:#0b1217;--haze:#e8eef3;--sky:#2c7be0;--sky-d:#1a5bb4;--conc:#cdbfa5;--foam:#fff;--r-pill:999px;--r-big:26px;--r-sm:14px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Lora',Georgia,serif;font-size:17px;line-height:1.6;color:var(--ink);background:var(--haze);overflow-x:hidden;padding-bottom:96px}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,.d,.btn,.nav,.job p b,cite,.facts dt,.mosaic figcaption,.stat{word-spacing:.14em}
+h1,h2,h3,.d{font-family:'Reem Kufi',sans-serif;font-weight:700;letter-spacing:-.01em;word-spacing:.12em;line-height:1}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:var(--r-pill);font:600 17px 'Reem Kufi',sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .18s,background .18s,box-shadow .18s}
+.btn:active{transform:scale(.97)}
+.btn.main{background:var(--sky);color:#fff;box-shadow:0 10px 30px -10px rgba(44,123,224,.7)}
+.btn.main:hover{background:var(--sky-d)}
+.btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%)}
+
+/* nav pill */
+.nav{position:fixed;z-index:50;top:12px;left:12px;right:12px;max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 7px 7px 20px;border-radius:var(--r-pill);background:rgba(11,18,23,.42);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 20px 50px -20px rgba(11,18,23,.5);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);color:#fff}
+.nav b{font:700 18px 'Reem Kufi';word-spacing:.1em;white-space:nowrap}
+.nav .links{display:none;gap:26px;font:500 16px 'Reem Kufi'}
+.nav .links a{text-decoration:none;opacity:.9}.nav .links a:hover{opacity:1}
+.nav .btn{min-height:44px;padding:0 20px}
+@media(min-width:820px){.nav .links{display:flex}.nav{top:18px}}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:640px;max-height:980px;background:var(--ink);color:#fff;overflow:hidden;display:flex;align-items:flex-end}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,18,23,.5) 0%,rgba(11,18,23,0) 26%,rgba(11,18,23,0) 38%,rgba(11,18,23,.82) 100%)}
+.hero .in{position:relative;z-index:2;width:100%;padding:0 22px 104px}
+.hero h1{font-size:clamp(52px,15.5vw,128px);max-width:11ch;text-shadow:0 2px 40px rgba(0,0,0,.35)}
+.hero h1 span{display:block}
+.hero .row{display:flex;flex-direction:column}.hero .gcard{order:-1;align-self:flex-start}
+.hero p.lede{max-width:34ch;margin:16px 0 20px;font-size:18px;color:rgba(255,255,255,.92)}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.gcard{position:relative;display:inline-flex;gap:12px;align-items:center;margin-bottom:18px;padding:9px 16px 9px 12px;border-radius:var(--r-big);background:rgba(11,18,23,.4);border:1px solid rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 20px 60px -20px rgba(11,18,23,.6);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);max-width:360px}
+.gcard .n{font:700 34px 'Reem Kufi';line-height:1}
+.gcard small{display:block;font-size:14.5px;line-height:1.35;color:rgba(255,255,255,.92)}
+.gcard .st{color:#ffd45a;letter-spacing:2px;font-size:15px}
+.hero .poster{background-size:cover}
+.hv-d{display:none}
+@media(min-width:760px){.hv-m{display:none}.hv-d{display:block}.hero .in{padding:0 max(22px,calc((100vw - 1240px)/2 + 22px)) 64px}.gcard{margin-bottom:0}.hero h1{max-width:14ch}.hero .row{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:40px}.hero .gcard{order:0;align-self:auto}.gcard{margin:0}}
+/* load sequence */
+.hero h1 span,.hero .lede,.hero .cta,.gcard{opacity:0;transform:translateY(26px);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 span:nth-child(1){animation-delay:.15s}.hero h1 span:nth-child(2){animation-delay:.3s}.hero .lede{animation-delay:.5s}.hero .cta{animation-delay:.62s}.gcard{animation-delay:.8s}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* sections */
+section{padding:84px 0}
+h2{font-size:clamp(38px,9vw,84px);max-width:13ch}
+.kick{max-width:44ch;margin-top:18px;color:#3a4650}
+
+/* photo band */
+.band{padding:56px 0 0}
+.mosaic{display:grid;gap:12px;grid-template-columns:1fr 1fr;margin-top:34px}
+.mosaic figure{position:relative;border-radius:var(--r-big);overflow:hidden;background:var(--conc);min-height:0}
+.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.mosaic figure:hover img{transform:scale(1.04)}
+.mosaic .a{grid-column:1/3;aspect-ratio:4/5}
+.mosaic .b,.mosaic .c{aspect-ratio:3/4}
+.mosaic .d2{grid-column:1/3;aspect-ratio:16/9}
+.mosaic .a img{object-position:50% 70%}
+.mosaic figcaption{position:absolute;left:12px;bottom:12px;padding:6px 14px;border-radius:var(--r-pill);font:600 14px 'Reem Kufi';color:#fff;background:rgba(11,18,23,.4);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+@media(min-width:860px){.mosaic{grid-template-columns:repeat(12,1fr);grid-template-rows:auto;gap:16px}.mosaic .a{grid-column:1/6;grid-row:1/3;aspect-ratio:auto;min-height:760px}.mosaic .b{grid-column:6/9;aspect-ratio:3/4}.mosaic .c{grid-column:9/13;aspect-ratio:3/4;margin-top:60px}.mosaic .d2{grid-column:6/13;aspect-ratio:16/8}}
+
+/* services */
+.svc{margin-top:40px;border-top:1px solid rgba(11,18,23,.2)}
+.svc div{display:grid;grid-template-columns:1fr;gap:4px;padding:22px 0;border-bottom:1px solid rgba(11,18,23,.2)}
+.svc h3{font-size:clamp(26px,6vw,40px)}
+.svc p{max-width:52ch;color:#3a4650}
+.svc small{font-size:14px;color:var(--sky-d);font-family:'Reem Kufi';font-weight:600}
+@media(min-width:860px){.svc div{grid-template-columns:1fr 1.2fr;align-items:baseline;gap:40px;padding:30px 0}}
+
+/* job rail */
+.rail{background:var(--ink);color:#fff;padding:84px 0}
+.rail h2{color:#fff}
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px 22px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.track::-webkit-scrollbar{display:none}
+.job{flex:0 0 min(74vw,330px);scroll-snap-align:center;border-radius:var(--r-big);overflow:hidden;background:#162029;border:1px solid rgba(255,255,255,.1)}
+.job img,.job video{width:100%;aspect-ratio:4/5;object-fit:cover}
+.job p{padding:16px 18px 20px;font-size:16px;line-height:1.45;color:rgba(255,255,255,.88)}
+.job p b{display:block;font:600 19px 'Reem Kufi';margin-bottom:4px;color:#fff;word-spacing:.1em}
+@media(min-width:860px){.track{padding-left:max(22px,calc((100vw - 1240px)/2 + 22px))}.job{flex-basis:340px}}
+
+/* reviews */
+.revs{position:relative;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none;animation:drift 26s ease-in-out infinite alternate}
+.o1{width:420px;height:420px;background:#9cc3f0;top:-60px;right:-120px}
+.o2{width:380px;height:380px;background:var(--conc);bottom:40px;left:-140px;animation-delay:-9s}
+@keyframes drift{to{transform:translate(-50px,40px)}}
+.lead{position:relative;margin:34px 0 36px;font:500 clamp(24px,5.6vw,46px)/1.28 'Lora',serif;max-width:28ch}
+.lead cite{display:block;margin-top:18px;font:600 17px 'Reem Kufi';font-style:normal;color:var(--sky-d)}
+.cards{position:relative;display:grid;gap:14px}
+.card{padding:24px;border-radius:var(--r-big);background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 20px 60px -24px rgba(11,18,23,.3);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%)}
+.card p{font-size:17px}
+.card cite{display:block;margin-top:12px;font:600 16px 'Reem Kufi';font-style:normal;color:var(--sky-d)}
+.stat{position:relative;display:flex;gap:28px;align-items:baseline;margin-top:42px;font-family:'Reem Kufi'}
+.stat b{font-size:clamp(54px,12vw,100px);line-height:1}
+.stat span{font-size:17px;color:#3a4650}
+@media(min-width:860px){.cards{grid-template-columns:repeat(3,1fr)}}
+
+/* interior pair */
+.pair{display:grid;gap:12px;margin-top:34px}
+.pair figure{border-radius:var(--r-big);overflow:hidden;aspect-ratio:4/3;background:var(--conc)}
+.pair img{width:100%;height:100%;object-fit:cover}
+@media(min-width:860px){.pair{grid-template-columns:1fr 1fr}.pair figure{aspect-ratio:16/10}}
+
+/* quote */
+.quote{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.quote .o3{width:460px;height:460px;background:#1c4f94;top:-120px;left:-140px;opacity:.55}
+.quote .o4{width:340px;height:340px;background:#5a5240;bottom:-100px;right:-80px;opacity:.5;animation-delay:-12s}
+.quote h2{color:#fff;position:relative;max-width:12ch}
+.qgrid{position:relative;display:grid;gap:34px;margin-top:34px}
+.panel{padding:26px 22px;border-radius:var(--r-big);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 30px 80px -30px rgba(0,0,0,.6);backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%)}
+.sent{font:500 clamp(21px,5vw,28px)/2.15 'Lora',serif}
+.sent input,.sent select{font:inherit;font-size:18px;line-height:1.2;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.34);border-radius:var(--r-sm);padding:6px 12px;margin:0 2px;min-height:44px;max-width:100%;width:100%;transition:border-color .18s,background .18s}
+.sent input::placeholder{color:rgba(255,255,255,.55)}
+.sent input:focus,.sent select:focus{outline:none;border-color:var(--sky);background:rgba(44,123,224,.2);box-shadow:0 0 0 3px rgba(44,123,224,.45)}
+.sent select option{color:#000}
+.sent label{display:block}
+.panel .btn{margin-top:18px;width:100%}
+.panel small{display:block;margin-top:12px;font-size:14px;color:rgba(255,255,255,.75)}
+.facts{position:relative;font-size:17px}
+.facts dt{font:600 20px 'Reem Kufi';margin-top:22px;color:#fff;word-spacing:.1em}
+.facts dt:first-child{margin-top:0}
+.facts dd{color:rgba(255,255,255,.82);margin:2px 0 0}
+.facts a{color:#fff}
+@media(min-width:860px){.qgrid{grid-template-columns:1.3fr 1fr;gap:70px;align-items:start}.panel{padding:40px}.sent{line-height:2.3}.sent input,.sent select{width:auto;min-width:200px}}
+
+footer{padding:34px 0 20px;font-size:14.5px;color:#46525c}
+footer .wrap{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+
+/* dock */
+.dock{position:fixed;z-index:60;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:flex;gap:8px;padding:8px;max-width:440px;margin:0 auto;border-radius:var(--r-pill);background:rgba(232,238,243,.62);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 20px 50px -18px rgba(11,18,23,.55);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%)}
+.dock .btn{flex:1;min-height:48px}
+.dock .btn.t{background:rgba(11,18,23,.9);color:#fff}
+@media(min-width:860px){.dock{display:none}body{padding-bottom:0}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s}
+.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.hero h1 span,.hero .lede,.hero .cta,.gcard,.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <b>Emanka Mobile Detailing</b>
+  <div class="links"><a href="#work">Work</a><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#quote">Get a quote</a></div>
+  <a class="btn main" href="tel:+16786773127">Call</a>
+</nav>
+
+<header class="hero">
+  <video class="hv-m" id="hvm" poster="video/hero-clean-poster.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true"><source src="video/hero-clean.mp4" type="video/mp4"></video>
+  <video class="hv-d" id="hvd" poster="video/band-poster.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true"><source src="video/band.mp4" type="video/mp4"></video>
+  <div class="in">
+    <div class="row">
+      <div>
+        <h1><span>Mobile car</span><span>detailing.</span><span>Atlanta.</span></h1>
+        <p class="lede">Interior, exterior and headlights, done where you park. 5.0 on Google.</p>
+        <div class="cta">
+          <a class="btn main" href="tel:+16786773127">Call (678) 677-3127</a>
+          <a class="btn ghost" href="#quote">Get a quote</a>
+        </div>
+      </div>
+      <div class="gcard" aria-label="Google rating">
+        <div class="n">5.0</div>
+        <div><span class="st" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><small>25 Google reviews.<br>&ldquo;My car literally looks brand new!&rdquo;</small></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <h2 class="rv">Recent work.</h2>
+    <div class="mosaic">
+      <figure class="a rv"><img src="img/p7.jpg" alt="Black SUV front wheel and fender with a deep gloss finish" loading="lazy"><figcaption>Paint and wheels</figcaption></figure>
+      <figure class="b rv"><img src="img/p9.jpg" alt="Silver sports car with black stripes after a detail" loading="lazy" style="object-position:50% 62%"></figure>
+      <figure class="c rv"><img src="img/p8.jpg" alt="Grey crossover parked after a detail" loading="lazy" style="object-position:50% 62%"></figure>
+      <figure class="d2 rv"><img src="img/p10.jpg" alt="Champagne sedan parked after a full detail" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <h2 class="rv">What Eman does to your car.</h2>
+    <p class="kick rv">Everything below comes from their own posts and customer reviews. Call or text to ask about the rest.</p>
+    <div class="svc">
+      <div class="rv"><h3>Exterior detail</h3><p>A full exterior detail to bring back the showroom shine.</p></div>
+      <div class="rv"><h3>Interior detail</h3><p>Interiors cleaned top to bottom, including pet hair removal.</p></div>
+      <div class="rv"><h3>Headlight restoration</h3><p>Headlight restoration, posted on their Instagram and praised in a customer review.</p></div>
+      <div class="rv"><h3>Wheels and tires</h3><p>Iron remover on the wheels, ceramic tire sealant on the rubber.</p></div>
+      <div class="rv"><h3>Engine bay clean</h3><p>A deep exterior detail plus an engine bay clean, as on an engine-swapped Infiniti G37s.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="rail" aria-label="Recent jobs">
+  <div class="wrap"><h2 class="rv">Recent jobs from Instagram.</h2></div>
+  <div class="track">
+    <article class="job"><video poster="video/band-poster.jpg" muted loop playsinline autoplay preload="metadata"><source src="video/band.mp4" type="video/mp4"></video><p><b>Wheels</b>Wheel wash, from their reels.</p></article>
+    <article class="job"><img src="img/p3.jpg" alt="White Infiniti coupe with the hood open" loading="lazy" style="object-position:50% 62%"><p><b>Project cars</b>Project cars deserve details too.</p></article>
+    <article class="job"><img src="img/p4-crop.jpg" alt="Foamed wheel on a black Genesis" loading="lazy"><p><b>Genesis G70</b>Exterior wash, done with another detailer.</p></article>
+    <article class="job"><img src="img/p1-crop.jpg" alt="Silver BMW headlight after restoration" loading="lazy" style="object-position:50% 30%"><p><b>Headlight restoration</b>Don&rsquo;t wait to book.</p></article>
+    <article class="job"><img src="img/p9.jpg" alt="Silver sports car with black stripes" loading="lazy" style="object-position:50% 62%"><p><b>Exterior detail</b>From their Google listing.</p></article>
+  </div>
+</section>
+
+<section class="revs" id="reviews">
+  <div class="orb o1"></div><div class="orb o2"></div>
+  <div class="wrap" style="position:relative">
+    <h2 class="rv">What customers wrote.</h2>
+    <blockquote class="lead rv">&ldquo;Eman from Emanka Mobile Detailing did an amazing job on my car! He was punctual, professional, and thorough, leaving my car looking and smelling brand new.&rdquo;<cite>Daisha B., Google</cite></blockquote>
+    <div class="cards">
+      <div class="card rv"><p>&ldquo;After pet hair removal and an interior and exterior detail, my car literally looks brand new!&rdquo;</p><cite>Georgia G., Google</cite></div>
+      <div class="card rv"><p>&ldquo;Eman did an outstanding job on my 98 Camry. Interior and headlights look practically brand new now&rdquo;</p><cite>Leyth A., Google</cite></div>
+      <div class="card rv"><p>&ldquo;I was really impressed with the attention to detail and the professionalism of your team. My car looks brand new, and the interior is spotless.&rdquo;</p><cite>Jarasmel G., Google</cite></div>
+    </div>
+    <div class="stat rv"><b><span id="n1" style="color:inherit;font-size:inherit">5.0</span></b><span>average from <strong id="n2">25</strong> Google reviews</span></div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <h2 class="rv">Inside, too.</h2>
+    <div class="pair">
+      <figure class="rv"><img src="img/p12.jpg" alt="Clean tan interior of a Camry" loading="lazy"></figure>
+      <figure class="rv"><img src="img/p11.jpg" alt="Clean sports car interior with steering wheel and shifter" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="quote" id="quote">
+  <div class="orb o3"></div><div class="orb o4"></div>
+  <div class="wrap">
+    <h2 class="rv">Tell Eman what you drive.</h2>
+    <div class="qgrid">
+      <form class="panel rv" id="qf" autocomplete="off">
+        <p class="sent">
+          <label>Hi Eman, my car is a <input id="car" placeholder="year, make, model" aria-label="Your car"></label>
+          <label>and I need a <select id="job" aria-label="Service"><option>exterior detail</option><option>interior detail</option><option>interior and exterior detail</option><option>headlight restoration</option><option>engine bay clean</option><option>something else</option></select></label>
+          <label>in <input id="where" placeholder="your area in Atlanta" aria-label="Your area"></label>
+          <label>This is <input id="who" placeholder="your name" aria-label="Your name"></label>
+        </p>
+        <button class="btn main" type="submit">Text this to Eman</button>
+        <small>Opens your messages app with this ready to send to (678) 677-3127.</small>
+      </form>
+      <dl class="facts rv">
+        <dt>Where</dt><dd>Mobile service in Atlanta, GA. Eman comes to you.</dd>
+        <dt>Hours</dt><dd>Google lists Emanka as open 24 hours, every day.</dd>
+        <dt>Phone</dt><dd><a href="tel:+16786773127">(678) 677-3127</a></dd>
+        <dt>Instagram</dt><dd><a href="https://www.instagram.com/emankadetailing/" rel="noopener">@emankadetailing</a></dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>Emanka Mobile Detailing, Atlanta, GA</span><span>Preview built by JPF. Not live yet.</span></div></footer>
+
+<div class="dock" role="group" aria-label="Contact">
+  <a class="btn main" href="tel:+16786773127">Call</a>
+  <a class="btn t" href="sms:+16786773127">Text</a>
+</div>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // only play the video that is visible
+  var wide=matchMedia('(min-width:760px)').matches;
+  var off=document.getElementById(wide?'hvm':'hvd');off.removeAttribute('autoplay');off.pause();off.querySelectorAll('source').forEach(function(s){s.remove()});off.load();
+  if(reduce){document.querySelectorAll('video').forEach(function(v){v.pause();v.removeAttribute('autoplay')})}
+  // reveal
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+  // count up
+  var n1=document.getElementById('n1'),n2=document.getElementById('n2');
+  var co=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;co.disconnect();if(reduce)return;var t0=performance.now();(function f(t){var p=Math.min(1,(t-t0)/1200),e=1-Math.pow(1-p,3);n1.textContent=(5*e).toFixed(1);n2.textContent=Math.round(25*e);if(p<1)requestAnimationFrame(f)})(t0)},{threshold:.6});
+  co.observe(n1);
+  // quote -> sms
+  document.getElementById('qf').addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=function(i){return document.getElementById(i).value.trim()};
+    var body='Hi Eman, my car is a '+(v('car')||'[year, make, model]')+' and I need a '+v('job')+' in '+(v('where')||'[my area]')+'. This is '+(v('who')||'[my name]')+'.';
+    location.href='sms:+16786773127?&body='+encodeURIComponent(body);
+  });
+})();
+</script>
+</body>
+</html>

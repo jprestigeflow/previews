@@ -1,0 +1,97 @@
+/* JPF film kit (Dec 3 2026). Structure only. Each site sets its own tokens, fonts and its own opening.
+   Tokens a site must set on :root: --paper --paper2 --ink --mid --line --accent  (and --dark / --on-dark for the composer band) */
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-size:17px;line-height:1.5;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+:root{--dock:0px}
+@media (max-width:820px){:root{--dock:64px}}
+.wrap{max-width:1120px;margin:0 auto}
+
+/* top bar: white text in difference mode stays readable on photos and on paper */
+.top{position:fixed;z-index:50;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:max(14px,env(safe-area-inset-top)) 20px 14px;mix-blend-mode:difference;color:#fff;pointer-events:none}
+.top a{pointer-events:auto;text-decoration:none;font-weight:600;font-size:15px}
+.top{transition:transform .4s cubic-bezier(.2,.7,.1,1)}.top.hide{transform:translateY(-110%)}
+
+/* pinned scene: <section class="pin" style="--len:360"><div class="stage">…</div></section>  (--len = scroll length in screens x100) */
+.pin{position:relative;height:calc(var(--len) * 1svh)}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden}
+
+/* TOUR: photos wipe up over each other while one caption card changes.  <section class="pin" data-tour> .frames>.fr>img  +  .cap>.capin>.c  + .ticks>i */
+[data-tour] .stage{background:var(--ink)}
+.fr{position:absolute;inset:0;overflow:hidden;will-change:clip-path}
+.fr img{width:100%;height:100%;object-fit:cover;will-change:transform}
+.fr::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 52%,rgba(0,0,0,.5))}
+.cap{position:absolute;z-index:5;left:12px;right:12px;bottom:calc(var(--dock) + 14px + env(safe-area-inset-bottom));background:var(--paper2);color:var(--ink);border-radius:22px;padding:18px 20px 16px;box-shadow:0 22px 50px -18px rgba(0,0,0,.55)}
+.capin{position:relative;height:142px}
+.c{position:absolute;inset:0;opacity:0;transform:translateY(14px);transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.1,1)}
+.c.on{opacity:1;transform:none;transition-delay:.12s}
+.c .who{font-size:13px;color:var(--mid);font-weight:500}
+.c h3{font-size:27px;margin:6px 0 8px}
+.c p{font-size:16px;line-height:1.4}
+.ticks{display:flex;gap:5px;margin-top:10px}
+.ticks i{flex:1;height:2px;background:var(--line);position:relative;overflow:hidden}
+.ticks i::after{content:"";position:absolute;inset:0;background:var(--accent);transform:scaleX(var(--f,0));transform-origin:left}
+@media (max-aspect-ratio:3/4){.frames{position:absolute;inset:0}}
+@media (min-aspect-ratio:3/4){
+  [data-tour] .stage{background:var(--paper)}
+  .frames{position:absolute;left:5vw;top:9svh;height:84svh;aspect-ratio:3/4;border-radius:26px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(0,0,0,.5)}
+  .fr::after{display:none}
+  .cap{left:calc(5vw + 63svh + 6vw);right:6vw;bottom:auto;top:50%;transform:translateY(-50%);background:none;box-shadow:none;padding:0}
+  .capin{height:340px}.c h3{font-size:clamp(44px,5.4vw,92px);margin:14px 0 22px}.c p{font-size:22px;max-width:28ch}.c .who{font-size:17px}
+  .ticks{max-width:340px;margin-top:26px}
+}
+
+/* RAIL: the page holds while a row of tall cards travels sideways.  <section class="pin" data-rail> .stage> .railhead + .track>.card>(img + .lbl) */
+[data-rail] .stage{display:flex;flex-direction:column;justify-content:center;background:var(--paper)}
+.railhead{padding:0 20px 22px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.track{display:flex;gap:14px;padding:0 20px;will-change:transform;width:max-content}
+.card{position:relative;flex:none;width:76vw;height:58svh;border-radius:22px;overflow:hidden;background:var(--line)}
+.card img{position:absolute;left:-12%;top:0;width:124%;max-width:none;height:100%;object-fit:cover;will-change:transform}
+.card .lbl{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 16px;color:#fff;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.62))}
+.card .lbl b{display:block;font-size:24px;line-height:1.05}
+.card .lbl span{font-size:14px;opacity:.9}
+.railbar{height:2px;background:var(--line);margin:22px 20px 0;position:relative}
+.railbar::after{content:"";position:absolute;inset:0;background:var(--accent);transform:scaleX(var(--f,0));transform-origin:left}
+@media (min-aspect-ratio:3/4){.card{width:30vw;height:62svh}.track{gap:22px;padding:0 5vw}.railhead,.railbar{margin-left:5vw;margin-right:5vw;padding-left:0;padding-right:0}}
+
+/* OPEN-UP: a clip starts as a small rounded card and opens to the full screen.  <section class="pin" data-openup> .stage> .vid>video + .vtxt */
+[data-openup] .stage{background:var(--paper)}
+.vid{position:absolute;inset:0;will-change:clip-path}
+.vid video,.vid img{width:100%;height:100%;object-fit:cover}
+.vid::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.62))}
+.vtxt{position:absolute;z-index:3;left:22px;right:22px;bottom:calc(21svh + 22px);color:#fff;font-size:clamp(44px,12.4vw,120px);will-change:transform,opacity}
+@media (min-aspect-ratio:3/4){.vtxt{bottom:44px;left:48px}}
+
+/* WORDS: a quote that reads in as you scroll.  <blockquote data-words>…</blockquote> */
+[data-words] span{opacity:.13;transition:opacity .25s}
+
+/* STACK: review cards that pile up.  <div class="stack" data-stack> <article class="rc" style="--i:0"> */
+.stack{display:grid;gap:18px;max-width:640px}
+.rc{position:sticky;top:calc(84px + var(--i) * 16px);background:var(--paper2);border-radius:22px;padding:24px 22px;box-shadow:0 -1px 0 rgba(255,255,255,.8) inset,0 26px 50px -30px rgba(0,0,0,.45);transform-origin:50% 0}
+.rc p{font-size:18px;line-height:1.45}
+.rc small{display:block;margin-top:14px;font-size:14px;color:var(--mid)}
+
+/* FOCUS: a tall list where the line at the middle of the screen is the one in focus.  <ul data-focus><li> */
+[data-focus]{list-style:none;padding:0}
+[data-focus] li{opacity:.3;transition:opacity .3s,transform .4s cubic-bezier(.2,.7,.1,1);transform:translateX(0)}
+[data-focus] li.on{opacity:1;transform:translateX(10px)}
+
+/* COMPOSER: chips write a text message.  <section data-composer data-phone="+1…" data-name="Saul"> .chips[data-k] + input[data-area] + .bub + a.send */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid var(--chipline,rgba(255,255,255,.26));background:none;border-radius:999px;padding:11px 16px;font-size:15px;font-weight:500;cursor:pointer;min-height:44px;transition:background .2s,color .2s,border-color .2s}
+.chips button[aria-pressed=true]{background:var(--chipon,#fff);color:var(--chipontext,#000);border-color:var(--chipon,#fff)}
+.phone{background:var(--phone,#161617);color:#fff;border-radius:34px;padding:22px 16px 18px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 50px 90px -40px #000}
+.phone .to{text-align:center;font-size:13px;color:#a9a9a4;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.phone .to b{display:block;color:#fff;font-size:16px}
+.bub{margin:22px 0 22px auto;max-width:86%;background:#2f7cf6;color:#fff;border-radius:22px 22px 6px 22px;padding:13px 16px;font-size:17px;line-height:1.35}
+.send{display:block;width:100%;text-align:center;background:#fff;color:#0a0a0b;border-radius:999px;padding:16px;font-weight:700;text-decoration:none;font-size:17px}
+
+/* DOCK: call / text bar on phones.  <nav class="dock"><a href="tel:">Call</a><a href="sms:">Text</a></nav> */
+.dock{position:fixed;z-index:60;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:8px;transform:translateY(140%);transition:transform .5s cubic-bezier(.2,.7,.1,1)}
+.dock.on{transform:none}
+.dock a{text-align:center;text-decoration:none;font-weight:700;font-size:16px;padding:15px;border-radius:999px;background:var(--ink);color:var(--paper2);box-shadow:0 0 0 1px rgba(255,255,255,.16),0 14px 30px -14px rgba(0,0,0,.6)}
+.dock a+a{background:var(--paper2);color:var(--ink)}
+@media (min-width:821px){.dock{display:none}}

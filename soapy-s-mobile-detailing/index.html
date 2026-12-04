@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soapy’s Mobile Detailing | Mobile car detailing in Denver, CO</title>
+<meta name="description" content="Mobile car detailing in Denver, Colorado. We come to you. Call or text 720-955-4766.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f1519">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,400;0,600;0,700;1,900&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ direction: Colorado autumn on slate. Dark slate page, their dusty blue-grey truck, one gold accent from the yellow tree in their photos.
+ palette: ink #0f1519 (shadow of the truck interior), slate #1a2429, truck blue #7d97a6 (the Z71 paint), leaf gold #e3a62a (autumn tree in p1/p10), foam #eef2f3 (foam in p10)
+ fonts: Titillium Web 900 italic (display) + Noto Sans (body)
+ signature: "The reset" before/after wipe slider on their own Z71 floor photos, 3 pairs.
+ order: hero > reset slider > what we do + clay bar > photo set > reviews > hours/area + quote > footer
+ motion: one hero entrance, count-up numbers, gentle reveals on photos. */
+:root{--ink:#0f1519;--slate:#1a2429;--slate2:#232f36;--blue:#7d97a6;--gold:#e3a62a;--gold2:#f2c35e;--foam:#eef2f3;
+--disp:'Titillium Web',system-ui,sans-serif;--body:'Noto Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--ink);color:var(--foam);font-size:17px;line-height:1.6;overflow-x:hidden;padding-bottom:96px}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--disp);font-style:italic;font-weight:900;text-transform:uppercase;letter-spacing:.005em;word-spacing:.14em;line-height:.95}
+h2{font-size:clamp(40px,11vw,84px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:52px;padding:0 28px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;border:0;cursor:pointer;transition:transform .18s,background .18s;font-family:var(--body)}
+.btn:active{transform:scale(.98)}
+.btn-gold{background:var(--gold);color:var(--ink);box-shadow:0 10px 30px -12px rgba(227,166,42,.7)}
+.btn-gold:hover{background:var(--gold2)}
+.btn-line{color:var(--foam);border:1.5px solid rgba(238,242,243,.4);background:transparent}
+.btn-line:hover{background:rgba(238,242,243,.1)}
+.glass{background:rgba(26,36,41,.55);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 24px 60px -22px rgba(0,0,0,.6)}
+.eyebrow{font-size:14px;color:var(--blue);margin-bottom:14px;font-weight:500}
+
+.nav{position:fixed;z-index:50;top:12px;left:12px;right:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 20px;border-radius:999px;max-width:1120px;margin-inline:auto}
+.nav b{font-family:var(--disp);font-style:italic;font-weight:900;font-size:19px;text-transform:uppercase;white-space:nowrap;word-spacing:.1em}
+.nav b i{color:var(--gold)}
+.nav .btn{min-height:44px;padding:0 20px;font-size:16px}
+.nav a.lnk{display:none;text-decoration:none;font-weight:500;font-size:15px;opacity:.85;padding:0 10px}
+
+/* hero: photo top on phone, split on desktop */
+.hero{display:grid;grid-template-columns:1fr;min-height:100svh;background:var(--ink);overflow:hidden}
+.hero .ph{order:-1;position:relative;height:50svh;min-height:380px;overflow:hidden}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 70%;transform:scale(1.1);animation:zoom 1.6s cubic-bezier(.2,.7,.2,1) forwards}
+.hero .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,21,25,.4),rgba(15,21,25,0) 25%,rgba(15,21,25,0) 70%,var(--ink))}
+.gcard{position:absolute;z-index:2;left:16px;bottom:22px;border-radius:24px;padding:14px 18px;display:flex;gap:14px;align-items:center;animation:rise .9s .5s cubic-bezier(.2,.7,.2,1) both}
+.gcard .big{font-family:var(--disp);font-weight:900;font-style:italic;font-size:44px;line-height:1;color:var(--gold2)}
+.gcard small{display:block;font-size:14px;line-height:1.35}
+.gcard .stars{color:var(--gold);letter-spacing:2px;font-size:15px}
+.hero .in{padding:8px 20px 44px;align-self:center}
+.hero h1{font-size:clamp(52px,14.5vw,64px);animation:rise .9s .15s cubic-bezier(.2,.7,.2,1) both}
+.hero h1 em{color:var(--gold);display:block}
+.hero p.sub{margin:18px 0 24px;font-size:18px;max-width:28em;color:rgba(238,242,243,.88);animation:rise .9s .3s both}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;animation:rise .9s .4s both}
+@keyframes zoom{to{transform:scale(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+section{padding:76px 0}
+/* reset slider */
+.reset{background:var(--slate)}
+.reset h2 em,.what h2 em,.rev h2 em,.quote h2 em{color:var(--gold)}
+.reset .lead{max-width:34em;color:rgba(238,242,243,.8);margin:16px 0 30px}
+.cmp{width:100%;position:relative;border-radius:26px;overflow:hidden;aspect-ratio:3/4;max-height:78svh;margin-inline:auto;background:#000;touch-action:pan-y;user-select:none;-webkit-user-select:none;box-shadow:0 30px 80px -30px #000}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .top{clip-path:inset(0 0 0 50%)}
+.cmp .tag{position:absolute;top:14px;padding:7px 14px;border-radius:999px;font-size:14px;font-weight:700;z-index:3}
+.cmp .tl{left:14px}.cmp .tr{right:14px}
+.cmp .bar{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--foam);z-index:4;transform:translateX(-1px)}
+.cmp .knob{position:absolute;top:50%;left:50%;width:56px;height:56px;margin:-28px;border-radius:50%;z-index:5;display:grid;place-items:center;font-weight:700;font-size:20px;cursor:ew-resize}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;z-index:6;cursor:ew-resize;margin:0}
+.tabs{display:flex;gap:10px;margin:22px 0 0;flex-wrap:wrap}
+.tabs button{min-height:44px;padding:0 20px;border-radius:999px;font:700 15px var(--body);color:var(--foam);cursor:pointer;transition:transform .18s,background .18s;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06)}
+.tabs button[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.tabs button:active{transform:scale(.98)}
+.hint{font-size:14px;color:var(--blue);margin-top:12px}
+.rwrap{display:grid;gap:28px}
+
+/* what */
+.rows{margin-top:34px;border-top:1px solid rgba(238,242,243,.15)}
+.row{display:grid;gap:6px;padding:22px 0;border-bottom:1px solid rgba(238,242,243,.15)}
+.row h3{font-size:28px;color:var(--foam)}
+.row p{color:rgba(238,242,243,.75);max-width:36em}
+.row small{font-size:14px;color:var(--blue)}
+.clay{margin-top:34px;padding:26px;border-radius:26px;border-left:4px solid var(--gold);background:var(--slate)}
+.clay p{font-size:19px}
+.clay small{display:block;margin-top:10px;font-size:14px;color:var(--blue)}
+
+/* photo set */
+.set{padding:0 0 76px}
+.set .g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.set figure{border-radius:20px;overflow:hidden;position:relative;aspect-ratio:3/4}
+.set figure:first-child{grid-column:1/-1;aspect-ratio:4/3}
+.set img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.set figure:hover img{transform:scale(1.04)}
+.set figcaption{position:absolute;left:10px;bottom:10px;padding:6px 12px;border-radius:999px;font-size:14px;font-weight:500}
+.reveal{opacity:0;transform:scale(.97);transition:opacity .9s,transform .9s}
+.reveal.in{opacity:1;transform:none}
+
+/* reviews */
+.rev{background:var(--slate)}
+.lead-q{margin:30px 0;font-size:clamp(24px,5.6vw,38px);line-height:1.3;font-weight:500;max-width:28em}
+.lead-q:before{content:"“";color:var(--gold);font-family:var(--disp);font-size:1.6em;line-height:0;vertical-align:-.3em;margin-right:4px}
+.who{font-size:15px;color:var(--blue);display:block;margin-top:12px;font-weight:500}
+.rq{display:grid;gap:14px;margin-top:34px}
+.rq blockquote{padding:22px;border-radius:22px;background:rgba(238,242,243,.06);border:1px solid rgba(255,255,255,.12);font-size:16px}
+.nums{display:flex;gap:34px;margin-top:6px}
+.nums div b{display:block;font-family:var(--disp);font-style:italic;font-weight:900;font-size:56px;line-height:1;color:var(--gold)}
+.nums div span{font-size:14px;color:var(--blue)}
+
+/* quote */
+.hrs{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;margin:24px 0;font-size:16px}
+.hrs dt{color:var(--blue)}
+.qp{border-radius:28px;padding:26px 22px;margin-top:30px;position:relative;overflow:hidden;isolation:isolate}
+.quote .orb{position:absolute;z-index:-1;width:420px;height:420px;border-radius:50%;filter:blur(70px);opacity:.28;background:radial-gradient(circle,var(--gold),transparent 70%);right:-120px;top:-120px;animation:drift 24s ease-in-out infinite alternate}
+.quote .orb.b{background:radial-gradient(circle,var(--blue),transparent 70%);left:-160px;right:auto;top:auto;bottom:-180px;animation-duration:30s}
+@keyframes drift{to{transform:translate(40px,30px)}}
+.qp p.s{font-size:20px;line-height:2.3}
+.qp input,.qp select{font:inherit;font-weight:700;color:var(--gold2);background:rgba(15,21,25,.5);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:6px 12px;min-height:44px;max-width:100%;width:auto}
+.qp input{width:9em}
+.qp input::placeholder{color:rgba(242,195,94,.55);font-weight:400}
+.qp input:focus,.qp select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(227,166,42,.35)}
+.qp select option{color:#000}
+.qp .btn{margin-top:20px;width:100%}
+.note{font-size:14px;color:var(--blue);margin-top:12px}
+
+footer{padding:40px 0 30px;font-size:14px;color:var(--blue);border-top:1px solid rgba(238,242,243,.12)}
+footer b{color:var(--foam)}
+
+.dock{position:fixed;z-index:60;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;padding:8px;border-radius:999px}
+.dock a{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:999px;text-decoration:none;font-weight:700;font-size:16px;transition:transform .18s}
+.dock a:active{transform:scale(.98)}
+.dock .c{background:var(--gold);color:var(--ink)}
+.dock .t{color:var(--foam);background:rgba(255,255,255,.1)}
+
+@media(min-width:860px){
+ body{font-size:18px;padding-bottom:0}
+ .dock{display:none}
+ .nav a.lnk{display:inline-block}
+ .hero{grid-template-columns:1.1fr .9fr}
+ .hero .in{padding:130px 20px 60px max(20px,calc((100vw - 1200px)/2));order:-1}
+ .hero h1{font-size:clamp(84px,8vw,118px)}
+ .hero .ph{order:1;height:100svh;min-height:640px}
+ .hero .ph img{object-position:50% 60%}
+ .hero .ph:after{background:linear-gradient(90deg,var(--ink),rgba(15,21,25,0) 25%)}
+ section{padding:130px 0}
+ .rwrap{grid-template-columns:.8fr 1.2fr;gap:70px;align-items:center}
+ .cmp{max-height:80vh}
+ .row{grid-template-columns:.9fr 1.1fr;gap:40px;align-items:baseline}
+ .set .g{grid-template-columns:repeat(4,1fr)}
+ .set figure:first-child{grid-column:span 2;grid-row:span 1;aspect-ratio:auto}
+ .rq{grid-template-columns:repeat(2,1fr)}
+ .qgrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:start}
+ .qp{margin-top:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.hero .ph img{transform:none}}
+</style>
+</head>
+<body>
+<nav class="nav glass" aria-label="Main">
+ <b>Soapy’s <i>Mobile</i></b>
+ <span style="display:flex;align-items:center;gap:6px"><a class="lnk" href="#reset">Before / after</a><a class="lnk" href="#what">What we do</a><a class="lnk" href="#reviews">Reviews</a><a class="btn btn-gold" href="tel:+17209554766">Call 720-955-4766</a></span>
+</nav>
+
+<header class="hero">
+ <div class="in">
+  <p class="eyebrow">Mobile car detailing · Denver, CO</p>
+  <h1>We come to you. <em>Cars leave clean.</em></h1>
+  <p class="sub">Soapy’s Mobile Detailing brings premium detail packages to your driveway. Interior, exterior, or the full reset.</p>
+  <div class="cta"><a class="btn btn-gold" href="tel:+17209554766">Call 720-955-4766</a><a class="btn btn-line" href="#quote">Text a quote request</a></div>
+ </div>
+ <div class="ph">
+  <img src="img/p1.jpg" alt="Grey-blue Chevy Silverado Z71 detailed by Soapy’s, parked under a yellow autumn tree">
+  <div class="gcard glass"><span class="big">5.0</span><span><span class="stars">★★★★★</span><small>26 Google reviews</small></span></div>
+ </div>
+</header>
+
+<section class="reset" id="reset">
+ <div class="wrap rwrap">
+  <div>
+   <p class="eyebrow">A Chevy Z71 from their Instagram</p>
+   <h2>The <em>reset.</em></h2>
+   <p class="lead">Same truck, same floor. Drag the handle to see what the premium detail package did to the inside.</p>
+   <div class="tabs" role="group" aria-label="Pick a photo pair">
+    <button type="button" aria-pressed="true" data-i="0">Front floor</button>
+    <button type="button" aria-pressed="false" data-i="1">Driver side</button>
+    <button type="button" aria-pressed="false" data-i="2">Back seat</button>
+   </div>
+   <p class="hint">Before is on the left. After is on the right.</p>
+  </div>
+  <div class="cmp" id="cmp">
+   <img id="bImg" src="img/p8.jpg" alt="Before: dirty front floor mat">
+   <img id="aImg" class="top" src="img/p9.jpg" alt="After: clean front floor mat">
+   <span class="tag glass tl">Before</span><span class="tag glass tr">After</span>
+   <div class="bar" id="bar"></div><div class="knob glass" id="knob">↔</div>
+   <input type="range" min="0" max="100" value="50" id="rng" aria-label="Before and after slider">
+  </div>
+ </div>
+</section>
+
+<section class="what" id="what">
+ <div class="wrap">
+  <p class="eyebrow">What they do</p>
+  <h2>Detailed <em>at your place.</em></h2>
+  <div class="rows">
+   <div class="row"><h3>Premium detail package</h3><p>The package on the Chevy Z71 above. Winter in Colorado leaves a lot of dirt on a truck.</p></div>
+   <div class="row"><h3>Premium exterior + interior</h3><p>Outside and inside in one visit. “Give your car vehicle the care it needs without having to even leave your house.”</p></div>
+   <div class="row"><h3>Full detail reset</h3><p>Their words for the whole vehicle done top to bottom, like the GMC Denali on their page.</p></div>
+   <div class="row"><h3>Exterior detail</h3><p>Paint and wheels, like the Kia K5 they posted. Done on your driveway.</p></div>
+  </div>
+  <div class="clay"><p>“Every detail you do with us comes included with an exterior clay bar treatment that will protect your paint for the next 3-5 months.”</p><small>Soapy’s Mobile Detailing, Instagram post, Sep 30</small></div>
+  <p class="note" style="margin-top:18px">No prices are published. Call or text for a quote.</p>
+ </div>
+</section>
+
+<div class="wrap set">
+ <div class="g">
+  <figure class="reveal"><img src="img/p10.jpg" alt="Foamed Chevy Silverado mid-wash" loading="lazy" style="object-position:50% 60%"><figcaption class="glass">Foam on the Z71</figcaption></figure>
+  <figure class="reveal"><img src="img/p5.jpg" alt="Clean center console and screen" loading="lazy"></figure>
+  <figure class="reveal"><img src="img/p11.jpg" alt="Interior of a blue Land Rover" loading="lazy"></figure>
+ </div>
+</div>
+
+<section class="rev" id="reviews">
+ <div class="wrap">
+  <p class="eyebrow">Google reviews</p>
+  <h2>Five stars, <em>word for word.</em></h2>
+  <div class="nums"><div><b data-n="5.0" data-d="1">5.0</b><span>Google rating</span></div><div><b data-n="26">26</b><span>Google reviews</span></div></div>
+  <blockquote class="lead-q">BEST car detailing ever! On time, every time! He will meet your car in any condition it's in and bring it back to super clean status!<span class="who">Arcelia M., Google</span></blockquote>
+  <div class="rq">
+   <blockquote>I got a deep clean interior/exterior done by Christian at my home and he did an amazing job!! My car looks like it is fresh off the lot!<span class="who">Anaelise H., Google</span></blockquote>
+   <blockquote>I had a great experience getting my car detailed here! The whole process was easy, and the results were even better than I expected.<span class="who">Juliana B., Google</span></blockquote>
+   <blockquote>Amazing service from start to finish! The attention to detail is incredible, and you can tell they genuinely care about the quality of their work.<span class="who">Francisco B., Google</span></blockquote>
+   <blockquote>Soapy’s Mobile Detailing never disappoints. They’re always professional, take pride in their work, and leave my car looking great every time. Highly recommend!<span class="who">Joseph A., Google</span></blockquote>
+  </div>
+ </div>
+</section>
+
+<section class="quote" id="quote">
+ <div class="wrap qgrid">
+  <div>
+   <p class="eyebrow">Denver, CO · mobile</p>
+   <h2>Book <em>your detail.</em></h2>
+   <dl class="hrs"><dt>Mon to Sat</dt><dd>7:30 a.m. to 6 p.m.</dd><dt>Sunday</dt><dd>Closed</dd><dt>Phone</dt><dd><a href="tel:+17209554766">720-955-4766</a></dd></dl>
+   <p>They come to you. Their Google listing is 360 S Monroe St, Denver.</p>
+  </div>
+  <form class="qp glass" id="qf">
+   <i class="orb"></i><i class="orb b"></i>
+   <p class="s">Hi Soapy’s, I’m <input id="n" placeholder="your name" aria-label="Your name" autocomplete="given-name"> and I have a <input id="v" placeholder="truck, SUV, car" aria-label="Your vehicle"> in <input id="w" placeholder="your area" aria-label="Your area">. I’d like the <select id="p" aria-label="Package"><option>premium detail package</option><option>premium exterior + interior package</option><option>full detail reset</option><option>exterior detail</option><option>not sure, need a quote</option></select>.</p>
+   <button class="btn btn-gold" type="submit">Text this to Soapy’s</button>
+   <p class="note">Opens your text app with the message ready. Nothing is sent until you press send.</p>
+  </form>
+ </div>
+</section>
+
+<footer><div class="wrap"><b>Soapy’s Mobile Detailing</b> · Denver, CO · <a href="tel:+17209554766">720-955-4766</a><br>Preview built by JPF. Not live yet.</div></footer>
+
+<div class="dock glass"><a class="c" href="tel:+17209554766">Call</a><a class="t" href="sms:+17209554766">Text</a></div>
+
+<script>
+(function(){
+ var pairs=[["img/p8.jpg","img/p9.jpg","front floor mat"],["img/p2.jpg","img/p3.jpg","driver side"],["img/p6.jpg","img/p7.jpg","back seat floor"]];
+ var top=document.getElementById('aImg'),bot=document.getElementById('bImg'),rng=document.getElementById('rng'),bar=document.getElementById('bar'),knob=document.getElementById('knob');
+ function set(v){top.style.clipPath='inset(0 0 0 '+v+'%)';bar.style.left=v+'%';knob.style.left=v+'%'}
+ rng.addEventListener('input',function(){set(rng.value)});
+ document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){
+  var p=pairs[b.dataset.i];bot.src=p[0];top.src=p[1];bot.alt='Before: '+p[2];top.alt='After: '+p[2];
+  document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});rng.value=50;set(50)})});
+ set(50);
+ // reveals
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+ document.querySelectorAll('.reveal').forEach(function(e){io.observe(e)});
+ setTimeout(function(){document.querySelectorAll('.reveal').forEach(function(e){if(e.getBoundingClientRect().top<innerHeight)e.classList.add('in')})},300);
+ // count up
+ var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ var co=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;co.unobserve(e.target);if(rm)return;var t=parseFloat(e.target.dataset.n),d=+e.target.dataset.d||0,s=performance.now();
+  (function f(n){var k=Math.min(1,(n-s)/1100);e.target.textContent=(t*(1-Math.pow(1-k,3))).toFixed(d);if(k<1)requestAnimationFrame(f)})(s)})},{threshold:.6});
+ document.querySelectorAll('[data-n]').forEach(function(e){co.observe(e)});
+ // form
+ document.getElementById('qf').addEventListener('submit',function(ev){ev.preventDefault();
+  var g=function(i){return document.getElementById(i).value.trim()};
+  var m="Hi Soapy’s, I’m "+(g('n')||'(name)')+" and I have a "+(g('v')||'vehicle')+" in "+(g('w')||'Denver')+". I’d like the "+g('p')+".";
+  location.href='sms:+17209554766?&body='+encodeURIComponent(m)});
+})();
+</script>
+</body>
+</html>

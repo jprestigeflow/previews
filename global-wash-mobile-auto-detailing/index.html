@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Global Wash Mobile Auto Detailing | Hilliard, OH</title>
+<meta name="description" content="Global Wash Mobile Auto Detailing in Hilliard, Ohio. Interior, exterior, engine bay, wax protection and leather treatment. 5.0 on Google from 16 reviews.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ direction: dusk-garage work order. Their blue Subaru WRX and logo gold carry the page; the quote is a perforated "visit ticket" you fill in as a sentence.
+ palette: ink #080a12 (flyer/logo black), cobalt #1f44d0 (WRX paint + logo blue), gold #f5b51b (logo ring), sky #9ec1f2 (sky in the WRX photo), paper #eef1f7 (cool neutral).
+ fonts: Do Hyeon (display, tight, one weight) + Mulish (body).
+ signature: Build your visit. Tap the services from their posts, the photo changes to that part of a real job, the sentence and the text message write themselves.
+ order: hero > build your visit > recent jobs ledger > reviews > hours and area > footer.
+ motion: one hero load sequence (headline lines rise, glass card floats in); count-up once; the stage photo cross-fades when you tap a service.
+*/
+:root{
+  --ink:#080a12;--night:#0f1426;--cobalt:#1f44d0;--gold:#f5b51b;--sky:#9ec1f2;--paper:#eef1f7;--line:#d4dae8;
+  --r-pill:999px;--r-big:26px;--r-sm:14px;
+  --disp:"Do Hyeon","Arial Narrow",sans-serif;--body:"Mulish",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--ink);color:#fff;font-size:17px;line-height:1.55;overflow-x:hidden;padding-bottom:96px}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.glass{background:rgba(15,20,38,.55);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 24px 60px -24px rgba(8,10,18,.6);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:52px;padding:0 26px;border-radius:var(--r-pill);font-weight:800;font-size:17px;text-decoration:none;border:0;cursor:pointer;font-family:var(--body);transition:transform .18s,background .18s}
+.btn:active{transform:scale(.98)}
+.btn-gold{background:var(--gold);color:var(--ink)}
+.btn-gold:hover{background:#ffc83d}
+.btn-glass{color:#fff}
+
+/* NAV */
+nav{position:fixed;z-index:30;top:12px;left:12px;right:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 7px 7px 10px;border-radius:var(--r-pill);max-width:760px;margin-inline:auto}
+nav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px}
+nav .brand img{height:34px;width:auto;border-radius:9px}
+nav .brand b{font-family:var(--disp);font-weight:400;font-size:20px;letter-spacing:.01em;line-height:1}
+nav .btn{min-height:44px;padding:0 20px;font-size:16px}
+
+/* HERO */
+.hero{position:relative;min-height:max(100svh,700px);display:grid;overflow:hidden;background:var(--ink)}
+.hero-photo{position:absolute;inset:0}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,10,18,.72) 0%,rgba(8,10,18,.38) 32%,rgba(8,10,18,.2) 50%,rgba(8,10,18,.94) 100%)}
+.hero-in{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:space-between;padding:96px 0 28px}
+h1{font-family:var(--disp);font-weight:400;font-size:clamp(70px,20.5vw,84px);line-height:.92;letter-spacing:.005em;word-spacing:.12em;text-shadow:0 2px 30px rgba(8,30,90,.45)}
+h1 span{display:block;overflow:hidden}
+h1 span i{display:block;font-style:normal;transform:translateY(105%);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+h1 span:nth-child(2) i{animation-delay:.12s}
+h1 span:nth-child(3) i{animation-delay:.24s;color:var(--gold)}
+@keyframes rise{to{transform:none}}
+.hero-low{display:grid;gap:20px}
+.hero-sub{max-width:34ch;font-size:18px;font-weight:600;text-shadow:0 1px 14px rgba(0,0,0,.6)}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.rate{padding:18px 20px;border-radius:var(--r-big);max-width:430px;opacity:0;transform:translateY(18px);animation:float .9s .7s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes float{to{opacity:1;transform:none}}
+.rate .top{display:flex;align-items:baseline;gap:10px}
+.rate .num{font-family:var(--disp);font-size:46px;line-height:1;color:var(--gold)}
+.rate .top span{font-weight:700;font-size:15px}
+.rate p,.rate small{display:none}
+.rate p{margin-top:8px;font-size:15.5px;line-height:1.45}
+.rate small{display:block;margin-top:6px;font-size:14px;color:#c9d3ee;font-weight:700}
+
+/* BUILD YOUR VISIT */
+.visit{position:relative;background:var(--night);padding:84px 0 96px;overflow:hidden;isolation:isolate}
+.visit::before,.visit::after{content:"";position:absolute;border-radius:50%;z-index:-1;filter:blur(10px);animation:drift 26s ease-in-out infinite alternate}
+.visit::before{width:520px;height:520px;left:-180px;top:80px;background:radial-gradient(circle,rgba(31,68,208,.55),transparent 68%)}
+.visit::after{width:460px;height:460px;right:-160px;bottom:-60px;background:radial-gradient(circle,rgba(245,181,27,.22),transparent 68%);animation-delay:-9s}
+@keyframes drift{to{transform:translate(50px,-30px)}}
+h2{font-family:var(--disp);font-weight:400;font-size:clamp(46px,12.5vw,100px);line-height:.95;letter-spacing:.005em;word-spacing:.1em}
+.lede{margin-top:14px;max-width:46ch;color:#c9d3ee}
+.visit-grid{margin-top:34px;display:grid;gap:22px}
+.stage{position:relative;border-radius:var(--r-big);overflow:hidden;aspect-ratio:4/4.4;background:#000}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.stage img.on{opacity:1}
+.stage figcaption{position:absolute;left:12px;right:12px;bottom:12px;padding:10px 16px;border-radius:var(--r-sm);font-size:14.5px;font-weight:700;line-height:1.4}
+.ticket{position:relative;padding:26px 22px 24px;border-radius:var(--r-big)}
+.ticket::before,.ticket::after{content:"";position:absolute;top:96px;width:22px;height:22px;border-radius:50%;background:var(--night);border:1px solid rgba(255,255,255,.2)}
+.ticket::before{left:-12px;clip-path:inset(0 0 0 50%)}
+.ticket::after{right:-12px;clip-path:inset(0 50% 0 0)}
+.ticket h3{font-family:var(--disp);font-weight:400;font-size:30px;line-height:1.05}
+.ticket .hint{font-size:15px;color:#c9d3ee;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding-bottom:22px;border-bottom:2px dashed rgba(255,255,255,.28)}
+.chip{min-height:46px;padding:0 16px;border-radius:var(--r-pill);border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.07);color:#fff;font:700 16px var(--body);cursor:pointer;transition:transform .18s,background .18s,color .18s}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.sentence{margin-top:22px;font-size:19px;line-height:2.15;font-weight:600}
+.sentence input{font:800 18px var(--body);color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);border-bottom:2px solid var(--gold);border-radius:10px;padding:6px 12px;min-height:44px;width:min(100%,15ch);margin:0 2px}
+.sentence input::placeholder{color:#9fb0dc;font-weight:600}
+.sentence input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,181,27,.35)}
+.sentence .picked{color:var(--gold);font-weight:800}
+.send{margin-top:20px;display:grid;gap:10px}
+.send .btn{width:100%}
+.send small{color:#c9d3ee;font-size:14px}
+
+/* LEDGER */
+.jobs{background:var(--paper);color:#0d1226;padding:84px 0 90px}
+.jobs h2{color:#0d1226}
+.jobs .lede{color:#3b4468}
+.jobs-grid{margin-top:34px;display:grid;gap:30px}
+.rows{border-top:3px solid #0d1226}
+.row{display:grid;grid-template-columns:72px 1fr;gap:6px 16px;padding:18px 0;border-bottom:1px solid var(--line);align-items:center}
+.row img{width:72px;height:72px;border-radius:var(--r-sm);object-fit:cover}
+.row .ph{width:72px;height:72px;border-radius:var(--r-sm);background:linear-gradient(135deg,var(--cobalt),#0d1a5e);display:grid;place-items:center;font-family:var(--disp);color:var(--gold);font-size:24px}
+.row h3{font-family:var(--disp);font-weight:400;font-size:32px;line-height:1}
+.row p{font-size:15.5px;color:#3b4468;line-height:1.4;margin-top:4px}
+.row time{font-size:14px;font-weight:800;color:var(--cobalt)}
+.big{border-radius:var(--r-big);overflow:hidden;position:relative;aspect-ratio:1/1}
+.big img{width:100%;height:100%;object-fit:cover}
+.big .glass{position:absolute;left:12px;bottom:12px;padding:8px 16px;border-radius:var(--r-pill);font-size:14.5px;font-weight:700;color:#fff}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.pair img{border-radius:var(--r-sm);aspect-ratio:1/1;object-fit:cover;width:100%}
+
+/* REVIEWS */
+.reviews{position:relative;background:var(--cobalt);padding:84px 0 92px;overflow:hidden;isolation:isolate}
+.reviews::before{content:"";position:absolute;z-index:-1;width:560px;height:560px;right:-200px;top:-140px;border-radius:50%;background:radial-gradient(circle,rgba(245,181,27,.35),transparent 66%)}
+.reviews::after{content:"";position:absolute;z-index:-1;width:520px;height:520px;left:-200px;bottom:-200px;border-radius:50%;background:radial-gradient(circle,rgba(8,10,18,.7),transparent 66%)}
+.lead-q{font-family:var(--disp);font-size:clamp(36px,9.6vw,74px);line-height:1.02;max-width:20ch;word-spacing:.08em}
+.lead-by{margin-top:16px;font-weight:800;font-size:16px}
+.lead-by b{color:var(--gold)}
+.cards{margin-top:40px;display:grid;gap:14px}
+.card{padding:22px;border-radius:var(--r-big);background:rgba(8,10,18,.38)}
+.card p{font-size:16.5px;line-height:1.55}
+.card cite{display:block;margin-top:12px;font-style:normal;font-weight:800;font-size:15px;color:var(--gold)}
+.google{margin-top:34px;font-weight:700;font-size:15px;color:#dce6ff}
+
+/* HOURS */
+.where{background:var(--ink);padding:84px 0 70px}
+.where-grid{margin-top:34px;display:grid;gap:34px}
+.hours{list-style:none;padding:0;border-top:3px solid var(--gold)}
+.hours li{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.14);font-weight:700}
+.hours li.today{color:var(--gold)}
+.hours li span:last-child{font-weight:800}
+.status{margin-bottom:16px;font-weight:800;display:flex;align-items:center;gap:10px}
+.dot{width:12px;height:12px;border-radius:50%;background:#7a839e}
+.dot.open{background:#3ddc84;box-shadow:0 0 0 5px rgba(61,220,132,.2)}
+.area p{color:#c9d3ee;max-width:44ch}
+.area .towns{font-family:var(--disp);font-size:clamp(34px,9vw,54px);line-height:1.05;margin:16px 0 18px;word-spacing:.08em}
+.area .addr{margin-top:20px;font-weight:700}
+.area .addr a{color:var(--gold)}
+
+footer{background:#04050a;padding:34px 0 40px;font-size:14.5px;color:#aab4d0}
+footer .wrap{display:grid;gap:14px}
+footer img{height:54px;width:auto;border-radius:12px}
+footer strong{color:#fff}
+
+/* DOCK */
+.dock{position:fixed;z-index:40;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:flex;gap:8px;padding:8px;border-radius:var(--r-pill);max-width:560px;margin-inline:auto}
+.dock .btn{flex:1;min-height:52px;padding:0 10px}
+
+@media(min-width:760px){
+  body{padding-bottom:0}
+  .dock{display:none}
+  nav{top:16px}
+  .hero-in{padding:120px 0 44px}
+  .hero-photo{left:auto;width:56%}
+  .hero-photo img{object-position:50% 55%}
+  .hero-photo::after{background:linear-gradient(90deg,var(--ink) 0%,rgba(8,10,18,.2) 38%,rgba(8,10,18,0) 60%),linear-gradient(180deg,rgba(8,10,18,.35) 0%,rgba(8,10,18,0) 25%,rgba(8,10,18,.7) 100%)}
+  h1{font-size:clamp(110px,11.5vw,160px)}
+  .rate p,.rate small{display:block}
+  .hero-low{grid-template-columns:1fr auto;align-items:end}
+  .rate{justify-self:end}
+  .visit,.jobs,.reviews,.where{padding-block:130px}
+  .visit-grid{grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+  .stage{aspect-ratio:4/5;position:sticky;top:90px}
+  .ticket{padding:36px 34px 32px}
+  .jobs-grid{grid-template-columns:1.1fr .9fr;gap:60px;align-items:start}
+  .row{grid-template-columns:92px 1fr auto}
+  .row img,.row .ph{width:92px;height:92px}
+  .row time{grid-column:3;grid-row:1}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .where-grid{grid-template-columns:1fr 1fr;gap:80px}
+  footer .wrap{grid-template-columns:auto 1fr;align-items:center}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  h1 span i{transform:none}.rate{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="glass" aria-label="Main">
+  <a class="brand" href="#top" aria-label="Global Wash Mobile Auto Detailing"><img src="img/logo.png" alt="Global Wash Mobile Auto Detailing logo" width="88" height="34"><b>Global Wash</b></a>
+  <a class="btn btn-gold" href="tel:+18622871834">Call</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-photo"><img src="img/p2.jpg" alt="Blue Subaru WRX after an exterior detail by Global Wash" fetchpriority="high"></div>
+  <div class="wrap hero-in">
+    <h1><span><i>Detailed</i></span><span><i>where it's</i></span><span><i>parked.</i></span></h1>
+    <div class="hero-low">
+      <div style="display:grid;gap:18px">
+        <p class="hero-sub">Global Wash Mobile Auto Detailing. Interior, exterior, engine bay, wax protection and leather treatment in Hilliard, Ohio.</p>
+        <div class="cta">
+          <a class="btn btn-gold" href="tel:+18622871834">Call (862) 287-1834</a>
+          <a class="btn btn-glass glass" href="#visit">Build your visit</a>
+        </div>
+      </div>
+      <aside class="rate glass" aria-label="Google rating">
+        <div class="top"><span class="num" data-count="5" data-dec="1">5.0</span><span>on Google, <b data-count="16">16</b> reviews</span></div>
+        <p>"Outstanding detailing service! Professional, reliable, and extremely detail-oriented."</p>
+        <small>Gustavo L.</small>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<section class="visit" id="visit">
+  <div class="wrap">
+    <h2>Build your visit.</h2>
+    <p class="lede">Tap what the car needs. The photos come from their own jobs. Hit send and it opens a text to Global Wash with your list filled in.</p>
+    <div class="visit-grid">
+      <figure class="stage" id="stage">
+        <img class="on" src="img/p2.jpg" alt="Subaru WRX exterior">
+        <img src="img/p4.jpg" alt="Subaru WRX interior" loading="lazy">
+        <img src="img/p6.jpg" alt="Subaru WRX engine bay" loading="lazy">
+        <img src="img/p10.jpg" alt="Range Rover after wax protection" loading="lazy">
+        <img src="img/p9.jpg" alt="Range Rover in a driveway" loading="lazy">
+        <img src="img/p11.jpg" alt="Range Rover wheel" loading="lazy">
+        <img src="img/p8.jpg" alt="BMW X3 after a full hand wash" loading="lazy">
+        <figcaption class="glass" id="cap">Subaru WRX. Full service: exterior detail.</figcaption>
+      </figure>
+
+      <form class="ticket glass" id="ticket" autocomplete="off">
+        <h3>Your visit</h3>
+        <p class="hint">Pick one or more.</p>
+        <div class="chips" role="group" aria-label="Services">
+          <button type="button" class="chip" data-i="0" data-cap="Subaru WRX. Full service: exterior detail.">Exterior detail</button>
+          <button type="button" class="chip" data-i="1" data-cap="Subaru WRX. Full service: interior detail.">Interior detail</button>
+          <button type="button" class="chip" data-i="2" data-cap="Subaru WRX. Full service: engine bay detail.">Engine bay detail</button>
+          <button type="button" class="chip" data-i="3" data-cap="Range Rover. Full detailing in and out, wax protection.">Wax protection</button>
+          <button type="button" class="chip" data-i="4" data-cap="Range Rover. Full detailing in and out, wax protection, leather treatment.">Leather treatment</button>
+          <button type="button" class="chip" data-i="5" data-cap="Range Rover wheels. Posted with the full detail.">Wheels detail</button>
+          <button type="button" class="chip" data-i="6" data-cap="BMW X3. Full hand wash, wax protection, leather treatment.">Full hand wash</button>
+        </div>
+        <p class="sentence">Hi, I'm <input id="fname" placeholder="your name" aria-label="Your name" maxlength="40"> and I drive a <input id="fcar" placeholder="your vehicle" aria-label="Your vehicle" maxlength="50">. I'd like <span class="picked" id="picked">a full detail</span>. When can you come by?</p>
+        <div class="send">
+          <button class="btn btn-gold" type="submit">Text this to Global Wash</button>
+          <small>Opens your messages app. Nothing is sent until you press send.</small>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="jobs" id="jobs">
+  <div class="wrap">
+    <h2>Recent jobs.</h2>
+    <p class="lede">From their Instagram, @global.wash, with the services listed in each post.</p>
+    <div class="jobs-grid">
+      <div class="rows">
+        <article class="row"><img src="img/p5.jpg" alt="Subaru WRX front" loading="lazy"><div><h3>Subaru WRX</h3><p>Full service: interior detail, exterior detail, engine bay detail, wax protection.</p></div><time>Nov 2026</time></article>
+        <article class="row"><img src="img/p9.jpg" alt="Range Rover front" loading="lazy"><div><h3>Range Rover</h3><p>Full detailing in and out, wax protection, leather treatment.</p></div><time>Jul 2026</time></article>
+        <article class="row"><img src="img/p8.jpg" alt="BMW X3" loading="lazy"><div><h3>BMW X3</h3><p>Wax protection, leather treatment, full interior detail, wheels detail, full hand wash.</p></div><time>Jul 2026</time></article>
+        <article class="row"><div class="ph" aria-hidden="true">GL</div><div><h3>Jeep Gladiator</h3><p>Full in and out detail.</p></div><time>Jun 2026</time></article>
+        <article class="row"><div class="ph" aria-hidden="true">GM</div><div><h3>GMC Yukon XL</h3><p>Full detailing in and out, ceramic wax protection, leather treatment.</p></div><time>Jun 2026</time></article>
+      </div>
+      <div>
+        <div class="big"><img src="img/p10.jpg" alt="Black Range Rover detailed in a driveway" loading="lazy"><span class="glass">Range Rover, full detail in and out</span></div>
+        <div class="pair"><img src="img/p11.jpg" alt="Range Rover wheel close up" loading="lazy"><img src="img/p12.jpg" alt="Range Rover wheel and tire close up" loading="lazy"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <blockquote>
+      <p class="lead-q">"I gave them thumbs up. My car looks brand new."</p>
+      <p class="lead-by"><b>Sanaa T.</b>, Google. "They did such a great job I had them come back and do my daughters car."</p>
+    </blockquote>
+    <div class="cards">
+      <figure class="card glass"><p>"Great car wash experience!!! Gio was friendly, professional, and worked quickly. My car came out spotless inside and out, with great attention to detail."</p><cite>Ruby A., Google</cite></figure>
+      <figure class="card glass"><p>"Outstanding detailing service! Professional, reliable, and extremely detail-oriented. My vehicle looked absolutely spotless and felt like new again."</p><cite>Gustavo L., Google</cite></figure>
+      <figure class="card glass"><p>"Great service, this team is always great- the attention to detail is amazing- I always use them to wash my working vehicle and my personal car."</p><cite>A&amp;G Services, Google</cite></figure>
+      <figure class="card glass"><p>"On time, fast and flawless. My car looks amazing. Excellent service. I recommend it."</p><cite>Patricia G., Google</cite></figure>
+    </div>
+    <p class="google">5.0 stars from 16 Google reviews.</p>
+  </div>
+</section>
+
+<section class="where" id="hours">
+  <div class="wrap">
+    <h2>When and where.</h2>
+    <div class="where-grid">
+      <div>
+        <p class="status"><span class="dot" id="dot"></span><span id="stat">Hours</span></p>
+        <ul class="hours" id="hrs">
+          <li data-d="1"><span>Monday</span><span>9 a.m. to 6 p.m.</span></li>
+          <li data-d="2"><span>Tuesday</span><span>9 a.m. to 6 p.m.</span></li>
+          <li data-d="3"><span>Wednesday</span><span>9 a.m. to 6 p.m.</span></li>
+          <li data-d="4"><span>Thursday</span><span>9 a.m. to 6 p.m.</span></li>
+          <li data-d="5"><span>Friday</span><span>9 a.m. to 6 p.m.</span></li>
+          <li data-d="6"><span>Saturday</span><span>9 a.m. to 3 p.m.</span></li>
+          <li data-d="0"><span>Sunday</span><span>Closed</span></li>
+        </ul>
+      </div>
+      <div class="area">
+        <p>Based in Hilliard, Ohio. Their job posts are tagged:</p>
+        <div class="towns">Dublin. Columbus. New Albany. Powell.</div>
+        <p>Call or text to ask if they can come to you.</p>
+        <p class="addr"><a href="tel:+18622871834">(862) 287-1834</a><br>Hilliard, OH 43026<br><a href="https://www.google.com/maps/place/Global+wash+mobile+auto+detailing/data=!4m7!3m6!1s0x225ed9e34830bc13:0xd57e54a3d111874e!8m2!3d40.0005374!4d-83.1565748!16s%2Fg%2F11y_y5l5l8!19sChIJE7wwSOPZXiIRTocR0aNUftU" rel="noopener">See them on Google Maps</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="img/logo.png" alt="Global Wash Mobile Auto Detailing logo" width="138" height="54">
+    <div><strong>Global Wash Mobile Auto Detailing</strong><br>Hilliard, OH. Call (862) 287-1834.<br>Preview built by JPF. Not live yet.</div>
+  </div>
+</footer>
+
+<div class="dock glass" role="group" aria-label="Call or text">
+  <a class="btn btn-gold" href="tel:+18622871834">Call</a>
+  <a class="btn btn-glass" style="background:rgba(255,255,255,.12)" href="sms:+18622871834">Text</a>
+</div>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // count up once
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    var to=+el.dataset.count,dec=+(el.dataset.dec||0);
+    if(reduce)return;
+    var t0=null;el.textContent=(0).toFixed(dec);
+    function step(t){if(!t0)t0=t;var p=Math.min((t-t0-600)/1100,1);if(p<0){requestAnimationFrame(step);return}
+      el.textContent=(to*(1-Math.pow(1-p,3))).toFixed(dec);if(p<1)requestAnimationFrame(step)}
+    requestAnimationFrame(step);
+  });
+  // visit builder
+  var chips=[].slice.call(document.querySelectorAll('.chip'));
+  var imgs=[].slice.call(document.querySelectorAll('#stage img'));
+  var cap=document.getElementById('cap'),picked=document.getElementById('picked');
+  function list(a){if(a.length<2)return a[0]||'';return a.slice(0,-1).join(', ')+' and '+a[a.length-1]}
+  function names(){return chips.filter(function(c){return c.getAttribute('aria-pressed')==='true'}).map(function(c){return c.textContent.toLowerCase()})}
+  chips.forEach(function(c){c.setAttribute('aria-pressed','false');c.addEventListener('click',function(){
+    var on=c.getAttribute('aria-pressed')==='true';c.setAttribute('aria-pressed',on?'false':'true');
+    if(!on){imgs.forEach(function(im,i){im.classList.toggle('on',i===+c.dataset.i)});cap.textContent=c.dataset.cap}
+    var n=names();picked.textContent=n.length?list(n):'a full detail';
+  })});
+  document.getElementById('ticket').addEventListener('submit',function(e){
+    e.preventDefault();
+    var nm=document.getElementById('fname').value.trim(),car=document.getElementById('fcar').value.trim(),n=names();
+    var msg="Hi, I'm "+(nm||'a new customer')+(car?" and I drive a "+car:'')+". I'd like "+(n.length?list(n):'a full detail')+". When can you come by?";
+    location.href='sms:+18622871834?&body='+encodeURIComponent(msg);
+  });
+  // open now (Eastern time)
+  try{
+    var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()),o={};
+    p.forEach(function(x){o[x.type]=x.value});
+    var d={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[o.weekday],h=(+o.hour%24)+(+o.minute)/60;
+    var close=d===0?0:(d===6?15:18),open=d!==0&&h>=9&&h<close;
+    document.querySelectorAll('#hrs li').forEach(function(li){if(+li.dataset.d===d)li.classList.add('today')});
+    document.getElementById('dot').classList.toggle('open',open);
+    document.getElementById('stat').textContent=open?'Open now':'Closed right now. Text anytime.';
+  }catch(e){}
+})();
+</script>
+</body>
+</html>

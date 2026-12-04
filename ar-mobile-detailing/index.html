@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AR Mobile Detailing | Mobile car detailing, Sherwood Park and Edmonton</title>
+<meta name="description" content="AR Mobile Detailing comes to your driveway. Interior, exterior and full details. Call or text 780-237-1147.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@600;800;1000&family=Cabin:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ direction: night-driveway "Detail in progress" A-frame sign. The yellow-topped sign from their own night job photo is the motif.
+ palette: dusk navy #0a1226 (night sky in the sign photo), sign yellow #f0b92b (sign top), foam #eef2f7 (suds on the driveway), concrete #c9ccd1 (driveway), plate red #c8283a (red Equinox, used once)
+ fonts: Sofia Sans Condensed 800/1000 display + Cabin body
+ signature: size-switch price board (their own published flyer prices) that re-prices all three packages in place
+ order: hero (night job) > sign strip > price board > inside/outside lists > recent jobs > interior plans > reviews > quote sentence > footer
+ motion: hero settles in once, numbers count up once, gentle reveal on photos only
+*/
+:root{
+  --navy:#0a1226; --navy2:#111b36; --yellow:#f0b92b; --foam:#eef2f7; --conc:#c9ccd1; --red:#c8283a;
+  --ink:#0a1226; --muted:#6a7387;
+  --disp:'Sofia Sans Condensed','Arial Narrow',sans-serif; --body:'Cabin',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--navy);color:var(--foam);font-family:var(--body);font-size:17px;line-height:1.55;overflow-x:hidden;padding-bottom:84px}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+.disp{font-family:var(--disp);font-weight:1000;text-transform:uppercase;letter-spacing:-.005em;line-height:.9;word-spacing:.08em}
+.small{font-size:14px;color:#aab3c6}
+
+/* nav pill */
+.nav{position:fixed;top:12px;left:12px;right:12px;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 20px;border-radius:999px;background:rgba(10,18,38,.55);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 20px 50px -20px rgba(0,0,0,.6)}
+.nav b{min-width:0;font-family:var(--disp);font-weight:1000;font-size:21px;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
+.nav b i{font-style:normal;color:var(--yellow)}
+.nav nav{display:none;gap:26px;font-weight:500;font-size:15px}
+.nav nav a:hover{color:var(--yellow)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:999px;font-weight:600;font-size:16px;border:0;cursor:pointer;transition:transform .16s,background .16s,box-shadow .16s;font-family:var(--body)}
+.btn:active{transform:scale(.97)}
+.btn.y{background:var(--yellow);color:var(--ink)}
+.btn.y:hover{background:#ffd04a}
+.btn.g{background:rgba(255,255,255,.1);color:var(--foam);border:1px solid rgba(255,255,255,.28)}
+.btn.g:hover{background:rgba(255,255,255,.18)}
+
+/* hero */
+.hero{position:relative;display:flex;flex-direction:column;overflow:hidden;background:var(--navy)}
+.hero .ph{position:relative;height:470px}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:40% 45%;animation:settle 1.6s cubic-bezier(.2,.7,.2,1) both}
+.hero .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,18,38,.55) 0%,rgba(10,18,38,0) 22%,rgba(10,18,38,0) 40%,rgba(10,18,38,.88) 78%,var(--navy) 100%)}
+@keyframes settle{from{transform:scale(1.12)}to{transform:scale(1)}}
+.hero .in{position:relative;z-index:2;padding:0 0 40px;margin-top:-80px}
+.hero .kick{font-family:var(--disp);font-weight:800;font-size:20px;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.hero .kick:before{content:"";width:26px;height:4px;background:var(--yellow)}
+.hero h1{font-size:clamp(66px,19vw,112px)}
+.hero h1 span{display:block}
+.hero h1 .y{color:var(--yellow)}
+.hero p.lede{max-width:34ch;margin:18px 0 22px;font-size:18px;color:#dfe5f0}
+.hero .acts{display:flex;gap:10px;flex-wrap:wrap}
+.gcard{margin-top:26px;display:inline-flex;align-items:center;gap:14px;padding:12px 18px;border-radius:22px;background:rgba(10,18,38,.5);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 24px 60px -24px rgba(0,0,0,.7);animation:rise 1s .8s cubic-bezier(.2,.7,.2,1) both}
+.gcard .n{font-family:var(--disp);font-weight:1000;font-size:46px;line-height:.9;color:var(--yellow)}
+.gcard .t{font-size:14px;line-height:1.35;color:#e6ebf4}
+.gcard .t b{display:block;font-size:15px;color:#fff;font-weight:600}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* sign strip */
+.strip{background:var(--yellow);color:var(--ink);overflow:hidden;border-block:4px solid var(--ink)}
+.strip div{display:flex;gap:44px;white-space:nowrap;padding:14px 0;width:max-content;animation:slide 38s linear infinite;font-family:var(--disp);font-weight:1000;font-size:26px;text-transform:uppercase;letter-spacing:.04em}
+.strip span:after{content:"";display:inline-block;width:12px;height:12px;background:var(--ink);margin-left:44px;transform:rotate(45deg)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+section{padding:76px 0}
+.eyebrow{font-family:var(--disp);font-weight:800;font-size:19px;letter-spacing:.1em;color:var(--yellow);text-transform:uppercase;margin-bottom:12px}
+h2.disp{font-size:clamp(52px,13vw,104px);margin-bottom:18px}
+.lead{max-width:52ch;color:#c6cee0;font-size:18px}
+
+/* price board */
+.board{background:var(--foam);color:var(--ink)}
+.board .eyebrow{color:#1c3a98}
+.board .lead{color:#3a4561}
+.sizes{display:flex;gap:8px;margin:28px 0 24px;flex-wrap:wrap}
+.sz{min-height:52px;padding:0 22px;border-radius:999px;border:1.5px solid rgba(10,18,38,.25);background:rgba(255,255,255,.65);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);font:600 16px var(--body);color:var(--ink);cursor:pointer;transition:all .18s;box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.sz small{display:block;font-weight:400;font-size:12px;color:#5b6580;line-height:1.1}
+.sz[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sz[aria-pressed=true] small{color:var(--yellow)}
+.sz:active{transform:scale(.97)}
+.tiers{display:grid;gap:14px}
+.tier{border-radius:26px;background:var(--navy);color:var(--foam);padding:26px 26px 22px;position:relative;overflow:hidden}
+.tier h3{font-family:var(--disp);font-weight:1000;font-size:34px;text-transform:uppercase;line-height:1}
+.tier .pr{font-family:var(--disp);font-weight:1000;font-size:92px;line-height:.9;color:var(--yellow);margin:10px 0 6px;display:flex;align-items:flex-start;gap:4px;transition:transform .25s}
+.tier .pr sup{font-size:34px;margin-top:8px}
+.tier .pr.bump{transform:translateY(-6px)}
+.tier p{font-size:15px;color:#b9c3d8;max-width:34ch}
+.tier.feat{background:var(--ink);box-shadow:0 0 0 3px var(--yellow) inset}
+.tier .tag{position:absolute;top:22px;right:22px;font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:var(--yellow);color:var(--ink);padding:5px 12px;border-radius:999px}
+.notes{display:flex;flex-direction:column;gap:6px;margin-top:22px;font-size:15px;color:#3a4561}
+.notes b{color:var(--ink)}
+.addons{margin-top:34px;padding-top:26px;border-top:2px solid var(--ink)}
+.addons h3{font-family:var(--disp);font-weight:1000;font-size:30px;text-transform:uppercase;margin-bottom:6px}
+.addons ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:12px}
+.addons li{padding:9px 16px;border-radius:14px;background:rgba(10,18,38,.07);font-weight:500;font-size:16px}
+.addons li em{font-style:normal;color:#1c3a98;font-weight:600}
+.src{margin-top:22px;font-size:13.5px;color:#56607a}
+
+/* inside outside */
+.two{display:grid;gap:44px;margin-top:34px}
+.list h3{font-family:var(--disp);font-weight:1000;font-size:42px;text-transform:uppercase;color:var(--yellow);line-height:1;margin-bottom:6px}
+.list ol{list-style:none;counter-reset:s}
+.list li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;gap:4px 10px;padding:15px 0;border-top:1px solid rgba(255,255,255,.14)}
+.list li:before{content:counter(s,decimal-leading-zero);font-family:var(--disp);font-weight:800;color:var(--yellow);font-size:18px;padding-top:2px}
+.list li b{font-weight:600;font-size:17px;color:#fff;display:block}
+.list li span{grid-column:2;font-size:15px;color:#aab6cd;display:block}
+
+/* jobs */
+.jobs{background:var(--navy2)}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 16px 22px;margin:30px -16px 0;scrollbar-width:thin;scrollbar-color:var(--yellow) transparent}
+.job{flex:0 0 min(74vw,300px);scroll-snap-align:start;border-radius:24px;overflow:hidden;background:var(--navy);position:relative}
+.job img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.job:hover img{transform:scale(1.04)}
+.job figcaption{padding:14px 18px 18px;font-size:15px;line-height:1.35;color:#d3daea}
+.job figcaption b{display:block;font-family:var(--disp);font-weight:1000;font-size:24px;text-transform:uppercase;color:#fff;line-height:1;margin-bottom:6px}
+
+/* plans */
+.plans{background:var(--foam);color:var(--ink)}
+.plans .eyebrow{color:#1c3a98}
+.plans .lead{color:#3a4561}
+.ledger{width:100%;table-layout:fixed;border-collapse:collapse;margin-top:30px;font-size:17px}
+.ledger th,.ledger td{padding:16px 6px;text-align:left;border-bottom:1.5px solid rgba(10,18,38,.18)}
+.ledger th{font-family:var(--disp);font-weight:1000;font-size:24px;text-transform:uppercase;letter-spacing:.02em}
+.ledger td:first-child{font-weight:600;font-size:15px;width:28%}
+.ledger td:not(:first-child),.ledger th:not(:first-child){text-align:right;font-family:var(--disp);font-weight:1000;font-size:26px}
+.ledger thead th{border-bottom:3px solid var(--ink);font-size:15px;padding-inline:2px;white-space:nowrap}
+.ledger th span{display:block;font-family:var(--body);font-weight:500;font-size:12px;text-transform:none;letter-spacing:0;color:#56607a}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.chips span{padding:10px 18px;border-radius:999px;background:var(--ink);color:#fff;font-weight:500;font-size:15px}
+
+/* reviews */
+.rev .big{font-family:var(--disp);font-weight:800;font-size:clamp(34px,8.4vw,66px);line-height:1.02;text-transform:none;max-width:22ch;margin:6px 0 18px}
+.rev .big i{font-style:normal;color:var(--yellow)}
+.who{font-size:15px;color:#aab6cd}
+.who b{color:#fff;font-weight:600}
+.rgrid{display:grid;gap:14px;margin-top:40px}
+.rc{padding:22px 24px;border-radius:22px;background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.rc p{font-size:16.5px;color:#e4e9f3}
+.rc .who{margin-top:10px}
+.stars{color:var(--yellow);letter-spacing:3px;font-size:15px;margin-bottom:6px}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(40px,-30px)}}
+.rev{position:relative;overflow:hidden}
+.rev .wrap{position:relative;z-index:2}
+
+/* sign + quote */
+.quote{background:var(--yellow);color:var(--ink)}
+.quote .eyebrow{color:var(--ink)}
+.qgrid{display:grid;gap:34px;align-items:center}
+.sign{width:min(100%,330px);margin-inline:auto;background:var(--ink);color:#fff;border-radius:6px;border-top:34px solid #ffcf3d;padding:22px 20px 24px;text-align:center;box-shadow:0 30px 60px -26px rgba(10,18,38,.7);transform:rotate(-2deg);position:relative;margin-bottom:46px}
+.sign:before,.sign:after{content:"";position:absolute;bottom:-32px;width:14px;height:34px;background:#2a3350}
+.sign:before{left:34px;transform:rotate(8deg)}.sign:after{right:34px;transform:rotate(-8deg)}
+.sign .a{font-family:var(--disp);font-weight:1000;font-size:56px;line-height:.9;text-transform:uppercase;letter-spacing:.02em}
+.sign .a i{font-style:normal;color:var(--yellow)}
+.sign .b{font-family:var(--disp);font-weight:800;font-size:22px;letter-spacing:.1em;text-transform:uppercase;color:#9fb4f2;margin:4px 0 12px}
+.sign .c{font-family:var(--disp);font-weight:1000;font-size:42px;line-height:1}
+.sign .d{font-size:14px;color:#b9c3d8;margin-top:10px;line-height:1.5}
+.panel{padding:26px 24px;border-radius:28px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);border:1px solid rgba(255,255,255,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 30px 70px -30px rgba(10,18,38,.5)}
+.panel h2{margin-bottom:14px;font-size:clamp(40px,10vw,64px)}
+.sent{font-size:clamp(20px,4.6vw,25px);line-height:2.15;font-weight:500}
+.sent input,.sent select{font:600 18px var(--body);color:var(--ink);background:rgba(255,255,255,.75);border:1.5px solid rgba(10,18,38,.28);border-radius:14px;padding:8px 12px;min-height:46px;max-width:100%;transition:border-color .15s,box-shadow .15s}
+.sent input:focus,.sent select:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(10,18,38,.25)}
+.sent input{width:min(100%,220px)}
+.panel .btn{margin-top:16px;background:var(--ink);color:#fff;min-height:56px;font-size:18px;width:100%}
+.panel .btn:hover{background:#1b2a55}
+.panel .fine{font-size:13.5px;color:#3d3a28;margin-top:12px}
+.hrs{margin-top:22px;font-size:16px}
+.hrs b{font-family:var(--disp);font-weight:1000;font-size:26px;text-transform:uppercase;display:block;line-height:1}
+
+footer{background:var(--navy);padding:34px 0 40px;font-size:14px;color:#8793ad}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+
+/* dock */
+.dock{position:fixed;z-index:60;left:12px;right:12px;bottom:12px;display:flex;gap:8px;padding:8px;border-radius:999px;background:rgba(10,18,38,.6);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 20px 50px -18px rgba(0,0,0,.7)}
+.dock .btn{flex:1;min-height:52px;font-size:17px}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.strip div{width:auto;flex-wrap:wrap}}
+
+@media(min-width:760px){
+  body{font-size:18px;padding-bottom:0}
+  .dock{display:none}
+  .nav{left:50%;right:auto;transform:translateX(-50%);width:min(980px,100% - 40px)}
+  .nav nav{display:flex}
+  section{padding:120px 0}
+  .hero{min-height:100svh;justify-content:flex-end}
+  .hero .ph{position:absolute;inset:0 0 0 47%;height:auto}
+  .hero .ph img{object-position:42% 58%}
+  .hero .ph:after{background:linear-gradient(90deg,var(--navy) 0%,rgba(10,18,38,.2) 22%,rgba(10,18,38,0) 50%),linear-gradient(180deg,rgba(10,18,38,.5) 0%,rgba(10,18,38,0) 25%,rgba(10,18,38,0) 70%,var(--navy) 100%)}
+  .hero .in{padding:120px 0 84px;margin-top:0}
+  .hero h1{font-size:clamp(90px,10.2vw,150px)}
+  .hero p.lede{font-size:21px}
+  .tiers{grid-template-columns:repeat(3,1fr);gap:18px}
+  .two{grid-template-columns:1fr 1fr;gap:80px}
+  .rail{margin-inline:0;padding-inline:0}
+  .job{flex-basis:300px}
+  .rgrid{grid-template-columns:repeat(2,1fr)}
+  .qgrid{grid-template-columns:.8fr 1.2fr;gap:80px}
+  .ledger th,.ledger td{padding:20px 10px}
+  .ledger td:not(:first-child),.ledger th:not(:first-child){font-size:40px}
+  .ledger thead th{font-size:28px;padding-inline:10px}
+}
+@media(min-width:1100px){.rgrid{grid-template-columns:repeat(2,1fr)} .job{flex-basis:320px}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <b>AR <i>Mobile</i> Detailing</b>
+  <nav><a href="#prices">Prices</a><a href="#work">Recent jobs</a><a href="#plans">Plans</a><a href="#reviews">Reviews</a></nav>
+  <a class="btn y" href="tel:+17802371147">Call</a>
+</header>
+
+<main>
+<div class="hero">
+  <div class="ph"><img src="img/hero.jpg" alt="A black SUV mid-wash in a driveway at night next to the AR Detailing Detail in Progress sign" width="1050" height="1100" fetchpriority="high"></div>
+  <div class="wrap in">
+    <div class="kick">Sherwood Park &amp; Edmonton</div>
+    <h1 class="disp"><span>Detail</span><span class="y">in<br>progress.</span></h1>
+    <p class="lede">Mobile car detailing, inside and out. I come to your driveway.</p>
+    <div class="acts">
+      <a class="btn y" href="tel:+17802371147">Call 780-237-1147</a>
+      <a class="btn g" href="#quote">Text a quote request</a>
+    </div>
+    <div class="gcard">
+      <div class="n" data-count="5.0" data-dec="1">5.0</div>
+      <div class="t"><b>12 reviews on Google</b>Open 24 hours, 7 days a week</div>
+    </div>
+  </div>
+</div>
+
+<div class="strip" aria-hidden="true"><div>
+  <span>Interior detailing</span><span>Exterior detailing</span><span>Seat and carpet shampoo</span><span>Pet hair removal</span><span>Full detail</span><span>I use my own water source</span>
+  <span>Interior detailing</span><span>Exterior detailing</span><span>Seat and carpet shampoo</span><span>Pet hair removal</span><span>Full detail</span><span>I use my own water source</span>
+</div></div>
+
+<section class="board" id="prices">
+  <div class="wrap">
+    <div class="eyebrow">The price board</div>
+    <h2 class="disp">Pick your ride.</h2>
+    <p class="lead">Pick the size of your vehicle and every package re-prices. These are AR Detailing's own listed prices.</p>
+    <div class="sizes" role="group" aria-label="Vehicle size">
+      <button class="sz" data-i="0" aria-pressed="true">Sedan</button>
+      <button class="sz" data-i="1" aria-pressed="false">Small SUV<small>5 seats</small></button>
+      <button class="sz" data-i="2" aria-pressed="false">Large SUV<small>7 seats, truck, mini-van</small></button>
+    </div>
+    <div class="tiers">
+      <div class="tier"><h3>Exterior only</h3><div class="pr"><sup>$</sup><span data-p="100,120,140">100</span></div><p>Wheels, pre-wash, hand wash, rinse and hand dry, spray shine and tire shine.</p></div>
+      <div class="tier"><h3>Interior only</h3><div class="pr"><sup>$</sup><span data-p="150,170,200">150</span></div><p>Deep vacuum, carpet shampoo, extraction, full interior clean and sanitize, seats, glass.</p></div>
+      <div class="tier feat"><span class="tag">The big one</span><h3>Full detail</h3><div class="pr"><sup>$</sup><span data-p="240,270,300">240</span></div><p>The ultimate clean inside and out.</p></div>
+    </div>
+    <div class="notes">
+      <span><b>Exterior:</b> I use my own water source.</span>
+      <span><b>Interior and full detail:</b> adding pet hair or deep stains may increase the price.</span>
+    </div>
+    <div class="addons">
+      <h3>Add-ons</h3>
+      <ul>
+        <li>Pet hair</li><li>Stains removal</li><li>Interior steaming</li><li>Clay bar <em>$50 for larger vehicles</em></li><li>Iron decontamination</li><li>Dressing on trim</li>
+      </ul>
+    </div>
+    <p class="src">Prices from AR Detailing's own Instagram post (@ar.mobile.detailing, May 14 2026). Final price confirmed when you book.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">What you get</div>
+    <h2 class="disp">Every inch.</h2>
+    <p class="lead">The steps on AR Detailing's own services list.</p>
+    <div class="two">
+      <div class="list">
+        <h3>Inside</h3>
+        <ol>
+          <li><b>Deep vacuum</b><span>Dirt, dust, crumbs and debris from every inch of the interior.</span></li>
+          <li><b>Carpet shampoo and agitation</b><span>Professional shampoo, worked in with a drill brush.</span></li>
+          <li><b>Extraction clean</b><span>A powerful extractor pulls out the shampoo, dirt and moisture.</span></li>
+          <li><b>Full interior cleaning and sanitizing</b><span>Trim, steering wheel, dash, doors and floor mats.</span></li>
+          <li><b>Seats treatment</b><span>Fabric gets the same deep clean as carpets. Leather is gently cleaned and conditioned.</span></li>
+          <li><b>Hidden area detail</b><span>Door jambs and other often missed spots.</span></li>
+          <li><b>Glass and mirror cleaning</b><span>Streak-free for clear visibility.</span></li>
+          <li><b>Trim revival shine</b><span>Lower trim and floor mats finished off.</span></li>
+        </ol>
+      </div>
+      <div class="list">
+        <h3>Outside</h3>
+        <ol>
+          <li><b>Wheel cleaning</b><span>Each wheel cleaned by hand to remove brake dust, grime and road debris.</span></li>
+          <li><b>Pre-wash treatment</b><span>Pre-wash soap breaks down heavy dirt before anything touches the paint.</span></li>
+          <li><b>Hand wash</b><span>Thick car shampoo and a thorough hand contact wash on every panel.</span></li>
+          <li><b>Rinse and hand dry</b><span>The whole vehicle rinsed and dried by hand, no water spots left behind.</span></li>
+          <li><b>Spray shine and tire shine</b><span>A spray shine on the paint and a tire shine to finish.</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="jobs" id="work">
+  <div class="wrap">
+    <div class="eyebrow">Recent jobs</div>
+    <h2 class="disp">Real driveways.</h2>
+    <p class="lead">Straight from AR Detailing's Instagram, in their own words.</p>
+  </div>
+  <div class="wrap">
+    <div class="rail" tabindex="0" aria-label="Recent jobs, scroll sideways">
+      <figure class="job"><img src="img/job-rav.jpg" alt="Side of a black RAV4 after a full detail" loading="lazy"><figcaption><b>RAV4 full detail</b>"Beautiful transformation on this RAV4 full detail."</figcaption></figure>
+      <figure class="job"><img src="img/job-dog.jpg" alt="Back of a vehicle with pet hair in the carpet" loading="lazy"><figcaption><b>Dog hair</b>"Dog hair? No problem."</figcaption></figure>
+      <figure class="job"><img src="img/p3.jpg" alt="Dark leather back seat with centre cup holders" loading="lazy"><figcaption><b>Leather</b>"Brought that leather back to life."</figcaption></figure>
+      <figure class="job"><img src="img/p4.jpg" alt="Black leather rear seats and floor of an SUV" loading="lazy"><figcaption><b>Revive that car</b>"Cmon now let's revive that car."</figcaption></figure>
+      <figure class="job"><img src="img/job-day.jpg" alt="Front interior of a white Hyundai with steering wheel and dash" loading="lazy"><figcaption><b>Like the day it was bought</b>"Looking like the day it was bought."</figcaption></figure>
+      <figure class="job"><img src="img/p11.jpg" alt="Open rear door of a white SUV showing clean black leather seats" loading="lazy"><figcaption><b>White SUV, rear seats</b>Clean leather, back doors open.</figcaption></figure>
+      <figure class="job"><img src="img/p10.jpg" alt="A black sedan with its hatch open parked in a driveway" loading="lazy"><figcaption><b>Black sedan</b>Driveway visit, hatch open.</figcaption></figure>
+      <figure class="job"><img src="img/p12.jpg" alt="A red Chevrolet Equinox on a clean driveway" loading="lazy"><figcaption><b>Red Equinox</b>Driveway job.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="plans" id="plans">
+  <div class="wrap">
+    <div class="eyebrow">Interior maintenance plans</div>
+    <h2 class="disp">Keep it clean.</h2>
+    <p class="lead">Keep your interior looking, feeling and smelling like new, all year long. Same deep vacuum, shampoo, extraction, sanitizing and seat treatment each visit.</p>
+    <table class="ledger">
+      <thead><tr><th></th><th>Weekly</th><th>Bi-weekly</th><th>Monthly</th></tr></thead>
+      <tbody>
+        <tr><td>Sedan</td><td>$100</td><td>$120</td><td>$130</td></tr>
+        <tr><td>Small SUV</td><td>$120</td><td>$140</td><td>$150</td></tr>
+        <tr><td>Large SUV / truck / minivan</td><td>$140</td><td>$160</td><td>$180</td></tr>
+      </tbody>
+    </table>
+    <div class="chips"><span>Flexible plans</span><span>Cancel anytime</span><span>No long term contracts</span></div>
+    <p class="src">Prices and terms from AR Detailing's own Instagram post (@ar.mobile.detailing, May 14 2026).</p>
+  </div>
+</section>
+
+<section class="rev" id="reviews">
+  <div class="orb" style="width:420px;height:420px;background:#1b3fa8;opacity:.4;top:-80px;right:-120px"></div>
+  <div class="orb" style="width:340px;height:340px;background:#f0b92b;opacity:.14;bottom:-90px;left:-100px"></div>
+  <div class="wrap">
+    <div class="eyebrow">Google reviews</div>
+    <div class="big">"Came to my house on short notice and left my car looking like <i>the day i bought it!</i>"</div>
+    <div class="who"><b>Sawsan K.</b> on Google, about a Dodge Durango. 5.0 from 12 reviews.</div>
+    <div class="rgrid">
+      <div class="rc rv"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"He was able to schedule me in very quickly and did an amazing job! He was very thorough and cleaned all the problem areas. The price was also very reasonable. Will definitely be using him again!"</p><div class="who"><b>Tammy F.</b> on Google</div></div>
+      <div class="rc rv"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Did an excellent job on my jeep. Very detailed, professional, and thorough. My car looks brand new! Highly recommend!!"</p><div class="who"><b>Natalia T.</b> on Google</div></div>
+      <div class="rc rv"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Detailed my car, did it in a reasonable time and gave me a good discount for the service. What more could I ask for"</p><div class="who"><b>Jassim</b> on Google</div></div>
+      <div class="rc rv"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Great services, excellent job. Knows exactly how to make your car look amazing."</p><div class="who"><b>Yuliet D.</b> on Google</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="quote" id="quote">
+  <div class="wrap qgrid">
+    <div>
+      <div class="sign rv" aria-hidden="true">
+        <div class="a">AR <i>Detailing</i></div>
+        <div class="b">Detail in progress</div>
+        <div class="c">780-237-1147</div>
+        <div class="d">Interior detailing<br>Exterior detailing<br>Seat / carpet shampoo<br>Pet hair removal</div>
+      </div>
+      <div class="hrs"><b>Open 24 hours</b>7 days a week, per the Google listing. Serving Sherwood Park and Edmonton.</div>
+    </div>
+    <form class="panel" id="qf" autocomplete="off">
+      <div class="eyebrow">Get booked in</div>
+      <h2 class="disp">Text a quote request.</h2>
+      <p class="sent">Hi, it's <input id="qn" placeholder="your name" aria-label="Your name" required>. I need a
+        <select id="qs" aria-label="Service"><option>full detail</option><option>interior detail</option><option>exterior detail</option><option>interior maintenance plan</option></select>
+        for my <select id="qv" aria-label="Vehicle size"><option>sedan</option><option>small SUV</option><option>large SUV, truck or mini-van</option></select>
+        in <input id="qa" placeholder="your area" aria-label="Your area">.</p>
+      <button class="btn" type="submit">Send as a text</button>
+      <p class="fine">Opens a text message to 780-237-1147. Or call the same number.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Preview built by JPF. Not live yet.</span><span>AR Mobile Detailing, Sherwood Park, AB. 780-237-1147</span></div></footer>
+
+<div class="dock"><a class="btn y" href="tel:+17802371147">Call</a><a class="btn g" href="#quote">Text a quote</a></div>
+
+<script>
+(function(){
+  // price board
+  var spans=[].slice.call(document.querySelectorAll('[data-p]')),btns=[].slice.call(document.querySelectorAll('.sz'));
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var i=+b.dataset.i;
+    btns.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    spans.forEach(function(s){var pr=s.parentNode;s.textContent=s.dataset.p.split(',')[i];pr.classList.add('bump');setTimeout(function(){pr.classList.remove('bump')},180)});
+  })});
+  // reveal
+  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.15}):null;
+  [].forEach.call(document.querySelectorAll('.rv'),function(el){io?io.observe(el):el.classList.add('on')});
+  // count up
+  var c=document.querySelector('[data-count]');
+  if(c&&!matchMedia('(prefers-reduced-motion:reduce)').matches){var t0=null,end=5;function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/1100,1);c.textContent=(end*p).toFixed(1);if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)}
+  // quote -> sms
+  document.getElementById('qf').addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('qn').value.trim(),a=document.getElementById('qa').value.trim();
+    var m="Hi, it's "+(n||'a customer')+". I need a "+document.getElementById('qs').value+" for my "+document.getElementById('qv').value+(a?" in "+a:"")+". Can I get a quote?";
+    location.href='sms:+17802371147?&body='+encodeURIComponent(m);
+  });
+})();
+</script>
+</body>
+</html>

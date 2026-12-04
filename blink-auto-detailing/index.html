@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>BLINK Auto Detailing | Grimsby, ON</title>
+<meta name="description" content="BLINK Auto Detailing, car detailing in Grimsby, Ontario. Call (289) 682-5465.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jura:wght@300;500;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ direction: night-garage luxury. Black gloss + cream leather + one electric BMW blue. Giant Jura caps, wheel photo owns the top.
+ palette: ink #080a0f (black paint/tire in p1), graphite #12151c (shadow side of car), cream #e7e1d6 (BMW seats p6-p11), blue #2f4bd6 (blue BMW M240i p5/p12), white #f6f4ef.
+ fonts: Jura (display, caps) + DM Sans (body).
+ signature: Chip-switch gallery (Outside / Inside) with big stage + glass chips.
+ order: hero, numbers, chip gallery, services list, award, reviews, quote sentence, visit.
+ motion: one load entrance, gentle scroll reveal on photos only, counters once. Reduced-motion respected.
+*/
+:root{--ink:#080a0f;--graph:#12151c;--cream:#e7e1d6;--blue:#2f4bd6;--blue2:#7c92ff;--white:#f6f4ef;--r-pill:999px;--r-big:26px;--r-sm:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--white);font-family:'DM Sans',system-ui,sans-serif;font-size:17px;line-height:1.55;overflow-x:hidden;padding-bottom:96px}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--blue2);outline-offset:3px}
+.d{font-family:'Jura',sans-serif;text-transform:uppercase;font-weight:700;letter-spacing:-.01em;word-spacing:.12em;line-height:.92}
+.lab{font:500 13px/1 'DM Sans';letter-spacing:.18em;text-transform:uppercase;color:var(--blue2)}
+.wrap{padding:0 22px;max-width:1280px;margin:0 auto}
+section{padding:84px 0}
+/* nav */
+nav{position:fixed;z-index:50;top:12px;left:12px;right:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 20px;border-radius:var(--r-pill);background:rgba(8,10,15,.5);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 20px 60px -20px rgba(0,0,0,.6);max-width:1100px;margin:0 auto}
+nav b{font:700 18px 'Jura';letter-spacing:.14em}
+nav .links{display:none;gap:26px;font-size:14px}
+nav .links a{text-decoration:none;opacity:.8}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:var(--r-pill);background:var(--blue);color:#fff;font-weight:700;font-size:15px;text-decoration:none;border:0;cursor:pointer;transition:transform .18s,background .18s;font-family:inherit}
+.btn:hover{background:#4561ee}.btn:active{transform:scale(.98)}
+.btn.ghost{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25)}
+/* hero */
+.hero{position:relative;min-height:100svh;padding:0;display:flex;align-items:flex-end;overflow:hidden}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%;transform:scale(1.12);animation:settle 1.6s cubic-bezier(.2,.7,.2,1) forwards}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,10,15,.88) 0%,rgba(8,10,15,.55) 34%,rgba(8,10,15,.1) 62%,rgba(8,10,15,.85) 100%)}
+.hero .in{position:relative;z-index:2;width:100%;padding:110px 22px 120px;display:flex;flex-direction:column;justify-content:space-between;min-height:100svh;max-width:1280px;margin:0 auto}
+h1{font-size:clamp(54px,15.5vw,150px);animation:rise 1s .35s both cubic-bezier(.2,.7,.2,1)}
+h1 em{font-style:normal;color:var(--blue2)}
+.glass{background:rgba(8,10,15,.5);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 20px 60px -20px rgba(0,0,0,.7)}
+.hcard{border-radius:var(--r-big);padding:20px 22px;max-width:380px;animation:rise 1s .8s both cubic-bezier(.2,.7,.2,1)}
+.hcard .st{font:700 28px 'Jura';letter-spacing:.04em}
+.hcard .st small{font:400 14px 'DM Sans';opacity:.8;letter-spacing:0;margin-left:6px}
+.hcard p{font-size:15px;margin-top:8px;color:#e9e6df}
+.hcard cite{display:block;font-style:normal;font-size:13px;opacity:.7;margin-top:6px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+@keyframes settle{to{transform:scale(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+/* numbers */
+.nums{display:grid;grid-template-columns:1fr;gap:34px;border-top:1px solid rgba(255,255,255,.14);padding-top:34px}
+.nums div b{display:block;font:700 clamp(64px,18vw,120px)/1 'Jura';letter-spacing:-.02em}
+.nums div b i{font-style:normal;color:var(--blue2)}
+.nums span{font-size:15px;opacity:.75}
+/* gallery */
+.gal{background:var(--cream);color:var(--ink)}
+.gal .lab{color:var(--blue)}
+.gal h2{font-size:clamp(44px,12vw,104px);margin:14px 0 30px}
+.chips{display:flex;gap:8px;margin-bottom:18px}
+.chip{min-height:46px;padding:0 22px;border-radius:var(--r-pill);border:1px solid rgba(8,10,15,.2);background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.7);font:700 14px 'DM Sans';letter-spacing:.08em;text-transform:uppercase;cursor:pointer;color:var(--ink);transition:transform .18s,background .18s}
+.chip:active{transform:scale(.98)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.stage{border-radius:var(--r-big);overflow:hidden;aspect-ratio:4/3.4;background:#000}
+.stage img{width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.thumbs{display:flex;gap:10px;margin-top:12px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.thumbs::-webkit-scrollbar{display:none}
+.thumbs button{flex:0 0 88px;height:66px;border-radius:var(--r-sm);overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;background:none;opacity:.65;transition:opacity .2s}
+.thumbs button[aria-current=true]{border-color:var(--blue);opacity:1}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+/* services */
+.svc h2{font-size:clamp(44px,12vw,104px);margin:14px 0 36px}
+.row{display:grid;grid-template-columns:1fr;gap:6px;padding:26px 0;border-top:1px solid rgba(255,255,255,.14)}
+.row:last-child{border-bottom:1px solid rgba(255,255,255,.14)}
+.row h3{font:700 clamp(28px,8vw,44px)/1 'Jura';text-transform:uppercase;word-spacing:.1em}
+.row p{opacity:.78;max-width:56ch}
+.row small{color:var(--blue2);font-size:13px;letter-spacing:.06em}
+/* award */
+.award{padding:0;position:relative;overflow:hidden}
+.award img{width:100%;height:560px;object-fit:cover;object-position:50% 40%}
+.award:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,10,15,.1),rgba(8,10,15,.88))}
+.award .in{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:0 22px 50px;max-width:1280px;margin:0 auto}
+.award h2{font-size:clamp(40px,11vw,92px);margin:12px 0 12px}
+.award p{max-width:54ch;opacity:.9}
+/* reviews */
+.rev .big{font:500 clamp(26px,6.4vw,52px)/1.2 'Jura';margin:26px 0 14px;max-width:24ch;letter-spacing:0}
+.rev cite{font-style:normal;font-size:15px;opacity:.75}
+.rg{display:grid;gap:14px;margin-top:44px}
+.rc{border-radius:var(--r-big);padding:24px;position:relative}
+.rc p{font-size:16px}
+.rc cite{display:block;margin-top:12px;font-style:normal;font-size:13px;opacity:.7}
+.orbs{position:relative;overflow:hidden}
+.orbs:before,.orbs:after{content:"";position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;animation:drift 26s ease-in-out infinite alternate}
+.orbs:before{width:340px;height:340px;background:radial-gradient(circle,rgba(47,75,214,.38),transparent 70%);right:-80px;top:120px}
+.orbs:after{width:300px;height:300px;background:radial-gradient(circle,rgba(231,225,214,.14),transparent 70%);left:-80px;bottom:40px;animation-duration:30s}
+@keyframes drift{to{transform:translate(-50px,40px)}}
+.rev .wrap{position:relative;z-index:1}
+/* quote */
+.quote{background:var(--graph)}
+.quote h2{font-size:clamp(40px,11vw,92px);margin:14px 0 28px}
+.qp{border-radius:var(--r-big);padding:26px 22px;font-size:clamp(19px,4.8vw,26px);line-height:2.1;background:rgba(18,21,28,.6)}
+.qp select,.qp input{font:inherit;color:var(--white);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:var(--r-sm);padding:6px 12px;min-height:46px;max-width:100%;transition:border-color .2s,box-shadow .2s}
+.qp select option{color:#000}
+.qp input{width:min(100%,230px)}
+.qp input:focus,.qp select:focus{outline:0;border-color:var(--blue2);box-shadow:0 0 0 3px rgba(124,146,255,.35)}
+.qp .btn{display:flex;margin-top:18px;width:100%}
+.note{font-size:14px;opacity:.65;margin-top:14px}
+/* visit */
+.visit{display:grid;gap:30px}
+.visit img{border-radius:var(--r-big);width:100%;aspect-ratio:4/3;object-fit:cover}
+.hours{list-style:none;margin-top:14px;max-width:340px}
+.hours li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:16px}
+.visit h2{font-size:clamp(40px,11vw,80px);margin:14px 0 18px}
+.big-tel{display:block;font:700 clamp(34px,9.4vw,64px)/1 'Jura';text-decoration:none;margin:10px 0 18px;letter-spacing:.01em}
+footer{padding:36px 22px 20px;font-size:14px;opacity:.6;text-align:center}
+/* dock */
+.dock{position:fixed;z-index:60;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:flex;gap:8px;padding:8px;border-radius:var(--r-pill);max-width:460px;margin:0 auto;background:rgba(8,10,15,.55)}
+.dock a{flex:1;min-height:48px}
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.rv.on{opacity:1;transform:none}
+@media(min-width:900px){
+ body{padding-bottom:0;font-size:18px}
+ .wrap{padding:0 48px}section{padding:130px 0}
+ nav .links{display:flex}nav{padding-left:28px}
+ .hero .in{padding:130px 48px 80px}
+ .hero .row2{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+ .nums{grid-template-columns:repeat(3,1fr)}
+ .gal .layout{display:grid;grid-template-columns:1.6fr 1fr;gap:48px;align-items:start}
+ .stage{aspect-ratio:4/3}
+ .thumbs{flex-wrap:wrap;overflow:visible}
+ .thumbs button{flex:0 0 calc(33.33% - 7px);height:92px}
+ .row{grid-template-columns:.9fr 1.4fr auto;align-items:center;gap:40px}
+ .award img{height:720px;object-position:80% 40%}.award .in>*{max-width:600px}.award .in{padding:0 48px 80px}
+ .rg{grid-template-columns:repeat(2,1fr)}
+ .visit{grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+ .dock{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero img.bg{transform:none}}
+</style>
+</head>
+<body>
+
+<nav class="glass">
+  <b>BLINK</b>
+  <div class="links"><a href="#work">Work</a><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#quote">Quote</a><a href="#visit">Visit</a></div>
+  <a class="btn" href="tel:+12896825465">Call</a>
+</nav>
+
+<header class="hero">
+  <img class="bg" src="img/p1.jpg" alt="Gloss black alloy wheel on a freshly detailed car">
+  <div class="in">
+    <h1 class="d">A finish <em>worth</em> a second look.</h1>
+    <div class="row2">
+      <div class="hcard glass">
+        <div class="st">5.0 <small>on Google, 60 reviews</small></div>
+        <p>&ldquo;The absolute best clean my car has ever had!!&rdquo;</p>
+        <cite>Mira B., Google</cite>
+      </div>
+      <div>
+        <p class="lab" style="margin-top:22px">BLINK Auto Detailing &middot; Grimsby, ON</p>
+        <div class="cta"><a class="btn" href="tel:+12896825465">Call (289) 682-5465</a><a class="btn ghost" href="#quote">Get a quote</a></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="nums">
+      <div><b data-n="5.0" data-d="1">5.0</b><span>Google rating</span></div>
+      <div><b data-n="60">60</b><span>Google reviews</span></div>
+      <div><b>2026</b><span>Grimsby &amp; District Chamber of Commerce Business Excellence Award, Next Generation category</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="gal" id="work">
+  <div class="wrap">
+    <p class="lab">Recent work</p>
+    <h2 class="d">Outside. Inside. Every inch.</h2>
+    <div class="chips" role="group" aria-label="Choose view">
+      <button class="chip" id="cOut" aria-pressed="true">Outside</button>
+      <button class="chip" id="cIn" aria-pressed="false">Inside</button>
+    </div>
+    <div class="layout">
+      <div class="stage"><img id="stage" src="img/p5.jpg" alt="Blue BMW M240i outside the BLINK shop"></div>
+      <div>
+        <div class="thumbs" id="thumbs"></div>
+        <p style="margin-top:18px;font-size:16px;max-width:42ch">A 2023 BMW M240i in for its after-summer Luxury Detail. It was graphene coated back in 2024 and the finish was still performing beautifully.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="svc" id="services">
+  <div class="wrap">
+    <p class="lab">What we do</p>
+    <h2 class="d">Detail work, done properly.</h2>
+    <div class="row rv"><h3>Luxury Detail</h3><p>A complete interior and exterior refresh. Every surface carefully cleaned and brought back to a like-new finish.</p><small>2026 GMC, 2023 BMW M240i</small></div>
+    <div class="row rv"><h3>Graphene coating</h3><p>Graphene coating on the paint. A BMW coated in 2024 came back for its after-summer detail with the finish still performing beautifully.</p><small>Ask us for a quote</small></div>
+    <div class="row rv"><h3>Gift certificates</h3><p>For the person who has everything, or the enthusiast who appreciates the finer details.</p><small>Holiday season</small></div>
+  </div>
+</section>
+
+<section class="award">
+  <img src="img/p3.jpg" alt="Crystal Next Generation award in front of a red car wheel">
+  <div class="in">
+    <p class="lab">Nov 2026</p>
+    <h2 class="d">Business Excellence Award.</h2>
+    <p>BLINK Auto Detailing was named the 2026 Grimsby &amp; District Chamber of Commerce Business Excellence Award recipient in the Next Generation category.</p>
+  </div>
+</section>
+
+<section class="rev orbs" id="reviews">
+  <div class="wrap">
+    <p class="lab">5.0 on Google &middot; 60 reviews</p>
+    <p class="big">&ldquo;I can&rsquo;t say enough to express how good my car looks and feels after an amazing job done by Blink detailing. The absolute best clean my car has ever had!!&rdquo;</p>
+    <cite>Mira B., Google</cite>
+    <div class="rg">
+      <div class="rc glass rv"><p>&ldquo;Blink Auto Detailing did an amazing job.. Mckenzie took my vehicle in on time and delivered to me as promised, I was very impressed with the quality of workmanship(workwomanship) my vehicle looked like brand new. I highly recommend Blink&rdquo;</p><cite>Fernando L., Google</cite></div>
+      <div class="rc glass rv"><p>&ldquo;One of the best detailing places I have been too. Have lived in this area for over 15 years, and I&rsquo;ve gone to many different car detailing places within the city and outside. I have to say, this is one of the best detailing places and best &hellip;&rdquo;</p><cite>Soni C., Google</cite></div>
+    </div>
+  </div>
+</section>
+
+<section class="quote" id="quote">
+  <div class="wrap">
+    <p class="lab">Quick quote</p>
+    <h2 class="d">Tell us about your car.</h2>
+    <form class="qp glass" id="qf">
+      <label for="qn">Hi, I&rsquo;m</label> <input id="qn" placeholder="your name" required>
+      and I drive a <input id="qc" placeholder="year, make, model" required>.
+      I&rsquo;m looking for <select id="qs" aria-label="Service"><option>a Luxury Detail</option><option>a graphene coating</option><option>a gift certificate</option><option>not sure yet</option></select>.
+      <button class="btn" type="submit">Text my request</button>
+    </form>
+    <p class="note">This opens a text message to (289) 682-5465. Nothing is sent until you press send.</p>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap visit">
+    <div>
+      <p class="lab">Visit</p>
+      <h2 class="d">Find us in Grimsby.</h2>
+      <p>181 S Service Rd, Grimsby, ON L3M 4H6</p>
+      <a class="big-tel" href="tel:+12896825465">(289) 682-5465</a>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=181+S+Service+Rd+Grimsby+ON+L3M+4H6">Get directions</a>
+      <ul class="hours">
+        <li><span>Monday to Friday</span><span>8:30 a.m. to 5 p.m.</span></li>
+        <li><span>Saturday</span><span>Closed</span></li>
+        <li><span>Sunday</span><span>Closed</span></li>
+      </ul>
+    </div>
+    <img class="rv" src="img/p5.jpg" alt="BLINK Auto Detailing shop front with a blue BMW parked outside">
+  </div>
+</section>
+
+<footer>Preview built by JPF. Not live yet.</footer>
+
+<div class="dock glass">
+  <a class="btn" href="tel:+12896825465">Call</a>
+  <a class="btn ghost" href="sms:+12896825465">Text</a>
+</div>
+
+<script>
+(function(){
+  var sets={out:[['p5','Blue BMW M240i outside the shop'],['p12','Blue BMW rear quarter and wheel'],['p1','Gloss black wheel detail'],['p3','Next Generation award']],
+            inn:[['p6','BMW cockpit, cleaned'],['p7','Centre console'],['p8','Rear seats'],['p9','Console detail'],['p10','Console and vents'],['p11','Dashboard and screen']]};
+  var st=document.getElementById('stage'),th=document.getElementById('thumbs'),co=document.getElementById('cOut'),ci=document.getElementById('cIn');
+  function show(k,i){var s=sets[k][i];st.style.opacity=0;setTimeout(function(){st.src='img/'+s[0]+'.jpg';st.alt=s[1];st.style.opacity=1},160);
+    [].forEach.call(th.children,function(b,j){b.setAttribute('aria-current',j===i)})}
+  function load(k){th.innerHTML='';sets[k].forEach(function(s,i){var b=document.createElement('button');b.innerHTML='<img loading="lazy" src="img/'+s[0]+'.jpg" alt="'+s[1]+'">';b.onclick=function(){show(k,i)};th.appendChild(b)});
+    co.setAttribute('aria-pressed',k==='out');ci.setAttribute('aria-pressed',k==='inn');show(k,0)}
+  co.onclick=function(){load('out')};ci.onclick=function(){load('inn')};load('out');
+
+  document.getElementById('qf').addEventListener('submit',function(e){e.preventDefault();
+    var b='Hi BLINK, I’m '+qn.value.trim()+' and I drive a '+qc.value.trim()+'. I’m looking for '+qs.value+'. Can I get a quote?';
+    location.href='sms:+12896825465?&body='+encodeURIComponent(b)});
+
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{threshold:.15});
+  [].forEach.call(document.querySelectorAll('.rv'),function(el){io.observe(el)});
+
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  [].forEach.call(document.querySelectorAll('[data-n]'),function(el){if(reduce)return;var t=+el.dataset.n,d=+(el.dataset.d||0),done=0;
+    new IntersectionObserver(function(es,o){if(es[0].isIntersecting&&!done){done=1;var s=performance.now();(function f(n){var p=Math.min((n-s)/1200,1);el.textContent=(t*p).toFixed(d);if(p<1)requestAnimationFrame(f)})(s);o.disconnect()}}).observe(el)});
+})();
+</script>
+</body>
+</html>

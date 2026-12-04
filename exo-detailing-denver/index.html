@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>EXO Detailing Denver | Ceramic Coating and Mobile Car Detailing in Denver, CO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tourney:wght@500;700;800&family=Geologica:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ direction: light showroom (white hex-lit garage from their own posts), graphite type, one caliper-red accent
+ palette: showroom white #f2f3f1 (their garage walls/floor), graphite #14161a (GMC AT4 paint), nardo grey #8e939b (Lexus IS 350 paint), caliper red #d1232b (BMW brake calipers in hero video), mist #e3e5e4
+ fonts: Tourney 800 display + Geologica body
+ signature: coating-term picker (6 / 9 / 10 year) in glass chips, each with the real caption text
+ order: hero, picker, foam video band, work rail, reviews, services/area/hours, quote sentence, footer
+ motion: hero photo scale-in + glass card float, count-up, gentle photo reveals, reduced-motion respected */
+:root{--w:#f2f3f1;--g:#14161a;--n:#8e939b;--r:#d1232b;--m:#e3e5e4;--d:'Tourney',sans-serif;--b:'Geologica',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--b);background:var(--w);color:var(--g);font-size:16px;line-height:1.55;overflow-x:hidden;padding-bottom:92px}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--r);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;background:var(--r);color:#fff;font:600 16px var(--b);text-decoration:none;border:0;cursor:pointer;transition:transform .18s,background .18s}
+.btn:hover{background:#b81b23}.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:var(--g);box-shadow:inset 0 0 0 1.5px var(--g)}
+.btn.ghost:hover{background:var(--g);color:var(--w)}
+.glass{background:rgba(242,243,241,.58);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 20px 60px -20px rgba(20,22,26,.35)}
+/* nav */
+nav{position:fixed;z-index:30;top:12px;left:12px;right:12px;max-width:1160px;margin:0 auto;height:56px;border-radius:999px;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 22px}
+nav b{font:800 22px var(--d);letter-spacing:.02em}
+nav b i{font-style:normal;color:var(--r)}
+nav .links{display:none;gap:26px;font-size:15px}
+nav .links a{text-decoration:none;opacity:.8}nav .links a:hover{opacity:1}
+nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+/* hero */
+.hero{position:relative;padding:92px 20px 0;max-width:1240px;margin:0 auto}
+.hero h1{font:800 clamp(64px,19vw,88px)/.9 var(--d);letter-spacing:0;word-spacing:.12em}
+.hero h1 span{color:var(--r);display:block}
+.hero .sub{margin:20px 0 22px;font-size:17px;max-width:30ch;color:#3a3e45}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.heroimg{position:relative;margin:30px -20px 0;height:min(118vw,640px);overflow:hidden;border-radius:28px 28px 0 0}
+.heroimg img{width:100%;height:100%;object-fit:cover;object-position:50% 70%;transform:scale(1.12);animation:settle 1.4s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes settle{to{transform:scale(1)}}
+.hcard{position:absolute;left:16px;right:16px;bottom:16px;border-radius:24px;padding:16px 18px;animation:floatin .9s .5s both cubic-bezier(.2,.7,.2,1);background:rgba(242,243,241,.78)}
+@keyframes floatin{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.stars{color:var(--r);letter-spacing:2px;font-size:15px}
+.hcard .row{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+.hcard .row strong{font:800 34px var(--d)}
+.hcard p{font-size:14.5px;line-height:1.45}
+.hcard small{display:block;margin-top:6px;font-size:13px;color:#4a4e55}
+/* sections */
+section{padding:72px 20px}
+.wrap{max-width:1160px;margin:0 auto}
+h2{font:800 clamp(44px,12vw,72px)/.95 var(--d);word-spacing:.1em;margin-bottom:18px}
+h2 em{font-style:normal;color:var(--r)}
+.lede{max-width:46ch;color:#3a3e45;margin-bottom:30px}
+/* picker */
+.pick{background:var(--g);color:var(--w);border-radius:28px;padding:56px 20px;margin:0 8px}
+.pick .lede{color:#b9bdc4}
+.chips{display:flex;gap:10px;margin-bottom:26px;flex-wrap:wrap}
+.chip{min-height:48px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);color:var(--w);font:600 16px var(--b);cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.25);transition:transform .18s,background .18s}
+.chip:active{transform:scale(.98)}
+.chip[aria-selected=true]{background:var(--r);border-color:var(--r)}
+.panel{display:grid;gap:26px}
+.panel .ph{border-radius:22px;overflow:hidden;aspect-ratio:4/4.4;background:#000}
+.panel .ph img{width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.panel h3{font:800 clamp(34px,9vw,52px)/1 var(--d);margin-bottom:12px;word-spacing:.1em}
+.panel p{color:#c7cbd1;max-width:46ch}
+.panel ul{list-style:none;margin:16px 0 0;border-top:1px solid rgba(255,255,255,.2)}
+.panel li{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.2);font-size:16px}
+.panel .seen{margin-top:16px;font-size:14px;color:#9ea3ab}
+/* band */
+.band{position:relative;margin:72px 0 0;height:78vh;min-height:460px;overflow:hidden;background:#222}
+.band video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.band:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,22,26,.8),rgba(20,22,26,.05) 60%)}
+.band div{position:absolute;z-index:2;left:20px;right:20px;bottom:34px;color:#fff;max-width:1160px;margin:0 auto}
+.band h2{margin:0;color:#fff;font-size:clamp(46px,12vw,96px)}
+.band p{margin-top:10px;font-size:17px;max-width:34ch;color:#e4e6e8}
+/* rail */
+.rail{align-items:flex-start;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 8px;margin:0 -20px;-webkit-overflow-scrolling:touch}
+.rail figure{flex:0 0 74%;scroll-snap-align:start;border-radius:22px;overflow:hidden;background:var(--m);position:relative}
+.rail img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.rail figcaption{position:absolute;left:12px;bottom:12px;padding:6px 14px;border-radius:999px;font-size:13.5px;font-weight:500}
+.rv{opacity:0;transform:scale(.97);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+/* reviews */
+.rev{background:var(--m)}
+.big{margin-top:30px;font:300 clamp(26px,6.6vw,44px)/1.2 var(--b);letter-spacing:-.01em;max-width:24em;margin-bottom:14px}
+.big::before{content:"\201C";font:800 64px/1 var(--d);color:var(--r);display:block;height:44px}
+.who{font-size:15px;font-weight:500;margin-bottom:34px}
+.cards{display:grid;gap:14px}
+.card{border-radius:22px;padding:22px;background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 #fff,0 18px 50px -24px rgba(20,22,26,.3)}
+.card p{font-size:15.5px;margin:8px 0 12px}
+.card b{font-size:14.5px}
+.orb{position:relative;overflow:hidden}
+.orb:before{content:"";position:absolute;width:420px;height:420px;right:-160px;top:-120px;background:radial-gradient(circle,rgba(209,35,43,.18),transparent 65%);animation:drift 26s ease-in-out infinite alternate;pointer-events:none}
+@keyframes drift{to{transform:translate(-80px,60px)}}
+/* info */
+.info{display:grid;gap:36px}
+.svc{list-style:none}
+.svc li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(20,22,26,.18);font-size:17px}
+.svc li span{font:800 20px var(--d);color:var(--r);min-width:30px}
+.facts dt{font-size:13.5px;color:#555a61;margin-top:16px}
+.facts dd{font:500 18px var(--b)}
+.facts dd a{text-underline-offset:3px}
+/* quote */
+.quote{position:relative;overflow:hidden;background:var(--g);color:var(--w);border-radius:28px;margin:0 8px;padding:56px 20px}
+.quote:before{content:"";position:absolute;width:520px;height:520px;left:-200px;bottom:-240px;background:radial-gradient(circle,rgba(209,35,43,.4),transparent 65%);animation:drift 24s ease-in-out infinite alternate}
+.qp{position:relative;border-radius:26px;padding:26px 22px;background:rgba(255,255,255,.09);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 24px 60px -24px #000}
+.qp p.s{font:300 clamp(21px,5.6vw,30px)/1.8 var(--b)}
+.qp input,.qp select{font:500 inherit;font-family:var(--b);font-size:17px;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:6px 12px;min-height:44px;max-width:100%;width:auto;margin:2px 0}
+.qp input::placeholder{color:#aeb2b9}
+.qp select option{color:#14161a}
+.qp input:focus,.qp select:focus{outline:none;border-color:var(--r);box-shadow:0 0 0 3px rgba(209,35,43,.5)}
+.qp .btn{margin-top:22px;width:100%}
+.note{margin-top:12px;font-size:14px;color:#b9bdc4}
+footer{padding:34px 20px 20px;font-size:14px;color:#4a4e55;text-align:center}
+/* dock */
+.dock{position:fixed;z-index:40;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));height:64px;border-radius:999px;display:flex;gap:8px;padding:8px;max-width:460px;margin:0 auto}
+.dock a{flex:1;display:flex;align-items:center;justify-content:center;border-radius:999px;text-decoration:none;font:600 16px var(--b);min-height:48px;transition:transform .18s}
+.dock a:active{transform:scale(.98)}
+.dock .c{background:var(--r);color:#fff}
+.dock .t{background:rgba(20,22,26,.9);color:#fff}
+@media(min-width:900px){
+ body{padding-bottom:0}.dock{display:none}
+ nav .links{display:flex}nav{top:16px}
+ .hero{padding:130px 40px 0;display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:end}
+ .hero h1{font-size:clamp(110px,11vw,160px)}
+ .hero .sub{font-size:19px}
+ .heroimg{margin:0;height:700px;border-radius:28px}
+ .hero>div:first-child{padding-bottom:50px}
+ .hcard{left:auto;right:20px;bottom:20px;width:330px}
+ section{padding:130px 40px}
+ .pick{margin:0 20px;padding:110px 60px}
+ .panel{grid-template-columns:.85fr 1.15fr;align-items:center;gap:60px}
+ .panel .ph{aspect-ratio:1/1.05}
+ .rail figure{flex-basis:30%}.rail{padding:0 40px;margin:0 -40px}
+ .cards{grid-template-columns:repeat(3,1fr)}
+ .info{grid-template-columns:1.3fr 1fr;gap:90px}
+ .quote{margin:0 20px;padding:110px 60px}
+ .qp{max-width:860px;padding:48px}
+ .band div{left:40px;right:40px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.heroimg img{transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav class="glass" aria-label="Main">
+ <b>EXO<i>.</i></b>
+ <div class="links"><a href="#coatings">Coatings</a><a href="#work">Work</a><a href="#reviews">Reviews</a><a href="#quote">Free quote</a></div>
+ <a class="btn" href="tel:+17207042042">Call (720) 704-2042</a>
+</nav>
+
+<header class="hero">
+ <div>
+  <h1>Protect <span>the finish.</span></h1>
+  <p class="sub">EXO Detailing Denver. Ceramic coating, paint correction and detailing in Denver, CO.</p>
+  <div class="cta"><a class="btn" href="#quote">Get a free quote</a><a class="btn ghost" href="tel:+17207042042">Call (720) 704-2042</a></div>
+ </div>
+ <div class="heroimg">
+  <img src="img/c-lexus.jpg" alt="Grey Lexus IS 350 with fresh polish and ceramic coating in the EXO Detailing garage" width="788" height="900">
+  <div class="hcard glass">
+   <div class="row"><strong>5.0</strong><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+   <p>47 Google reviews</p>
+   <small>&ldquo;Ty did an awesome job detailing my truck, both inside and out!&rdquo; Alison O.</small>
+  </div>
+ </div>
+</header>
+
+<section id="coatings">
+ <div class="wrap pick" style="max-width:1240px;margin:0 auto">
+  <h2 style="color:#fff">Pick your <em>protection.</em></h2>
+  <p class="lede">EXO posts three ceramic coating terms on its work: 6, 9 and 10 years. Tap one to see what they say goes with it.</p>
+  <div class="chips" role="tablist" aria-label="Ceramic coating term">
+   <button class="chip" role="tab" aria-selected="true" data-k="0">6-year</button>
+   <button class="chip" role="tab" aria-selected="false" data-k="1">9-year</button>
+   <button class="chip" role="tab" aria-selected="false" data-k="2">10-year</button>
+  </div>
+  <div class="panel" aria-live="polite">
+   <div class="ph"><img id="pimg" src="img/c-m440.jpg" alt="" width="787" height="900"></div>
+   <div>
+    <h3 id="ptitle"></h3>
+    <p id="ptext"></p>
+    <ul id="plist"></ul>
+    <p class="seen" id="pseen"></p>
+    <a class="btn" style="margin-top:24px" href="#quote">Ask about this one</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="band">
+ <video autoplay muted loop playsinline preload="metadata" poster="video/band-poster.jpg" aria-label="Foam being washed over a grey car">
+  <source src="video/band.mp4" type="video/mp4">
+ </video>
+ <div><h2>Wash. Polish. <em style="color:#fff">Coat.</em></h2><p>Decontamination wash, hand clay bar, then polish, as they list it in their 9-year package.</p></div>
+</div>
+
+<section id="work">
+ <div class="wrap">
+  <h2>Recent <em>work.</em></h2>
+  <p class="lede">Cars from EXO's own Instagram, @exodetailing.denver.</p>
+  <div class="rail">
+   <figure class="rv"><img loading="lazy" src="img/c-m440.jpg" alt="2022 BMW M440i polished and ceramic coated" width="787" height="900"><figcaption class="glass">2022 BMW M440i</figcaption></figure>
+   <figure class="rv"><img loading="lazy" src="img/c-at4.jpg" alt="2024 GMC AT4 in Onyx Black" width="787" height="760"><figcaption class="glass">2024 GMC AT4</figcaption></figure>
+   <figure class="rv"><img loading="lazy" src="img/p7.jpg" alt="Dark SUV parked outside after detailing" width="1119" height="1400"><figcaption class="glass">Finished outside</figcaption></figure>
+   <figure class="rv"><img loading="lazy" src="img/p8.jpg" alt="BMW in the wash bay" width="1050" height="1400"><figcaption class="glass">In the wash bay</figcaption></figure>
+   <figure class="rv"><img loading="lazy" src="img/c-glove.jpg" alt="Gloved hand polishing black paint" width="563" height="1000"><figcaption class="glass">Hand polish</figcaption></figure>
+   <figure class="rv"><img loading="lazy" src="img/p11.jpg" alt="Jeep interior after cleaning" width="1056" height="1400"><figcaption class="glass">Interior reset</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="rev orb" id="reviews">
+ <div class="wrap">
+  <h2>Five stars. <em>47 reviews.</em></h2>
+  <p class="big">Total professionals. The only place I will entrust my cars to. Ty doesn't try and upsell you and is focused on total customer satisfaction.</p>
+  <p class="who">Mo, Google</p>
+  <div class="cards">
+   <div class="card"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><p>Ty did an awesome job detailing my truck, both inside and out! Everything looks great, and you can tell he takes pride in his work.</p><b>Alison O., Google</b></div>
+   <div class="card"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><p>My 2023 Camry looks and smells better than when I purchased it..anyone looking for convenience and a great price yo go along with quality work, use these guys.</p><b>Jason B., Google</b></div>
+   <div class="card"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><p>He's so easy to talk to, gave us a very reasonable price and really did an awesome job. Highly recommend!</p><b>Rhea R., Google</b></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap info">
+  <div>
+   <h2>What they <em>do.</em></h2>
+   <ol class="svc">
+    <li><span>01</span>Ceramic coating, 6, 9 and 10 year</li>
+    <li><span>02</span>Paint correction and polish</li>
+    <li><span>03</span>Wheel and trim coatings</li>
+    <li><span>04</span>Interior reset, starting at $149</li>
+    <li><span>05</span>Mobile detailing</li>
+   </ol>
+  </div>
+  <dl class="facts">
+   <dt>Phone</dt><dd><a href="tel:+17207042042">(720) 704-2042</a></dd>
+   <dt>Address</dt><dd>2830 W 64th Ave, Denver, CO 80221</dd>
+   <dt>Hours</dt><dd>Open 24 hours, every day (per Google)</dd>
+   <dt>Area</dt><dd>Denver, CO</dd>
+   <dt>Instagram</dt><dd>@exodetailing.denver</dd>
+  </dl>
+ </div>
+</section>
+
+<section style="padding-top:0">
+ <div class="quote" id="quote">
+  <div class="wrap" style="max-width:860px">
+   <h2 style="color:#fff">Free <em>quote.</em></h2>
+   <form class="qp" id="qf">
+    <p class="s">Hi, I'm <input id="qn" placeholder="your name" aria-label="Your name" required size="12"> and I have a <input id="qv" placeholder="year, make, model" aria-label="Vehicle" size="16"> . I'm interested in
+     <select id="qs" aria-label="Service"><option>a ceramic coating</option><option>paint correction</option><option>an interior reset</option><option>a full detail</option><option>not sure yet</option></select>.</p>
+    <button class="btn" type="submit">Text this to EXO</button>
+    <p class="note">Opens a text message to (720) 704-2042. You send it.</p>
+   </form>
+  </div>
+ </div>
+</section>
+
+<footer>Preview built by JPF. Not live yet.</footer>
+
+<div class="dock glass" role="group" aria-label="Call or text">
+ <a class="c" href="tel:+17207042042">Call</a>
+ <a class="t" href="sms:+17207042042">Text</a>
+</div>
+
+<script>
+var D=[
+{t:"6-year coating",p:"Polish first to bring up the gloss, then the coating goes on. Their words: long-lasting protection, incredible shine, and easier maintenance.",l:["Fresh polish to enhance gloss","6-year ceramic coating","Matte paint stays matte"],s:"Seen on a 2022 BMW M440i, a 2024 Lexus IS 350 and a BMW M760i.",i:"img/c-m440.jpg"},
+{t:"9-year package",p:"Their 9-year ceramic coating package, as posted on Instagram. Contact them for a free quote.",l:["Full decontamination wash","Hand clay bar","Polish and paint correction","9-year ceramic coating","Free windshield and wheel face coating"],s:"Seen on a Cadillac and a Honda NSX.",i:"img/c-glove.jpg"},
+{t:"10-year coating",p:"Full ceramic coating on all painted surfaces, plus wheel and trim coatings, for long-lasting protection and an easier-to-maintain finish.",l:["Two-stage paint correction","10-year ceramic coating","Wheel and trim coatings"],s:"Seen on a 2024 GMC AT4 in Onyx Black.",i:"img/c-at4.jpg"}];
+var chips=document.querySelectorAll('.chip');
+function show(k){var d=D[k];ptitle.textContent=d.t;ptext.textContent=d.p;plist.innerHTML=d.l.map(function(x){return'<li>'+x+'</li>'}).join('');pseen.textContent=d.s;pimg.style.opacity=0;setTimeout(function(){pimg.src=d.i;pimg.style.opacity=1},160);chips.forEach(function(c,i){c.setAttribute('aria-selected',i==k)})}
+chips.forEach(function(c){c.onclick=function(){show(+c.dataset.k)}});show(0);
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});document.querySelectorAll('.rv').forEach(function(el){io.observe(el)})}else{document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')})}
+qf.onsubmit=function(e){e.preventDefault();var b="Hi EXO Detailing, I'm "+qn.value+(qv.value?" and I have a "+qv.value:"")+". I'm interested in "+qs.value+". Can I get a free quote?";location.href="sms:+17207042042?&body="+encodeURIComponent(b)};
+</script>
+</body>
+</html>

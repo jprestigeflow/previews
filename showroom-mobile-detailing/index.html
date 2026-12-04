@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Showroom Mobile Detailing | Car detailing that comes to you</title>
+<meta name="description" content="Showroom Mobile Detailing. Interior and exterior car detailing at your home or work. Call or text (585) 434-6900.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quantico:ital,wght@0,400;0,700;1,700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+ DESIGN PLAN
+ Direction: driveway daylight. Overcast-sky page, the customer's own driveway as the stage. Outside/Inside viewer is the signature.
+ Palette: sky haze #e8edf2 (overcast sky in their photos) / ink #11151a (asphalt shadow) / Boost Blue #1b97f2 (the Civic Type R paint, accent) / seat red #c01125 (Type R seat, one thin rule + quote section only) / siding greige #cfc9bf (house siding behind the cars)
+ Fonts: Quantico (angular, motorsport display) + Jost (body)
+ Signature: Outside / Inside viewer with glass chips, uses their own words "Exterior cleaned & protected" and "Cabin fresh"
+ Order: hero, viewer, work-truck-to-weekend-ride service ledger, photo band, review wall, hours + area, quote fill-in on red-seat photo
+ Motion: one hero load sequence, numbers count up once, viewer fades on switch. Reduced motion respected.
+*/
+:root{--sky:#e8edf2;--ink:#11151a;--blue:#1b97f2;--blue-d:#0b6fb8;--red:#c01125;--greige:#cfc9bf;--mute:#4a5560;--r-pill:999px;--r-big:26px;--r-sm:14px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Jost',system-ui,sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:var(--sky);overflow-x:hidden;padding-bottom:96px}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+h1,h2,h3,.q{font-family:'Quantico',sans-serif;font-weight:700;font-style:italic;letter-spacing:-.005em;word-spacing:.12em;line-height:1}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.glass{background:rgba(232,237,242,.58);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 20px 60px -22px rgba(17,21,26,.35)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:48px;padding:0 26px;border-radius:var(--r-pill);font:600 17px 'Jost',sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .18s,background .18s,box-shadow .18s}
+.btn:active{transform:scale(.97)}
+.btn.main{background:var(--blue);color:#04121e;box-shadow:0 10px 30px -10px rgba(27,151,242,.7)}
+.btn.main:hover{background:#3aa8f8}
+.btn.ghost{background:rgba(255,255,255,.5);color:var(--ink)}
+.btn.ghost:hover{background:rgba(255,255,255,.8)}
+
+/* nav */
+.nav{position:fixed;z-index:50;top:12px;left:12px;right:12px;max-width:1180px;margin-inline:auto;display:flex;align-items:center;justify-content:space-between;padding:6px 6px 6px 22px;border-radius:var(--r-pill)}
+.nav b{font:700 italic 16px 'Quantico',sans-serif;letter-spacing:0;white-space:nowrap}
+.nav .btn{white-space:nowrap}
+.nav .btn{min-height:44px;padding:0 18px}
+
+/* hero */
+.hero{position:relative}
+.hero-photo{height:50svh;min-height:380px;max-height:620px;overflow:hidden;border-radius:0 0 34px 34px;position:relative}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;transform:scale(1.12);animation:settle 1.6s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes settle{to{transform:scale(1)}}
+.hero-card{background:rgba(240,244,248,.78);position:absolute;left:14px;right:14px;bottom:14px;padding:16px 18px;border-radius:var(--r-big);z-index:2;animation:rise .9s .6s both cubic-bezier(.2,.7,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.hero-card .row{display:flex;align-items:baseline;gap:10px}
+.hero-card .big{font:700 italic 42px/1 'Quantico',sans-serif;color:var(--ink)}
+.hero-card .sm{font-size:15px;color:var(--mute)}
+.hero-card p{font-size:15.5px;margin-top:6px;line-height:1.4}
+.hero-card cite{font-style:normal;font-size:14px;color:var(--mute)}
+.hero-copy{padding:34px 20px 8px}
+.hero h1{font-size:clamp(49px,13.6vw,66px);line-height:.98;color:var(--ink);animation:rise .9s .25s both cubic-bezier(.2,.7,.2,1)}
+.hero h1 span{display:block}
+.hero-sub{margin-top:18px;font-size:18px;max-width:30em;color:var(--mute)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hero-rule{width:64px;height:4px;background:var(--red);margin-top:26px;border-radius:2px}
+
+/* sections */
+section{padding:84px 0}
+h2{font-size:clamp(36px,9.6vw,58px)}
+.lede{margin-top:14px;max-width:32em;color:var(--mute)}
+
+/* viewer */
+.viewer{margin-top:34px;display:grid;gap:14px}
+.stage{position:relative;aspect-ratio:4/5;border-radius:var(--r-big);overflow:hidden;background:var(--greige)}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.stage img.out{opacity:0}
+.chips{position:absolute;left:12px;top:12px;display:flex;gap:6px;padding:5px;border-radius:var(--r-pill);z-index:2}
+.chips button{min-height:44px;padding:0 20px;border-radius:var(--r-pill);border:0;background:transparent;font:600 16px 'Jost',sans-serif;color:var(--ink);cursor:pointer;transition:background .2s,color .2s,transform .15s}
+.chips button:active{transform:scale(.97)}
+.chips button[aria-pressed=true]{background:var(--blue);color:#04121e}
+.cap{position:absolute;left:12px;right:12px;bottom:12px;padding:12px 16px;border-radius:var(--r-sm);font-size:16px;z-index:2}
+.thumbs{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.thumbs::-webkit-scrollbar{display:none}
+.thumbs button{flex:0 0 78px;height:98px;padding:0;border:2px solid transparent;border-radius:var(--r-sm);overflow:hidden;cursor:pointer;background:none;transition:border-color .2s,transform .15s;opacity:.7}
+.thumbs button[aria-current=true]{border-color:var(--blue);opacity:1}
+.thumbs button:active{transform:scale(.96)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+
+/* ledger */
+.ledger{margin-top:36px;border-top:2px solid var(--ink)}
+.ledger li{list-style:none;display:grid;gap:4px;padding:22px 0;border-bottom:1px solid rgba(17,21,26,.22)}
+.ledger h3{font-size:clamp(26px,7vw,38px)}
+.ledger p{color:var(--mute);max-width:34em}
+.ledger-wrap{display:grid;gap:34px}
+.ledger-photo{border-radius:var(--r-big);overflow:hidden;aspect-ratio:4/5}
+.ledger-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+
+/* band */
+.band{padding:0;position:relative;height:78svh;min-height:480px;overflow:hidden}
+.band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 78%}
+.band .cap2{position:absolute;left:14px;right:14px;bottom:18px;padding:16px 20px;border-radius:var(--r-big);max-width:430px}
+.band .cap2 b{font:700 italic 24px/1.1 'Quantico',sans-serif;display:block}
+
+/* reviews */
+.lead-q{margin-top:34px}
+.lead-q blockquote{font-family:'Quantico',sans-serif;font-style:italic;font-weight:700;font-size:clamp(25px,6.6vw,40px);line-height:1.18;word-spacing:.1em}
+.lead-q cite,.rv cite{display:block;margin-top:12px;font-style:normal;font-size:15px;color:var(--mute)}
+.wall{margin-top:44px;display:grid;gap:14px}
+.rv{padding:22px;border-radius:var(--r-big);background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.7)}
+.rv p{font-size:17px}
+.rv:nth-child(2){background:var(--ink);color:#fff;border-color:var(--ink)}
+.rv:nth-child(2) cite{color:#aeb9c4}
+.stars{letter-spacing:3px;color:var(--blue);font-size:15px;margin-bottom:8px}
+
+/* when */
+.when{background:var(--greige)}
+.when-grid{display:grid;gap:34px}
+.hours{list-style:none;padding:0;margin-top:20px;max-width:360px}
+.hours li{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(17,21,26,.25)}
+.hours li.off{color:var(--mute)}
+.phone-big{display:block;margin-top:16px;font:700 italic clamp(36px,11vw,64px)/1 'Quantico',sans-serif;text-decoration:none;word-spacing:.05em}
+
+/* quote */
+.quote{position:relative;padding:84px 0 96px;color:#fff;overflow:hidden;background:#150a0c}
+.quote>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
+.quote .panel{position:relative;padding:26px 20px;border-radius:var(--r-big);background:rgba(20,10,12,.5);border-color:rgba(255,255,255,.25);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 24px 70px -20px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(24px) saturate(150%);backdrop-filter:blur(24px) saturate(150%);max-width:640px}
+.quote h2{color:#fff}
+.sent{margin-top:22px;font-size:20px;line-height:2.1}
+.sent input,.sent select{font:500 18px 'Jost',sans-serif;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:12px;min-height:44px;padding:0 12px;margin:2px 2px;max-width:100%;width:auto}
+.sent input::placeholder{color:rgba(255,255,255,.6)}
+.sent input:focus,.sent select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(27,151,242,.45)}
+.sent select option{color:#111}
+.sent .w1{width:9em}.sent .w2{width:11em}
+.send{margin-top:20px;width:100%}
+.hint{margin-top:12px;font-size:14.5px;color:rgba(255,255,255,.75)}
+
+footer{padding:30px 0 40px;font-size:15px;color:var(--mute)}
+footer .wrap{display:grid;gap:6px}
+
+/* dock */
+.dock{position:fixed;z-index:60;left:14px;right:14px;bottom:max(14px,env(safe-area-inset-bottom));display:flex;gap:6px;padding:6px;border-radius:var(--r-pill);max-width:480px;margin-inline:auto;transition:transform .35s}
+.dock .btn{flex:1;min-height:52px}
+.dock.hide{transform:translateY(130%)}
+
+@media(min-width:900px){
+ body{padding-bottom:0;font-size:18px}
+ .dock{display:none}
+ .nav{top:16px;padding-left:28px}
+ .hero{display:grid;grid-template-columns:1.02fr .98fr;min-height:100svh;max-width:1480px;margin-inline:auto}
+ .hero-photo{grid-column:2;grid-row:1;height:auto;min-height:100svh;max-height:none;border-radius:0 0 0 48px}
+ .hero-photo img{object-position:50% 60%}
+ .hero-copy{grid-column:1;grid-row:1;align-self:center;padding:120px 30px 60px max(40px,calc((100vw - 1180px)/2));position:relative;z-index:3;margin-right:-130px}
+ .hero h1{font-size:clamp(84px,8.4vw,112px)}
+ .hero-card{left:auto;right:28px;bottom:36px;width:380px}
+ .hero-sub{font-size:20px}
+ section{padding:130px 0}
+ .viewer{grid-template-columns:minmax(0,560px) 1fr;gap:34px;align-items:start}
+ .thumbs{flex-direction:row;flex-wrap:wrap;overflow:visible;grid-column:1}
+ .viewer-side{align-self:center}
+ .ledger-wrap{grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+ .ledger-photo{order:2;aspect-ratio:4/5;max-height:760px}
+ .wall{grid-template-columns:1fr 1fr 1fr}
+ .when-grid{grid-template-columns:1fr 1fr;gap:80px;align-items:end}
+ .band .cap2{left:max(40px,calc((100vw - 1180px)/2));bottom:48px}
+ .quote .panel{padding:44px}
+ .send{width:auto}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.hero-photo img{transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav class="nav glass" aria-label="Main">
+  <b>Showroom Mobile Detailing</b>
+  <a class="btn main" href="tel:+15854346900">Call now</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-photo">
+    <img src="img/p1.jpg" alt="A blue Honda Civic Type R detailed and parked in a customer's driveway">
+    <aside class="hero-card glass" aria-label="Google rating">
+      <div class="row"><span class="big"><span data-count="5.0" data-dec="1">5.0</span></span><span class="sm">on Google, <span data-count="18">18</span> reviews</span></div>
+      <p>"I was very impressed with how my car turned out. It looks better than the day I got it!" <cite>Paighton N.</cite></p>
+    </aside>
+  </div>
+  <div class="hero-copy">
+    <h1><span>Showroom</span><span>clean,</span><span>in your</span><span>driveway.</span></h1>
+    <p class="hero-sub">Showroom Mobile Detailing. Interior and exterior car detailing that comes to your home. Cabin fresh. Exterior cleaned and protected.</p>
+    <div class="hero-cta">
+      <a class="btn main" href="tel:+15854346900">Call (585) 434-6900</a>
+      <a class="btn ghost" href="#quote">Get a quote</a>
+    </div>
+    <div class="hero-rule"></div>
+  </div>
+</header>
+
+<main>
+<section id="work">
+  <div class="wrap">
+    <h2>Outside.<br>Then inside.</h2>
+    <p class="lede">Real jobs from their own posts. Pick a side.</p>
+    <div class="viewer">
+      <div class="stage" id="stage">
+        <div class="chips glass" role="group" aria-label="Show exterior or cabin">
+          <button type="button" id="b-out" aria-pressed="true">Exterior</button>
+          <button type="button" id="b-in" aria-pressed="false">Cabin</button>
+        </div>
+        <img id="s1" src="img/p4.jpg" alt="Detailed blue Civic Type R, rear three-quarter view">
+        <img id="s2" class="out" src="img/p6.jpg" alt="">
+        <div class="cap glass" id="cap">Exterior cleaned &amp; protected.</div>
+      </div>
+      <div class="thumbs" id="thumbs" aria-label="Photos"></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap ledger-wrap">
+    <div>
+      <h2>Work trucks to weekend rides.</h2>
+      <ul class="ledger">
+        <li><h3>Interior and exterior detail</h3><p>The premium detailing service for the full vehicle, inside and out, at your home.</p></li>
+        <li><h3>Clay bar exterior detail</h3><p>Clay bar decontamination on the paint, as on this Lexus IS 500 F Sport.</p></li>
+        <li><h3>Paint protection film</h3><p>Full-car and full front-end PPF, posted on a Cadillac Blackwing and a Camaro SS.</p></li>
+        <li><h3>Work trucks and fleet</h3><p>A complete interior and exterior detail on a GMC Sierra 2500 Denali for a plumbing company.</p></li>
+      </ul>
+    </div>
+    <div class="ledger-photo"><img src="img/p12.jpg" alt="Silver Lexus IS 500 F Sport after an exterior detail" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="band" aria-label="Photo">
+  <img src="img/p5.jpg" alt="Blue Civic Type R in front of the customer's house" loading="lazy">
+  <div class="cap2 glass"><b>They did it right there at the house.</b><span>From Paighton N.'s review: "It was nice that they were able to come to the house and do it right there."</span></div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <h2>What owners say.</h2>
+    <div class="lead-q">
+      <blockquote>"Zach did an exceptional job with my Outerbanks Ford Bronco. I booked the premium detailing service for the interior and exterior. My car was basically brand new and in even better condition than the day I bought it from the dealership. Thank you showroom!"</blockquote>
+      <cite>Brayla P., Google, 5 stars</cite>
+    </div>
+    <div class="wall">
+      <div class="rv"><div class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"WOW! I feel like I have a brand new vehicle!"</p><cite>Sandy R., Google</cite></div>
+      <div class="rv"><div class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"These guys do a amazing job worth the money. I've been happy customer of theres for long time."</p><cite>Mk12 M., Google</cite></div>
+      <div class="rv"><div class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Their premium exterior and interior detailing services made my Infiniti G37X sparkle like new."</p><cite>Elisa S., Google</cite></div>
+    </div>
+  </div>
+</section>
+
+<section class="when" id="when">
+  <div class="wrap when-grid">
+    <div>
+      <h2>They come to you.</h2>
+      <p class="lede">Mobile detailing in the Rochester, NY area. Weekdays, 9 a.m. to 6 p.m.</p>
+      <ul class="hours">
+        <li><span>Monday to Friday</span><span>9 a.m. to 6 p.m.</span></li>
+        <li class="off"><span>Saturday</span><span>Closed</span></li>
+        <li class="off"><span>Sunday</span><span>Closed</span></li>
+      </ul>
+    </div>
+    <div>
+      <p>Call or text to get on the schedule.</p>
+      <a class="phone-big" href="tel:+15854346900">(585) 434-6900</a>
+    </div>
+  </div>
+</section>
+
+<section class="quote" id="quote">
+  <img src="img/p8.jpg" alt="" loading="lazy">
+  <div class="wrap">
+    <form class="panel glass" id="qf" autocomplete="off">
+      <h2>Get a quote.</h2>
+      <p class="sent">Hi, I'm <input class="w1" id="f-name" placeholder="your name" aria-label="Your name">. I drive a <input class="w2" id="f-car" placeholder="car or truck" aria-label="Your vehicle">. I want
+        <select id="f-svc" aria-label="Service">
+          <option>an interior and exterior detail</option>
+          <option>an exterior detail</option>
+          <option>paint protection film</option>
+          <option>a work truck detail</option>
+          <option>help choosing</option>
+        </select>
+        <input class="w2" id="f-day" placeholder="best day" aria-label="Best day">.</p>
+      <button class="btn main send" type="submit">Text this to Showroom</button>
+      <p class="hint">Opens your messages with this note, addressed to (585) 434-6900.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Showroom Mobile Detailing. (585) 434-6900</span>
+    <span>Preview built by JPF. Not live yet.</span>
+  </div>
+</footer>
+
+<div class="dock glass" id="dock" role="group" aria-label="Call or text">
+  <a class="btn main" href="tel:+15854346900">Call</a>
+  <a class="btn ghost" href="sms:+15854346900">Text</a>
+</div>
+
+<script>
+(function(){
+  var sets={
+    out:{cap:'Exterior cleaned & protected.',imgs:[['img/p4.jpg','Detailed blue Civic Type R, rear three-quarter view'],['img/p1.jpg','Blue Civic Type R front three-quarter'],['img/p3.jpg','Rear wheel and fender of the Civic Type R'],['img/p5.jpg','Civic Type R in the driveway'],['img/p12.jpg','Silver Lexus IS 500 F Sport']]},
+    inn:{cap:'Cabin fresh.',imgs:[['img/p6.jpg','Civic Type R cabin with red seats'],['img/p7.jpg','Driver side of the Civic Type R cabin'],['img/p8.jpg','Red Type R seat'],['img/p11.jpg','Truck interior after detailing']]}
+  };
+  var cur='out',idx=0,top=1;
+  var imgs=[document.getElementById('s1'),document.getElementById('s2')];
+  var cap=document.getElementById('cap'),th=document.getElementById('thumbs');
+  var bo=document.getElementById('b-out'),bi=document.getElementById('b-in');
+  function show(){
+    var it=sets[cur].imgs[idx];
+    var nxt=imgs[1-top],old=imgs[top];
+    nxt.src=it[0];nxt.alt=it[1];
+    nxt.classList.remove('out');old.classList.add('out');top=1-top;
+    cap.textContent=sets[cur].cap;
+    bo.setAttribute('aria-pressed',cur==='out');bi.setAttribute('aria-pressed',cur==='inn');
+    th.innerHTML='';
+    sets[cur].imgs.forEach(function(x,i){
+      var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Photo '+(i+1));
+      if(i===idx)b.setAttribute('aria-current','true');
+      var im=new Image();im.src=x[0];im.alt='';b.appendChild(im);
+      b.onclick=function(){idx=i;show()};th.appendChild(b);
+    });
+  }
+  bo.onclick=function(){cur='out';idx=0;show()};
+  bi.onclick=function(){cur='inn';idx=0;show()};
+  /* initial: show thumbs without swapping */
+  (function(){var first=sets.out.imgs;th.innerHTML='';first.forEach(function(x,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Photo '+(i+1));if(i===0)b.setAttribute('aria-current','true');var im=new Image();im.src=x[0];im.alt='';b.appendChild(im);b.onclick=function(){idx=i;show()};th.appendChild(b)})})();
+
+  /* quote -> sms */
+  document.getElementById('qf').addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('f-name').value.trim(),c=document.getElementById('f-car').value.trim(),
+        s=document.getElementById('f-svc').value,d=document.getElementById('f-day').value.trim();
+    var m="Hi Showroom, I'm "+(n||'(name)')+". I drive a "+(c||'(vehicle)')+". I want "+s+(d?", best day "+d:'')+".";
+    location.href='sms:+15854346900?&body='+encodeURIComponent(m);
+  });
+
+  /* count up once */
+  var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var els=document.querySelectorAll('[data-count]');
+  if(!rm&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;io.unobserve(en.target);
+      var t=parseFloat(en.target.dataset.count),dec=+(en.target.dataset.dec||0),t0=performance.now();
+      (function f(now){var p=Math.min(1,(now-t0)/1100);en.target.textContent=(t*(1-Math.pow(1-p,3))).toFixed(dec);if(p<1)requestAnimationFrame(f)})(t0);
+    })},{threshold:.6});els.forEach(function(e){io.observe(e)});
+  }
+
+  /* dock hides over the quote form */
+  var dock=document.getElementById('dock'),q=document.getElementById('quote');
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){dock.classList.toggle('hide',es[0].isIntersecting)},{threshold:.35}).observe(q)}
+})();
+</script>
+</body>
+</html>

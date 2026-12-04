@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Chavez Auto Detail | Ceramic Coatings, PPF, Tint | Houston, TX</title>
+<meta name="description" content="Chavez Auto Detail, hand carwash and detail shop at 1219 Hwy 6, Houston TX. Ceramic coating, PPF, window tint, paint correction. Call 346-610-1714.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Lexend+Deca:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ direction: night bay + work-order ticket. Dark shop page, hero video of their own bay, the quote form is a torn work-order ticket (their detail).
+ palette: bay black #0a0c0f (shop sign + bay interior in photos), steel #20262d (sign board), bay white #eef0ee (storefront wall, p8), sail cyan #22a7dc (the shade sails in p8/p9 + blue work shirts), logo red #c4222c (hairline stamp only, from their logo flyer).
+ fonts: Aldrich (display) + Lexend Deca (body).
+ signature: work-order service switch (Tint / PPF / Ceramic / Correction / Detail) + the ticket quote form.
+ order: hero video, ticket service switch, band video + lead quote, shop photo set, reviews, hours + address, work-order form.
+ motion: hero load settle, count-up rating, gentle photo scale on scroll, reduced-motion respected. */
+:root{--ink:#0a0c0f;--steel:#20262d;--steel2:#171b21;--bay:#eef0ee;--cy:#22a7dc;--red:#c4222c;--mute:#9aa4ae;--r-lg:26px;--r-sm:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--bay);font-family:'Lexend Deca',system-ui,sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;padding-bottom:96px}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+h1,h2,h3,.disp{font-family:'Aldrich',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.005em;word-spacing:.12em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+.glass{background:rgba(14,18,24,.55);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 20px 60px -20px rgba(0,0,0,.6)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:0;cursor:pointer;transition:transform .18s,background .18s;font-family:inherit}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--cy);color:#04141c}
+.btn.pri:hover{background:#4cbdea}
+.btn.ghost{background:rgba(255,255,255,.08);color:var(--bay);border:1px solid rgba(255,255,255,.22)}
+
+/* nav */
+nav.pill{position:fixed;top:12px;left:12px;right:12px;z-index:50;max-width:1100px;margin:0 auto;height:56px;border-radius:999px;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 22px}
+nav.pill .logo{font-family:'Aldrich';text-transform:uppercase;font-size:15px;letter-spacing:.04em;text-decoration:none;white-space:nowrap}
+nav.pill .logo b{color:var(--cy);font-weight:400}
+nav.pill .links{display:none;gap:26px;font-size:14px}
+nav.pill .links a{text-decoration:none;color:#cfd6dc}
+nav.pill .links a:hover{color:#fff}
+nav.pill .btn{min-height:44px;padding:0 20px;font-size:14px;white-space:nowrap}
+nav.pill .nm{display:none}
+@media(min-width:420px){nav.pill .nm{display:inline}nav.pill .sh{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;isolation:isolate}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,12,15,.55) 0%,rgba(10,12,15,.1) 30%,rgba(10,12,15,.55) 62%,var(--ink) 100%)}
+.hero .in{padding:100px 22px 96px;max-width:1240px;margin:0 auto;width:100%}
+.kick{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--cy);margin-bottom:14px;font-weight:500}
+h1{font-size:clamp(54px,15.2vw,128px);line-height:.9;letter-spacing:-.01em}
+h1 span{display:block}
+h1 .c{color:var(--cy)}
+.hero .sub{margin-top:20px;max-width:30ch;font-size:18px;color:#dfe5ea}
+.hero .cta{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px}
+.hcard{margin-top:22px;border-radius:var(--r-lg);padding:16px 20px;display:flex;gap:16px;align-items:center;max-width:420px}
+.hcard .big{font-family:'Aldrich';font-size:46px;line-height:1;color:var(--cy)}
+.hcard small{display:block;color:#dfe5ea;font-size:14px;line-height:1.4}
+.hcard .st{color:#f5c54a;letter-spacing:2px;font-size:14px}
+.in>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.in>*:nth-child(2){animation-delay:.12s}.in>*:nth-child(3){animation-delay:.22s}.in>*:nth-child(4){animation-delay:.32s}.in>*:nth-child(5){animation-delay:.42s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+section{padding:84px 0}
+h2{font-size:clamp(38px,9.6vw,92px);line-height:.95}
+.lead{color:var(--mute);max-width:46ch;margin-top:14px}
+
+/* work order switch */
+.wo{background:var(--bay);color:#0d1116;position:relative;border-radius:34px 34px 0 0;margin-top:-30px}
+.wo .kick{color:#0a6f99}
+.wo .stamp{display:inline-block;border:2px solid var(--red);color:var(--red);font-family:'Aldrich';text-transform:uppercase;padding:2px 12px;border-radius:6px;transform:rotate(-4deg);font-size:14px;margin-left:10px;vertical-align:middle;letter-spacing:.06em}
+.chips{display:flex;gap:10px;overflow-x:auto;padding:26px 22px 8px;margin:0 -22px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid rgba(10,12,15,.22);background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font:500 15px 'Lexend Deca';color:#0d1116;cursor:pointer;transition:transform .15s,background .2s,color .2s}
+.chip:active{transform:scale(.97)}
+.chip[aria-selected=true]{background:#0a0c0f;color:#fff;border-color:#0a0c0f}
+.panel{display:grid;gap:22px;margin-top:20px}
+.panel .ph{border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/3;background:#cfd3d6}
+.panel .ph img{width:100%;height:100%;object-fit:cover;transition:opacity .3s}
+.panel h3{font-size:clamp(30px,8vw,54px);line-height:1}
+.panel p{margin-top:12px;font-size:17px;max-width:48ch;color:#2b333b}
+.panel ul{margin-top:16px;list-style:none;border-top:1px dashed rgba(10,12,15,.35)}
+.panel li{padding:11px 0;border-bottom:1px dashed rgba(10,12,15,.35);display:flex;justify-content:space-between;gap:14px;font-size:15px}
+.panel li span:last-child{color:#0a6f99;font-weight:500;white-space:nowrap}
+.src{font-size:13px;color:#59636d;margin-top:12px}
+
+/* band */
+.band{position:relative;min-height:78vh;display:grid;align-items:end;overflow:hidden;isolation:isolate;padding:0}
+.band video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.band::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--ink) 0%,rgba(10,12,15,.25) 30%,rgba(10,12,15,.78) 100%)}
+.band .in2{padding:90px 22px 56px;max-width:1240px;margin:0 auto;width:100%}
+blockquote.big{font-family:'Aldrich';text-transform:none;font-size:clamp(26px,6.6vw,58px);line-height:1.08;max-width:22ch;word-spacing:.08em}
+.who{margin-top:16px;color:#dfe5ea;font-size:15px}
+.who b{color:var(--cy);font-weight:500}
+
+/* shop photos */
+.set{display:grid;gap:12px;margin-top:34px}
+.set figure{border-radius:var(--r-lg);overflow:hidden;position:relative;background:var(--steel)}
+.set img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.set figure:hover img{transform:scale(1.04)}
+.set .a{aspect-ratio:4/3}.set .b,.set .c,.set .d{aspect-ratio:1/1}.set .e{aspect-ratio:3/4}
+.set .a img{object-position:50% 40%}
+.cap{position:absolute;left:12px;bottom:12px;border-radius:999px;padding:7px 14px;font-size:13px}
+
+/* reviews */
+.rev{background:radial-gradient(60% 60% at 15% 20%,rgba(34,167,220,.16),transparent 70%),radial-gradient(50% 50% at 90% 85%,rgba(196,34,44,.10),transparent 70%),var(--steel2)}
+.rgrid{display:grid;gap:14px;margin-top:34px}
+.rc{border-radius:var(--r-lg);padding:24px}
+.rc p{font-size:16px;color:#e6ebef}
+.rc .n{margin-top:14px;font-size:14px;color:var(--mute)}
+.rc .n b{color:var(--cy);font-weight:500}
+.stars{color:#f5c54a;letter-spacing:3px;font-size:14px;margin-bottom:10px}
+
+/* visit */
+.hrs{display:grid;gap:30px;margin-top:30px}
+.hrs table{width:100%;border-collapse:collapse;font-size:16px}
+.hrs td{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.hrs td:last-child{text-align:right;color:#dfe5ea}
+.addr{font-family:'Aldrich';font-size:clamp(28px,7vw,48px);line-height:1.05;text-transform:uppercase}
+.addr em{font-style:normal;color:var(--cy)}
+
+/* ticket form */
+.quote{background:var(--bay);color:#0d1116;border-radius:34px 34px 0 0;padding-bottom:100px}
+.quote .kick{color:#0a6f99}
+.ticket{margin-top:30px;border-radius:var(--r-lg);padding:28px 22px;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(10,12,15,.14);box-shadow:inset 0 1px 0 #fff,0 24px 60px -24px rgba(10,12,15,.45);position:relative}
+.ticket .no{display:flex;justify-content:space-between;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#4b555f;border-bottom:2px dashed rgba(10,12,15,.35);padding-bottom:14px;margin-bottom:20px}
+.sent{font-size:clamp(20px,5vw,28px);line-height:2.1;font-weight:400}
+.sent input,.sent select{font:500 16px 'Lexend Deca';color:#0d1116;background:rgba(255,255,255,.75);border:1px solid rgba(10,12,15,.22);border-radius:14px;padding:0 14px;min-height:48px;width:100%;max-width:100%;margin:2px 0;display:block}
+.sent input:focus,.sent select:focus{outline:none;border-color:var(--cy);box-shadow:0 0 0 3px rgba(34,167,220,.3)}
+.ticket .btn{margin-top:20px;width:100%}
+.note{font-size:13px;color:#59636d;margin-top:12px}
+
+footer{background:var(--ink);padding:34px 0 120px;color:var(--mute);font-size:14px;text-align:center}
+
+/* dock */
+.dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;border-radius:999px;display:flex;gap:8px;padding:8px;max-width:520px;margin:0 auto}
+.dock a{flex:1;min-height:48px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:16px;text-decoration:none;transition:transform .15s}
+.dock a:active{transform:scale(.97)}
+.dock .call{background:var(--cy);color:#04141c}
+.dock .txt{background:rgba(255,255,255,.1);color:#fff}
+
+@media(min-width:860px){
+ body{padding-bottom:0}
+ nav.pill .links{display:flex}
+ .wrap{padding:0 40px}
+ .hero .in{padding:120px 40px 56px}
+ .hero::after{background:linear-gradient(90deg,rgba(10,12,15,.88) 0%,rgba(10,12,15,.55) 45%,rgba(10,12,15,.1) 80%),linear-gradient(180deg,rgba(10,12,15,.4) 0%,transparent 30%,var(--ink) 100%)}
+ .hero .kick{margin-bottom:8px}
+ .hero .sub{font-size:21px;max-width:34ch}
+ section{padding:130px 0}
+ .panel{grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+ .panel .ph{aspect-ratio:5/4}
+ .chips{padding:34px 0 8px;margin:0}
+ .set{grid-template-columns:repeat(12,1fr);grid-auto-rows:auto}
+ .set .a{grid-column:1/8;aspect-ratio:auto;min-height:520px}
+ .set .b{grid-column:8/13;aspect-ratio:auto}
+ .set .c{grid-column:1/5;aspect-ratio:auto;min-height:340px}
+ .set .d{grid-column:5/9;aspect-ratio:auto}
+ .set .e{grid-column:9/13;aspect-ratio:auto}
+ .rgrid{grid-template-columns:repeat(3,1fr)}
+ .hrs{grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+ .ticket{padding:44px 48px;max-width:860px}
+ .dock{display:none}
+ footer{padding-bottom:40px}
+ .quote{padding-bottom:120px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav class="pill glass" aria-label="Main">
+  <a class="logo" href="#top">Chavez <b>Auto Detail</b></a>
+  <div class="links"><a href="#work">Services</a><a href="#shop">The shop</a><a href="#reviews">Reviews</a><a href="#visit">Hours</a></div>
+  <a class="btn pri" href="tel:+13466101714"><span class="nm">Call 346-610-1714</span><span class="sh">Call</span></a>
+</nav>
+
+<header class="hero" id="top">
+  <video autoplay muted loop playsinline preload="auto" poster="video/hero-poster.jpg"><source src="video/hero.mp4" type="video/mp4"></video>
+  <div class="in">
+    <p class="kick">Houston, TX &middot; Hand carwash &amp; detail</p>
+    <h1><span>Ceramic</span><span class="c">PPF.</span><span>Tint.</span></h1>
+    <p class="sub">Chavez Auto Detail. Ceramic coating, PPF, window tint and paint correction on Hwy&nbsp;6.</p>
+    <div class="cta">
+      <a class="btn pri" href="tel:+13466101714">Call 346-610-1714</a>
+      <a class="btn ghost" href="#quote">Get a quote by text</a>
+    </div>
+    <div class="hcard glass">
+      <div class="big" data-count="4.9">4.9</div>
+      <div><span class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</span><small><b data-count="138">138</b> Google reviews<br>1219 Hwy 6, Houston</small></div>
+    </div>
+  </div>
+</header>
+
+<section class="wo" id="work">
+  <div class="wrap">
+    <p class="kick">Work order</p>
+    <h2>What we do <span class="stamp">Open</span></h2>
+    <p class="lead" style="color:#4b555f">The shop sign lists it. Tap a service to see what the shop has posted about it.</p>
+    <div class="chips" role="tablist" aria-label="Services">
+      <button class="chip" role="tab" aria-selected="true" data-k="tint">Window tint</button>
+      <button class="chip" role="tab" aria-selected="false" data-k="ppf">PPF</button>
+      <button class="chip" role="tab" aria-selected="false" data-k="cer">Ceramic coating</button>
+      <button class="chip" role="tab" aria-selected="false" data-k="pc">Paint correction</button>
+      <button class="chip" role="tab" aria-selected="false" data-k="det">Detail &amp; wash</button>
+    </div>
+    <div class="panel" aria-live="polite">
+      <div class="ph"><img id="pimg" src="img/p12.jpg" alt="Tint film going on a window at the shop"></div>
+      <div>
+        <h3 id="ptitle">Window tint</h3>
+        <p id="ptext">Ceramic tint with 90%+ heat rejection film, and regular tint. Done on trucks, sedans and SUVs in the shop.</p>
+        <ul id="plist"></ul>
+        <p class="src" id="psrc">From the shop's Instagram, Sep 2026.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-label="Shop video">
+  <video autoplay muted loop playsinline preload="metadata" poster="video/band-poster.jpg"><source src="video/band.mp4" type="video/mp4"></video>
+  <div class="in2">
+    <blockquote class="big">&ldquo;Man, these guys did an AMAZING job! I had white paint overspray all over my black truck, I thought I was going to need a whole paint job.&rdquo;</blockquote>
+    <p class="who"><b>Demarcus B.</b> &middot; Google &middot; 5 stars &middot; "Took it to Chavez Auto Detail and they got all of it off!"</p>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="wrap">
+    <p class="kick">The shop</p>
+    <h2>Bay on Hwy 6</h2>
+    <p class="lead">Real cars through the real shop. Pulled from their Instagram.</p>
+    <div class="set">
+      <figure class="a"><img loading="lazy" src="img/p8.jpg" alt="White Audi outside the Chavez Auto Detail storefront"><span class="cap glass">Storefront, Hwy 6</span></figure>
+      <figure class="b"><img loading="lazy" src="img/p4.jpg" alt="Yellow BMW in the wash bay"><span class="cap glass">In the bay</span></figure>
+      <figure class="c"><img loading="lazy" src="img/p6.jpg" alt="Black Ram pickup parked at the shop"></figure>
+      <figure class="d"><img loading="lazy" src="img/p5.jpg" alt="Black sedan outside the shop with the service sign above"></figure>
+      <figure class="e"><img loading="lazy" src="img/p11.jpg" alt="Ferrari badge on a car getting detailed" style="object-position:50% 40%"><span class="cap glass">Ferrari 296</span></figure>
+    </div>
+  </div>
+</section>
+
+<section class="rev" id="reviews">
+  <div class="wrap">
+    <p class="kick">Google reviews</p>
+    <h2>4.9 from 138</h2>
+    <div class="rgrid">
+      <div class="rc glass"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Seats were completely stained from dog. They did an amazing job of removing all the staining. The car is completely clean.&rdquo;</p><div class="n"><b>ButterNutz</b> &middot; Google</div></div>
+      <div class="rc glass"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;I had a great experience with Chavez Auto Detail! The customer service was excellent, the attention to detail was impressive, and the quality of work really speaks for itself.&rdquo;</p><div class="n"><b>Mason B.</b> &middot; Google</div></div>
+      <div class="rc glass"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;I'd been to Chavez before just for a wash, but this past Saturday I tried their mini detail, which includes a carpet shampoo and interior wipe-down. They did a wonderful job!&rdquo;</p><div class="n"><b>JT *</b> &middot; Google</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap">
+    <p class="kick">Visit</p>
+    <div class="hrs">
+      <div>
+        <p class="addr">1219 Hwy 6<br><em>Houston, TX 77084</em></p>
+        <p class="lead">Call first: <a href="tel:+13466101714" style="color:var(--cy)">346-610-1714</a></p>
+      </div>
+      <table aria-label="Hours">
+        <tr><td>Monday</td><td>9 a.m. &ndash; 6 p.m.</td></tr>
+        <tr><td>Tuesday</td><td>9 a.m. &ndash; 6 p.m.</td></tr>
+        <tr><td>Wednesday</td><td>9 a.m. &ndash; 6 p.m.</td></tr>
+        <tr><td>Thursday</td><td>9 a.m. &ndash; 6 p.m.</td></tr>
+        <tr><td>Friday</td><td>9 a.m. &ndash; 6 p.m.</td></tr>
+        <tr><td>Saturday</td><td>9 a.m. &ndash; 6 p.m.</td></tr>
+        <tr><td>Sunday</td><td>9 a.m. &ndash; 5 p.m.</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="quote" id="quote">
+  <div class="wrap">
+    <p class="kick">Get a quote</p>
+    <h2>Fill in the ticket</h2>
+    <form class="ticket" id="tk" autocomplete="on">
+      <div class="no"><span>Work order</span><span>Chavez Auto Detail</span></div>
+      <div class="sent">
+        <label for="f-name">Hi, I'm</label>
+        <input id="f-name" name="name" placeholder="your name" required>
+        <label for="f-car">and I drive a</label>
+        <input id="f-car" name="car" placeholder="year, make, model" required>
+        <label for="f-svc">I need</label>
+        <select id="f-svc" name="svc">
+          <option>window tint</option><option>PPF</option><option>ceramic coating</option><option>paint correction</option><option>a detail</option><option>a hand wash</option>
+        </select>
+      </div>
+      <button class="btn pri" type="submit">Text this to the shop</button>
+      <p class="note">Opens a text to 346-610-1714. You send it from your own phone.</p>
+    </form>
+  </div>
+</section>
+
+<footer>Preview built by JPF. Not live yet.</footer>
+
+<div class="dock glass" role="group" aria-label="Call or text">
+  <a class="call" href="tel:+13466101714">Call</a>
+  <a class="txt" href="sms:+13466101714">Text</a>
+</div>
+
+<script>
+(function(){
+  var D={
+   tint:{t:"Window tint",img:"img/p12.jpg",alt:"Tint film going on a window at the shop",
+     p:"Ceramic tint with 90%+ heat rejection film, and regular tint. Done on trucks, sedans and SUVs in the shop.",
+     l:[["Ceramic tint","90%+ heat rejection film"],["Regular tint","Listed on shop sign"]],s:"From the shop's Instagram, Sep 2026, and the shop sign."},
+   ppf:{t:"PPF",img:"img/p8.jpg",alt:"White Audi outside the shop",
+     p:"Self-healing paint protection film, including full color-change PPF. They posted a 2026 Cybertruck with full color-change PPF and full ceramic tint.",
+     l:[["Paint protection film","Self-healing"],["Color-change PPF","Full vehicle"]],s:"From the shop's Instagram, Jun 2026."},
+   cer:{t:"Ceramic coating",img:"img/p5.jpg",alt:"Black sedan outside the shop",
+     p:"Ceramic coating is on the shop sign next to PPF and tint. Call for what fits your vehicle.",
+     l:[["Ceramic coating","Listed on shop sign"]],s:"From the shop sign (Google listing: Ceramic Coatings, PPF, Tint)."},
+   pc:{t:"Paint correction",img:"img/p4.jpg",alt:"Yellow BMW in the wash bay",
+     p:"Paint correction is listed on the shop sign. A Google reviewer had white paint overspray taken off a black truck.",
+     l:[["Paint corrections","Listed on shop sign"],["Overspray removal","Per Google review"]],s:"From the shop sign and a Google review."},
+   det:{t:"Detail & wash",img:"img/p6.jpg",alt:"Black Ram pickup at the shop",
+     p:"Hand carwash and detail packages. A mini detail includes carpet shampoo and an interior wipe-down, per a Google review.",
+     l:[["Interior detail","Sign"],["Wash + wax","Sign"],["Engine detail","Sign"],["Full car detail","Sign"],["Mini detail","Carpet shampoo + wipe-down"]],s:"From the shop sign and a Google review."}
+  };
+  var chips=document.querySelectorAll('.chip'),img=document.getElementById('pimg');
+  function show(k){var d=D[k];
+    chips.forEach(function(c){c.setAttribute('aria-selected',c.dataset.k===k)});
+    img.style.opacity=0;
+    setTimeout(function(){img.src=d.img;img.alt=d.alt;img.style.opacity=1},150);
+    document.getElementById('ptitle').textContent=d.t;
+    document.getElementById('ptext').textContent=d.p;
+    document.getElementById('psrc').textContent=d.s;
+    document.getElementById('plist').innerHTML=d.l.map(function(r){return '<li><span>'+r[0]+'</span><span>'+r[1]+'</span></li>'}).join('');
+  }
+  chips.forEach(function(c){c.addEventListener('click',function(){show(c.dataset.k)})});
+  show('tint');
+  document.getElementById('tk').addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('f-name').value.trim(),c=document.getElementById('f-car').value.trim(),s=document.getElementById('f-svc').value;
+    var body="Hi, I'm "+n+" and I drive a "+c+". I need "+s+". Can I get a quote?";
+    location.href="sms:+13466101714?&body="+encodeURIComponent(body);
+  });
+  var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!rm){
+    var big=document.querySelector('.hcard .big');
+    var t0=performance.now();(function f(t){var p=Math.min(1,(t-t0)/1200);big.textContent=(4.9*(1-Math.pow(1-p,3))).toFixed(1);if(p<1)requestAnimationFrame(f)})(t0);
+  }
+})();
+</script>
+</body>
+</html>

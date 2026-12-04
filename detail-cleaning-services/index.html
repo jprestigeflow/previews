@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Detail Cleaning Services | House cleaning in Houston, TX</title>
+<meta name="description" content="Detail Cleaning Services, house cleaning in Houston, TX. 4.9 stars from 1,592 Google reviews. Call or text 832-483-5721.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ direction: crew-under-the-logo. The team photo under their own wall logo owns the top; navy panel + giant headline; signature = "Spots nobody looks" tab viewer.
+ palette: logo navy #0e2347 (logo + Texans jerseys, p11), logo blue #1f5fbf (logo, uniform blue p1/p9), logo green #3fa34d (logo swoosh ring), wall lilac-grey #dde3ee (office wall p11), paper #f6f8fb
+ fonts: Baloo 2 (display) + PT Sans (body)
+ order: hero, lead review, spots viewer, rooms set, on-the-job video, reviews, hours+area, quote sentence, footer
+ motion: one load sequence in hero; no scroll fades
+*/
+:root{
+  --navy:#0e2347; --blue:#1f5fbf; --green:#3fa34d; --green-d:#2f8a3d; --wall:#dde3ee; --paper:#f6f8fb; --ink:#14213d; --mute:#4b5873;
+  --r-pill:999px; --r-big:26px; --r-sm:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'PT Sans',system-ui,sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:var(--paper);overflow-x:hidden;padding-bottom:92px}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:'Baloo 2',sans-serif;line-height:1.02;font-weight:800;letter-spacing:-.01em}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:var(--r-pill);font:700 17px 'PT Sans',sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .18s,background .18s}
+.btn:active{transform:scale(.98)}
+.btn-g{background:var(--green);color:#06210e}
+.btn-g:hover{background:#4fb85c}
+.btn-o{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4)}
+
+/* NAV */
+.nav{position:fixed;z-index:50;top:12px;left:12px;right:12px;max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 6px 6px 18px;border-radius:var(--r-pill);
+  background:rgba(14,35,71,.55);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 20px 50px -20px rgba(14,35,71,.5);color:#fff}
+.nav b{font:800 19px 'Baloo 2',sans-serif;white-space:nowrap}
+.nav .links{display:none;gap:22px;font-size:16px}
+.nav .links a{text-decoration:none;opacity:.9}
+.nav .btn{min-height:44px;padding:0 18px;font-size:16px}
+@media(min-width:760px){.nav .links{display:flex}}
+
+/* HERO */
+.hero{background:var(--navy);color:#fff;position:relative}
+.hero-photo{position:relative;height:min(78vw,480px);overflow:hidden;background:var(--wall)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;animation:settle 1.6s cubic-bezier(.2,.7,.2,1) both}
+.hero-photo::after{content:"";position:absolute;inset:auto 0 0 0;height:35%;background:linear-gradient(to top,rgba(14,35,71,.55),transparent)}
+@keyframes settle{from{transform:scale(1.12)}to{transform:scale(1)}}
+.hero-card{position:absolute;z-index:3;left:14px;bottom:14px;display:flex;align-items:center;gap:12px;padding:12px 18px 12px 14px;border-radius:var(--r-big);
+  background:rgba(14,35,71,.5);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 20px 60px -20px rgba(14,35,71,.6);animation:rise .9s .7s cubic-bezier(.2,.7,.2,1) both}
+.hero-card .n{font:800 40px/1 'Baloo 2',sans-serif}
+.hero-card small{display:block;font-size:14px;line-height:1.25;color:#fff}
+.stars{color:#ffc93c;letter-spacing:2px;font-size:15px}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero-copy{padding:34px 20px 48px;max-width:1180px;margin:0 auto}
+.hero h1{font-size:clamp(54px,16.5vw,92px);text-wrap:balance;word-spacing:.08em;animation:rise .9s .25s cubic-bezier(.2,.7,.2,1) both}
+.hero h1 em{font-style:normal;color:var(--green)}
+.hero p.lede{margin-top:18px;font-size:19px;max-width:30ch;color:#dbe4f5;animation:rise .9s .45s both}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;animation:rise .9s .55s both}
+.hero .meta{margin-top:22px;font-size:15px;color:#aebbd6}
+@media(min-width:900px){
+  .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);min-height:min(740px,100vh)}
+  .hero-copy{order:1;padding:116px 28px 56px 5vw;align-self:center;margin:0;max-width:none}
+  .hero-photo{order:2;height:auto;min-height:100%}
+  .hero-photo img{object-position:62% 30%;position:absolute;inset:0}
+  .hero h1{font-size:clamp(60px,5.6vw,92px)}
+  .hero-card{left:28px;bottom:28px}
+}
+
+/* LEAD REVIEW */
+.lead{padding:72px 0 28px}
+.lead blockquote{font:700 clamp(28px,7.2vw,54px)/1.12 'Baloo 2',sans-serif;max-width:21em;letter-spacing:-.01em;color:var(--navy);text-wrap:pretty}
+.lead cite{display:block;margin-top:18px;font:700 17px 'PT Sans',sans-serif;font-style:normal;color:var(--blue)}
+.lead cite span{color:var(--mute);font-weight:400}
+
+/* SPOTS */
+.spots{padding:56px 0 72px}
+.spots h2{font-size:clamp(40px,10.5vw,76px);max-width:11em;color:var(--navy)}
+.spots .sub{margin-top:12px;max-width:44ch;color:var(--mute)}
+.viewer{margin-top:28px;display:grid;gap:18px}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:4px 20px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;min-height:46px;padding:0 20px;border-radius:var(--r-pill);border:1px solid rgba(31,95,191,.3);background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font:700 16px 'PT Sans',sans-serif;color:var(--navy);cursor:pointer;transition:transform .18s,background .18s,color .18s;box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+.tab:active{transform:scale(.98)}
+.tab[aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.stage{position:relative;border-radius:var(--r-big);overflow:hidden;background:var(--navy);aspect-ratio:1/1;box-shadow:0 30px 70px -30px rgba(14,35,71,.55)}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.stage img.off{opacity:0}
+.tick{position:absolute;z-index:2;top:14px;right:14px;width:52px;height:52px;border-radius:50%;background:var(--green);display:grid;place-items:center;box-shadow:0 8px 20px -6px rgba(0,0,0,.4)}
+.tick svg{width:26px;height:26px;stroke:#06210e;stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30}
+.tick.go svg{animation:draw .5s .1s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.say{padding:4px 2px}
+.say h3{font-size:30px;color:var(--navy)}
+.say p{margin-top:8px;max-width:46ch;color:var(--ink)}
+.say .q{font-style:italic}
+.say .src{display:block;margin-top:8px;font-size:15px;color:var(--mute)}
+@media(min-width:900px){
+  .viewer{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center}
+  .viewer .stage{grid-row:1 / span 2;aspect-ratio:5/5}
+  .tabs{flex-wrap:wrap;margin:0;padding:0;overflow:visible;align-self:end}
+  .say{align-self:start}
+}
+
+/* ROOMS */
+.rooms{background:var(--wall);padding:64px 0 72px}
+.rooms h2{font-size:clamp(36px,9vw,64px);color:var(--navy);max-width:12em}
+.set{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.set figure{border-radius:var(--r-sm);overflow:hidden;background:#cfd6e6}
+.set img{width:100%;height:100%;object-fit:cover}
+.set .a{grid-column:1/-1;aspect-ratio:3/2;border-radius:var(--r-big)}
+.set .b,.set .c{aspect-ratio:3/4}
+.set .d{grid-column:1/-1;aspect-ratio:3/2}
+@media(min-width:900px){
+  .set{grid-template-columns:repeat(12,1fr);grid-auto-rows:150px;gap:14px}
+  .set .a{grid-column:1/8;grid-row:1/4;aspect-ratio:auto}
+  .set .b{grid-column:8/13;grid-row:1/4;aspect-ratio:auto}
+  .set .c{grid-column:1/5;grid-row:4/7;aspect-ratio:auto}
+  .set .d{grid-column:5/13;grid-row:4/7;aspect-ratio:auto}
+}
+
+/* JOB VIDEO */
+.job{padding:72px 20px;display:grid;gap:28px}
+.job .vid{width:min(100%,340px);aspect-ratio:3/4;border-radius:var(--r-big);overflow:hidden;background:var(--navy);box-shadow:0 30px 70px -30px rgba(14,35,71,.55);position:relative}
+.job .vid video{width:100%;height:100%;object-fit:cover}
+.job h2{font-size:clamp(36px,9vw,60px);color:var(--navy);max-width:10em}
+.job p{margin-top:14px;max-width:44ch}
+.job .src{display:block;font-size:15px;color:var(--mute);margin-top:8px}
+.job .crewline{margin-top:20px;padding-left:16px;border-left:4px solid var(--green)}
+@media(min-width:900px){.job{grid-template-columns:340px 1fr;gap:72px;align-items:center}}
+
+/* REVIEWS */
+.revs{position:relative;background:var(--navy);color:#fff;padding:72px 0;overflow:hidden}
+.revs::before,.revs::after{content:"";position:absolute;border-radius:50%;filter:blur(30px);pointer-events:none;animation:drift 26s ease-in-out infinite alternate}
+.revs::before{width:420px;height:420px;left:-140px;top:-60px;background:radial-gradient(circle,rgba(31,95,191,.55),transparent 70%)}
+.revs::after{width:380px;height:380px;right:-120px;bottom:-60px;background:radial-gradient(circle,rgba(63,163,77,.3),transparent 70%);animation-delay:-9s}
+@keyframes drift{to{transform:translate(40px,30px)}}
+.revs .wrap{position:relative;z-index:1}
+.revs h2{font-size:clamp(36px,9vw,64px)}
+.revs .score{margin-top:10px;color:#c6d3ec}
+.rgrid{margin-top:28px;display:grid;gap:14px}
+.rc{padding:22px;border-radius:var(--r-big);background:rgba(255,255,255,.09);-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.rc p{font-size:18px;line-height:1.5}
+.rc footer{margin-top:14px;font-size:15px;color:#c6d3ec}
+.rc footer b{color:#fff}
+@media(min-width:900px){.rgrid{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){.revs::before,.revs::after{animation:none}}
+
+/* HOURS */
+.hours{padding:72px 20px;display:grid;gap:36px}
+.hours h2{font-size:clamp(36px,9vw,60px);color:var(--navy)}
+.hours address{font-style:normal;margin-top:14px;font-size:18px}
+.hours .area{margin-top:12px;color:var(--mute);max-width:40ch}
+.hr{list-style:none;border-top:2px solid var(--navy)}
+.hr li{display:flex;justify-content:space-between;gap:12px;padding:13px 4px;border-bottom:1px solid rgba(14,35,71,.18);font-size:18px}
+.hr li.today{background:var(--navy);color:#fff;border-radius:10px;border-color:transparent;padding:13px 14px;margin:2px 0}
+.hr li.today span:last-child::before{content:"Today ";color:var(--green)}
+.hr b{font-weight:700}
+@media(min-width:900px){.hours{grid-template-columns:1fr 1fr;gap:80px;align-items:start}}
+
+/* QUOTE */
+.quote{background:var(--wall);padding:72px 0 80px}
+.quote h2{font-size:clamp(38px,10vw,70px);color:var(--navy);max-width:9em}
+.panel{margin-top:28px;max-width:760px;padding:26px 22px;border-radius:var(--r-big);background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 24px 60px -24px rgba(14,35,71,.35)}
+.sentence{font:700 clamp(24px,6.4vw,34px)/1.7 'Baloo 2',sans-serif;color:var(--navy)}
+.sentence input,.sentence select{font:600 inherit;font-size:inherit;font-family:'PT Sans',sans-serif;font-weight:700;color:var(--blue);background:rgba(255,255,255,.7);border:0;border-bottom:3px solid var(--blue);border-radius:10px 10px 0 0;padding:2px 10px;min-height:46px;max-width:100%;width:11em}
+.sentence select{width:auto}
+.sentence input::placeholder{color:#8aa0cc;font-weight:400}
+.sentence input:focus,.sentence select:focus{outline:none;border-bottom-color:var(--green);box-shadow:0 0 0 3px rgba(63,163,77,.35)}
+.panel .btn{margin-top:20px;width:100%}
+.panel .note{margin-top:10px;font-size:15px;color:var(--mute)}
+@media(min-width:600px){.panel .btn{width:auto}}
+
+footer.site{background:var(--navy);color:#b7c4df;padding:40px 0 120px;font-size:15px}
+footer.site b{color:#fff}
+footer.site .wrap{display:grid;gap:8px}
+
+/* DOCK */
+.dock{position:fixed;z-index:60;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));max-width:420px;margin:0 auto;display:flex;gap:6px;padding:6px;border-radius:var(--r-pill);background:rgba(14,35,71,.6);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 20px 50px -16px rgba(14,35,71,.6)}
+.dock a{flex:1;min-height:50px}
+.dock .btn-g{flex:1.4}
+@media(min-width:900px){.dock{display:none}body{padding-bottom:0}footer.site{padding-bottom:40px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <b>Detail Cleaning Services</b>
+  <nav class="links"><a href="#spots">Spots</a><a href="#reviews">Reviews</a><a href="#hours">Hours</a><a href="#quote">Quote</a></nav>
+  <a class="btn btn-g" href="tel:+18324835721">Call</a>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-photo">
+    <img src="img/p11.jpg" alt="The Detail Cleaning Services team giving thumbs up under their logo on the office wall" width="1400" height="1050" fetchpriority="high">
+    <div class="hero-card"><span class="n">4.9</span><div><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><small>1,592 Google reviews</small></div></div>
+  </div>
+  <div class="hero-copy">
+    <h1>Houston house cleaning, <em>in detail.</em></h1>
+    <p class="lede">Detail Cleaning Services. Veteran-owned, family-run, serving Houston and Katy.</p>
+    <div class="cta">
+      <a class="btn btn-g" href="tel:+18324835721">Call 832-483-5721</a>
+      <a class="btn btn-o" href="#quote">Get a quote by text</a>
+    </div>
+    <p class="meta" id="open">9427 Clay Rd, Houston, TX 77080</p>
+  </div>
+</section>
+
+<section class="lead">
+  <div class="wrap">
+    <blockquote>&ldquo;Coming home to a clean house that smells amazing is such a wonderful feeling! The entire house was spotless, and I absolutely loved the attention to detail.&rdquo;</blockquote>
+    <cite>Ana C. <span>Google review, 5 stars</span></cite>
+  </div>
+</section>
+
+<section class="spots" id="spots">
+  <div class="wrap">
+    <h2>The spots nobody looks at.</h2>
+    <p class="sub">Tap a spot to see it from the crew&rsquo;s own photos.</p>
+    <div class="viewer">
+      <div class="tabs" role="tablist" aria-label="Spots">
+        <button class="tab" role="tab" aria-selected="true" data-i="0">Top of the fridge</button>
+        <button class="tab" role="tab" aria-selected="false" data-i="1">Oven</button>
+        <button class="tab" role="tab" aria-selected="false" data-i="2">Mirrors</button>
+        <button class="tab" role="tab" aria-selected="false" data-i="3">Blinds</button>
+        <button class="tab" role="tab" aria-selected="false" data-i="4">Bathrooms</button>
+      </div>
+      <div class="stage">
+        <img id="s0" src="img/p12.jpg" alt="Dust on top of a fridge under dark cabinets" style="object-position:30% 70%">
+        <img id="s1" class="off" src="img/p10.jpg" alt="Two cleaners working on an oven and the top of a fridge" style="object-position:50% 70%">
+        <img id="s2" class="off" src="img/p9.jpg" alt="A cleaner dusting a hallway mirror with a feather duster" style="object-position:50% 30%">
+        <img id="s3" class="off" src="img/p8.jpg" alt="A cleaner wiping window blinds" style="object-position:70% 50%">
+        <img id="s4" class="off" src="img/p4.jpg" alt="A clean bathroom with glass shower and tub" style="object-position:50% 50%">
+        <span class="tick" id="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      </div>
+      <div class="say" id="say" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="rooms">
+  <div class="wrap">
+    <h2>What a finished house looks like.</h2>
+    <div class="set">
+      <figure class="a"><img src="img/p7.jpg" alt="Entry hall with staircase and wood floor" style="object-position:50% 60%" loading="lazy"></figure>
+      <figure class="b"><img src="img/p6.jpg" alt="Made bed in a bedroom" style="object-position:35% 50%" loading="lazy"></figure>
+      <figure class="c"><img src="img/p2.jpg" alt="Open kitchen with island" loading="lazy"></figure>
+      <figure class="d"><img src="img/p3.jpg" alt="Dining room with hardwood floor" style="object-position:50% 60%" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="wrap job">
+  <div class="vid"><video src="video/hero.mp4" poster="video/hero-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A Detail Cleaning Services cleaner dusting a table next to a mounted turkey"></video></div>
+  <div>
+    <h2>Family-run. Veteran-owned.</h2>
+    <p class="crewline">&ldquo;Detail Cleaning Services is a veteran-owned, family-run team.&rdquo;<span class="src">Their Instagram, Nov 14</span></p>
+    <p>&ldquo;Gobble, gobble! Just making sure the turkey has a clean place to celebrate.&rdquo;<span class="src">Their Instagram, Thanksgiving</span></p>
+  </div>
+</section>
+
+<section class="revs" id="reviews">
+  <div class="wrap">
+    <h2>4.9 stars. 1,592 reviews.</h2>
+    <p class="score">What customers wrote on Google.</p>
+    <div class="rgrid">
+      <article class="rc"><p>&ldquo;Roseli and Yisell made our home sparkle! I want to thank them both for showing up promptly, working efficiently, cleaning in such detail, and being so helpful and friendly. This was the first time our home has been deep cleaned, so I was &hellip;&rdquo;</p><footer><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <b>Cass K.</b>, Google</footer></article>
+      <article class="rc"><p>&ldquo;Francisca was absolutely amazing! She helped me get my apartment back in order after I had let things get away from me, and she did so without a single complaint. She truly went above and beyond my expectations. My apartment honestly looks &hellip;&rdquo;</p><footer><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <b>Corterious H.</b>, Google</footer></article>
+      <article class="rc"><p>&ldquo;I cannot say enough wonderful things about Lina R.! She consistently does a phenomenal job cleaning our home. Her attention to detail is unmatched! I love that she never cuts corners, she leaves every room spotless, and takes genuine pride &hellip;&rdquo;</p><footer><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <b>Bonus</b>, Google</footer></article>
+      <article class="rc"><p>&ldquo;I finally waved the white flag and admitted I needed some help keeping up with the house! &hellip;&rdquo;</p><footer><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <b>Sarah H.</b>, Google</footer></article>
+    </div>
+  </div>
+</section>
+
+<section class="wrap hours" id="hours">
+  <div>
+    <h2>Houston and Katy.</h2>
+    <address>9427 Clay Rd<br>Houston, TX 77080</address>
+    <p class="area">The team posts about work in Houston and Katy. Call or text to ask if your address is covered.</p>
+    <p style="margin-top:20px"><a class="btn btn-g" href="tel:+18324835721">Call 832-483-5721</a></p>
+  </div>
+  <ul class="hr" id="hr">
+    <li data-d="1"><b>Monday</b><span>8 a.m. to 8 p.m.</span></li>
+    <li data-d="2"><b>Tuesday</b><span>8 a.m. to 8 p.m.</span></li>
+    <li data-d="3"><b>Wednesday</b><span>8 a.m. to 8 p.m.</span></li>
+    <li data-d="4"><b>Thursday</b><span>8 a.m. to 8 p.m.</span></li>
+    <li data-d="5"><b>Friday</b><span>8 a.m. to 8 p.m.</span></li>
+    <li data-d="6"><b>Saturday</b><span>10 a.m. to 3 p.m.</span></li>
+    <li data-d="0"><b>Sunday</b><span>12 to 6 p.m.</span></li>
+  </ul>
+</section>
+
+<section class="quote" id="quote">
+  <div class="wrap">
+    <h2>Ask for a quote.</h2>
+    <form class="panel" id="qf">
+      <p class="sentence">Hi, I&rsquo;m <input id="qn" type="text" placeholder="your name" autocomplete="name" aria-label="Your name" required> and I need a
+        <select id="qt" aria-label="Type of cleaning"><option>house cleaning</option><option>deep clean</option><option>apartment cleaning</option></select>
+        in <input id="qa" type="text" placeholder="your area" autocomplete="address-level2" aria-label="Your area" style="width:9em" required>.</p>
+      <button class="btn btn-g" type="submit">Text this to Detail Cleaning</button>
+      <p class="note">Opens your messages app with this text ready to send to 832-483-5721.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <p><b>Detail Cleaning Services</b> &middot; 9427 Clay Rd, Houston, TX 77080 &middot; <a href="tel:+18324835721">832-483-5721</a></p>
+  <p>Preview built by JPF. Not live yet.</p>
+</div></footer>
+
+<div class="dock"><a class="btn btn-o" href="sms:+18324835721">Text</a><a class="btn btn-g" href="tel:+18324835721">Call now</a></div>
+
+<script>
+(function(){
+  var spots=[
+   {h:'Top of the fridge',p:'“When was the last time you looked on top of your fridge? Out of sight doesn’t mean out of mind for our cleaning team!”',s:'Their Instagram, Nov 29'},
+   {h:'Oven',p:'In their photo, one cleaner works inside the oven while a teammate reaches the top of the fridge.',s:'Photo from their Google listing'},
+   {h:'Mirrors',p:'A cleaner dusts a hallway mirror with a feather duster.',s:'Photo from their Google listing'},
+   {h:'Blinds',p:'A cleaner wipes down window blinds by hand.',s:'Photo from their Google listing'},
+   {h:'Bathrooms',p:'A finished bathroom with a glass shower and tub.',s:'Photo from their Google listing'}
+  ];
+  var tabs=[].slice.call(document.querySelectorAll('.tab')),say=document.getElementById('say'),tick=document.getElementById('tick');
+  function show(i){
+    tabs.forEach(function(t,k){t.setAttribute('aria-selected',k===i)});
+    for(var k=0;k<5;k++)document.getElementById('s'+k).classList.toggle('off',k!==i);
+    var s=spots[i];say.innerHTML='<h3></h3><p class="'+(s.p.charAt(0)==='“'?'q':'')+'"></p><span class="src"></span>';
+    say.querySelector('h3').textContent=s.h;say.querySelector('p').textContent=s.p;say.querySelector('.src').textContent=s.s;
+    tick.classList.remove('go');void tick.offsetWidth;tick.classList.add('go');
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){show(+t.dataset.i)})});
+  show(0);
+
+  var d=new Date().toLocaleString('en-US',{timeZone:'America/Chicago',weekday:'short'});
+  var map={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6},td=map[d];
+  var li=document.querySelector('#hr li[data-d="'+td+'"]');if(li)li.classList.add('today');
+
+  document.getElementById('qf').addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('qn').value.trim(),t=document.getElementById('qt').value,a=document.getElementById('qa').value.trim();
+    var body='Hi, I’m '+n+' and I need a '+t+' in '+a+'.';
+    location.href='sms:+18324835721?&body='+encodeURIComponent(body);
+  });
+})();
+</script>
+</body>
+</html>

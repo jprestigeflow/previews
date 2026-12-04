@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Ishaan Mobile Auto Detailing | Car detailing service in Surrey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* TIER 2 · DETAILING · "Pro" (Nov 28 2026, round 2)
+   direction: a real, polished local-business site in the Zone Garage mould (Bruce's favourite). Clear offer, booking form up top,
+   a photo card per service with its own quote button, stats band, review cards, sticky Call / Book bar.
+   palette: white #ffffff / page #f5f5f3 / ink #131313 / grey #5c5f63 / line #e6e6e2 / accent #4d86ff (buttons, ticks, bars)
+   fonts: Saira Condensed 800 italic caps (headings) + Instrument Sans (body) */
+:root{--bg:#f5f5f3;--card:#fff;--ink:#131313;--grey:#5c5f63;--line:#e6e6e2;--acc:#4d86ff;--acc-ink:#141414;--acc-rgb:77,134,255;--g:18px;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Instrument Sans",system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:88px}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,100% - 2*var(--g));margin-inline:auto}
+.h{font-family:"Saira Condensed",sans-serif;font-weight:800;font-style:italic;text-transform:uppercase;line-height:.95;letter-spacing:-.005em}
+:focus-visible{outline:3px solid rgba(var(--acc-rgb),.6);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:12px;background:var(--acc);color:var(--acc-ink);font-weight:700;font-size:17px;border:0;cursor:pointer;font-family:inherit;white-space:nowrap;box-shadow:0 8px 20px -10px rgba(var(--acc-rgb),.9);transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.06)}.btn:active{transform:scale(.98)}
+.btn.dark{background:var(--ink);color:#fff;box-shadow:none}
+.btn.white{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.ico{width:18px;height:18px;flex:0 0 18px}
+
+.topbar{background:var(--ink);color:#fff;text-align:center;font-size:14px;font-weight:600;padding:8px 12px}
+.topbar .st{color:var(--acc);filter:brightness(1.2);letter-spacing:1px}
+header.bar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px}
+.logo{font-family:"Saira Condensed",sans-serif;font-weight:800;font-style:italic;text-transform:uppercase;font-size:22px;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo i{display:block;width:34px;height:4px;background:var(--acc);margin-top:4px;border-radius:2px}
+header .acts{display:flex;gap:8px;flex:0 0 auto}
+header .btn{min-height:44px;padding:0 16px;font-size:15px}
+header .callbtn{width:44px;padding:0;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+header nav{display:none}
+
+.hero{padding:18px 0 40px}
+.hero .ph{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:#ddd}
+.hero .ph img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;left:12px;bottom:12px;background:#fff;border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px -10px rgba(0,0,0,.35)}
+.badge b{font-family:"Saira Condensed",sans-serif;font-weight:800;font-style:italic;font-size:32px;line-height:1}
+.badge .st{color:#f5b400;letter-spacing:1px;font-size:14px;display:block;line-height:1.2}
+.badge small{font-size:14px;color:var(--grey);display:block;line-height:1.2}
+.tagline{position:absolute;right:12px;top:12px;background:rgba(19,19,19,.78);color:#fff;font-size:14px;font-weight:600;border-radius:8px;padding:6px 10px}
+.hero h1{margin-top:24px;font-size:clamp(40px,11.5vw,84px)}
+.hero p.s{margin-top:12px;color:var(--grey);font-size:18px;max-width:42ch}
+.ticks{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:16px}
+.ticks span{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:16px}
+.ticks span::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat;flex:0 0 20px}
+
+.quote{margin-top:24px;background:var(--card);border-radius:var(--r);padding:20px;box-shadow:0 20px 50px -28px rgba(0,0,0,.35);border:1px solid var(--line)}
+.quote h2{font-size:30px}
+.quote p.l{font-size:15px;color:var(--grey);margin-top:4px}
+.quote form{display:grid;gap:10px;margin-top:16px}
+.quote input,.quote select{font:inherit;font-size:17px;width:100%;min-height:52px;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:#fafaf8;color:var(--ink);-webkit-appearance:none;appearance:none}
+.quote select{background:#fafaf8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 8l5 5 5-5' fill='none' stroke='%23131313' stroke-width='2'/%3E%3C/svg%3E") right 14px center/16px no-repeat}
+.quote input:focus,.quote select:focus{outline:none;border-color:var(--acc);background:#fff}
+.quote .btn{width:100%;margin-top:4px}
+.quote .or{text-align:center;font-size:15px;color:var(--grey);margin-top:4px}
+.quote .or a{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+.stats{background:var(--ink);color:#fff;padding:30px 0}
+.stats .grid{display:grid;grid-template-columns:1fr 1fr;gap:26px 18px}
+.stats b{display:block;font-family:"Saira Condensed",sans-serif;font-weight:800;font-style:italic;text-transform:uppercase;font-size:34px;line-height:1}
+.stats b::after{content:"";display:block;width:26px;height:3px;background:var(--acc);margin-top:8px;border-radius:2px}
+.stats span{display:block;font-size:15px;color:#b9bcc0;margin-top:8px}
+
+section{padding:64px 0}
+.sh h2{font-size:clamp(38px,10vw,64px)}
+.sh p{color:var(--grey);margin-top:8px;max-width:46ch}
+.cards{display:grid;gap:16px;margin-top:26px}
+.card{background:var(--card);border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:0 14px 34px -26px rgba(0,0,0,.4)}
+.card .im{aspect-ratio:16/10;background:#ddd;overflow:hidden}
+.card .im img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover .im img{transform:scale(1.04)}
+.card .tx{padding:18px 18px 20px}
+.card h3{font-size:28px}
+.card p{color:var(--grey);font-size:16px;margin-top:6px}
+.card a.q{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-weight:700;font-size:16px;border-bottom:2.5px solid var(--acc);padding-bottom:1px}
+.also{margin-top:18px;color:var(--grey);font-size:16px}
+
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:24px}
+.gal button{border:0;padding:0;background:#ddd;border-radius:12px;overflow:hidden;aspect-ratio:1;cursor:zoom-in}
+.gal button:first-child{grid-column:span 2;aspect-ratio:16/10}
+.gal button:last-child:nth-child(even){grid-column:span 2;aspect-ratio:16/10}
+.gal img{width:100%;height:100%;object-fit:cover}
+.lb{position:fixed;inset:0;z-index:90;background:rgba(10,10,10,.92);display:none;align-items:center;justify-content:center;padding:20px}
+.lb.on{display:flex}
+.lb img{max-height:86vh;border-radius:12px}
+.lb button{position:absolute;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;font-size:24px;cursor:pointer}
+
+.revs{background:var(--card);border-block:1px solid var(--line)}
+.sum{display:flex;align-items:center;gap:14px;margin-top:18px}
+.sum b{font-family:"Saira Condensed",sans-serif;font-weight:800;font-style:italic;font-size:64px;line-height:1}
+.sum .st{color:#f5b400;font-size:20px;letter-spacing:2px;display:block}
+.sum small{color:var(--grey);font-size:15px}
+.rlist{display:grid;gap:14px;margin-top:24px}
+.rv{background:var(--bg);border-radius:var(--r);padding:20px;border:1px solid var(--line)}
+.rv .st{color:#f5b400;letter-spacing:2px;font-size:15px}
+.rv q{display:block;quotes:none;margin-top:8px;font-size:16px}
+.rv .who{margin-top:12px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}
+.rv .who i{width:30px;height:30px;border-radius:50%;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font-style:normal;font-size:14px}
+.rv .who span{font-weight:500;color:var(--grey)}
+.rnote{margin-top:16px;font-size:14px;color:var(--grey)}
+
+.visit{display:grid;gap:16px;margin-top:24px}
+.box{background:var(--card);border-radius:var(--r);border:1px solid var(--line);padding:8px 18px}
+.box div{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.box div:last-child{border-bottom:0}
+.box b{font-weight:600}.box span{color:var(--grey);font-variant-numeric:tabular-nums}
+.where{background:var(--card);border-radius:var(--r);border:1px solid var(--line);padding:20px 18px}
+.where p{color:var(--grey);margin-top:4px}
+.where a.m{display:inline-flex;margin-top:12px;font-weight:700;border-bottom:2.5px solid var(--acc)}
+
+.cta{background:var(--ink);color:#fff;text-align:left;padding:56px 0}
+.cta h2{font-size:clamp(40px,11vw,72px)}
+.cta p{color:#b9bcc0;margin-top:10px}
+.cta .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+footer{padding:22px 0 30px;font-size:14px;color:var(--grey);display:flex;flex-direction:column;gap:4px}
+
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:8px;padding:10px 10px max(10px,env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.dock a{flex:1;min-height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:17px}
+.dock a.c{background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);flex:.8}
+.dock a.b{background:var(--acc);color:var(--acc-ink)}
+
+.up{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.up.in{opacity:1;transform:none}
+
+@media (min-width:900px){
+  :root{--g:40px}
+  body{padding-bottom:0}
+  header nav{display:flex;gap:24px;font-weight:600;font-size:15px;color:var(--grey)}
+  header nav a:hover{color:var(--ink)}
+  .hero{padding:40px 0 70px}
+  .hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:start}
+  .hero .ph{aspect-ratio:5/4}
+  .hero h1{margin-top:0}
+  .quote{margin-top:26px}
+  .stats .grid{grid-template-columns:repeat(4,1fr)}
+  section{padding:96px 0}
+  .cards{grid-template-columns:repeat(3,1fr);gap:20px}
+  .gal{grid-template-columns:repeat(4,1fr);gap:10px}
+  .gal button:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+  .gal button:last-child:nth-child(even){grid-column:span 1;aspect-ratio:1}
+  .rlist{grid-template-columns:repeat(3,1fr)}
+  .visit{grid-template-columns:1fr 1fr}
+  .dock{display:none}
+  footer{flex-direction:row;justify-content:space-between}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.up{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ph" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></symbol><symbol id="msg" viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2z"/></symbol></svg>
+
+<div class="topbar"><span class="st">★★★★★</span> 4.9 from 237 Google reviews</div>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="#top">Ishaan Mobile Auto Detailing<i></i></a>
+  <nav><a href="#work">Our work</a><a href="#reviews">Reviews</a><a href="#visit">Hours</a></nav>
+  <div class="acts"><a class="btn callbtn" href="tel:+16043643094" aria-label="Call (604) 364-3094"><svg class="ico"><use href="#ph"/></svg></a><a class="btn" href="#book">Book now</a></div>
+</div></header>
+
+<main id="top">
+<section class="hero" style="padding-top:18px">
+  <div class="wrap grid">
+    <div class="ph up in"><img src="img/p4.jpg" alt="Ishaan Mobile Auto Detailing, Surrey" style="object-position:55% 48%" fetchpriority="high">
+      <a class="badge" href="#reviews"><b>4.9</b><span><span class="st">★★★★★</span><small>237 Google reviews</small></span></a>
+      <span class="tagline">Surrey</span>
+    </div>
+    <div>
+      <h1 class="h">Car detailing in Surrey</h1>
+      <p class="s">Car detailing service in Surrey.</p>
+      <div class="ticks"><span>4.9 stars on Google</span><span>Shop in Surrey</span><span>Book by text</span></div>
+      <div class="quote" id="book">
+        <h2 class="h">Get a quote by text</h2>
+        <p class="l">Fill this in and your text to Ishaan Mobile Auto Detailing is ready to send.</p>
+        <form id="qf" data-name="Ishaan Mobile Auto Detailing">
+          <input name="n" placeholder="Your name" aria-label="Your name" autocomplete="given-name">
+          <input name="s" placeholder="Make and model" aria-label="The car">
+          <input name="w" placeholder="What does it need?" aria-label="What it needs">
+          <button class="btn" type="submit"><svg class="ico"><use href="#msg"/></svg>Text my quote request</button>
+          <p class="or">or call <a href="tel:+16043643094">(604) 364-3094</a></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats"><div class="wrap grid">
+  <div><b>4.9 ★</b><span>Google rating</span></div><div><b>237</b><span>Google reviews</span></div>
+  <div><b>Surrey</b><span>BC</span></div>
+  <div><b>Mon–Sat</b><span>9:30 a.m.–9 p.m.</span></div>
+</div></div>
+
+
+
+
+<section id="work">
+  <div class="wrap">
+    <div class="sh up"><h2 class="h">Recent work</h2><p>Real photos from Ishaan Mobile Auto Detailing. Tap to see them bigger.</p></div>
+    <div class="gal"><button type="button" class="up" data-src="img/p6.jpg" aria-label="Open photo 1"><img src="img/p6.jpg" alt="Ishaan Mobile Auto Detailing work photo 2" style="object-position:50% 35%" loading="lazy"></button><button type="button" class="up" data-src="img/p5.jpg" aria-label="Open photo 2"><img src="img/p5.jpg" alt="Ishaan Mobile Auto Detailing work photo 3" style="object-position:45% 38%" loading="lazy"></button><button type="button" class="up" data-src="img/p7.jpg" aria-label="Open photo 3"><img src="img/p7.jpg" alt="Ishaan Mobile Auto Detailing work photo 4" style="object-position:51% 44%" loading="lazy"></button><button type="button" class="up" data-src="img/p3.jpg" aria-label="Open photo 4"><img src="img/p3.jpg" alt="Ishaan Mobile Auto Detailing work photo 5" style="object-position:51% 48%" loading="lazy"></button><button type="button" class="up" data-src="img/p9.jpg" aria-label="Open photo 5"><img src="img/p9.jpg" alt="Ishaan Mobile Auto Detailing work photo 6" style="object-position:48% 51%" loading="lazy"></button><button type="button" class="up" data-src="img/p10.jpg" aria-label="Open photo 6"><img src="img/p10.jpg" alt="Ishaan Mobile Auto Detailing work photo 7" style="object-position:51% 43%" loading="lazy"></button><button type="button" class="up" data-src="img/p8.jpg" aria-label="Open photo 7"><img src="img/p8.jpg" alt="Ishaan Mobile Auto Detailing work photo 8" style="object-position:44% 41%" loading="lazy"></button><button type="button" class="up" data-src="img/p2.jpg" aria-label="Open photo 8"><img src="img/p2.jpg" alt="Ishaan Mobile Auto Detailing work photo 9" style="object-position:48% 40%" loading="lazy"></button></div>
+  </div>
+</section>
+
+
+
+<section class="revs" id="reviews">
+  <div class="wrap">
+    <div class="sh up"><h2 class="h">What customers say</h2></div>
+    <div class="sum up"><b>4.9</b><div><span class="st">★★★★★</span><small>Based on 237 Google reviews</small></div></div>
+    <div class="rlist">
+      <figure class="rv up"><span class="st">★★★★★</span><q>I drove from California to Surrey and my car was soooo dirty inside and out, my kids made sooo much food mess in the car. so I had my car fully detailed from Ishaan. I’m extremely impressed with the results.</q><figcaption class="who"><i>J</i>J D. <span>· Google</span></figcaption></figure>
+      <figure class="rv up"><span class="st">★★★★★</span><q>I had an amazing experience with Ishaan! He did an outstanding job cleaning the interior of my Tesla after a food spill from an Uber delivery. He was professional, punctual, and paid great attention to detail.</q><figcaption class="who"><i>N</i>Nikhil <span>· Google</span></figcaption></figure><figure class="rv up"><span class="st">★★★★★</span><q>We had our three vehicles detailed, and we couldn’t be happier with the results! He did an amazing job on every single vehicle — they honestly looked brand new afterward.</q><figcaption class="who"><i>S</i>Susan B. <span>· Google</span></figcaption></figure><figure class="rv up"><span class="st">★★★★★</span><q>Got my car detailed recently and I’m super happy with the results. The team did an amazing job—paint looks glossy, interior is spotless, and even the tiny crevices are clean. It feels like a brand-new car again. Friendly service, fair price, and done on time.…</q><figcaption class="who"><i>D</i>Daljit S. <span>· Google</span></figcaption></figure>
+    </div>
+    <p class="rnote">Quoted word for word from Google.</p>
+  </div>
+</section>
+
+
+<section id="visit">
+  <div class="wrap">
+    <div class="sh up"><h2 class="h">Hours and location</h2></div>
+    <div class="visit">
+      <div class="box up"><div><b>Mon–Sat</b><span>9:30 a.m.–9 p.m.</span></div><div><b>Sun</b><span>Closed</span></div></div>
+      <div class="where up"><b>7156 144 St Unit 2</b><p>Surrey, BC</p><a class="m" href="https://www.google.com/maps/place/Ishaan+Mobile+Auto+Detailing/data=!4m7!3m6!1s0x5485dbc18b36ac7d:0x225f48bb93a99bf9!8m2!3d49.131711!4d-122.8230809!16s%2Fg%2F11gm7qw3g7!19sChIJfaw2i8HbhVQR-Zupk7tIXyI?authuser=0&amp;hl=en&amp;g_ep=EgoyMDI2MTEyMi4wIJJjKgBIAVAD&amp;rclk=1" target="_blank" rel="noopener">Directions on Google Maps</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2 class="h">Book Ishaan Mobile Auto Detailing</h2>
+    <p>Text a few details and get a price back. Or just call.</p>
+    <div class="row"><a class="btn" href="#book">Get a quote by text</a><a class="btn white" href="tel:+16043643094"><svg class="ico"><use href="#ph"/></svg>(604) 364-3094</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap"><span>Ishaan Mobile Auto Detailing, Surrey, BC. (604) 364-3094</span><span>Preview built by JPF. Not live yet.</span></footer>
+<div class="dock"><a class="c" href="tel:+16043643094"><svg class="ico"><use href="#ph"/></svg>Call</a><a class="b" href="sms:+16043643094"><svg class="ico"><use href="#msg"/></svg>Text for a quote</a></div>
+<div class="lb" id="lb" role="dialog" aria-label="Photo"><button type="button" aria-label="Close">×</button></div>
+
+<script>
+(()=>{
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.up').forEach(el=>io.observe(el));
+const f=document.getElementById('qf'),sel=f.querySelector('select');
+document.querySelectorAll('[data-svc]').forEach(a=>a.addEventListener('click',()=>{if(sel)sel.value=a.dataset.svc;setTimeout(()=>f.n.focus({preventScroll:true}),500)}));
+f.addEventListener('submit',e=>{e.preventDefault();const n=f.n.value.trim(),s=f.s.value.trim(),w=(f.w.value||'').trim();
+ const b='Hi '+f.dataset.name+', '+(n?"I'm "+n+". ":'')+(s?'My '+s:'My car')+' needs '+(w&&w!=='Something else'?w.toLowerCase():'a detail')+'. Can I get a quote?';location.href='sms:+16043643094?&body='+encodeURIComponent(b)});
+const lb=document.getElementById('lb');let li=null;
+document.querySelectorAll('.gal button').forEach(b=>b.addEventListener('click',()=>{if(!li){li=document.createElement('img');li.alt='';lb.prepend(li)}li.src=b.dataset.src;lb.classList.add('on')}));
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+})();
+</script>
+</body>
+</html>

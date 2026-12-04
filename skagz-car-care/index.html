@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skagz Car Care | Auto Detailing in Val Caron &amp; Sudbury</title>
+<meta name="description" content="Skagz Car Care, auto detailing in Val Caron and Sudbury. Interior detail, engine bay, paint correction and ceramic coating. Call (705) 897-4428.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Koulen&family=Encode+Sans+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ direction: roll-up shop door. The hero is their real shop front with a slatted bay door that lifts on load; the page is a bay board.
+ palette: sign red #b3213a (SKAGZ sign), brick slate #5d6b7e (shop wall), snow #eef1f4 (snow in their shop photos), door grey #c8cdd4, bay charcoal #15181c (Mazda/Ram paint)
+ fonts: Koulen (display) + Encode Sans Semi Condensed (body)
+ signature: Bay board, 4 service tabs, each pulls their own photos and their own post wording
+ order: hero door, rating strip, bay board, lead review, vehicles, quote sentence, hours/area, reviews, footer
+ motion: door lift once, count-up, gentle reveals */
+:root{--red:#b3213a;--red2:#d9314c;--slate:#5d6b7e;--snow:#eef1f4;--door:#c8cdd4;--ink:#15181c;--ink2:#22262c;--paper:#f8f9fa}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Encode Sans Semi Condensed',system-ui,sans-serif;background:var(--snow);color:var(--ink);font-size:17px;line-height:1.5;overflow-x:hidden;padding-bottom:84px}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,.disp{font-family:'Koulen',Impact,sans-serif;font-weight:400;letter-spacing:.01em;word-spacing:.12em;line-height:.95}
+:focus-visible{outline:3px solid var(--red2);outline-offset:3px}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 18px}
+.glass{background:rgba(238,241,244,.62);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 20px 60px -20px rgba(21,24,28,.35)}
+.btn{font-family:inherit;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-size:17px;border:0;cursor:pointer;transition:transform .18s,background .18s}
+.btn:hover{background:var(--red2)}.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;border:1.5px solid currentColor;color:inherit}
+/* nav */
+nav{position:fixed;top:12px;left:12px;right:12px;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 8px 6px 18px;border-radius:999px;max-width:1180px;margin:0 auto}
+nav .logo{font-family:'Koulen';font-size:22px;letter-spacing:.04em;text-decoration:none;color:var(--ink)}
+nav .logo b{color:var(--red);font-weight:400}
+nav .links{display:none;gap:22px;font-weight:600}
+nav .links a{text-decoration:none;font-size:16px}
+nav .btn{min-height:44px;padding:0 18px}
+/* hero */
+.hero{position:relative;min-height:100svh;background:var(--ink);overflow:hidden;display:flex;align-items:flex-end;color:#fff}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;filter:saturate(.95)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,24,28,.55) 0,rgba(21,24,28,0) 28%,rgba(21,24,28,0) 45%,rgba(21,24,28,.88) 100%)}
+.door{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;pointer-events:none;transform:translateY(0);animation:lift 1.5s cubic-bezier(.7,0,.2,1) .35s forwards}
+.door i{flex:1;background:linear-gradient(180deg,#d6dae0,#b9bfc8);border-bottom:2px solid #8f97a3;box-shadow:inset 0 2px 0 rgba(255,255,255,.7)}
+.door i:nth-child(odd){background:linear-gradient(180deg,#cdd2d9,#aeb5bf)}
+.door .handle{position:absolute;bottom:0;left:50%;width:90px;height:10px;margin-left:-45px;background:#6a7380;border-radius:6px 6px 0 0}
+@keyframes lift{to{transform:translateY(-104%)}}
+.hero .in{position:relative;z-index:6;width:100%;padding:0 18px 36px;max-width:1180px;margin:0 auto}
+.hero h1{font-size:clamp(66px,19vw,200px);text-shadow:0 3px 30px rgba(0,0,0,.45)}
+.hero h1 span{color:var(--red2);display:block}
+.hero .sub{font-size:19px;max-width:30ch;margin:14px 0 22px;font-weight:500;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.hero .acts{display:flex;gap:10px;flex-wrap:wrap}
+.hero .btn.ghost{color:#fff}
+.gcard{position:absolute;z-index:6;right:18px;top:92px;padding:12px 16px;border-radius:22px;color:var(--ink);font-size:15px;line-height:1.25;display:flex;gap:10px;align-items:center;opacity:0;animation:fade .9s ease 1.5s forwards}
+.gcard b{font-family:'Koulen';font-weight:400;font-size:34px;color:var(--red);line-height:1}
+@keyframes fade{to{opacity:1}}
+/* strip */
+.strip{background:var(--ink);color:#fff}
+.strip .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:26px;padding-bottom:26px}
+.strip div{text-align:left}
+.strip .n{font-family:'Koulen';font-size:clamp(38px,9vw,70px);line-height:1;color:#fff}
+.strip .n em{font-style:normal;color:var(--red2)}
+.strip small{display:block;color:#b8bec8;font-size:14px;line-height:1.3;margin-top:4px}
+/* bay board */
+section{padding:72px 0}
+.kick{color:var(--red);font-weight:700;font-size:15px;letter-spacing:.02em;margin-bottom:8px}
+h2{font-size:clamp(44px,11vw,96px);margin-bottom:14px}
+.lede{max-width:46ch;color:#3b424b;margin-bottom:26px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;min-height:46px;padding:0 20px;border-radius:999px;border:1.5px solid var(--slate);background:transparent;color:var(--ink);font:inherit;font-weight:600;cursor:pointer;transition:all .18s}
+.tab:active{transform:scale(.98)}
+.tab[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.panel{display:none;grid-template-columns:1fr;gap:18px;background:var(--ink);color:#fff;border-radius:28px;padding:14px;overflow:hidden}
+.panel.on{display:grid;animation:fade .5s ease forwards}
+.pics{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.pics img{width:100%;height:100%;object-fit:cover;border-radius:16px;aspect-ratio:3/4}
+.pics.one{grid-template-columns:1fr}.pics.one img{aspect-ratio:4/3}
+.ptxt{padding:10px 8px 14px}
+.ptxt h3{font-size:clamp(38px,9vw,60px);margin-bottom:12px}
+.ptxt h3 em{font-style:normal;color:var(--red2)}
+.ptxt p{color:#d4d8de;margin-bottom:14px}
+.ptxt ul{list-style:none;display:grid;gap:8px;margin-bottom:18px}
+.ptxt li{padding-left:18px;position:relative;color:#fff;font-weight:500}
+.ptxt li:before{content:"";position:absolute;left:0;top:.62em;width:8px;height:3px;background:var(--red2)}
+.ptxt .src{font-size:14px;color:#98a0ab}
+/* lead review */
+.lead{background:var(--slate);color:#fff;position:relative;overflow:hidden}
+.lead blockquote{font-family:'Koulen';font-size:clamp(34px,8.5vw,84px);line-height:1.02;word-spacing:.12em;max-width:20em}
+.lead cite{display:block;font-family:'Encode Sans Semi Condensed';font-style:normal;font-size:17px;margin-top:20px;color:#e3e8ee}
+.lead:before{content:"";position:absolute;right:-80px;top:-80px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(217,49,76,.4),transparent 65%);animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-60px,80px)}}
+/* vehicles */
+.lineup{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lineup figure{position:relative;border-radius:20px;overflow:hidden;background:var(--ink)}
+.lineup img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+.lineup figure.wide{grid-column:1/-1}.lineup figure.wide img{aspect-ratio:16/10}
+.lineup figcaption{position:absolute;left:10px;bottom:10px;padding:5px 12px;border-radius:999px;font-weight:700;font-size:14px;color:var(--ink)}
+/* quote */
+.quote{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.quote:before{content:"";position:absolute;left:-100px;bottom:-120px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(93,107,126,.55),transparent 65%);animation:drift 28s ease-in-out infinite alternate}
+.quote .wrap{position:relative}
+.qp{border-radius:28px;padding:22px 18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.25);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);font-size:21px;line-height:2.1}
+.qp input,.qp select{font:inherit;font-weight:600;color:#fff;background:rgba(255,255,255,.1);border:0;border-bottom:2px solid var(--red2);border-radius:10px 10px 0 0;padding:4px 10px;min-height:44px;max-width:100%;width:auto}
+.qp input::placeholder{color:#9aa3af}
+.qp select option{color:#000}
+.qp input:focus,.qp select:focus{outline:2px solid var(--red2);background:rgba(255,255,255,.18)}
+.qp .btn{margin-top:14px}
+.qp small{display:block;font-size:14px;color:#aeb5bf;line-height:1.4;margin-top:12px}
+/* hours */
+.hours{display:grid;gap:26px}
+.hrow{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1.5px solid var(--door);font-weight:500}
+.hrow.today{color:var(--red);font-weight:700}
+.hrow.closed span:last-child{color:#6a717b}
+.addr{font-size:20px;margin:6px 0 18px}
+.livechip{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:14px;background:#fff;font-weight:700;margin-bottom:14px;font-size:15px}
+.livechip i{width:9px;height:9px;border-radius:50%;background:#2f9e5b}
+.livechip.off i{background:#8a919b}
+/* reviews */
+.rv{display:grid;gap:12px}
+.rc{background:#fff;border-radius:22px;padding:20px;box-shadow:0 14px 40px -24px rgba(21,24,28,.35)}
+.rc p{margin:8px 0 10px}
+.rc .who{font-weight:700;font-size:15px;color:var(--slate)}
+.stars{color:var(--red);letter-spacing:3px;font-size:17px}
+/* footer */
+footer{background:var(--ink);color:#b8bec8;padding:34px 0 20px;font-size:15px}
+footer .disp{color:#fff;font-size:32px;margin-bottom:8px}
+footer a{color:#fff}
+.foot-note{margin-top:18px;padding-top:14px;border-top:1px solid #2c3139}
+/* dock */
+.dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:flex;gap:8px;padding:8px;border-radius:999px;max-width:520px;margin:0 auto}
+.dock a{flex:1;min-height:48px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:700;text-decoration:none;transition:transform .18s}
+.dock a:active{transform:scale(.98)}
+.dock .c{background:var(--red);color:#fff}.dock .t{background:rgba(21,24,28,.9);color:#fff}
+.rev{transform:translateY(14px);transition:transform .7s}.rev.in{transform:none}
+@media(min-width:820px){
+ body{padding-bottom:0}.dock{display:none}
+ nav .links{display:flex}nav{left:24px;right:24px}
+ .wrap{padding:0 40px}.hero .in{padding:0 40px 60px}
+ .hero .sub{font-size:22px;max-width:36ch}
+ .gcard{right:40px;top:110px;font-size:16px}
+ .strip small{font-size:16px}
+ .panel{grid-template-columns:1.1fr .9fr;padding:20px;gap:30px;align-items:center}
+ .ptxt{padding:20px 20px 20px 4px}
+ .lineup{grid-template-columns:repeat(6,1fr)}
+ .lineup figure{grid-column:span 2}.lineup figure.wide{grid-column:span 4}.lineup figure.wide img{aspect-ratio:auto;height:100%}
+ .hours{grid-template-columns:1fr 1fr;gap:60px}
+ .rv{grid-template-columns:repeat(3,1fr)}
+ .qp{padding:40px;font-size:28px}
+ section{padding:110px 0}
+}
+@media(prefers-reduced-motion:reduce){.door{animation:none;display:none}.gcard,.panel.on{animation:none;opacity:1}.rev{opacity:1;transform:none;transition:none}.lead:before,.quote:before{animation:none}}
+</style>
+</head>
+<body>
+<nav class="glass" aria-label="Main">
+ <a class="logo" href="#top">SKAGZ <b>CAR CARE</b></a>
+ <div class="links"><a href="#bay">Services</a><a href="#lot">Vehicles</a><a href="#hours">Hours</a><a href="#reviews">Reviews</a></div>
+ <a class="btn" href="tel:+17058974428">Call now</a>
+</nav>
+
+<header class="hero" id="top">
+ <img src="img/p7.jpg" alt="Skagz Car Care shop front on Main St in Val Caron with a Mazda parked in the snow" width="1050" height="1400">
+ <div class="door" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span class="handle"></span></div>
+ <div class="glass gcard"><b>4.5</b><span>Google rating<br>22 reviews</span></div>
+ <div class="in">
+  <h1>Skagz<span>Car Care</span></h1>
+  <p class="sub">Auto detailing in Val Caron and Sudbury. Interiors, engine bays, paint correction and ceramic coating.</p>
+  <div class="acts"><a class="btn" href="tel:+17058974428">Call (705) 897-4428</a><a class="btn ghost" href="#quote">Ask for a quote</a></div>
+ </div>
+</header>
+
+<div class="strip"><div class="wrap">
+ <div><span class="n"><span data-count="4.5" data-dec="1">4.5</span></span><small>Google rating</small></div>
+ <div><span class="n"><span data-count="22">22</span></span><small>Google reviews</small></div>
+ <div><span class="n">Mon<em>&ndash;</em>Fri</span><small>8 a.m. to 4 p.m.</small></div>
+</div></div>
+
+<section id="bay">
+ <div class="wrap">
+  <p class="kick">What gets done in the bay</p>
+  <h2>Pick the job</h2>
+  <p class="lede">Every one of these is a service they posted about, with their own photos from the shop.</p>
+  <div class="tabs" role="tablist" aria-label="Services">
+   <button class="tab" role="tab" aria-selected="true" data-t="0">Interior detail</button>
+   <button class="tab" role="tab" aria-selected="false" data-t="1">Engine bay</button>
+   <button class="tab" role="tab" aria-selected="false" data-t="2">Paint &amp; ceramic</button>
+   <button class="tab" role="tab" aria-selected="false" data-t="3">Winter reset</button>
+  </div>
+
+  <div class="panel on" data-p="0" role="tabpanel">
+   <div class="pics"><img src="img/p4.jpg" alt="Detailed leather interior of a Toyota RAV4" loading="lazy"><img src="img/p8.jpg" alt="Detailed leather interior of a Mazda" loading="lazy"></div>
+   <div class="ptxt"><h3>Interior <em>detail</em></h3>
+    <p>Clean surfaces, refined details and a refreshed feel throughout.</p>
+    <ul><li>Interior fully detailed</li><li>Leather cleaned and conditioned</li><li>High-touch areas sanitized</li></ul>
+    <a class="btn" href="#quote">Quote this job</a>
+   </div>
+  </div>
+  <div class="panel" data-p="1" role="tabpanel">
+   <div class="pics one"><img src="img/p3.jpg" alt="Clean engine bay on a white Mazda" loading="lazy" style="aspect-ratio:3/4;object-position:50% 40%"></div>
+   <div class="ptxt"><h3>Engine <em>bay</em></h3>
+    <p>Engine bay detailing done safely and professionally.</p>
+    <ul><li>Built-up grime removed</li><li>Plastics refreshed</li><li>Everything left clean, not soaked</li></ul>
+    <a class="btn" href="#quote">Quote this job</a>
+   </div>
+  </div>
+  <div class="panel" data-p="2" role="tabpanel">
+   <div class="pics one"><img src="img/gtr.jpg" alt="Silver Nissan GT-R in the Skagz shop" loading="lazy"></div>
+   <div class="ptxt"><h3>Paint <em>&amp; ceramic</em></h3>
+    <p>Spring Paint Correction and Ceramic Coating package. Bring back that deep, mirror-like gloss while protecting the paint.</p>
+    <ul><li>Paint correction for swirls and scratches</li><li>Ceramic coating</li></ul>
+    <a class="btn" href="#quote">Quote this job</a>
+   </div>
+  </div>
+  <div class="panel" data-p="3" role="tabpanel">
+   <div class="pics"><img src="img/p5.jpg" alt="White Toyota RAV4 washed in the Skagz bay" loading="lazy"><img src="img/p6.jpg" alt="White SUV with black wheels after detailing" loading="lazy"></div>
+   <div class="ptxt"><h3>Winter <em>reset</em></h3>
+    <p>Before-and-after interior service focused on removing winter dirt, salt and everyday buildup.</p>
+    <ul><li>Salt and dirt out of the interior</li><li>Book online anytime</li></ul>
+    <a class="btn" href="#quote">Quote this job</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="lead">
+ <div class="wrap rev">
+  <p class="kick" style="color:#fff;opacity:.85">John C., Google</p>
+  <blockquote>&ldquo;Cleaner than when we picked it up new! No trace left of the horrible winter and salt stains we had.&rdquo;</blockquote>
+  <cite>5 stars on Google. &ldquo;Fair price, efficient and friendly service.&rdquo;</cite>
+ </div>
+</section>
+
+<section id="lot">
+ <div class="wrap">
+  <p class="kick">Through the shop</p>
+  <h2>The vehicles</h2>
+  <p class="lede">Photos from their Google listing and Instagram.</p>
+  <div class="lineup">
+   <figure class="wide rev"><img src="img/p9.jpg" alt="Black GMC Sierra Denali" loading="lazy"><figcaption class="glass">GMC Sierra Denali</figcaption></figure>
+   <figure class="rev"><img src="img/p10.jpg" alt="Black Ram pickup outside the shop" loading="lazy" style="object-position:30% 50%"><figcaption class="glass">Ram</figcaption></figure>
+   <figure class="rev"><img src="img/p11.jpg" alt="White Ford Bronco Sport" loading="lazy"><figcaption class="glass">Ford Bronco</figcaption></figure>
+   <figure class="rev"><img src="img/p12.jpg" alt="Black SUV door, glossy paint" loading="lazy"><figcaption class="glass">Gloss black</figcaption></figure>
+   <figure class="rev"><img src="img/gtr.jpg" alt="Nissan GT-R" loading="lazy"><figcaption class="glass">Nissan GT-R</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="quote" id="quote">
+ <div class="wrap">
+  <p class="kick" style="color:#ff7a90">Quote request</p>
+  <h2>Tell them the job</h2>
+  <form class="qp" id="qf">
+   Hi Skagz, I'm <input id="qn" placeholder="your name" autocomplete="name" aria-label="Your name" required>. I have a <input id="qv" placeholder="vehicle" aria-label="Vehicle" required> and I need
+   <select id="qs" aria-label="Service"><option>an interior detail</option><option>an engine bay detail</option><option>paint correction</option><option>a ceramic coating</option><option>a winter clean-up</option></select>. Can you give me a quote?<br>
+   <button class="btn" type="submit">Text this to Skagz</button>
+   <small>Opens a text to (705) 897-4428 with your message filled in.</small>
+  </form>
+ </div>
+</section>
+
+<section id="hours">
+ <div class="wrap hours">
+  <div>
+   <p class="kick">Where and when</p>
+   <h2>Val Caron</h2>
+   <p class="addr">2107 Main St, Val Caron, ON P3N 1B4<br>Serving Val Caron, Sudbury and surrounding areas</p>
+   <span class="livechip" id="chip"><i></i><span id="chipt">Open Monday to Friday</span></span><br>
+   <a class="btn" href="tel:+17058974428">Call (705) 897-4428</a>
+   <a class="btn ghost" style="margin-top:10px" href="http://skagzcarcare.square.site/">Book online</a>
+  </div>
+  <div id="hl">
+   <div class="hrow" data-d="1"><span>Monday</span><span>8 a.m. to 4 p.m.</span></div>
+   <div class="hrow" data-d="2"><span>Tuesday</span><span>8 a.m. to 4 p.m.</span></div>
+   <div class="hrow" data-d="3"><span>Wednesday</span><span>8 a.m. to 4 p.m.</span></div>
+   <div class="hrow" data-d="4"><span>Thursday</span><span>8 a.m. to 4 p.m.</span></div>
+   <div class="hrow" data-d="5"><span>Friday</span><span>8 a.m. to 4 p.m.</span></div>
+   <div class="hrow closed" data-d="6"><span>Saturday</span><span>Closed</span></div>
+   <div class="hrow closed" data-d="0"><span>Sunday</span><span>Closed</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="reviews" style="padding-top:0">
+ <div class="wrap">
+  <p class="kick">Google reviews</p>
+  <h2>4.5 from 22</h2>
+  <div class="rv" style="margin-top:22px">
+   <div class="rc rev"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><p>&ldquo;The quality of work and attention to detail at Skagz Car Care is incredible! You can tell how much pride and effort goes into every vehicle.&rdquo;</p><span class="who">Shavon L., Google</span></div>
+   <div class="rc rev"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><p>&ldquo;Awesome .fantastic job very clean very nice polish .my truck was very dirty very much in need of the detailing .friendly service Great comunication .&rdquo;</p><span class="who">Shawn N., Google</span></div>
+   <div class="rc rev"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><p>&ldquo;We just bought a new truck and decided to get it ceramic coated. Since it's a black truck, they tend to be super hard to maintain and keep looking great.&rdquo;</p><span class="who">Al C., Google</span></div>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <div class="disp">Skagz Car Care</div>
+  <p>2107 Main St, Val Caron, ON &middot; <a href="tel:+17058974428">(705) 897-4428</a></p>
+  <p class="foot-note">Preview built by JPF. Not live yet.</p>
+ </div>
+</footer>
+
+<div class="dock glass"><a class="c" href="tel:+17058974428">Call</a><a class="t" href="sms:+17058974428">Text</a></div>
+
+<script>
+(function(){
+ var tabs=[].slice.call(document.querySelectorAll('.tab')),ps=[].slice.call(document.querySelectorAll('.panel'));
+ tabs.forEach(function(t){t.addEventListener('click',function(){var i=t.dataset.t;tabs.forEach(function(x){x.setAttribute('aria-selected',x===t)});ps.forEach(function(p){p.classList.toggle('on',p.dataset.p===i)})})});
+ // quote -> sms
+ document.getElementById('qf').addEventListener('submit',function(e){e.preventDefault();
+  var b="Hi Skagz, I'm "+qn.value+". I have a "+qv.value+" and I need "+qs.value+". Can you give me a quote?";
+  location.href='sms:+17058974428?&body='+encodeURIComponent(b)});
+ // hours
+ try{var d=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Toronto'}));var wd=d.getDay(),h=d.getHours()+d.getMinutes()/60;
+  var row=document.querySelector('.hrow[data-d="'+wd+'"]');if(row)row.classList.add('today');
+  var open=wd>=1&&wd<=5&&h>=8&&h<16;var c=document.getElementById('chip');
+  if(open){document.getElementById('chipt').textContent='Open now until 4 p.m.'}else{c.classList.add('off');document.getElementById('chipt').textContent='Closed now. Open Mon to Fri, 8 a.m. to 4 p.m.'}}catch(e){}
+ // reveal + count
+ var els=[].slice.call(document.querySelectorAll('.rev'));
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.15});els.forEach(function(e){io.observe(e)})}else els.forEach(function(e){e.classList.add('in')});
+ var rm=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+ if(!rm&&'IntersectionObserver' in window){document.querySelectorAll('[data-count]').forEach(function(el){var to=parseFloat(el.dataset.count),dec=+el.dataset.dec||0;
+  var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){o.disconnect();var s=null;(function f(ts){s=s||ts;var p=Math.min((ts-s)/1200,1);el.textContent=(to*(1-Math.pow(1-p,3))).toFixed(dec);if(p<1)requestAnimationFrame(f)})(performance.now())}});o.observe(el)})}
+})();
+</script>
+</body>
+</html>

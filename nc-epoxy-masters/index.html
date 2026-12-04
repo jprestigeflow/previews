@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>NC Epoxy Masters | Garage floor coatings in Wake Forest, NC</title>
+<meta name="description" content="NC Epoxy Masters: epoxy garage floor coatings in Wake Forest, NC. Call or text 919-909-6144.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Graduate&family=Pontano+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ direction: varsity-state-pride. NC Epoxy Masters' logo is a collegiate "NC" on the state shape. Light concrete-slab page, navy blocks, one flag-red accent.
+ palette: slab #e9ebee (concrete in their prep photo), ink-navy #0b1836 (logo/flyer navy), NC blue #1f45a8 (logo state shape), sky #b5d3f4 (NC letters), flag red #dc1f2c (EPOXY MASTERS wordmark). Red ~5% of page.
+ fonts: Graduate (collegiate slab, echoes the NC letters) + Pontano Sans body.
+ signature: floor chooser (flake / solid color / sample board) with glass chips over their real photos.
+ order: hero > rating strip > chooser > footage band > systems ledger > prep + design/produce/install > review wall > fill-in quote > area+hours.
+ motion: one load sequence (photo scale-in, headline lines rise), count-up rating, chooser crossfade. Reduced-motion respected. */
+:root{
+ --slab:#e9ebee; --slab2:#dde1e6; --ink:#0b1836; --ink2:#14275a; --blue:#1f45a8; --sky:#b5d3f4; --red:#dc1f2c; --white:#f8f9fb;
+ --disp:'Graduate',Georgia,serif; --body:'Pontano Sans',system-ui,sans-serif;
+ --glass-d:rgba(11,24,54,.74); --glass-l:rgba(248,249,251,.62);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);font-size:17px;line-height:1.55;color:var(--ink);background:var(--slab);overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.02;letter-spacing:0;word-spacing:.08em}
+
+/* glass */
+.glass{background:var(--glass-d);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 24px 60px -24px rgba(11,24,54,.55);color:var(--white)}
+
+/* nav pill */
+.nav{position:fixed;z-index:50;top:12px;left:12px;right:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 8px 7px 16px;border-radius:999px;max-width:1100px;margin-inline:auto}
+.nav b{font-family:var(--disp);font-weight:400;font-size:18px;white-space:nowrap}
+.nav .links{display:none;gap:22px;font-size:15px}
+.nav .links a{text-decoration:none;opacity:.9}
+.nav .links a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;border:0;font-family:var(--body);font-size:16px;cursor:pointer;transition:transform .18s,background .18s;white-space:nowrap}
+.pill:hover{background:#f02a38}.pill:active{transform:scale(.97)}
+.pill.ghost{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35)}
+.pill.ghost:hover{background:rgba(255,255,255,.24)}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;background:var(--ink);color:var(--white);overflow:hidden}
+.hero .ph{position:absolute;inset:0}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 70%;animation:zoom 1.8s cubic-bezier(.2,.7,.2,1) both}
+.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,24,54,.55) 0%,rgba(11,24,54,0) 22%,rgba(11,24,54,.35) 45%,rgba(11,24,54,.94) 100%)}
+@keyframes zoom{from{transform:scale(1.16)}to{transform:scale(1)}}
+.hero .in{position:relative;z-index:2;padding:0 0 104px;width:min(1180px,100% - 40px);margin-inline:auto}
+.who{font-size:15px;font-weight:600;margin-bottom:14px;color:var(--sky)}
+.hero h1{font-size:clamp(40px,11.4vw,64px);line-height:1.04}
+.hero h1 span{display:block;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero h1 span:nth-child(2){animation-delay:.12s}.hero h1 span:nth-child(3){animation-delay:.24s}.hero h1 span:nth-child(4){animation-delay:.36s;color:var(--sky)}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.hero p.lede{margin:18px 0 22px;font-size:18px}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+.hero .rate{position:absolute;z-index:3;right:20px;top:84px;border-radius:24px;padding:14px 18px 14px;max-width:190px;animation:rise 1s .7s cubic-bezier(.2,.7,.2,1) both}
+.rate .n{font-family:var(--disp);font-size:44px;line-height:1}
+.rate .s{color:#ffd9dc;letter-spacing:2px;font-size:15px}
+.rate small{display:block;font-size:14px;line-height:1.35;margin-top:4px;opacity:.95}
+
+/* strip */
+.strip{background:var(--ink);color:var(--white);padding:34px 0}
+.strip .wrap{display:grid;gap:22px}
+.strip .big{font-family:var(--disp);font-size:clamp(34px,9vw,56px);line-height:1}
+.strip .big em{font-style:normal;color:var(--red)}
+.strip p{font-size:16px;opacity:.92;max-width:44ch}
+
+/* chooser */
+.choose{padding:72px 0 80px}
+.choose h2,.sys h2,.prep h2,.rev h2,.quote h2,.area h2{font-size:clamp(30px,7.4vw,52px)}
+.choose .head{display:grid;gap:14px;margin-bottom:28px}
+.choose .head p{max-width:46ch}
+.stage{position:relative;border-radius:28px;overflow:hidden;background:var(--ink);aspect-ratio:4/5;max-height:78svh;width:100%}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .55s ease,transform 1.2s ease;transform:scale(1.04)}
+.stage img.on{opacity:1;transform:none}
+.chips{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:6px;padding:6px;border-radius:999px;background:var(--glass-d);z-index:2;overflow:hidden}
+.chips button{flex:1;min-height:46px;border-radius:999px;border:0;background:transparent;color:var(--white);font:600 15px var(--body);cursor:pointer;padding:0 6px;transition:background .2s,transform .15s}
+.chips button[aria-selected=true]{background:var(--white);color:var(--ink)}
+.chips button:active{transform:scale(.97)}
+.cap{margin-top:16px;min-height:5.2em}
+.cap h3{font-size:clamp(26px,3.2vw,40px);margin-bottom:8px}
+.cap p{max-width:46ch}
+.also{margin-top:6px;font-size:15px;font-weight:600;color:var(--blue)}
+
+/* band */
+.band{position:relative;background:var(--ink);color:var(--white)}
+.band video{width:100%;height:auto;aspect-ratio:1280/440;object-fit:cover}
+.band .tag{position:absolute;left:12px;bottom:12px;padding:12px 18px;border-radius:20px;font-size:15px;max-width:calc(100% - 24px)}
+.band .tag b{font-family:var(--disp);font-weight:400;font-size:20px;display:block}
+
+/* systems */
+.sys{padding:76px 0 24px}
+.ledger{margin-top:28px;border-top:3px solid var(--ink)}
+.row{display:grid;grid-template-columns:1fr;gap:4px;padding:20px 0;border-bottom:1px solid rgba(11,24,54,.22)}
+.row h3{font-size:clamp(28px,7vw,44px)}
+.row p{max-width:48ch}
+.row.sel h3::after{content:"";display:inline-block;width:.34em;height:.34em;background:var(--red);border-radius:50%;margin-left:.4em;vertical-align:.1em}
+
+/* prep */
+.prep{padding:60px 0 84px}
+.prep .grid{display:grid;gap:26px}
+.prep img{border-radius:22px;width:100%;aspect-ratio:4/3;object-fit:cover}
+.dpi{font-family:var(--disp);font-size:clamp(34px,9vw,56px);line-height:1.05;margin:0 0 16px}
+.dpi span{display:block}.dpi span:nth-child(2){color:var(--blue)}.dpi span:nth-child(3){color:var(--red)}
+.prep p{max-width:46ch;margin-bottom:12px}
+.prep .quote-line{font-weight:700;border-left:4px solid var(--red);padding-left:14px;margin-top:18px}
+
+/* reviews */
+.rev{background:var(--ink);color:var(--white);padding:78px 0 84px;position:relative;overflow:hidden}
+.rev::before,.rev::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;animation:drift 26s ease-in-out infinite alternate}
+.rev::before{width:420px;height:420px;background:rgba(31,69,168,.55);right:-140px;top:120px}
+.rev::after{width:340px;height:340px;background:rgba(220,31,44,.22);left:-120px;bottom:40px;animation-delay:-9s}
+@keyframes drift{to{transform:translate(-50px,40px)}}
+.rev .wrap{position:relative;z-index:1}
+.lead{margin:30px 0 26px;font-family:var(--disp);font-size:clamp(25px,6.4vw,42px);line-height:1.22;max-width:30ch}
+.who2{font-size:16px;color:var(--sky);font-weight:600}
+.wall{display:grid;gap:14px;margin-top:34px}
+.rc{border-radius:24px;padding:22px}
+.rc p{font-size:17px;margin-bottom:12px}
+.rc .st{color:#ffd9dc;letter-spacing:2px;font-size:14px}
+.rc .nm{font-size:15px;font-weight:600;color:var(--sky)}
+
+/* quote */
+.quote{padding:84px 0 90px;position:relative}
+.qpanel{margin-top:28px;border-radius:28px;padding:26px 20px 28px;background:var(--ink);color:var(--white);position:relative;overflow:hidden}
+.qpanel::before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:rgba(31,69,168,.6);filter:blur(60px);right:-90px;top:-80px}
+.qpanel form{position:relative;z-index:1;font-size:clamp(20px,5.4vw,27px);line-height:2.05}
+.qpanel input,.qpanel select{font:600 1em var(--body);color:var(--white);background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:6px 12px;min-height:46px;width:100%;margin:4px 0 8px;display:block;-webkit-appearance:none;appearance:none}
+.qpanel select{background-image:linear-gradient(45deg,transparent 50%,#fff 50%),linear-gradient(135deg,#fff 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat;padding-right:34px}
+.qpanel select option{color:#111}
+.qpanel input::placeholder{color:rgba(255,255,255,.6)}
+.qpanel input:focus,.qpanel select:focus{outline:3px solid var(--red);outline-offset:1px;background:rgba(255,255,255,.2)}
+.qpanel .go{margin-top:14px;width:100%;min-height:54px;font-size:18px}
+.qpanel small{display:block;margin-top:12px;font:500 14px/1.4 var(--body);opacity:.85}
+
+/* area */
+.area{padding:0 0 130px}
+.area .cols{display:grid;gap:30px}
+.area dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:17px}
+.area dt{font-weight:700}
+.area .addr{margin-top:14px}
+.logo{background:var(--ink);padding:42px 0 150px;color:var(--white)}
+.logo .wrap{display:grid;gap:18px;justify-items:start}
+.logo img{width:min(320px,78%);height:auto;mix-blend-mode:lighten}
+.logo p{font-size:15px;opacity:.85}
+
+/* dock */
+.dock{position:fixed;z-index:60;left:14px;right:14px;bottom:max(14px,env(safe-area-inset-bottom));display:flex;gap:6px;padding:6px;border-radius:999px;max-width:520px;margin-inline:auto}
+.dock a{flex:1;min-height:50px;border-radius:999px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:700;font-size:17px;transition:transform .15s}
+.dock a:active{transform:scale(.97)}
+.dock .c{background:var(--red);color:#fff}
+.dock .t{color:var(--white)}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+
+@media(min-width:900px){
+ body{font-size:18px}
+ .cap p{font-size:20px}
+ .nav .links{display:flex}
+ .dock{display:none}
+ .logo{padding-bottom:42px}.area{padding-bottom:90px}
+ .hero{align-items:center}
+ .hero .ph{left:36%}
+ .hero{background:linear-gradient(90deg,var(--ink) 0 36%,var(--ink) 36%)}
+ .hero .ph::after{background:linear-gradient(90deg,var(--ink) 0%,rgba(11,24,54,0) 26%),linear-gradient(180deg,rgba(11,24,54,.4),rgba(11,24,54,0) 20%)}
+ .hero .in{padding:130px 0 70px}
+ .hero h1{font-size:clamp(64px,7.4vw,108px);max-width:9ch}
+ .hero .rate{top:auto;bottom:56px;right:max(40px,calc((100vw - 1180px)/2))}
+ .strip .wrap{grid-template-columns:1.2fr 1fr;align-items:center}
+ .choose .grid{display:grid;grid-template-columns:minmax(0,520px) 1fr;gap:64px;align-items:start}
+ .choose .head{margin-bottom:0}
+ .prep .grid{grid-template-columns:1.1fr 1fr;gap:64px;align-items:center}
+ .row{grid-template-columns:1fr 1fr;align-items:baseline;gap:40px}
+ .wall{grid-template-columns:repeat(2,1fr)}
+ .qpanel{padding:48px 56px;max-width:820px}
+ .qpanel form{line-height:2.1}
+ .qpanel input,.qpanel select{display:inline-block;width:auto;min-width:220px;margin:0 6px}
+ .qpanel select{min-width:260px}
+ .qpanel .go{width:auto;padding:0 36px}
+ .area .cols{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav class="nav glass" aria-label="Main">
+ <b>NC Epoxy Masters</b>
+ <span class="links"><a href="#floors">Floors</a><a href="#reviews">Reviews</a><a href="#quote">Free quote</a><a href="#area">Hours</a></span>
+ <a class="pill" href="tel:+19199096144">Call Doug</a>
+</nav>
+
+<header class="hero">
+ <div class="ph"><img src="img/p8.jpg" alt="Finished flake epoxy garage floor with wooden stairs, by NC Epoxy Masters" fetchpriority="high"></div>
+ <div class="rate glass">
+  <div class="n"><span data-count="5" data-dec="1">5.0</span></div>
+  <div class="s" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+  <small>11 Google reviews</small>
+ </div>
+ <div class="in">
+  <p class="who">NC Epoxy Masters. Epoxy garage floor coatings, Wake Forest, NC.</p>
+  <h1><span>Beautiful</span><span>floors.</span><span>Built</span><span>to last.</span></h1>
+  <p class="lede">Family owned. Free quotes. Call or text Doug.</p>
+  <div class="cta">
+   <a class="pill" href="tel:+19199096144">Call 919-909-6144</a>
+   <a class="pill ghost" href="#quote">Get a free quote</a>
+  </div>
+ </div>
+</header>
+
+<section class="strip" aria-label="Rating">
+ <div class="wrap">
+  <div class="big"><span data-count="5" data-dec="1">5.0</span> on Google<br>from <em><span data-count="11">11</span></em> reviews</div>
+  <p>Customers write about showing up on time, a fair estimate, clean work and a floor they love.</p>
+ </div>
+</section>
+
+<section class="choose" id="floors">
+ <div class="wrap grid">
+  <div>
+   <div class="head">
+    <h2>Pick your floor.</h2>
+    <p>Here is what the floors look like when Doug is done. Tap a finish.</p>
+   </div>
+   <div class="cap" id="cap" aria-live="polite"></div>
+  </div>
+  <div>
+   <div class="stage" id="stage">
+    <img class="on" src="img/p8.jpg" alt="Flake epoxy garage floor with brick wainscot and wooden stairs" loading="lazy">
+    <img src="img/p12.jpg" alt="Solid gray epoxy garage floor" loading="lazy">
+    <img src="img/p10.jpg" alt="Fan of flake color sample boards" loading="lazy">
+    <div class="chips" role="tablist" aria-label="Floor finish">
+     <button role="tab" aria-selected="true" data-i="0">Flake</button>
+     <button role="tab" aria-selected="false" data-i="1">Solid color</button>
+     <button role="tab" aria-selected="false" data-i="2">Samples</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" aria-label="Job footage">
+ <video autoplay muted loop playsinline preload="metadata" poster="video/band-clean-poster.jpg"><source src="video/band-clean.mp4" type="video/mp4"></video>
+ <div class="tag glass"><b>Straight from the job</b>Footage from our Instagram, @ncepoxymasters</div>
+</section>
+
+<section class="sys" id="systems">
+ <div class="wrap">
+  <h2>What we coat.</h2>
+  <div class="ledger">
+   <div class="row"><h3>Garage floors</h3><p>Garage floor coatings are the main job. Flakes, metallics, solid colors or quartz.</p></div>
+   <div class="row"><h3>Patios</h3><p>Patio floors are on the list too, with the same flake finish options.</p></div>
+   <div class="row"><h3>Shop floors</h3><p>Residential and commercial floors, across Wake County and surrounding areas.</p></div>
+   <div class="row"><h3>Four finishes</h3><p>Flakes, metallics, solid colors, quartz. Durable, resists stains and chemicals, withstands heavy traffic, easy to clean.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="prep">
+ <div class="wrap grid">
+  <img class="reveal" src="img/p11.jpg" alt="Floor grinder, dust vacuum and generator set up in a garage before coating" loading="lazy">
+  <div class="reveal">
+   <h2 class="dpi"><span>Design.</span><span>Produce.</span><span>Install.</span></h2>
+   <p>Every job starts with the concrete. Here is the grinder, dust vacuum and generator set up in a garage before the coating goes down.</p>
+   <p>On Instagram Doug writes: "1 Day installation." and "Show your Garage Floors some love. It ll make you re-create that space."</p>
+   <p class="quote-line">New colors and creative ideas, for floors that look hot.</p>
+  </div>
+ </div>
+</section>
+
+<section class="rev" id="reviews">
+ <div class="wrap">
+  <h2>Doug is the best.</h2>
+  <blockquote class="lead reveal">"Unbelievably fantastic job. I couldnt be happier. Doug is the best. Use NC Epoxy Masters if you want it done right, with the right products and at a fair price."</blockquote>
+  <div class="who2">John C., Google, 4 months ago</div>
+  <div class="wall">
+   <div class="rc glass reveal"><div class="st" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"We hired Doug to do our epoxy garage floor in Wake Forest and couldn’t be happier. He was knowledgeable, professional, and takes pride in his work. If you’re looking for a quality install, I highly recommend NC Epoxy Masters."</p><div class="nm">William T., Google</div></div>
+   <div class="rc glass reveal"><div class="st" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Doug was great to work with. They did epoxy floors in our garage for us in Wake Forest, NC. They showed up on time, gave a fair estimate and did quality work. Highly recommend!"</p><div class="nm">Casey H., Google</div></div>
+   <div class="rc glass reveal"><div class="st" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"They did my floors absolutely beautiful, very reasonable and mostly super clean. I would highly recommend they did a great job."</p><div class="nm">Manuela P., Google</div></div>
+   <div class="rc glass reveal"><div class="st" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Love my garage floors. Doug was great to work with. Highly recommend!"</p><div class="nm">Caitlyn C., Google</div></div>
+  </div>
+ </div>
+</section>
+
+<section class="quote" id="quote">
+ <div class="wrap">
+  <h2>Get your free quote.</h2>
+  <div class="qpanel">
+   <form id="qf" autocomplete="on">
+    <label for="n">Hi Doug, my name is</label>
+    <input id="n" name="n" placeholder="your name" required autocomplete="name">
+    <label for="w">and I need a</label>
+    <select id="w" name="w"><option>garage floor</option><option>patio floor</option><option>shop floor</option><option>different floor</option></select>
+    <label for="c">coating in</label>
+    <input id="c" name="c" placeholder="your town" autocomplete="address-level2">
+    <label for="f">. I'm thinking</label>
+    <select id="f" name="f"><option>flakes</option><option>metallics</option><option>a solid color</option><option>quartz</option><option>not sure yet</option></select>
+    <button class="pill go" type="submit">Text this to Doug</button>
+    <small>Opens a text message to 919-909-6144 on your phone. Nothing is sent until you press send.</small>
+   </form>
+  </div>
+ </div>
+</section>
+
+<section class="area" id="area">
+ <div class="wrap cols">
+  <div>
+   <h2>Wake County and surrounding areas.</h2>
+   <p class="addr">700 Legacy Heritage Ln, Wake Forest, NC 27587<br><a href="tel:+19199096144">919-909-6144</a></p>
+  </div>
+  <dl>
+   <dt>Mon to Fri</dt><dd>9 a.m. to 6 p.m.</dd>
+   <dt>Saturday</dt><dd>9 a.m. to 5 p.m.</dd>
+   <dt>Sunday</dt><dd>Closed</dd>
+  </dl>
+ </div>
+</section>
+
+<footer class="logo">
+ <div class="wrap">
+  <img src="img/logo-crop.png" alt="NC Epoxy Masters logo" loading="lazy" width="930" height="468">
+  <p>NC Epoxy Masters. Your Concrete. Our Passion.</p>
+  <p>Preview built by JPF. Not live yet.</p>
+ </div>
+</footer>
+
+<div class="dock glass" role="group" aria-label="Call or text">
+ <a class="c" href="tel:+19199096144">Call Doug</a>
+ <a class="t" href="sms:+19199096144">Text</a>
+</div>
+
+<script>
+(function(){
+ var caps=[
+  {h:"Flake",p:"Flake epoxy with wooden stairs and brick wainscot. The floor catches the light."},
+  {h:"Solid color",p:"A solid gray garage floor, wall to wall."},
+  {h:"Flake samples",p:"Doug's flake sample boards. Pick a mix you like and he coats your floor with it."}
+ ];
+ var imgs=[].slice.call(document.querySelectorAll('#stage img')),tabs=[].slice.call(document.querySelectorAll('.chips button')),cap=document.getElementById('cap');
+ function show(i){imgs.forEach(function(m,k){m.classList.toggle('on',k===i)});tabs.forEach(function(b,k){b.setAttribute('aria-selected',k===i)});cap.innerHTML='<h3>'+caps[i].h+'</h3><p>'+caps[i].p+'</p><p class="also">Also offered: metallics and quartz.</p>'}
+ tabs.forEach(function(b){b.addEventListener('click',function(){show(+b.dataset.i)})});show(0);
+ // reveal
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+ [].forEach.call(document.querySelectorAll('.reveal'),function(el){io.observe(el)});
+ // count up (once)
+ var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ var co=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;co.unobserve(e.target);var t=+e.target.dataset.count,d=+(e.target.dataset.dec||0);if(rm){return}var s=performance.now();(function f(n){var p=Math.min(1,(n-s)/1100),v=t*(1-Math.pow(1-p,3));e.target.textContent=v.toFixed(d);if(p<1)requestAnimationFrame(f)})(s)})},{threshold:.6});
+ [].forEach.call(document.querySelectorAll('[data-count]'),function(el){co.observe(el)});
+ // sms form
+ document.getElementById('qf').addEventListener('submit',function(e){e.preventDefault();var g=function(i){return document.getElementById(i).value.trim()};
+  var body='Hi Doug, my name is '+g('n')+' and I need a '+g('w')+' coating'+(g('c')?' in '+g('c'):'')+'. I\'m thinking '+g('f')+'.';
+  location.href='sms:+19199096144?&body='+encodeURIComponent(body)});
+})();
+</script>
+</body>
+</html>

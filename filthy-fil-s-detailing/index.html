@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Filthy Fil's Detailing | Car, truck and motorcycle detailing in Welland, ON</title>
+<meta name="description" content="Hand wash, full detailing and paint protection in Welland, Ontario. Call (289) 213-5122.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ direction: full-screen-photo-top + ride picker. Black paint, chrome, concrete, one sign red. Blackletter nods to bike culture.
+ palette: ink #0b0c0e (black Harley paint, p8/p12), chrome #cfd3d8 (chrome forks p7/p8), concrete #1a1c1f (shop floor p8), bone #f1f0ec, red #d8261c (red in their own sign/logo, IG post p1/p2)
+ fonts: Pirata One (display) + Libre Franklin (body)
+ signature: "What are you bringing in?" picker -> services + prefilled text
+ order: hero, picker, photo band, protection, reviews, hours+area, quote, footer
+ motion: one load entrance, gentle reveals, count-up, reduced-motion safe */
+:root{--ink:#0b0c0e;--ink2:#15171a;--chrome:#cfd3d8;--bone:#f1f0ec;--red:#d8261c;--mut:#9aa0a6}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--bone);font:400 17px/1.55 'Libre Franklin',system-ui,sans-serif;overflow-x:hidden;padding-bottom:96px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.d{font-family:'Pirata One',serif;font-weight:400;letter-spacing:.005em;word-spacing:.12em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+/* glass */
+.glass{background:rgba(21,23,26,.55);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 20px 60px -20px rgba(0,0,0,.6)}
+nav{position:fixed;z-index:30;top:12px;left:12px;right:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 20px;border-radius:999px;max-width:1100px;margin:0 auto}
+nav b{font:400 24px 'Pirata One';word-spacing:.12em;white-space:nowrap}
+nav .links{display:none;gap:26px;font-size:14px;font-weight:500}
+nav .links a{text-decoration:none;opacity:.85}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;font-size:15px;text-decoration:none;border:0;cursor:pointer;transition:transform .18s,filter .18s;font-family:inherit}
+.btn:hover{filter:brightness(1.1)}.btn:active{transform:scale(.97)}
+.btn.ghost{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3)}
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;animation:zoom 1.6s cubic-bezier(.2,.7,.2,1) both}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,12,14,.55) 0,rgba(11,12,14,0) 26%,rgba(11,12,14,.15) 45%,rgba(11,12,14,.94) 88%)}
+.hero .in{position:relative;z-index:2;width:100%;padding-bottom:104px}
+h1{font-size:clamp(80px,27vw,150px);line-height:.88;text-shadow:0 2px 30px rgba(0,0,0,.5)}
+h1 span{display:block}h1 .r{color:var(--red)}
+.hero p.sub{max-width:30ch;margin:16px 0 22px;font-size:18px;color:#e6e6e3}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+.card{margin-top:26px;border-radius:24px;padding:16px 18px;max-width:420px}
+.card .big{display:flex;align-items:baseline;gap:10px}
+.card .big b{font:400 46px/1 'Pirata One'}
+.card small{font-size:13px;color:#d9dbdd}
+.card q{display:block;margin-top:8px;font-size:15px;quotes:none}
+@keyframes zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.hero .in>*{animation:up .8s .35s both}.hero .in>.sub{animation-delay:.5s}.hero .in>.cta{animation-delay:.62s}.hero .in>.card{animation-delay:.8s}
+section{padding:84px 0}
+h2{font-size:clamp(46px,11vw,92px);line-height:.95;margin-bottom:18px}
+.eyebrow{color:var(--red);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+/* picker */
+.pick{background:var(--ink2)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 26px}
+.chip{min-height:46px;padding:0 20px;border-radius:999px;font:600 15px 'Libre Franklin';color:var(--bone);cursor:pointer;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transition:all .18s}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.out{display:grid;gap:26px}
+.out .word{font-size:clamp(54px,14vw,120px);line-height:.9}
+.out ul{list-style:none;padding:0;display:grid;gap:0}
+.out li{padding:15px 0;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;gap:14px;font-weight:500}
+.out li em{font-style:normal;color:var(--chrome);font-size:14px;text-align:right}
+.note{font-size:13px;color:var(--mut);margin-top:12px}
+/* band */
+.band{padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0}
+.band figure{position:relative;height:62svh;min-height:340px;overflow:hidden}
+.band img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s}
+.band figure:hover img{transform:scale(1.04)}
+.band .tag{position:absolute;left:12px;bottom:12px;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600}
+/* protect */
+.prot{display:grid;gap:34px;align-items:center}
+.prot img{width:100%;border-radius:26px;aspect-ratio:4/5;object-fit:cover}
+.stat{display:flex;gap:30px;flex-wrap:wrap;margin:24px 0}
+.stat b{display:block;font:400 54px/1 'Pirata One';color:var(--red)}
+.stat span{font-size:13px;color:var(--chrome)}
+/* reviews */
+.rev{background:var(--ink2);overflow:hidden}
+.lead{font:400 clamp(30px,6.4vw,58px)/1.1 'Pirata One';max-width:22ch;word-spacing:.12em}
+.who{margin:14px 0 40px;color:var(--chrome);font-size:14px}
+.rgrid{display:grid;gap:14px}
+.rc{border-radius:22px;padding:22px}
+.rc p{font-size:16px}.rc span{display:block;margin-top:10px;font-size:13px;color:var(--chrome)}
+.orb{position:relative}
+.orb:before{content:"";position:absolute;inset:-20px -10px;background:radial-gradient(40% 50% at 20% 30%,rgba(216,38,28,.22),transparent 70%),radial-gradient(40% 50% at 80% 70%,rgba(207,211,216,.12),transparent 70%);animation:drift 24s ease-in-out infinite alternate;pointer-events:none}
+.orb>*{position:relative}
+@keyframes drift{to{transform:translate(4%,-4%)}}
+/* info */
+.info{display:grid;gap:34px}
+.hours{list-style:none;padding:0}
+.hours li{display:flex;justify-content:space-between;padding:11px 0;border-top:1px solid rgba(255,255,255,.14)}
+.hours li.cl{color:var(--mut)}
+/* quote */
+.quote{background:linear-gradient(160deg,#101214,#1c1f23)}
+.qp{border-radius:28px;padding:26px 22px}
+.sent{font-size:clamp(20px,4.6vw,28px);line-height:2.1;font-weight:500}
+.sent input,.sent select{font:inherit;color:var(--bone);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:4px 12px;min-height:46px;max-width:100%;width:210px}
+.sent select option{color:#000}
+.sent input.w{width:100%;display:block;margin-top:6px}
+.sent input:focus,.sent select:focus{outline:2px solid var(--red);border-color:var(--red)}
+footer{padding:34px 0 50px;text-align:center;font-size:13px;color:var(--mut)}
+/* dock */
+.dock{position:fixed;z-index:40;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:flex;gap:8px;padding:8px;border-radius:999px;max-width:460px;margin:0 auto}
+.dock a{flex:1;min-height:48px}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media(min-width:860px){
+ body{padding-bottom:0}.dock{display:none}
+ nav .links{display:flex}
+ .hero{align-items:center}.hero img.bg{left:38%;width:62%;object-position:50% 45%}
+ .hero:after{background:linear-gradient(90deg,var(--ink) 0,var(--ink) 38%,rgba(11,12,14,.55) 52%,rgba(11,12,14,0) 70%),linear-gradient(180deg,rgba(11,12,14,.4),rgba(11,12,14,0) 20%)}
+ .hero .in{padding-top:70px}
+ h1{font-size:clamp(150px,15vw,210px)}
+ .card{position:absolute;right:40px;bottom:44px;margin:0;z-index:3;width:380px}
+ .hero .in{padding-bottom:0}
+ section{padding:130px 0}
+ .out{grid-template-columns:1fr 1fr;align-items:center}
+ .prot{grid-template-columns:5fr 6fr;gap:80px}
+ .rgrid{grid-template-columns:repeat(2,1fr)}
+ .info{grid-template-columns:1fr 1fr}
+ .qp{padding:50px}
+}
+@media(max-width:859px){.band{grid-template-columns:1fr}.band figure{height:52svh}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style></head><body>
+<nav class="glass"><b>Filthy Fil's</b><div class="links"><a href="#pick">Services</a><a href="#protect">Protection</a><a href="#reviews">Reviews</a><a href="#visit">Hours</a></div><a class="btn" href="tel:+12892135122">Call</a></nav>
+
+<header class="hero">
+ <img class="bg" src="img/p8.jpg" alt="Black motorcycle detailed by Filthy Fil's, parked outside the shop in Welland">
+ <div class="in wrap">
+  <h1 class="d"><span>Filthy</span><span class="r">Fil's</span></h1>
+  <p class="sub">Car, truck and motorcycle detailing in Welland, Ontario.</p>
+  <div class="cta"><a class="btn" href="tel:+12892135122">Call (289) 213-5122</a><a class="btn ghost" href="#quote">Get a quote</a></div>
+  <div class="card glass"><div class="big"><b>5.0</b><small>Google rating, 18 reviews</small></div><q>&ldquo;Extremely impressed with Fil's detailing service.&rdquo; <small>Brennan C.</small></q></div>
+ </div>
+</header>
+
+<section class="pick" id="pick"><div class="wrap">
+ <p class="eyebrow">Services</p>
+ <h2 class="d">What are you<br>bringing in?</h2>
+ <div class="chips" role="group" aria-label="Choose your ride">
+  <button class="chip" aria-pressed="true" data-v="Car or SUV">Cars &amp; SUVs</button>
+  <button class="chip" aria-pressed="false" data-v="Motorcycle">Motorcycles &amp; bikes</button>
+  <button class="chip" aria-pressed="false" data-v="Transport truck">Transport trucks</button>
+  <button class="chip" aria-pressed="false" data-v="Fleet">Fleet vehicles</button>
+  <button class="chip" aria-pressed="false" data-v="Exotic car">Exotic cars</button>
+ </div>
+ <div class="out">
+  <div class="word d" id="word">Cars &amp; SUVs</div>
+  <div>
+   <ul>
+    <li>Hand wash <em id="price">from $25 for most cars</em></li>
+    <li>Full detailing <em>interior &amp; exterior</em></li>
+    <li>Paint protection <em>PPF &amp; IconRocklear</em></li>
+   </ul>
+   <p class="note">Hand wash price is from Fil's own post, listed for most cars. Everything else, ask for a quote.</p>
+   <p style="margin-top:20px"><a class="btn" id="pickbtn" href="#quote">Quote my Car or SUV</a></p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" aria-label="Recent work">
+ <figure class="rv"><img loading="lazy" src="img/p12.jpg" alt="Front fender of a black motorcycle with deep gloss"><span class="tag glass">Deep gloss, black paint</span></figure>
+ <figure class="rv"><img loading="lazy" src="img/p11.jpg" alt="Black fairing and chrome on a Harley-Davidson after detailing"><span class="tag glass">Chrome and fairing</span></figure>
+</section>
+
+<section id="protect"><div class="wrap prot">
+ <img class="rv" loading="lazy" src="img/p7.jpg" alt="Motorcycle seat, saddlebag and chrome guard">
+ <div class="rv">
+  <p class="eyebrow">Paint protection</p>
+  <h2 class="d">Protect it<br>for the long haul.</h2>
+  <p style="max-width:46ch">Fil offers PPF and IconRocklear coating. His posts describe IconRocklear as a long-term coating with a 15-year warranty, and say it is 75x stronger and 35x thicker than ceramic coating.</p>
+  <div class="stat"><div><b data-n="15">0</b><span>year warranty, per his post</span></div><div><b data-n="75">0</b><span>x stronger than ceramic, per his post</span></div></div>
+  <a class="btn" href="tel:+12892135122">Ask about protection</a>
+ </div>
+</div></section>
+
+<section class="rev" id="reviews"><div class="wrap orb">
+ <p class="eyebrow">5.0 on Google &middot; 18 reviews</p>
+ <p class="lead rv">&ldquo;Extremely impressed with Fil's detailing service. I have brought 2 cars to him so far and I was blown away with the results.&rdquo;</p>
+ <p class="who">Brennan C., Google</p>
+ <div class="rgrid">
+  <div class="rc glass rv"><p>&ldquo;If you’re looking to get a detail job or full icon rock protection, then go here.&rdquo;</p><span>Peter H., Google</span></div>
+  <div class="rc glass rv"><p>&ldquo;It looks absolutely fantastic, and I couldn’t be happier with the results.&rdquo;</p><span>Henry B., Google (pickup truck deep clean)</span></div>
+  <div class="rc glass rv"><p>&ldquo;Really happy with the service here! I got both the interior and exterior of my car detailed, and they did a great job.&rdquo;</p><span>Mandeep S., Google</span></div>
+  <div class="rc glass rv"><p>&ldquo;Filthy Fil brought life back into my 2015 Harley Ultra&rdquo;</p><span>Jeff J., Google</span></div>
+ </div>
+</div></section>
+
+<section id="visit"><div class="wrap info">
+ <div class="rv"><p class="eyebrow">Visit the shop</p><h2 class="d">Welland,<br>Ontario.</h2>
+  <p>2235 ON-20, Unit 4<br>Welland, ON L3B 5N5</p>
+  <p style="margin:10px 0 20px;color:var(--chrome)">Serving the Niagara area. Fil's new, bigger location is now open.</p>
+  <a class="btn ghost" href="https://www.google.com/maps/place/Filthy+Fil%27s+Detailing/data=!4m7!3m6!1s0x89d3490e249ba659:0xbf3c36feae960523!8m2!3d43.061566!4d-79.2441437!16s%2Fg%2F11w58zfj2b!19sChIJWaabJA5J04kRIwWWrv42PL8" rel="noopener">Open in Google Maps</a></div>
+ <ul class="hours rv" aria-label="Hours">
+  <li>Monday<span>9 am to 5 pm</span></li><li>Tuesday<span>9 am to 5 pm</span></li><li>Wednesday<span>9 am to 5 pm</span></li><li>Thursday<span>9 am to 5 pm</span></li><li>Friday<span>9 am to 5 pm</span></li><li class="cl">Saturday<span>Closed</span></li><li class="cl">Sunday<span>Closed</span></li>
+ </ul>
+</div></section>
+
+<section class="quote" id="quote"><div class="wrap">
+ <p class="eyebrow">Free quote</p><h2 class="d">Text Fil.</h2>
+ <form class="qp glass" id="qf">
+  <div class="sent">Hi Fil, I'm <input id="qn" placeholder="your name" autocomplete="name" required> and I have a <select id="qv"><option>Car or SUV</option><option>Motorcycle</option><option>Transport truck</option><option>Fleet</option><option>Exotic car</option></select>. I need <input class="w" id="qs" placeholder="hand wash, full detail, PPF, IconRocklear..." required></div>
+  <p style="margin-top:20px"><button class="btn" type="submit">Send as a text</button></p>
+  <p class="note">Opens your messages app with this text ready to send to (289) 213-5122.</p>
+ </form>
+</div></section>
+
+<footer><div class="wrap">Filthy Fil's Detailing &middot; 2235 ON-20 Unit 4, Welland, ON &middot; (289) 213-5122<br>Preview built by JPF. Not live yet.</div></footer>
+
+<div class="dock glass"><a class="btn" href="tel:+12892135122">Call</a><a class="btn ghost" href="sms:+12892135122">Text</a></div>
+
+<script>
+const $=s=>document.querySelector(s);
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
+ document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));
+ const v=c.dataset.v;$('#word').textContent=c.textContent;
+ $('#price').textContent=v==='Car or SUV'?'from $25 for most cars':'ask for a quote';
+ $('#pickbtn').textContent='Quote my '+v;$('#qv').value=v;});
+$('#pickbtn').onclick=()=>{$('#qv').value=document.querySelector('.chip[aria-pressed=true]').dataset.v};
+$('#qf').onsubmit=e=>{e.preventDefault();
+ const t="Hi Fil, I'm "+$('#qn').value+" and I have a "+$('#qv').value+". I need "+$('#qs').value+".";
+ location.href='sms:+12892135122?&body='+encodeURIComponent(t);};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
+ e.target.querySelectorAll('[data-n]').forEach(n=>{const T=+n.dataset.n;let s=null;const f=t=>{s=s||t;const p=Math.min((t-s)/1100,1);n.textContent=Math.round(T*p);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)});io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+</script></body></html>

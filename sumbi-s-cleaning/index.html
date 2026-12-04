@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Sumbi’s Cleaning | House cleaning in Raleigh, NC</title>
+<meta name="description" content="Sumbi’s Cleaning, house cleaning in Raleigh, Cary, Durham and nearby. 5.0 on Google from 45 reviews. Call or text (919) 440-1639.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Petrona:ital,wght@0,500;0,700;0,800;0,900;1,700;1,800&family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ direction: "door hanger" - the clean-home promise from their own flyer ("Come home to clean.") over a real cleaned kitchen; royal blue + gold flyer system, sage from the team uniform.
+ palette: royal blue #1f4aa8 (flyer banner), ink navy #0e1d3d (flyer type, darkened), gold #e9b21e (flyer Nextdoor ribbon), uniform sage #a9b99e (their scrubs, photo p2), oak #b58d64 (floor/counter in photos), paper #f7f5ef.
+ fonts: Petrona (display, soft serif like the flyer) + Almarai (body).
+ signature: counter wipe before/after slider built from their own Before/After photo.
+ order: hero > promise strip > services list > wipe > reviews > room gallery + flyer > area/hours > quote > footer.
+ motion: one hero entrance, count-up rating, gentle reveal on 3 blocks, reduced-motion respected. */
+:root{--blue:#1f4aa8;--ink:#0e1d3d;--gold:#e9b21e;--sage:#a9b99e;--sagedk:#4d6249;--oak:#b58d64;--paper:#f7f5ef;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Almarai',system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--ink);background:var(--paper);overflow-x:hidden;padding-bottom:96px}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.serif{font-family:'Petrona',Georgia,serif}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+section{padding:72px 0}
+h2{font-family:'Petrona',serif;font-weight:800;font-size:clamp(38px,9vw,76px);line-height:1;letter-spacing:-.01em;word-spacing:.08em}
+.eyebrow{font-size:14px;font-weight:700;color:var(--blue);margin-bottom:14px;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;font-weight:800;font-size:17px;text-decoration:none;border:0;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s;font-family:inherit}
+.btn:active{transform:scale(.97)}
+.btn.gold{background:var(--gold);color:var(--ink);box-shadow:0 10px 30px -10px rgba(233,178,30,.7)}
+.btn.gold:hover{transform:translateY(-2px)}
+.btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
+.glass{background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);border:1px solid rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 20px 60px -20px rgba(14,29,61,.3)}
+.glass.dk{background:rgba(14,29,61,.5);border-color:rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 20px 60px -20px rgba(14,29,61,.5);color:#fff}
+
+/* NAV */
+nav{position:fixed;z-index:50;top:max(12px,env(safe-area-inset-top));left:14px;right:14px;max-width:760px;margin-inline:auto;height:58px;border-radius:999px;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 20px;background:rgba(14,29,61,.45);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 16px 40px -18px rgba(14,29,61,.6);color:#fff}
+nav .logo{font-family:'Petrona',serif;font-weight:800;font-size:21px;text-decoration:none;white-space:nowrap}
+nav .links{display:none;gap:22px;font-size:15px;font-weight:700}
+nav .links a{text-decoration:none;opacity:.9}
+nav .links a:hover{opacity:1;color:var(--gold)}
+nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+@media(min-width:820px){nav .links{display:flex}}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;padding:0;color:#fff;display:flex;align-items:flex-end;overflow:hidden;background:var(--ink)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;transform:scale(1.12);animation:settle 1.8s cubic-bezier(.2,.7,.2,1) forwards}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,29,61,.4) 0,rgba(14,29,61,0) 22%,rgba(14,29,61,.05) 40%,rgba(14,29,61,.82) 88%)}
+.hero .in{position:relative;z-index:2;padding:120px 0 104px;width:min(1180px,100% - 40px)}
+.hero h1{font-family:'Petrona',serif;font-weight:900;font-size:clamp(54px,15.2vw,132px);line-height:.92;letter-spacing:-.01em;word-spacing:.12em;text-shadow:0 2px 30px rgba(14,29,61,.4)}
+.hero h1 em{font-style:italic;font-weight:800;color:var(--gold)}
+.hero h1 span{display:block;white-space:nowrap;opacity:0;transform:translateY(24px);animation:rise .9s .35s cubic-bezier(.2,.7,.2,1) forwards}
+.hero h1 span+span{animation-delay:.5s}
+.hero .sub{margin-top:18px;max-width:520px;font-size:18px;opacity:0;animation:rise .9s .7s forwards}
+.hero .cta{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;opacity:0;animation:rise .9s .85s forwards}
+.rate{margin-top:26px;border-radius:24px;padding:16px 20px;display:flex;align-items:center;gap:16px;max-width:430px;opacity:0;animation:rise .9s 1s forwards}
+.rate b{font-family:'Petrona',serif;font-size:52px;line-height:1;font-weight:900;color:var(--gold)}
+.rate small{display:block;font-size:14px;line-height:1.4}
+.rate .stars{color:var(--gold);letter-spacing:2px;font-size:15px}
+@keyframes settle{to{transform:scale(1)}}
+@keyframes rise{to{opacity:1;transform:none}}
+@media(min-width:900px){.hero .in{padding-bottom:64px}.hero>img{object-position:50% 55%}.hero-flex{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}.rate{margin:0;flex:none}}
+
+/* PROMISE STRIP */
+.strip{background:var(--blue);color:#fff;padding:22px 0;overflow:hidden}
+.strip .row{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;font-weight:700;font-size:16px;align-items:center}
+.strip .row i{width:8px;height:8px;border-radius:50%;background:var(--gold);display:inline-block;margin-right:10px}
+
+@media(min-width:760px){.strip .row{display:flex;flex-wrap:wrap;gap:8px 34px}}
+/* SERVICES */
+.svc-grid{display:grid;gap:36px}
+.svc{list-style:none;border-top:1.5px solid var(--ink)}
+.svc li{display:grid;grid-template-columns:1fr 84px;gap:18px;align-items:center;padding:22px 0;border-bottom:1px solid rgba(14,29,61,.2)}
+.svc h3{font-family:'Petrona',serif;font-weight:800;font-size:clamp(28px,7vw,44px);line-height:1.05}
+.svc p{font-size:15px;color:#3b4863;margin-top:6px;max-width:44ch}
+.svc img{width:84px;height:84px;border-radius:18px;object-fit:cover}
+.svc-photo{display:none}
+.work{border-radius:28px;overflow:hidden;position:relative;aspect-ratio:16/10;background:var(--ink)}
+.work video{width:100%;height:100%;object-fit:cover}
+.work .tag{position:absolute;left:14px;bottom:14px;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:700}
+@media(min-width:900px){.svc-grid{grid-template-columns:1.05fr .95fr;gap:70px;align-items:start}.svc li{grid-template-columns:1fr 110px}.svc img{width:110px;height:110px}.work{position:sticky;top:100px;aspect-ratio:4/5}}
+
+/* WIPE */
+.wipe-sec{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.wipe-sec:before{content:"";position:absolute;width:620px;height:620px;right:-200px;top:-160px;background:radial-gradient(circle,rgba(31,74,168,.7),transparent 65%);animation:drift 26s ease-in-out infinite alternate}
+.wipe-sec:after{content:"";position:absolute;width:520px;height:520px;left:-220px;bottom:-200px;background:radial-gradient(circle,rgba(169,185,158,.28),transparent 65%);animation:drift 30s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(-60px,50px)}}
+.wipe-grid{display:grid;gap:36px;position:relative;z-index:1}
+.wipe-sec .eyebrow{color:var(--gold)}
+.wipe-sec p{max-width:44ch;opacity:.85;margin-top:18px}
+.ba{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:528/680;max-width:520px;width:100%;user-select:none;touch-action:pan-y;box-shadow:0 30px 70px -25px #000}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .af{clip-path:inset(0 0 0 var(--p,50%))}
+.ba .lbl{position:absolute;top:14px;padding:6px 14px;border-radius:999px;font-size:14px;font-weight:800;z-index:3}
+.ba .l1{left:14px}.ba .l2{right:14px}
+.ba .bar{position:absolute;top:0;bottom:0;left:var(--p,50%);width:2px;background:#fff;z-index:2;transform:translateX(-1px)}
+.ba .knob{position:absolute;top:50%;left:var(--p,50%);width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;z-index:3;display:grid;place-items:center;font-weight:800;font-size:13px;pointer-events:none}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:4;margin:0}
+.ba input:focus-visible+.knob{outline:3px solid var(--gold)}
+.note{font-size:13px;opacity:.65;margin-top:14px}
+@media(min-width:900px){.wipe-grid{grid-template-columns:1fr 1fr;align-items:center;gap:80px}}
+
+/* REVIEWS */
+.rev{position:relative;overflow:hidden}
+.rev:before{content:"";position:absolute;width:560px;height:560px;left:-180px;top:30%;background:radial-gradient(circle,rgba(169,185,158,.55),transparent 65%);animation:drift 28s ease-in-out infinite alternate}
+.rev .wrap{position:relative}
+.lead{font-family:'Petrona',serif;font-weight:700;font-size:clamp(28px,6.4vw,58px);line-height:1.12;margin:26px 0 18px;max-width:22em}
+.lead:before{content:"“";color:var(--gold);font-size:1.5em;line-height:0;vertical-align:-.28em;margin-right:.05em}
+.who{font-weight:800;font-size:16px}
+.who span{font-weight:400;opacity:.7}
+.cards{display:grid;gap:16px;margin-top:44px}
+.card{border-radius:24px;padding:24px}
+.card p{font-size:16px}
+.card .who{margin-top:14px;font-size:15px}
+@media(min-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
+
+/* GALLERY + FLYER */
+.gal{background:#ece8dc}
+.gal-grid{display:grid;gap:12px;margin-top:34px;grid-template-columns:1fr 1fr}
+.gal-grid img{width:100%;height:100%;object-fit:cover;border-radius:22px}
+.gal-grid .a{grid-column:1/3;aspect-ratio:4/3}
+.gal-grid .b,.gal-grid .c{aspect-ratio:3/4}
+.gal-grid .d{grid-column:1/3;aspect-ratio:16/10}
+.fly{display:grid;gap:34px;margin-top:70px;align-items:center}
+.fly .paper{justify-self:center;width:min(340px,86%);border-radius:10px;transform:rotate(-2.5deg);box-shadow:0 30px 60px -25px rgba(14,29,61,.55);border:6px solid #fff;background:#fff}
+.badge{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:var(--ink);font-weight:800;padding:8px 18px 8px 10px;border-radius:999px;font-size:15px;margin-bottom:18px}
+.badge b{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--gold);display:grid;place-items:center;font-size:13px}
+.fly p{max-width:46ch;margin-top:16px}
+@media(min-width:900px){.gal-grid{grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:320px 320px}.gal-grid .a{grid-column:1;grid-row:1/3;aspect-ratio:auto}.gal-grid .b,.gal-grid .c{aspect-ratio:auto}.gal-grid .d{grid-column:2/4;aspect-ratio:auto}.fly{grid-template-columns:.8fr 1.2fr;gap:80px}}
+
+/* AREA */
+.area-grid{display:grid;gap:34px}
+.towns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.towns span{padding:10px 20px;border-radius:16px;background:var(--white);border:1px solid rgba(14,29,61,.15);font-weight:700}
+.hours{border-radius:26px;padding:26px 24px;background:var(--ink);color:#fff}
+.hours h3{font-family:'Petrona',serif;font-size:28px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.open{font-family:'Almarai';font-size:14px;font-weight:800;padding:5px 14px;border-radius:999px;background:rgba(255,255,255,.12)}
+.open.on{background:var(--gold);color:var(--ink)}
+.hours dl{margin-top:14px}
+.hours div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:16px}
+.hours div.today{color:var(--gold);font-weight:800}
+@media(min-width:900px){.area-grid{grid-template-columns:1.1fr .9fr;gap:80px;align-items:center}}
+
+/* QUOTE */
+.quote{background:var(--blue);color:#fff;position:relative;overflow:hidden}
+.quote:before{content:"";position:absolute;width:700px;height:700px;right:-260px;top:-260px;background:radial-gradient(circle,rgba(233,178,30,.35),transparent 62%);animation:drift 24s ease-in-out infinite alternate}
+.quote .wrap{position:relative;display:grid;gap:34px}
+.quote h2{color:#fff}
+.quote .eyebrow{color:var(--gold)}
+.panel{border-radius:28px;padding:26px 22px}
+.sent{font-family:'Petrona',serif;font-size:clamp(22px,5.4vw,30px);line-height:1.9;font-weight:700}
+.sent input,.sent select{font:inherit;font-family:'Almarai',sans-serif;font-size:17px;font-weight:700;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:6px 14px;min-height:44px;margin:2px 2px;width:100%;max-width:100%}
+.sent input::placeholder{color:rgba(255,255,255,.55);font-weight:400}
+.sent select option{color:var(--ink)}
+.sent input:focus,.sent select:focus{outline:3px solid var(--gold);outline-offset:1px;background:rgba(255,255,255,.2)}
+.panel .btn{margin-top:20px;width:100%}
+.panel small{display:block;margin-top:14px;font-size:13px;opacity:.75;line-height:1.5}
+.or{margin-top:22px;font-size:16px}
+.or a{font-family:'Petrona',serif;font-weight:900;font-size:clamp(34px,9vw,60px);text-decoration:none;color:var(--gold);display:block;line-height:1.1;margin-top:6px}
+@media(min-width:900px){.quote .wrap{grid-template-columns:1fr 1.05fr;gap:80px;align-items:center}.sent input,.sent select{width:auto;min-width:170px}}
+
+footer{background:var(--ink);color:#fff;padding:40px 0 30px;font-size:14px}
+footer .wrap{display:grid;gap:8px;opacity:.85}
+footer b{font-family:'Petrona',serif;font-size:22px}
+
+/* DOCK */
+.dock{position:fixed;z-index:60;left:14px;right:14px;bottom:max(14px,env(safe-area-inset-bottom));max-width:520px;margin-inline:auto;display:flex;gap:8px;padding:8px;border-radius:999px;background:rgba(14,29,61,.55);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 18px 40px -14px rgba(14,29,61,.7)}
+.dock a{flex:1;min-height:48px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:800;text-decoration:none;color:#fff;transition:transform .15s}
+.dock a:active{transform:scale(.97)}
+.dock .call{background:var(--gold);color:var(--ink)}
+.dock .txt{background:rgba(255,255,255,.14)}
+@media(min-width:900px){.dock{display:none}body{padding-bottom:0}}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero>img{transform:none}.hero h1 span,.hero .sub,.hero .cta,.rate{opacity:1;transform:none}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#top">Sumbi’s Cleaning</a>
+  <div class="links"><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#area">Hours</a><a href="#quote">Free quote</a></div>
+  <a class="btn gold" href="tel:+19194401639">Call</a>
+</nav>
+
+<header class="hero" id="top">
+  <img src="img/p1.jpg" alt="Bright open kitchen and living area with a freshly cleaned wood floor" fetchpriority="high">
+  <div class="wrap in">
+    <div class="hero-flex">
+      <div>
+        <h1><span>Come home</span><span>to <em>clean.</em></span></h1>
+        <p class="sub">House cleaning in Raleigh, Cary, Durham and nearby. Message for a free quote.</p>
+        <div class="cta">
+          <a class="btn gold" href="tel:+19194401639">Call (919) 440-1639</a>
+          <a class="btn ghost" href="#quote">Get a free quote</a>
+        </div>
+      </div>
+      <div class="rate glass dk">
+        <b data-count="5.0">5.0</b>
+        <div><span class="stars" aria-hidden="true">★★★★★</span><small>on Google from <strong>45 reviews</strong><br>2026 Nextdoor Neighborhood Fave, 3rd year</small></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="strip"><div class="wrap row">
+  <span><i></i>Recurring cleaning</span><span><i></i>Deep cleaning</span><span><i></i>Move-in and move-out</span><span><i></i>Post-renovation</span>
+</div></div>
+
+<section id="services">
+  <div class="wrap svc-grid">
+    <div class="rv">
+      <span class="eyebrow">What they clean</span>
+      <h2>Pick the clean your home needs.</h2>
+      <ul class="svc" style="margin-top:34px">
+        <li><div><h3>Recurring cleaning</h3><p>Weekly, biweekly or monthly, so the house stays ready.</p></div><img src="img/p4.jpg" alt="Dining room with a set table" loading="lazy"></li>
+        <li><div><h3>Deep cleaning</h3><p>“From stained to spotless.” Showers, kitchens and every detail in between.</p></div><img src="img/p7.jpg" alt="Clean kitchen with dark cabinets" loading="lazy"></li>
+        <li><div><h3>Move-in &amp; move-out</h3><p>Moving is stressful enough. They take care of the cleaning.</p></div><img src="img/p8.jpg" alt="Made bed in a clean bedroom" loading="lazy"></li>
+        <li><div><h3>Post-renovation</h3><p>Construction dust gone, the space ready to enjoy.</p></div><img src="img/p5.jpg" alt="Clean living room" loading="lazy"></li>
+      </ul>
+    </div>
+    <div class="work rv">
+      <video src="video/band.mp4" poster="video/band-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A Sumbi’s Cleaning team member wiping down a kitchen"></video>
+      <span class="tag glass dk">The team at work</span>
+    </div>
+  </div>
+</section>
+
+<section class="wipe-sec" id="results">
+  <div class="wrap wipe-grid">
+    <div class="rv">
+      <span class="eyebrow">Before and after</span>
+      <h2>Drag it clean.</h2>
+      <p>One of their own jobs. Slide across the counter to see the difference.</p>
+      <p class="note">Photo from Sumbi’s Cleaning, Google listing.</p>
+    </div>
+    <div>
+      <div class="ba" id="ba" style="--p:50%">
+        <img src="img/before.jpg" alt="Counter covered in dust and debris before cleaning">
+        <img class="af" src="img/after.jpg" alt="The same counter after cleaning">
+        <span class="lbl glass dk l1">Before</span><span class="lbl glass dk l2">After</span>
+        <div class="bar"></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
+        <div class="knob glass dk">Drag</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rev" id="reviews">
+  <div class="wrap">
+    <span class="eyebrow">45 Google reviews, 5.0 average</span>
+    <h2>Neighbours say it best.</h2>
+    <p class="lead rv">I have used several cleaning companies before, but I was never fully satisfied with the results—until now! The team at Sumbi consistently leaves my home spotless and perfect every time. Their attention to detail and professionalism are unmatched.</p>
+    <div class="who">Anita V. <span>· Google, 5 stars</span></div>
+    <div class="cards">
+      <div class="card glass rv"><p>“We recently moved to the area and a neighbor recommended Sumbi’s Cleaning. The team came over and did a deep clean of our house, and I could not be more impressed! They did a fantastic, highly thorough job and the house is spotless.”</p><div class="who">Gabrielle J. <span>· Google, 5 stars</span></div></div>
+      <div class="card glass rv"><p>“I couldn’t be happier with the service from sumbi’s They were professional, punctual, and incredibly thorough. Every corner of my home/business was spotless, and they paid attention to even the smallest details.”</p><div class="who">Vaigal <span>· Google, 5 stars</span></div></div>
+      <div class="card glass rv"><p>“Sumbi’s team is very professional and detailed oriented. They are the best we have in town. Thank you for your amazing service.”</p><div class="who">Danielly J. <span>· Google, 5 stars</span></div></div>
+      <div class="card glass rv"><p>“I'm so grateful for Sumbi's Cleaning Services! They've made my life so much easier. I highly recommend them to anyone looking for a reliable and trustworthy cleaning service.”</p><div class="who">Sergio C. <span>· Google, 5 stars</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="gal">
+  <div class="wrap">
+    <span class="eyebrow">Their work</span>
+    <h2>Rooms they have cleaned.</h2>
+    <div class="gal-grid">
+      <img class="a" src="img/p5.jpg" alt="Living room with sofa and rug" loading="lazy">
+      <img class="b" src="img/p10.jpg" alt="Dining room with chandelier" loading="lazy">
+      <img class="c" src="img/p7.jpg" alt="Kitchen with dark cabinets and stainless fridge" loading="lazy" style="object-position:50% 40%">
+      <img class="d" src="img/p4.jpg" alt="Dining area with a set table" loading="lazy" style="object-position:50% 60%">
+    </div>
+    <div class="fly rv">
+      <img class="paper" src="img/p3.jpg" alt="Sumbi’s Cleaning flyer: Come home to clean" loading="lazy">
+      <div>
+        <span class="badge"><b>3x</b>Nextdoor Neighborhood Fave</span>
+        <h2>Voted three years in a row.</h2>
+        <p>Sumbi’s Cleaning is a 2026 Nextdoor Neighborhood Fave, their third consecutive year. In their words: every recommendation helps our small business grow.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="area">
+  <div class="wrap area-grid">
+    <div class="rv">
+      <span class="eyebrow">Where and when</span>
+      <h2>Serving the Triangle.</h2>
+      <p style="margin-top:18px;max-width:44ch">Sumbi’s Cleaning serves Raleigh, Cary, Durham and nearby areas. Based at 7328 Summerland Dr, Raleigh, NC 27612.</p>
+      <div class="towns"><span>Raleigh</span><span>Cary</span><span>Durham</span><span>and nearby</span></div>
+    </div>
+    <div class="hours rv">
+      <h3>Hours <span class="open" id="open">Open hours</span></h3>
+      <dl id="hrs">
+        <div data-d="1"><dt>Monday</dt><dd>7 am – 8 pm</dd></div>
+        <div data-d="2"><dt>Tuesday</dt><dd>7 am – 8 pm</dd></div>
+        <div data-d="3"><dt>Wednesday</dt><dd>7 am – 8 pm</dd></div>
+        <div data-d="4"><dt>Thursday</dt><dd>7 am – 8 pm</dd></div>
+        <div data-d="5"><dt>Friday</dt><dd>7 am – 5:30 pm</dd></div>
+        <div data-d="6"><dt>Saturday</dt><dd>9 am – 3 pm</dd></div>
+        <div data-d="0"><dt>Sunday</dt><dd>8 am – 8 pm</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="quote" id="quote">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Free quote</span>
+      <h2>Tell them what you need.</h2>
+      <p class="or">Rather talk? Call or text<a href="tel:+19194401639">(919) 440-1639</a></p>
+    </div>
+    <form class="panel glass dk" id="qf">
+      <div class="sent">
+        Hi Sumbi’s, I’m <input id="qn" name="n" placeholder="your name" autocomplete="given-name" aria-label="Your name"> in <input id="qa" name="a" placeholder="Raleigh, Cary…" autocomplete="address-level2" aria-label="Your area"> and I’d like a free quote for <select id="qs" aria-label="Type of cleaning"><option>recurring cleaning</option><option>deep cleaning</option><option>move-in or move-out cleaning</option><option>post-renovation cleaning</option></select>
+      </div>
+      <button class="btn gold" type="submit">Text my request</button>
+      <small>Opens a text message to Sumbi’s Cleaning on your phone. Nothing is sent until you press send.</small>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>Sumbi’s Cleaning</b>
+    <span>House cleaning · Raleigh, NC · (919) 440-1639</span>
+    <span>Preview built by JPF. Not live yet.</span>
+  </div>
+</footer>
+
+<div class="dock">
+  <a class="call" href="tel:+19194401639">Call now</a>
+  <a class="txt" href="sms:+19194401639">Text</a>
+</div>
+
+<script>
+// quote -> sms
+document.getElementById('qf').addEventListener('submit',function(e){
+  e.preventDefault();
+  var n=document.getElementById('qn').value.trim()||'a customer',a=document.getElementById('qa').value.trim(),s=document.getElementById('qs').value;
+  var body="Hi Sumbi’s, I’m "+n+(a?" in "+a:"")+" and I’d like a free quote for "+s+".";
+  location.href="sms:+19194401639?&body="+encodeURIComponent(body);
+});
+// before/after
+(function(){
+  var ba=document.getElementById('ba'),r=ba.querySelector('input');
+  function set(){ba.style.setProperty('--p',r.value+'%')}
+  r.addEventListener('input',set);set();
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    var seen=false;new IntersectionObserver(function(es,o){es.forEach(function(x){if(x.isIntersecting&&!seen){seen=true;var t=0,d=[50,18,82,50];(function step(){if(t>=d.length-1)return;var f=d[t],to=d[t+1],st=null;(function a(ts){st=st||ts;var k=Math.min((ts-st)/700,1);r.value=f+(to-f)*k;set();if(k<1)requestAnimationFrame(a);else{t++;step()}})(performance.now())})();o.disconnect()}})},{threshold:.6}).observe(ba);
+  }
+})();
+// reveal
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+// open now (Raleigh time)
+(function(){
+  var H={0:[8,20],1:[7,20],2:[7,20],3:[7,20],4:[7,20],5:[7,17.5],6:[9,15]};
+  var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()),g={};
+  p.forEach(function(x){g[x.type]=x.value});
+  var dm={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6},d=dm[g.weekday],t=(+g.hour%24)+(+g.minute)/60,h=H[d];
+  var el=document.getElementById('open'),on=t>=h[0]&&t<h[1];
+  el.textContent=on?'Open now':'Closed now';el.className='open'+(on?' on':'');
+  var row=document.querySelector('#hrs [data-d="'+d+'"]');if(row)row.classList.add('today');
+})();
+</script>
+</body>
+</html>

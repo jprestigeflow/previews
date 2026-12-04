@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carolina Epoxy Garage | Epoxy garage floors in Raleigh, NC</title>
+<meta name="description" content="Epoxy garage floors in Raleigh, NC. 5.0 on Google from 87 reviews. Call or text 919-636-7975.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* DESIGN PLAN
+ direction: putty garage wall + swept flake floor. Warm, handmade, owner-run. Headline sits on plain wall, photos sit below it.
+ palette: putty #ece4d0 (garage walls in their before/after post) / ink #1f2227 (dark flake) / flake blue #35568f (blue flake in their floors) / trailer maroon #7b2243 (their trailer wrap) / stripe yellow #e6c52f (trailer stripe)
+ fonts: Bree Serif (display) + Montserrat (body, matches their own Instagram graphic)
+ signature: Floor check. Tap the 5 signs from their post; a concrete slab draws each problem; sends the list by text.
+ order: hero(video) / sweep line / floor check / before-after / jobs / reviews / turkey band / hours+area / quote
+ motion: hero broom-wipe reveal on load; slab marks draw when ticked; rating count-up.
+*/
+:root{
+  --putty:#ece4d0; --putty2:#e2d8bf; --paper:#f6f1e4; --ink:#1f2227; --ink2:#3a3f47;
+  --flake:#35568f; --maroon:#7b2243; --maroon2:#5f1932; --yellow:#e6c52f; --slab:#cfcdc7;
+  --r-pill:999px; --r-big:26px; --r-sm:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Montserrat',system-ui,sans-serif;background:var(--putty);color:var(--ink);line-height:1.6;font-size:16px;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:'Bree Serif',Georgia,serif;font-weight:400;line-height:1.02;letter-spacing:-.005em;word-spacing:.1em}
+:focus-visible{outline:3px solid var(--flake);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:var(--r-pill);font:700 16px 'Montserrat',sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .18s,background .18s,box-shadow .18s}
+.btn:active{transform:scale(.98)}
+.btn-main{background:var(--maroon);color:#fff;box-shadow:0 14px 30px -14px rgba(123,34,67,.7)}
+.btn-main:hover{background:var(--maroon2)}
+.btn-ghost{background:rgba(255,255,255,.5);color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(31,34,39,.25);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
+.btn-ghost:hover{background:rgba(255,255,255,.8)}
+
+/* glass */
+.glass{background:rgba(246,241,228,.62);-webkit-backdrop-filter:blur(22px) saturate(165%);backdrop-filter:blur(22px) saturate(165%);border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 20px 60px -20px rgba(31,34,39,.35)}
+
+/* nav pill */
+.nav{position:sticky;top:12px;z-index:50;margin:12px auto 0;width:calc(100% - 24px);max-width:1180px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 20px;border-radius:var(--r-pill)}
+.nav b{font:400 19px 'Bree Serif',serif;letter-spacing:0;white-space:nowrap}
+.nav .links{display:none;gap:26px;font-weight:600;font-size:14.5px}
+.nav .links a{text-decoration:none;opacity:.8}
+.nav .links a:hover{opacity:1}
+.nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+
+/* hero */
+.hero{padding:22px 0 40px}
+.hero-grid{display:grid;gap:26px}
+.brandline{font-weight:700;font-size:15px;color:var(--maroon);display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.brandline i{width:34px;height:4px;background:var(--yellow);border-radius:4px;display:block}
+h1{font-size:clamp(46px,13.2vw,68px)}
+.hero p.lede{margin-top:14px;font-size:18px;max-width:30ch;color:var(--ink2)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.hero .open{margin-top:16px;font-size:14px;font-weight:600;color:var(--ink2)}
+.vid{position:relative;border-radius:var(--r-big);overflow:hidden;aspect-ratio:4/5;background:var(--slab);box-shadow:0 30px 70px -30px rgba(31,34,39,.55)}
+.vid video,.vid img{width:100%;height:100%;object-fit:cover}
+.vid .rate{position:absolute;left:14px;right:14px;bottom:14px;border-radius:22px;padding:14px 18px;display:flex;gap:16px;align-items:center}
+.rate .big{font:400 44px/1 'Bree Serif',serif;color:var(--maroon)}
+.rate small{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);line-height:1.35}
+.rate q{display:block;font-size:13.5px;font-weight:600;line-height:1.4;quotes:"\201C" "\201D"}
+.rate cite{font-style:normal;font-size:12.5px;color:var(--ink2)}
+/* load: broom wipe */
+.vid{clip-path:inset(0 100% 0 0 round 26px);animation:wipe 1.1s .15s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes wipe{to{clip-path:inset(0 0 0 0 round 26px)}}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:up .7s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.rate{opacity:0;transform:translateY(14px);animation:up .8s 1.1s forwards}
+
+/* sweep line */
+.sweep{background:var(--ink);color:var(--paper);padding:70px 0;position:relative;overflow:hidden}
+.sweep h2{font-size:clamp(40px,11vw,92px);max-width:14ch}
+.sweep h2 span{color:var(--yellow)}
+.sweep .wrap{padding-right:44px}
+.sweep p{margin-top:22px;max-width:44ch;color:#d6d2c6}
+.sweep .stripe{position:absolute;right:0;top:0;bottom:0;width:22px;background:repeating-linear-gradient(135deg,var(--yellow) 0 14px,transparent 14px 38px);opacity:.9}
+
+/* floor check */
+.check{background:var(--paper)}
+.check h2{font-size:clamp(36px,9.5vw,60px)}
+.check .sub{margin-top:14px;max-width:46ch;color:var(--ink2)}
+.check-grid{display:grid;gap:28px;margin-top:34px}
+.signs{display:grid;gap:10px;list-style:none}
+.sign{position:relative}
+.sign input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;z-index:2;margin:0}
+.sign label{display:flex;align-items:center;gap:14px;min-height:60px;padding:10px 18px;border-radius:18px;background:#fff;border:1.5px solid rgba(31,34,39,.14);font-weight:600;font-size:16px;transition:background .18s,border-color .18s,transform .18s}
+.sign .box{flex:none;width:28px;height:28px;border-radius:8px;border:2px solid var(--ink);display:grid;place-items:center;transition:background .18s,border-color .18s}
+.sign .box svg{width:16px;height:16px;stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .25s}
+.sign input:checked+label{background:var(--maroon);border-color:var(--maroon);color:#fff}
+.sign input:checked+label .box{background:var(--yellow);border-color:var(--yellow)}
+.sign input:checked+label .box svg{stroke:var(--ink);stroke-dashoffset:0}
+.sign input:active+label{transform:scale(.985)}
+.sign input:focus-visible+label{outline:3px solid var(--flake);outline-offset:3px}
+.slabwrap{position:relative;border-radius:var(--r-big);overflow:hidden;background:var(--slab);box-shadow:0 30px 70px -34px rgba(31,34,39,.6);aspect-ratio:1/1}
+.slabwrap svg{width:100%;height:100%;display:block}
+.slabwrap .tally{position:absolute;left:12px;right:12px;bottom:12px;border-radius:18px;padding:12px 16px;font-weight:700;font-size:15px;line-height:1.35}
+.slabwrap .tally em{font:400 normal 26px 'Bree Serif',serif;color:var(--maroon);margin-right:6px}
+.m{opacity:0;transition:opacity .5s}
+.m.on{opacity:1}
+.crack path{stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset 1s ease}
+.on .crack path,.crack.on path{stroke-dashoffset:0}
+.check .send{margin-top:20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.check .note{margin-top:14px;font:400 22px 'Bree Serif',serif;color:var(--maroon)}
+
+/* before after */
+.ba h2{font-size:clamp(36px,9.5vw,60px);max-width:16ch}
+.ba-grid{display:grid;gap:16px;margin-top:30px}
+.ba figure{position:relative;border-radius:var(--r-big);overflow:hidden;aspect-ratio:1120/528;background:var(--slab)}
+.ba figure img{width:100%;height:100%;object-fit:cover}
+.ba figcaption{position:absolute;left:12px;top:12px;padding:6px 16px;border-radius:var(--r-pill);font:400 20px 'Bree Serif',serif}
+.ba .after figcaption{background:var(--yellow);color:var(--ink)}
+.ba .before figcaption{background:var(--ink);color:#fff}
+.ba .cap{margin-top:16px;font-size:14px;color:var(--ink2);max-width:60ch}
+
+/* services */
+.svc{padding-top:30px}
+.svc h2{font-size:clamp(36px,9.5vw,60px)}
+.svc-list{margin-top:28px;border-top:2px solid var(--ink)}
+.svc-row{display:grid;gap:6px;padding:22px 0;border-bottom:1.5px solid rgba(31,34,39,.2)}
+.svc-row h3{font-size:30px;line-height:1.1}
+.svc-row p{color:var(--ink2);max-width:52ch;font-size:15.5px}
+.svc-row small{font-weight:600;color:var(--maroon);font-size:13.5px}
+
+/* jobs */
+.jobs{background:var(--putty2)}
+.jobs h2{font-size:clamp(36px,9.5vw,60px)}
+.jgrid{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.jgrid figure{position:relative;border-radius:20px;overflow:hidden;background:var(--slab)}
+.jgrid img{width:100%;height:100%;object-fit:cover}
+.jgrid .a{grid-column:1/3;aspect-ratio:16/10}
+.jgrid .b,.jgrid .c{aspect-ratio:3/4}
+.jgrid .d,.jgrid .e{grid-column:1/3;aspect-ratio:16/10}
+.jgrid .c{aspect-ratio:3/4}
+.jgrid figcaption{position:absolute;left:10px;bottom:10px;right:10px;font-size:12.5px;font-weight:600;padding:8px 12px;border-radius:var(--r-sm);width:fit-content;max-width:calc(100% - 20px)}
+
+/* reviews */
+.rev h2{font-size:clamp(36px,9.5vw,60px)}
+.lead-q{margin-top:30px;position:relative}
+.lead-q blockquote{font:400 clamp(25px,6.6vw,40px)/1.22 'Bree Serif',serif;max-width:30ch;word-spacing:.05em}
+.lead-q cite,.rcard cite{display:block;margin-top:16px;font-style:normal;font-weight:700;font-size:15px}
+.lead-q cite span,.rcard cite span{font-weight:500;color:var(--ink2)}
+.stars{color:var(--maroon);letter-spacing:3px;font-size:18px;margin-bottom:12px}
+.rgrid{display:grid;gap:14px;margin-top:34px}
+.rcard{border-radius:22px;padding:24px 22px}
+.rcard p{font-size:15.5px}
+.revbg{position:relative}
+.revbg::before,.revbg::after{content:"";position:absolute;border-radius:50%;filter:blur(60px);z-index:-1;animation:drift 26s ease-in-out infinite alternate}
+.revbg::before{width:300px;height:300px;background:rgba(123,34,67,.22);right:-60px;top:40px}
+.revbg::after{width:320px;height:320px;background:rgba(53,86,143,.22);left:-80px;bottom:0;animation-delay:-9s}
+@keyframes drift{to{transform:translate(30px,-26px)}}
+.rev{position:relative;overflow:hidden;isolation:isolate}
+
+/* band */
+.band{padding:0;background:var(--ink);color:#fff;position:relative}
+.band video{width:100%;height:56vw;min-height:260px;max-height:640px;object-fit:cover}
+.band .cap{position:absolute;left:14px;bottom:14px;border-radius:var(--r-sm);padding:10px 16px;font-weight:600;font-size:13.5px;color:var(--ink);max-width:calc(100% - 28px)}
+
+/* hours */
+.info h2{font-size:clamp(36px,9.5vw,60px)}
+.info-grid{display:grid;gap:30px;margin-top:28px}
+.hours{list-style:none;border-top:2px solid var(--ink)}
+.hours li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1.5px solid rgba(31,34,39,.18);font-weight:600}
+.hours li.today{color:var(--maroon)}
+.hours li.shut span:last-child{color:var(--ink2);font-weight:500}
+.area p{font-size:18px;max-width:34ch}
+.area .tel{display:block;margin-top:18px;font:400 clamp(34px,9.5vw,50px)/1 'Bree Serif',serif;text-decoration:none;color:var(--maroon);white-space:nowrap}
+
+/* quote */
+.quote{background:var(--ink);color:var(--paper);position:relative;overflow:hidden;isolation:isolate}
+.quote::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:rgba(53,86,143,.5);filter:blur(80px);left:-120px;top:-60px;z-index:-1;animation:drift 24s ease-in-out infinite alternate}
+.quote::after{content:"";position:absolute;width:380px;height:380px;border-radius:50%;background:rgba(123,34,67,.55);filter:blur(80px);right:-120px;bottom:-80px;z-index:-1;animation:drift 28s ease-in-out infinite alternate-reverse}
+.quote h2{font-size:clamp(38px,10vw,64px)}
+.qpanel{margin-top:28px;border-radius:var(--r-big);padding:26px 22px;background:rgba(246,241,228,.1);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 24px 60px -24px rgba(0,0,0,.6)}
+.sentence{font:400 clamp(22px,5.8vw,32px)/1.6 'Bree Serif',serif;word-spacing:.06em}
+.sentence input,.sentence select{font:400 1em 'Bree Serif',serif;color:#fff;background:rgba(255,255,255,.12);border:0;border-bottom:2.5px solid var(--yellow);border-radius:10px 10px 0 0;padding:2px 10px;min-height:44px;width:12ch;max-width:100%;outline:0;transition:background .18s}
+.sentence select{width:auto;max-width:100%;appearance:none;-webkit-appearance:none;padding-right:30px;background-image:linear-gradient(45deg,transparent 50%,var(--yellow) 50%),linear-gradient(135deg,var(--yellow) 50%,transparent 50%);background-position:calc(100% - 16px) 55%,calc(100% - 10px) 55%;background-size:6px 6px;background-repeat:no-repeat}
+.sentence select option{color:#111;font-family:Montserrat,sans-serif}
+.sentence input::placeholder{color:rgba(255,255,255,.5)}
+.sentence input:focus,.sentence select:focus{background:rgba(255,255,255,.22);outline:3px solid var(--yellow);outline-offset:2px}
+.qpanel .btn{margin-top:24px;width:100%;background:var(--yellow);color:var(--ink);box-shadow:none}
+.qpanel .btn:hover{background:#f2d54a}
+.qpanel .fine{margin-top:14px;font-size:13.5px;color:#cfcabb}
+.qpanel .ticks{margin-top:14px;font-size:14px;font-weight:600;color:var(--yellow)}
+
+footer{background:var(--ink);color:#b9b5a9;padding:28px 0 112px;font-size:13.5px;border-top:1px solid rgba(255,255,255,.1)}
+footer p+p{margin-top:6px}
+footer a{color:#fff}
+
+/* dock */
+.dock{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:60;display:flex;gap:8px;padding:8px;border-radius:var(--r-pill);max-width:460px;margin:0 auto}
+.dock .btn{flex:1;min-height:50px;padding:0 10px;font-size:15.5px}
+.dock .btn-txt{background:rgba(255,255,255,.6);color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(31,34,39,.22)}
+
+@media (min-width:860px){
+  footer{padding-bottom:24px}
+  .dock{display:none}
+  section{padding:120px 0}
+  .nav .links{display:flex}
+  .nav{padding-left:26px}
+  .hero{padding:60px 0 80px}
+  .hero-grid{grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}
+  h1{font-size:clamp(72px,7.4vw,108px)}
+  .hero p.lede{font-size:21px}
+  .vid{aspect-ratio:3/4;max-height:760px;margin-left:auto;width:100%}
+  .sweep{padding:130px 0}
+  .check-grid{grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .slabwrap{position:sticky;top:100px}
+  .ba-grid{grid-template-columns:1fr 1fr;gap:20px}
+  .ba figure{aspect-ratio:1120/760}
+  .svc-row{grid-template-columns:1fr 1.2fr;gap:40px;align-items:baseline;padding:30px 0}
+  .jgrid{grid-template-columns:repeat(3,1fr);gap:16px}
+  .jgrid .a{grid-column:1/3;aspect-ratio:auto;height:100%;min-height:380px}
+  .jgrid .b{grid-column:3/4;aspect-ratio:auto;min-height:380px}
+  .jgrid .d,.jgrid .e,.jgrid .c{grid-column:auto;aspect-ratio:4/3}
+  .jgrid .c{order:5}
+  .rgrid{grid-template-columns:1fr 1fr}
+  .info-grid{grid-template-columns:1fr 1fr;gap:80px}
+  .qpanel{padding:48px 54px;max-width:900px}
+  .qpanel .btn{width:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .vid{clip-path:none}.hero h1 .w,.rate{opacity:1;transform:none}
+  .revbg::before,.revbg::after,.quote::before,.quote::after{animation:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav glass" aria-label="Main">
+  <b>Carolina Epoxy Garage</b>
+  <div class="links"><a href="#check">Floor check</a><a href="#jobs">Jobs</a><a href="#reviews">Reviews</a><a href="#hours">Hours</a></div>
+  <a class="btn btn-main" href="tel:+19196367975">Call</a>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1><span class="w" style="animation-delay:.05s">Epoxy</span> <span class="w" style="animation-delay:.14s">garage</span> <span class="w" style="animation-delay:.23s">floors</span> <span class="w" style="animation-delay:.32s">in</span> <span class="w" style="animation-delay:.41s">Raleigh.</span></h1>
+      <p class="lede">The floor keeps what it needs. We sweep the rest.</p>
+      <div class="cta">
+        <a class="btn btn-main" href="tel:+19196367975">Call 919-636-7975</a>
+        <a class="btn btn-ghost" href="#quote">Get a quote by text</a>
+      </div>
+      <p class="open" id="open">Raleigh, NC. Open Monday to Friday, 8 a.m. to 7 p.m.</p>
+    </div>
+    <div class="vid">
+      <video src="video/hero.mp4" poster="video/hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="A crew member sweeping a finished flake epoxy garage floor"></video>
+      <div class="rate glass">
+        <div class="big" data-count="5.0">5.0</div>
+        <div>
+          <small>87 Google reviews</small>
+          <q>Great team, beautiful product, and excellent price!</q>
+          <cite>Robert B., Google</cite>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="sweep" aria-label="Their motto">
+  <div class="stripe" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2>The floor keeps what it needs. <span>We sweep the rest.</span></h2>
+    <p>Flake that stays in the coating. Everything else goes in the dustpan. This is how the crew posts it on their Instagram, @carolinaepoxy.</p>
+  </div>
+</section>
+
+<section class="check" id="check">
+  <div class="wrap">
+    <h2>Five signs your garage floor is giving up.</h2>
+    <p class="sub">Tap the ones you see in your garage. The slab shows what each one looks like. Then text us your list.</p>
+    <div class="check-grid">
+      <ul class="signs" id="signs">
+        <li class="sign"><input type="checkbox" id="s1" data-m="m1" data-t="Old coating peeling off"><label for="s1"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg></span>Old coating peeling off</label></li>
+        <li class="sign"><input type="checkbox" id="s2" data-m="m2" data-t="Tire marks that won't wash off"><label for="s2"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg></span>Tire marks that won't wash off</label></li>
+        <li class="sign"><input type="checkbox" id="s3" data-m="m3" data-t="White dust on shoes"><label for="s3"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg></span>White dust on your shoes</label></li>
+        <li class="sign"><input type="checkbox" id="s4" data-m="m4" data-t="Cracks that keep spreading"><label for="s4"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg></span>Cracks that keep spreading</label></li>
+        <li class="sign"><input type="checkbox" id="s5" data-m="m5" data-t="Stains soak straight in"><label for="s5"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg></span>Stains soak straight in</label></li>
+      </ul>
+      <div>
+        <div class="slabwrap">
+          <svg viewBox="0 0 400 400" role="img" aria-label="A concrete garage floor slab that shows each problem you tick">
+            <defs>
+              <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .25  0 0 0 0 .25  0 0 0 0 .25  0 0 0 .5 0"/></filter>
+              <filter id="soft"><feGaussianBlur stdDeviation="5"/></filter>
+            </defs>
+            <rect width="400" height="400" fill="#cfcdc7"/>
+            <rect width="400" height="400" filter="url(#grain)"/>
+            <path d="M0 200H400M200 0V400" stroke="#a9a79f" stroke-width="2" fill="none"/>
+            <!-- 1 peel -->
+            <g class="m" id="m1">
+              <path d="M40 60l60-12 40 24-14 46-58 8z" fill="#e9e1cf" stroke="#9b8f72" stroke-width="2"/>
+              <path d="M250 250l70-10 30 40-34 42-62-14z" fill="#e9e1cf" stroke="#9b8f72" stroke-width="2"/>
+              <path d="M70 290l36-8 18 28-26 22-30-12z" fill="#e9e1cf" stroke="#9b8f72" stroke-width="2"/>
+            </g>
+            <!-- 2 tire marks -->
+            <g class="m" id="m2" fill="none" stroke="#2a2d33" stroke-linecap="round">
+              <path d="M110 0C120 120 150 250 120 400" stroke-width="22" opacity=".55"/>
+              <path d="M200 0C214 120 238 250 214 400" stroke-width="22" opacity=".55"/>
+            </g>
+            <!-- 3 dust -->
+            <g class="m" id="m3" fill="#fff">
+              <circle cx="280" cy="90" r="3"/><circle cx="296" cy="104" r="2.4"/><circle cx="264" cy="110" r="2.6"/><circle cx="312" cy="82" r="2"/><circle cx="290" cy="124" r="3.2"/><circle cx="330" cy="116" r="2.2"/><circle cx="254" cy="84" r="2"/><circle cx="276" cy="140" r="2.4"/><circle cx="318" cy="140" r="2.8"/><circle cx="302" cy="64" r="2.2"/><circle cx="340" cy="94" r="1.8"/>
+            </g>
+            <!-- 4 cracks -->
+            <g class="m crack" id="m4" fill="none" stroke="#17181b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M30 330L90 300 130 318 178 270 214 288 260 230"/>
+              <path d="M130 318L150 350 190 360"/>
+              <path d="M178 270L190 230 232 214"/>
+            </g>
+            <!-- 5 stains -->
+            <g class="m" id="m5" filter="url(#soft)">
+              <ellipse cx="320" cy="320" rx="46" ry="30" fill="#3a2f22" opacity=".6"/>
+              <ellipse cx="86" cy="150" rx="30" ry="22" fill="#4a3a26" opacity=".5"/>
+            </g>
+          </svg>
+          <div class="tally glass" aria-live="polite"><em id="n">0</em><span id="verdict">of 5 signs. Tap what you see.</span></div>
+        </div>
+        <div class="send">
+          <a class="btn btn-main" id="sendList" href="#quote">Text us your list</a>
+        </div>
+        <p class="note">Floors don't heal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ba">
+  <div class="wrap">
+    <h2>One garage, before and after.</h2>
+    <div class="ba-grid">
+      <figure class="before"><img src="img/before.jpg" alt="A garage with a stained, worn concrete floor before the epoxy coating" loading="lazy" width="1120" height="528"><figcaption>Before</figcaption></figure>
+      <figure class="after"><img src="img/after.jpg" alt="The same garage with a finished flake epoxy floor catching the light" loading="lazy" width="1120" height="528"><figcaption>After</figcaption></figure>
+    </div>
+    <p class="cap">From their Instagram post, November 24.</p>
+  </div>
+</section>
+
+<section class="svc" id="services">
+  <div class="wrap">
+    <h2>What they coat.</h2>
+    <div class="svc-list">
+      <div class="svc-row"><h3>Garage floors</h3><div><p>&ldquo;Our garage looks amazing.&rdquo; Two-car garages, and 30-year-old floors too.</p><small>Emma R. and Darryl Z., Google</small></div></div>
+      <div class="svc-row"><h3>Porch floors</h3><div><p>&ldquo;Transforming our garage floor and porch floor.&rdquo;</p><small>Robert B., Google</small></div></div>
+      <div class="svc-row"><h3>Storage room floors</h3><div><p>&ldquo;We had our 30 year old garage and storage room floors done.&rdquo;</p><small>Darryl Z., Google</small></div></div>
+      <div class="svc-row"><h3>Help with colour and product</h3><div><p>&ldquo;Craig went above and beyond in helping us choose the colors and product that was best for us.&rdquo;</p><small>Jessica J., Google</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="jobs" id="jobs">
+  <div class="wrap">
+    <h2>Recent floors.</h2>
+    <div class="jgrid">
+      <figure class="a"><img src="img/p7.jpg" alt="Blue flake epoxy garage floor with cabinets along the wall" loading="lazy"><figcaption class="glass">Blue flake, cabinets on the wall</figcaption></figure>
+      <figure class="b"><img src="img/p3.jpg" alt="Sweeping a finished flake floor" loading="lazy" style="object-position:50% 70%"></figure>
+      <figure class="c"><img src="img/p5.jpg" alt="Loose flake falling onto a coated floor" loading="lazy"></figure>
+      <figure class="d"><img src="img/p9.jpg" alt="Coated concrete slab outside a house" loading="lazy"><figcaption class="glass">Outdoor slab</figcaption></figure>
+      <figure class="e"><img src="img/p12.jpg" alt="Finished garage floor with tool storage on the walls" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="rev revbg" id="reviews">
+  <div class="wrap">
+    <h2>5.0 on Google. 87 reviews.</h2>
+    <div class="lead-q">
+      <div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <blockquote>&ldquo;Craig and his crew did an excellent job in transforming our garage floor and porch floor. Meeting with Craig to decide which floors to have epoxied and the colors was an easy and understandable process. I&rsquo;d recommend Craig&rsquo;s services to everyone. Great team, beautiful product, and excellent price!&rdquo;</blockquote>
+      <cite>Robert B. <span>Google, a year ago</span></cite>
+    </div>
+    <div class="rgrid">
+      <div class="rcard glass"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;We had a great experience working with Craig. He is extremely knowledgeable and has fantastic attention to detail which means a lot to us. Our garage looks amazing, and we were happy to find such an awesome local business to support!&rdquo;</p><cite>Emma R. <span>Google, 2 months ago</span></cite></div>
+      <div class="rcard glass"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Craig and his team were very efficient! They got our 2 car garage done quicker than anticipated. Craig went above and beyond in helping us choose the colors and product that was best for us. He coordinated with our realtor to provide us an &hellip;&rdquo;</p><cite>Jessica J. <span>Google, 3 months ago</span></cite></div>
+      <div class="rcard glass"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;We had our 30 year old garage and storage room floors done. Craig was extremely knowledgeable and very professional. The work was scheduled in advance, completed in a single day and the end result was outstanding. They paid particular &hellip;&rdquo;</p><cite>Darryl Z. <span>Google, a year ago</span></cite></div>
+      <div class="rcard glass"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;I had an outstanding experience with Carolina Epoxy Garage! Craig was exceptional from start to finish. He provided a thorough explanation of the epoxy coating process, answered all my questions, and gave me a clear, detailed quote. A week &hellip;&rdquo;</p><cite>Scott R. <span>Google, a year ago</span></cite></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-label="Thanksgiving flake turkey">
+  <video src="video/band.mp4#t=5" poster="video/band-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="The crew laying out a turkey in coloured flake on a concrete floor"></video>
+  <div class="cap glass">Thanksgiving week: a turkey in flake. Happy turkey day, from their Instagram.</div>
+</section>
+
+<section class="info" id="hours">
+  <div class="wrap info-grid">
+    <div>
+      <h2>Hours.</h2>
+      <ul class="hours" id="hoursList" style="margin-top:26px">
+        <li data-d="1"><span>Monday</span><span>8 a.m. to 7 p.m.</span></li>
+        <li data-d="2"><span>Tuesday</span><span>8 a.m. to 7 p.m.</span></li>
+        <li data-d="3"><span>Wednesday</span><span>8 a.m. to 7 p.m.</span></li>
+        <li data-d="4"><span>Thursday</span><span>8 a.m. to 7 p.m.</span></li>
+        <li data-d="5"><span>Friday</span><span>8 a.m. to 7 p.m.</span></li>
+        <li data-d="6" class="shut"><span>Saturday</span><span>Closed</span></li>
+        <li data-d="0" class="shut"><span>Sunday</span><span>Closed</span></li>
+      </ul>
+    </div>
+    <div class="area">
+      <h2>Raleigh, NC.</h2>
+      <p style="margin-top:26px">Flooring contractor serving Raleigh. Call, or text a photo of your floor.</p>
+      <a class="tel" href="tel:+19196367975">919-636-7975</a>
+    </div>
+  </div>
+</section>
+
+<section class="quote" id="quote">
+  <div class="wrap">
+    <h2>Get a quote by text.</h2>
+    <form class="qpanel" id="qform" autocomplete="on">
+      <p class="sentence">
+        <label for="qn" style="position:absolute;left:-9999px">Your name</label>
+        Hi, it's <input id="qn" name="name" placeholder="your name" required autocomplete="given-name">.
+        I need a quote for my
+        <label for="qw" style="position:absolute;left:-9999px">What you need</label>
+        <select id="qw" name="what"><option>garage floor</option><option>porch or patio floor</option><option>storage room floor</option><option>floor, not sure yet</option></select>
+        in <label for="qc" style="position:absolute;left:-9999px">Your town</label><input id="qc" name="city" placeholder="your town" required style="width:13ch">.
+      </p>
+      <p class="ticks" id="ticks" hidden></p>
+      <button class="btn" type="submit">Text this to Carolina Epoxy Garage</button>
+      <p class="fine">Opens your messages app with this ready to send to 919-636-7975. Nothing is sent until you press send.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Carolina Epoxy Garage, Raleigh, NC. <a href="tel:+19196367975">919-636-7975</a></p>
+    <p>Preview built by JPF. Not live yet.</p>
+  </div>
+</footer>
+
+<div class="dock glass" role="group" aria-label="Call or text">
+  <a class="btn btn-main" href="tel:+19196367975">Call now</a>
+  <a class="btn btn-txt" href="#quote" id="dockText">Text a quote</a>
+</div>
+
+<script>
+(function(){
+  var PHONE='+19196367975';
+  // open today
+  try{
+    var parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',hour12:false}).formatToParts(new Date());
+    var wd=parts.find(function(p){return p.type==='weekday'}).value, hr=+parts.find(function(p){return p.type==='hour'}).value%24;
+    var map={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}, d=map[wd];
+    var li=document.querySelector('#hoursList li[data-d="'+d+'"]'); if(li) li.classList.add('today');
+    var o=document.getElementById('open');
+    if(d>=1&&d<=5&&hr>=8&&hr<19) o.textContent='Raleigh, NC. Open now until 7 p.m.';
+    else if(d>=1&&d<=5&&hr<8) o.textContent='Raleigh, NC. Opens today at 8 a.m.';
+    else o.textContent='Raleigh, NC. Open Monday to Friday, 8 a.m. to 7 p.m.';
+  }catch(e){}
+
+  // floor check
+  var boxes=[].slice.call(document.querySelectorAll('#signs input'));
+  var n=document.getElementById('n'), v=document.getElementById('verdict'), ticks=document.getElementById('ticks');
+  function picked(){return boxes.filter(function(b){return b.checked}).map(function(b){return b.dataset.t})}
+  function update(){
+    boxes.forEach(function(b){document.getElementById(b.dataset.m).classList.toggle('on',b.checked)});
+    var p=picked(); n.textContent=p.length;
+    v.textContent = p.length===0 ? 'of 5 signs. Tap what you see.' : (p.length===1?'of 5 signs. Floors don’t heal.':'of 5 signs. Floors don’t heal. Text us the list.');
+    if(p.length){ticks.hidden=false;ticks.textContent='Added to your text: '+p.join(', ')+'.'}else{ticks.hidden=true}
+  }
+  boxes.forEach(function(b){b.addEventListener('change',update)});
+  update();
+
+  // quote form -> sms
+  document.getElementById('qform').addEventListener('submit',function(e){
+    e.preventDefault();
+    var f=e.target, p=picked();
+    var body="Hi Carolina Epoxy Garage, it's "+f.name.value.trim()+". I need a quote for my "+f.what.value+" in "+f.city.value.trim()+"."+(p.length?" What I see: "+p.join(', ')+".":"");
+    window.location.href='sms:'+PHONE+'?&body='+encodeURIComponent(body);
+  });
+
+  // count up rating
+  var big=document.querySelector('[data-count]');
+  if(big && !matchMedia('(prefers-reduced-motion:reduce)').matches){
+    var t0=null; big.textContent='0.0';
+    setTimeout(function(){requestAnimationFrame(function step(t){t0=t0||t;var k=Math.min((t-t0)/900,1);big.textContent=(5*k).toFixed(1);if(k<1)requestAnimationFrame(step)})},1200);
+  }
+})();
+</script>
+</body>
+</html>

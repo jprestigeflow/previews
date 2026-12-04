@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en" data-snap>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Exclusive Auto Detail | Mobile detailing in Baltimore and the DMV</title>
+<meta name="description" content="Mobile car detailing that comes to you in Baltimore and the DMV. 4.8 on Google from 102 reviews. Call or text 443-642-7646.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="film.css">
+<style>
+/* Film standard, Exclusive Auto Detail (Dec 3 2026). Opening type: REEL (no photo had a whole vehicle clear of the frame edge for a LIFT).
+   Idea: their own "a few hours earlier" clip of a dust-covered BMW i8 fills the phone, then steps back into a window while the page
+   turns to driveway paper. Next the same car, same driveway, a few hours later, opens up full screen. Then what they do, then the jobs.
+   Palette, all from their own posts and photos:
+   paper #e7e5df  = the Silverado driveway (sampled #b1aa9e in img/p9.jpg), lifted to a light paper
+   paper2 #f6f5f2 = the light panel of their Pro Tip graphic
+   ink #0b2a49    = the navy header of their Pro Tip and Your Car's Year graphics (sampled #0b2a49)
+   accent #d4232b = the red X in their logo and the Book Today button
+   mid #5c6672 and hairlines are tints of the navy.
+   Type: Barlow Condensed for display (their own graphics are set in a condensed bold), Hanken Grotesk for reading. */
+:root{--paper:#e7e5df;--paper2:#f6f5f2;--ink:#0b2a49;--mid:#566272;--line:rgba(11,42,73,.17);--accent:#d4232b}
+body{font-family:"Hanken Grotesk",system-ui,sans-serif}
+.d{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.005em;line-height:.94}
+.top .nm{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:21px;text-transform:uppercase;letter-spacing:.01em}
+.c h3{font-size:36px;margin:4px 0 6px}
+@media (min-aspect-ratio:3/4){.c h3{font-size:clamp(54px,6.4vw,110px)}}
+
+/* opening */
+#open .stage{background:var(--paper)}
+.reel{position:absolute;inset:0;will-change:transform;background:#222}
+.reel video{width:100%;height:100%;object-fit:cover;animation:pull 1.6s cubic-bezier(.2,.7,.1,1) both}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,14,24,.32),rgba(6,14,24,0) 28%,rgba(6,14,24,.1) 48%,rgba(6,14,24,.82));opacity:var(--sh,1)}
+@keyframes pull{from{transform:scale(1.18)}to{transform:none}}
+.say{position:absolute;z-index:3;left:20px;right:20px;bottom:calc(var(--dock) + 30px);will-change:transform}
+@media (max-aspect-ratio:3/4){.say{color:#fff}}
+.say>div{position:absolute;left:0;right:0;bottom:0;will-change:transform,opacity}
+.say .where{font-size:16px;font-weight:600;margin-bottom:12px}
+h1{font-size:clamp(60px,18.4vw,86px)}
+.h1in{animation:rise 1.1s .3s cubic-bezier(.2,.7,.1,1) both}
+@keyframes rise{from{transform:translateY(34px);opacity:0}to{transform:none;opacity:1}}
+.q2{opacity:0}
+.q2 .big2{font-size:clamp(46px,13.4vw,64px)}
+.q2 small{display:block;margin-top:14px;font-size:15px;color:var(--mid)}
+.q2 .score{display:flex;gap:26px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.q2 .score b{display:block;font-size:44px;line-height:1}
+.q2 .score span{font-size:14px;color:var(--mid)}
+@media (min-aspect-ratio:3/4){
+  .say{left:6vw;right:auto;width:44vw;bottom:14svh}
+  h1{font-size:clamp(72px,8vw,130px)}.q2 .big2{font-size:clamp(56px,6vw,100px)}.q2 small{font-size:18px}.q2 .score span{font-size:15px}.say .where{font-size:18px;color:var(--mid)}
+  .reel::after{display:none}
+}
+
+/* reveal (open-up) */
+#reveal .vid img{object-position:50% 46%}
+#reveal .vtxt{font-size:clamp(58px,17vw,110px);line-height:.92}
+#reveal .vtxt small{display:block;font-family:"Hanken Grotesk",sans-serif;text-transform:none;font-size:17px;font-weight:500;line-height:1.35;margin-top:14px;max-width:26ch}
+@media (min-aspect-ratio:3/4){#reveal .vtxt{font-size:clamp(70px,8vw,140px)}#reveal .vtxt small{font-size:20px}}
+
+/* services */
+#does .stage{background:var(--paper2)}
+#does{--slides:clamp(250px,36svh,330px)}
+#does .lead{font-size:15px;color:var(--mid);margin-bottom:22px;max-width:34ch}
+#does h3{font-size:clamp(50px,14vw,110px);line-height:.94}
+#does li p{margin-top:16px;max-width:34ch;font-size:19px;line-height:1.45;color:var(--ink)}
+@media (min-aspect-ratio:3/4){#does li p{font-size:22px;max-width:40ch}}
+
+/* tour head note */
+.tourhint{position:absolute;z-index:6;left:20px;top:calc(max(14px,env(safe-area-inset-top)) + 40px);color:#fff;font-size:16px;font-weight:600}
+@media (min-aspect-ratio:3/4){.tourhint{display:none}}
+
+/* reviews */
+#rev{padding:110px 20px 90px}
+.sc{font-size:16px;color:var(--mid);font-weight:500}.sc b{color:var(--ink)}
+.bigq{font-size:clamp(44px,12vw,92px);margin:18px 0 14px;max-width:15ch;text-transform:none;line-height:.98}
+.by{font-size:15px;color:var(--mid)}
+.stack{margin-top:64px;margin-left:auto}
+@media (min-width:900px){.rg{display:grid;grid-template-columns:1.15fr .85fr;gap:70px;align-items:start}.rq{position:sticky;top:110px}.stack{margin-top:0}}
+
+/* composer */
+#quote{background:var(--ink);color:#fff;padding:100px 20px 90px;--chipontext:#0b2a49;--phone:#071f37}
+#quote h2{font-size:clamp(56px,15vw,120px);max-width:10ch}
+.q{display:grid;gap:40px;margin-top:44px}
+@media (min-width:900px){.q{grid-template-columns:1.1fr .9fr;gap:80px;align-items:start}}
+.lab{font-size:15px;color:#b6c4d3;margin:22px 0 10px}
+.q input{width:100%;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.4);color:#fff;font:inherit;font-size:19px;padding:10px 0;border-radius:0}
+.q input::placeholder{color:#8fa3b8}
+.note{font-size:13px;color:#a9bacb;text-align:center;margin-top:12px}
+
+footer{padding:90px 20px calc(120px + env(safe-area-inset-bottom))}
+.num{display:block;text-decoration:none;font-size:clamp(56px,16.5vw,200px);white-space:nowrap;color:var(--ink)}
+.cols{display:grid;gap:26px;margin-top:44px;font-size:16px}
+@media (min-width:800px){.cols{grid-template-columns:repeat(3,1fr)}}
+.cols h4{font-size:14px;color:var(--mid);font-weight:500;margin-bottom:6px}
+.pv{margin-top:60px;font-size:13px;color:var(--mid)}
+@media (prefers-reduced-motion:reduce){.reel video,.h1in{animation:none}}
+.say{transition:color .25s}.say.dk{color:var(--ink)!important}
+.reel::after{will-change:opacity}
+@media (min-aspect-ratio:3/4){.top .nm{color:var(--ink);text-shadow:none}}
+</style>
+</head>
+<body>
+<header class="top" data-ink="0.25"><a class="nm" href="#open">Exclusive Auto Detail</a><a href="tel:+14436427646">443-642-7646</a></header>
+
+<main>
+<section class="pin" id="open" data-stops="0,.42,.86" style="--len:330" aria-label="Exclusive Auto Detail, mobile detailing in Baltimore and the DMV">
+  <div class="stage">
+    <div class="reel"><video src="video/before.mp4" poster="video/before-poster.jpg" muted loop playsinline autoplay preload="auto" aria-label="A dust-covered BMW i8 in a driveway, before its detail"></video></div>
+    <div class="say">
+      <div class="q1"><div class="h1in"><p class="where">Mobile detailing. We come to you in Baltimore and the DMV.</p><h1 class="d">Dust, leaves, dull paint. Gone.</h1></div></div>
+      <div class="q2">
+        <p class="big2 d">&ldquo;My car is so clean you could lick it.&rdquo;</p>
+        <small>Jon B., on Google</small>
+        <div class="score"><div><b class="d">4.8</b><span>on Google</span></div><div><b class="d">102</b><span>Google reviews</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pin" data-openup id="reveal" style="--len:260" aria-label="The same BMW i8, a few hours later">
+  <div class="stage">
+    <div class="vid"><img src="img/p5.jpg" alt="The same BMW i8 on the same paver driveway after a full detail, trees reflecting in the clean paint"></div>
+    <p class="vtxt d">Same car.<br>Same driveway.<small>A few hours and a full detail apart.</small></p>
+  </div>
+</section>
+
+<section class="pin" data-steps id="does" style="--len:360" aria-label="Services">
+  <div class="stage"><div class="steps">
+    <p class="lead">What Exclusive Auto Detail does, from their own posts and reviews</p>
+    <ol class="slides">
+      <li><h3 class="d">Full detail</h3><p>Spring: a full detail after salt season.</p></li>
+      <li><h3 class="d">Interior detail</h3><p>Vents, buttons, cupholders, every little crevice, and the vacuum lines in the carpet.</p></li>
+      <li><h3 class="d">Exterior detail</h3><p>Washed and waxed. &ldquo;I booked an exterior detail and they did not disappoint.&rdquo; Lydell S.</p></li>
+      <li><h3 class="d">Wax and sealant</h3><p>Wax and an interior refresh in summer, sealant before the cold hits in fall.</p></li>
+      <li><h3 class="d">Fleet cleaning</h3><p>They spent a day on the Harford County Public Library&rsquo;s fleet, vans and box truck included.</p></li>
+    </ol>
+    <div class="meter"><span class="of">1 of 5</span><span class="bar"><i></i></span></div>
+  </div></div>
+</section>
+
+<section class="pin" data-tour id="tour" style="--len:520" aria-label="Recent work">
+  <div class="stage">
+    <div class="frames">
+      <figure class="fr"><img src="img/p7.jpg" alt="A white SUV after its detail, with the Exclusive Auto Detail van parked behind it" loading="lazy"></figure>
+      <figure class="fr"><img src="img/p9.jpg" alt="A black Chevy Silverado 4x4 with a glossy finish on a Baltimore street" loading="lazy"></figure>
+      <figure class="fr"><img src="img/p10.jpg" alt="A white sedan covered in foam during a wash in a driveway" loading="lazy"></figure>
+      <figure class="fr"><img src="img/p12.jpg" alt="Tan leather seats and carpet of a luxury car, door open, after an interior detail" loading="lazy"></figure>
+    </div>
+    <div class="cap">
+      <div class="capin">
+        <div class="c on"><p class="who">Van parked behind</p><h3 class="d">We roll up</h3><p>Power, water, hoses and tools, all in the van.</p></div>
+        <div class="c"><p class="who">Silverado 4x4</p><h3 class="d">Exterior detail</h3><p>Washed, waxed, and showing up when they said.</p></div>
+        <div class="c"><p class="who">In the driveway</p><h3 class="d">From foam to finish</h3><p>Wherever your car is, that is where they work.</p></div>
+        <div class="c"><p class="who">Tan leather</p><h3 class="d">Interior detail</h3><p>&ldquo;Exterior and interior detail. Washed and waxed.&rdquo; Jon B.</p></div>
+      </div>
+      <div class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section id="rev" aria-label="Google reviews">
+  <div class="wrap rg">
+    <div class="rq">
+      <p class="sc"><b>4.8</b> from <b>102</b> Google reviews</p>
+      <blockquote class="bigq d" data-words>They showed up when they said and it took as long as they said it would take.</blockquote>
+      <p class="by">Jon B., on Google</p>
+    </div>
+    <div class="stack" data-stack>
+      <article class="rc" style="--i:0"><p>&ldquo;They came directly to my home and worked an absolute miracle on my white Tesla seats after my kids spilled red Gatorade on them.&rdquo;</p><small>Carrington C., Google</small></article>
+      <article class="rc" style="--i:1"><p>&ldquo;I needed a quick service on a Sunday, and the owner communicated with me clearly beforehand and worked around my schedule.&rdquo;</p><small>Dean H., Google</small></article>
+      <article class="rc" style="--i:2"><p>&ldquo;TJ and his team were exceptional. I booked an exterior detail and they did not disappoint.&rdquo;</p><small>Lydell S., Google</small></article>
+    </div>
+  </div>
+</section>
+
+<section id="quote" data-composer data-phone="+14436427646" data-name="Exclusive Auto Detail" aria-label="Get a quote">
+  <div class="wrap">
+    <h2 class="d">Text them what it needs.</h2>
+    <div class="q">
+      <div>
+        <p class="lab" id="l1">What are you bringing?</p>
+        <div class="chips" data-k="a" role="group" aria-labelledby="l1"><button type="button" aria-pressed="true">a car</button><button type="button" aria-pressed="false">a truck</button><button type="button" aria-pressed="false">an SUV</button></div>
+        <p class="lab" id="l2">What does it need?</p>
+        <div class="chips" data-k="b" role="group" aria-labelledby="l2"><button type="button" aria-pressed="true">a full detail</button><button type="button" aria-pressed="false">an interior detail</button><button type="button" aria-pressed="false">an exterior detail</button><button type="button" aria-pressed="false">wax and sealant</button></div>
+        <p class="lab"><label for="area">Where is it parked?</label></p>
+        <input id="area" data-area type="text" placeholder="Your part of Baltimore" autocomplete="address-level2">
+      </div>
+      <div class="phone">
+        <p class="to">To<b>Exclusive Auto Detail</b></p>
+        <p class="bub" aria-live="polite"></p>
+        <a class="send" href="sms:+14436427646">Text this to Exclusive Auto Detail</a>
+        <p class="note">Opens your messages with this written for you. No prices are listed, they quote each job.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="num d" href="tel:+14436427646">443-642-7646</a>
+    <div class="cols">
+      <div><h4>Where</h4>Rosedale, MD. Mobile service: they come to you in Baltimore and the DMV.</div>
+      <div><h4>Hours on Google</h4>6 a.m. to 6 p.m., every day.</div>
+      <div><h4>See more work</h4><a href="https://www.instagram.com/exclusive_auto_detail_llc/" rel="noopener">@exclusive_auto_detail_llc on Instagram</a></div>
+    </div>
+    <p class="pv">Preview built by JPF. Not live yet.</p>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Contact"><a href="tel:+14436427646">Call</a><a href="sms:+14436427646">Text</a></nav>
+
+<script src="film.js"></script>
+<script>
+// Opening (REEL): the dusty clip steps back into a window, the headline changes colour with the page, then a review takes its place.
+(()=>{const {$,seg,ez,mix,scene}=Film,reel=$('.reel'),q1=$('.q1'),q2=$('.q2'),say=$('.say');
+scene($('#open'),(p,wide)=>{const a=ez(seg(p,.04,.34));
+  const from=wide?[0,0,0,44,0]:[0,0,0,0,0],to=wide?[12,6,12,58,26]:[8,7,62,7,26],v=from.map((f,i)=>mix(f,to[i],a));
+  Film.crop(reel,v,26,to); const sh=Math.round((1-a)*20)/20; if(reel._sh!==sh){reel._sh=sh;reel.style.setProperty('--sh',sh)}
+  say.classList.toggle('dk',!wide&&a>.62); if(!wide)say.style.transform=`translate3d(0,${-a*5}svh,0)`;
+  const o=ez(seg(p,.5,.6)),i=ez(seg(p,.6,.72));
+  q1.style.opacity=1-o; q1.style.transform=`translate3d(0,${-o*5}svh,0)`;
+  q2.style.opacity=i; q2.style.transform=`translate3d(0,${mix(5,0,i)}svh,0)`;
+})})();
+</script>
+</body>
+</html>
