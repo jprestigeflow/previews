@@ -27,6 +27,7 @@
       img.style.cssText = 'position:absolute;pointer-events:none;margin:0;max-width:none;object-fit:' + cs.objectFit +
         ';object-position:' + cs.objectPosition + ';border-radius:' + cs.borderRadius + ';transform-origin:' + cs.transformOrigin +
         (cs.zIndex !== 'auto' ? ';z-index:' + cs.zIndex : '');
+      img.onerror = function () { if (img) { img.remove(); img = null; ok = true; } };   // never show a broken-image icon
       img.src = src();
       v.parentNode.insertBefore(img, v.nextSibling);
       place();
