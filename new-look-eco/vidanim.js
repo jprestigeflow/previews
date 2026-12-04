@@ -39,8 +39,17 @@
     }
     function check() {
       clearTimeout(timer);
-      try { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () { show(); }); } catch (e) { show(); }
-      timer = setTimeout(function () { if (!playing()) show(); }, 1100);
+      // Only a real block shows the backup: play() refused (NotAllowedError), or the video has data but still sits paused.
+      // A slow first load is NOT a block: the full-quality video is worth the wait, so nothing is swapped in while it loads.
+      try { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function (e) { if (e && e.name === 'NotAllowedError') show(); }); } catch (e) { show(); }
+      var t0 = Date.now();
+      (function poll() {
+        timer = setTimeout(function () {
+          if (ok || playing()) return;
+          if (v.readyState >= 3 && Date.now() - t0 > 1200) { show(); return; }
+          if (Date.now() - t0 < 10000) poll();
+        }, 400);
+      })();
     }
     v.addEventListener('timeupdate', gone);
     v.addEventListener('playing', function () { setTimeout(gone, 120); });
