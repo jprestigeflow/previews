@@ -11,9 +11,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="film.css">
 <style>
-/* Film standard, second reference (Dec 3 2026). Opening type: REEL.
-   Idea: their own bathroom reel fills the phone, then steps back into a window while the page turns to clean white tile.
-   After that the visitor walks the house sideways, room by room.
+/* Film standard, second reference (Dec 3 2026, upgraded Dec 4). Opening type: REEL.
+   Idea: their own bathroom reel fills the phone, then steps back into a window (the window follows the hands at the sink)
+   while the page turns to clean white tile. Then a short HyperFrames film (hard water, wiped off; source in ../eco-film-src),
+   their crew at work full screen (TOUR), their five services each with a photo (STEPS), reviews, composer.
    Palette from their reel and photos: tile white #f3f5f2, bathroom wall green #1f5a44, deep green-black #13261f, oak #b98a5c (hairlines).
    Type: Fraunces for display (soft serif, fits a home), Figtree for reading. */
 :root{--paper:#f3f5f2;--paper2:#fff;--ink:#13261f;--mid:#5d6b64;--line:rgba(19,38,31,.15);--accent:#b98a5c;--green:#1f5a44;
@@ -25,6 +26,7 @@ body{font-family:Figtree,system-ui,sans-serif}
 /* opening */
 #open .stage{background:var(--paper)}
 .reel{position:absolute;inset:0;will-change:transform}
+.reel .mv{position:absolute;inset:0;will-change:transform}
 .reel video{width:100%;height:100%;object-fit:cover;animation:pull 1.6s cubic-bezier(.2,.7,.1,1) both}
 .reel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,14,11,.28),rgba(6,14,11,0) 30%,rgba(6,14,11,0) 50%,rgba(6,14,11,.62));opacity:var(--sh,1)}
 @keyframes pull{from{transform:scale(1.18)}to{transform:none}}
@@ -35,33 +37,41 @@ h1{font-size:clamp(46px,13.2vw,64px)}
 .h1in{animation:rise 1.1s .3s cubic-bezier(.2,.7,.1,1) both}
 @keyframes rise{from{transform:translateY(34px);opacity:0}to{transform:none;opacity:1}}
 .q2{opacity:0}
-.q2 .big2{font-size:clamp(34px,9.4vw,50px)}
+.q2 .big2{font-size:clamp(30px,8.4vw,46px)}
 .q2 small{display:block;margin-top:14px;font-size:15px;color:var(--mid)}
-.q2 .score{display:flex;gap:26px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
-.q2 .score b{display:block;font-size:34px;line-height:1}
-.q2 .score span{font-size:13px;color:var(--mid)}
+.q2 .score{display:flex;align-items:flex-end;gap:18px;margin-bottom:22px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.q2 .score b{display:block;font-size:clamp(64px,19vw,96px);line-height:.85}
+.q2 .score span{display:block;font-size:15px;color:var(--mid);margin-top:8px}
+.stars{display:flex;gap:4px}.stars svg{width:22px;height:22px;fill:var(--accent)}
 @media (min-aspect-ratio:3/4){
   .say{left:6vw;right:auto;width:44vw;bottom:14svh}
   h1{font-size:clamp(56px,6.2vw,104px)}.q2 .big2{font-size:clamp(44px,4.6vw,76px)}.q2 small{font-size:18px}.q2 .score span{font-size:15px}.say .where{font-size:17px}
   .reel::after{display:none}
 }
 
-/* rooms */
-.railhead h2{font-size:clamp(40px,11vw,84px)}
-.railhead p{font-size:14px;color:var(--mid);max-width:16ch;text-align:right}
-.card .lbl b{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:28px}
+/* film: a HyperFrames piece made from their photo, services and reviews (source: ../eco-film-src) */
+#touch{background:var(--ink);color:#fff;padding:76px 20px 60px}
+#touch h2{font-size:clamp(34px,9.6vw,92px);max-width:12ch}
+#touch .sub{margin-top:10px;font-size:16px;color:#c4d6cd;max-width:34ch}
+.tv{margin:24px auto 0;width:min(100%,calc(52svh * .8));aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:#13261f;box-shadow:0 30px 70px -30px rgba(0,0,0,.7)}
+.tv video{width:100%;height:100%;object-fit:cover;display:block}
+@media (min-width:900px){#touch{padding:110px 6vw}#touch .wrap{display:grid;grid-template-columns:1fr auto;gap:70px;align-items:center}.tv{margin:0;width:calc(66svh * .8)}#touch .sub{font-size:20px}}
+
+/* tour: their crew at work */
+.c h3{font-weight:500}
 
 /* services */
 #does .stage{background:var(--paper2)}
-#does{--slides:clamp(220px,31svh,300px)}
-#does .lead{font-size:15px;color:var(--mid);margin-bottom:22px}
-#does h3{font-size:clamp(48px,13.6vw,104px);line-height:.96}
-#does li p{margin-top:16px;max-width:30ch;font-size:19px;line-height:1.45;color:var(--ink)}
-@media (min-aspect-ratio:3/4){#does li p{font-size:22px}}
+#does .lead{font-size:16px;color:var(--mid);margin-bottom:18px}
+#does .ph{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:18px;margin-bottom:20px;background:var(--line)}
+#does h3{font-size:clamp(40px,11.4vw,96px);line-height:.96}
+#does li p{margin-top:12px;max-width:30ch;font-size:17px;line-height:1.45;color:var(--ink)}
+#does li p q{quotes:"\201C" "\201D"}#does li p small{display:block;margin-top:4px;font-size:14px;color:var(--mid)}
+@media (min-aspect-ratio:3/4){#does li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 56px;align-items:center}#does .ph{grid-row:1/3;margin:0;aspect-ratio:4/3;max-height:52svh}#does li p{font-size:21px;align-self:start}#does h3{align-self:end}}
 
 /* reviews */
 #rev{padding:110px 20px 90px}
-.sc{font-size:15px;color:var(--mid);font-weight:500}.sc b{color:var(--ink)}
+.sc{font-size:15px;color:var(--mid);font-weight:500;display:flex;align-items:center;gap:10px}.sc b{color:var(--ink)}
 .bigq{font-size:clamp(34px,9vw,72px);margin:18px 0 14px;max-width:17ch}
 .by{font-size:15px;color:var(--mid)}
 .stack{margin-top:64px;margin-left:auto}
@@ -97,43 +107,57 @@ footer{padding:90px 20px calc(120px + env(safe-area-inset-bottom))}
 <main>
 <section class="pin" id="open" data-stops="0,.42,.86" style="--len:330" aria-label="Eco Shine Cleaning, house cleaning in Chandler">
   <div class="stage">
-    <div class="reel"><video src="video/reel.mp4" poster="video/reel.jpg" muted loop playsinline autoplay preload="auto"></video></div>
+    <div class="reel"><div class="mv"><video data-anim="video/reel-anim.webp" src="video/reel.mp4" poster="video/reel.jpg" muted loop playsinline autoplay preload="auto"></video></div></div>
     <div class="say">
       <div class="q1"><div class="h1in"><p class="where">House cleaning in Chandler, AZ</p><h1 class="d">Hard water doesn&rsquo;t stand a chance.</h1></div></div>
       <div class="q2">
+        <div class="score"><b class="d">4.9</b><div><span class="stars" role="img" aria-label="5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg></span><span>from 72 Google reviews</span></div></div>
         <p class="big2 d">&ldquo;At least a head above everyone else!&rdquo;</p>
         <small>Vivian K., on Google</small>
-        <div class="score"><div><b class="d">4.9</b><span>on Google</span></div><div><b class="d">72</b><span>Google reviews</span></div></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="pin" data-rail id="rooms" style="--len:520" aria-label="Homes Eco Shine has cleaned">
-  <div class="stage">
-    <div class="railhead"><h2 class="d">Room by room.</h2><p>From Eco Shine&rsquo;s own photos</p></div>
-    <div class="track">
-      <figure class="card"><img src="img/p1.jpg" alt="White kitchen with island and stools after cleaning" loading="lazy"><figcaption class="lbl"><b>Kitchen</b><span>Counters, island and floors</span></figcaption></figure>
-      <figure class="card"><img src="img/p3.jpg" alt="Glass shower with dark tile, spotless" loading="lazy"><figcaption class="lbl"><b>Shower</b><span>Glass, tile and fixtures</span></figcaption></figure>
-      <figure class="card"><img src="img/p4.jpg" alt="Bathroom with walk-in shower and vanity" loading="lazy"><figcaption class="lbl"><b>Bathroom</b><span>Vanity through to the closet</span></figcaption></figure>
-      <figure class="card"><img src="img/p9.jpg" alt="Bedroom with made bed and clean tile floor" loading="lazy"><figcaption class="lbl"><b>Bedroom</b><span>Made, dusted, floors done</span></figcaption></figure>
-      <figure class="card"><img src="img/p10.jpg" alt="Open living room and dining area" loading="lazy"><figcaption class="lbl"><b>Living room</b><span>The whole open plan</span></figcaption></figure>
-      <figure class="card"><img src="img/p12.jpg" alt="Empty fridge wiped clean inside" loading="lazy"><figcaption class="lbl"><b>Inside the fridge</b><span>Shelves out, wiped down</span></figcaption></figure>
-      <figure class="card"><img src="img/p6.jpg" alt="Kitchen with wood cabinets and gas range" loading="lazy"><figcaption class="lbl"><b>Move-out kitchen</b><span>Empty and ready for keys</span></figcaption></figure>
+<section id="touch" aria-label="A short film about Eco Shine">
+  <div class="wrap">
+    <div>
+      <h2 class="d">See the difference for yourself.</h2>
+      <p class="sub">Arizona hard water, what they clean and what 72 Google reviews say, in 13 seconds.</p>
     </div>
-    <div class="railbar"></div>
+    <div class="tv"><video data-anim="video/touch-anim.webp" src="video/touch.mp4" poster="video/touch.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Short film: hard water spots wiped off a shower, Eco Shine's five services, 4.9 stars from 72 Google reviews, and their number"></video></div>
+  </div>
+</section>
+
+<section class="pin" data-tour id="work" style="--len:480" aria-label="Eco Shine at work">
+  <div class="stage">
+    <div class="frames">
+      <figure class="fr"><img src="img/p5.jpg" alt="An Eco Shine cleaner wiping a kitchen counter, the oven door open and foamed" loading="lazy"></figure>
+      <figure class="fr"><img src="img/p2.jpg" alt="Shower glass being scrubbed, covered in foam" loading="lazy"></figure>
+      <figure class="fr"><img src="img/p4.jpg" alt="Bathroom with a glass walk-in shower, finished" loading="lazy"></figure>
+      <figure class="fr"><img src="img/p9.jpg" alt="Bedroom with a made bed and a clean tile floor" loading="lazy"></figure>
+    </div>
+    <div class="cap">
+      <div class="capin">
+        <div class="c on"><p class="who">Kitchen</p><h3 class="d">Down to the stovetop.</h3><p>Their crew at work, from Eco Shine&rsquo;s own photos.</p></div>
+        <div class="c"><p class="who">Shower glass</p><h3 class="d">Hard water, scrubbed off.</h3><p>&ldquo;That&rsquo;s what we&rsquo;re here for.&rdquo; Eco Shine, on Instagram</p></div>
+        <div class="c"><p class="who">Bathroom</p><h3 class="d">The shine, back.</h3><p>&ldquo;The details that make your home feel truly clean.&rdquo; Eco Shine</p></div>
+        <div class="c"><p class="who">Bedroom</p><h3 class="d">Every room.</h3><p>&ldquo;Leaving everything spotless.&rdquo; Rigo R., Google</p></div>
+      </div>
+      <div class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
   </div>
 </section>
 
 <section class="pin" data-steps id="does" style="--len:360" aria-label="Services">
   <div class="stage"><div class="steps">
-    <p class="lead">What Eco Shine does, in their own words</p>
+    <p class="lead">Pick what your place needs.</p>
     <ol class="slides">
-      <li><h3 class="d">House cleaning</h3><p>Detailed, reliable cleaning that gives you more time for what matters most.</p></li>
-      <li><h3 class="d">Deep cleaning</h3><p>The details that make a home feel truly clean, kitchens to bathrooms.</p></li>
-      <li><h3 class="d">Recurring cleaning</h3><p>Weekly or regular visits. Message to set one up.</p></li>
-      <li><h3 class="d">Moving cleaning</h3><p>New home, new beginnings. They clean, you settle in.</p></li>
-      <li><h3 class="d">Hard water bathrooms</h3><p>Built-up Arizona hard water stains off, shine back.</p></li>
+      <li><img class="ph" src="img/p1.jpg" alt="Bright white kitchen with an island and stools"><h3 class="d">House cleaning</h3><p>Detailed, reliable cleaning that gives you more time for what matters most.</p></li>
+      <li><img class="ph" src="img/p7.jpg" alt="Kitchen with cream cabinets, a granite island and stainless ovens"><h3 class="d">Deep cleaning</h3><p>The details that make your home feel truly clean.</p></li>
+      <li><img class="ph" src="img/p10.jpg" alt="Open living room and dining area with wood floors"><h3 class="d">Recurring cleaning</h3><p>Every week, with a check-in. <q>All requests are always met.</q><small>Matthew B., Google</small></p></li>
+      <li><img class="ph" src="img/p6.jpg" alt="Empty kitchen with wood cabinets and a gas range"><h3 class="d">Moving cleaning</h3><p>New home, new beginnings. They clean, you settle in.</p></li>
+      <li><img class="ph" src="img/p3.jpg" alt="Glass shower with dark tile, spotless"><h3 class="d">Hard water bathrooms</h3><p>Built-up Arizona hard water stains off, shine back.</p></li>
     </ol>
     <div class="meter"><span class="of">1 of 5</span><span class="bar"><i></i></span></div>
   </div></div>
@@ -142,7 +166,7 @@ footer{padding:90px 20px calc(120px + env(safe-area-inset-bottom))}
 <section id="rev" aria-label="Google reviews">
   <div class="wrap rg">
     <div class="rq">
-      <p class="sc"><b>4.9</b> from <b>72</b> Google reviews</p>
+      <p class="sc"><span class="stars" role="img" aria-label="5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg></span><span><b>4.9</b> from <b>72</b> Google reviews</span></p>
       <blockquote class="bigq d" data-words>Each and every week my expectations are exceeded and all requests are always met.</blockquote>
       <p class="by">Matthew B., on Google</p>
     </div>
@@ -157,7 +181,7 @@ footer{padding:90px 20px calc(120px + env(safe-area-inset-bottom))}
 
 <section id="quote" data-composer data-phone="+16027753175" data-name="Eco Shine" aria-label="Get a quote">
   <div class="wrap">
-    <h2 class="d">Tell them about your place.</h2>
+    <h2 class="d">Text Eco Shine about your place.</h2>
     <div class="q">
       <div>
         <p class="lab" id="l1">What kind of place?</p>
@@ -195,15 +219,20 @@ footer{padding:90px 20px calc(120px + env(safe-area-inset-bottom))}
 <script src="film.js"></script>
 <script>
 // Opening (REEL): the reel steps back into a window, the headline changes colour with the page, then a review takes its place.
-(()=>{const {$,seg,ez,mix,scene}=Film,reel=$('.reel'),q1=$('.q1'),q2=$('.q2'),say=$('.say');
+(()=>{const {$,seg,ez,mix,scene}=Film,reel=$('.reel'),mv=$('.reel .mv'),q1=$('.q1'),q2=$('.q2'),say=$('.say');
 scene($('#open'),(p,wide)=>{const a=ez(seg(p,.04,.34));
   const from=wide?[0,0,0,44,0]:[0,0,0,0,0],to=wide?[12,6,12,58,26]:[9,7,50,7,26],v=from.map((f,i)=>mix(f,to[i],a));
   Film.crop(reel,v,26,to); const sh=Math.round((1-a)*20)/20; if(reel._sh!==sh){reel._sh=sh;reel.style.setProperty('--sh',sh)}
-  say.classList.toggle('dk',!wide&&a>.62); if(!wide)say.style.transform=`translate3d(0,${-a*5}svh,0)`;
+  // phone: slide the clip up inside the window so the hands at the sink stay in it, and hide the words while they cross the window edge
+  mv.style.transform=wide?'':`translate3d(0,${-a*25}%,0)`;
+  say.classList.toggle('dk',!wide&&a>.5); if(!wide){say.style.transform=`translate3d(0,${-a*5}svh,0)`;say.style.opacity=a<.5?1-ez(seg(a,.04,.26)):ez(seg(a,.6,.9))}
   const o=ez(seg(p,.5,.6)),i=ez(seg(p,.6,.72));
   q1.style.opacity=1-o; q1.style.transform=`translate3d(0,${-o*5}svh,0)`;
   q2.style.opacity=i; q2.style.transform=`translate3d(0,${mix(5,0,i)}svh,0)`;
 })})();
+// Tour: swap the caption as the next photo starts wiping in, not after it has landed.
+(()=>{const t=Film.$('[data-tour]'),caps=Film.$$('.c',t),n=caps.length;Film.scene(t,p=>{const k=Math.min(n-1,Math.floor(p*n+.34));caps.forEach((c,i)=>c.classList.toggle('on',i===k))})})();
 </script>
+<script src="vidanim.js" defer></script>
 </body>
 </html>
